@@ -349,4 +349,5 @@ def test_fast_detect_gpt_factory_and_model_provenance(config):
     assert metadata["max_input_tokens"] == params["max_length"]
     assert metadata["criterion_threshold"] == params["criterion_threshold"]
     assert metadata["dtype"] == "torch.float32"
+    assert metadata["precision_audit"] is False
     assert "uncalibrated" in metadata["score_mapping"]

@@ -198,3 +198,21 @@ and reference data. Transferring those mappings would be unjustified. Spending p
 of the frozen test corpus on calibration would also shrink P3 below its intended size.
 This is a separately documented small-model variant, with a stricter operational gate
 than the original paper's primary AUROC criterion.
+
+## 13. Compare formulas at equal precision and audit finite-precision effects separately
+
+**Authorized and fixed before the resumed diagnosis on 2026-11-17:** the maintainer
+asked to locate the small gap and allowed a tolerance policy that serves the research
+objective. Preserve the original failed numerical check and all subsequent evidence.
+
+Use one captured set of logits for both implementations, evaluate both formulas in
+float64, and require `abs(delta) <= 1e-10 + 1e-10 * abs(reference)`. Treat the author's
+float32 versus production float64 difference as a separate sensitivity analysis.
+Production retains its stable float64 statistic; neither its detector threshold nor
+the held-out accuracy/AUC gate is relaxed. The protocol and practical materiality
+criteria are in `docs/p2_numerical_policy.md`.
+
+**Why:** the original real-text check combined two forward passes and two arithmetic
+precisions. Raising its scalar tolerance would not identify which difference mattered.
+Same-input, same-precision validation checks the implementation directly; paired
+comparisons of saved development/test statistics quantify consequences for the paper.

@@ -243,6 +243,7 @@ def _model_info(components):
                 "sampling_model_revision": detector.revision,
                 "max_input_tokens": detector.max_length, "minimum_english_words": 5,
                 "criterion_threshold": detector.criterion_threshold,
+                "precision_audit": detector.precision_audit,
                 "conditional_moments_dtype": "torch.float64",
                 "score_mapping": "uncalibrated sigmoid(raw_discrepancy - criterion_threshold); valid ties nudged away from reserved 0.5",
             }

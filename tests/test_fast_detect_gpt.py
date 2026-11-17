@@ -2,6 +2,7 @@
 
 import ast
 import itertools
+import json
 import math
 from pathlib import Path
 from types import SimpleNamespace
@@ -129,3 +130,66 @@ def test_model_path_distinguishes_insufficient_tokens_and_zero_variance(torch):
 def test_invalid_detector_configuration_fails_early(params):
     with pytest.raises(ValueError):
         FastDetectGPTDetector(**params)
+
+
+@pytest.mark.models
+def test_author_float32_audit_matches_pinned_function_exactly(torch):
+    from humanizer_bench.detectors.fast_detect_gpt import author32_self_discrepancy
+
+    path = Path(__file__).resolve().parents[1] / "references/fast_detect_gpt/paper_era_author_repository/scripts/fast_detect_gpt.py"
+    function = next(node for node in ast.parse(path.read_text()).body if isinstance(node, ast.FunctionDef) and node.name == "get_sampling_discrepancy_analytic")
+    namespace = {"torch": torch}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    generator = torch.Generator().manual_seed(29)
+    logits = torch.randn((1, 13, 17), generator=generator, dtype=torch.float32)
+    labels = torch.randint(17, (1, 13), generator=generator)
+    expected = namespace["get_sampling_discrepancy_analytic"](logits, logits, labels)
+    measured = author32_self_discrepancy(logits, labels)
+    assert measured["status"] == "valid"
+    assert measured["raw_discrepancy32"] == expected
+
+
+@pytest.mark.models
+def test_optional_float32_audit_reuses_forward_and_preserves_valid_production(torch):
+    # Float32 rounds this almost-uniform vocabulary to zero variance; float64
+    # still measures a nonzero variance. The diagnostic must not change the API.
+    logits = torch.tensor([[[0.0, 1e-10], [0.0, -1e-10], [0.0, 0.0]]], dtype=torch.float32)
+    inputs = torch.tensor([[0, 1, 0]])
+    calls = []
+
+    def model(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(logits=logits)
+
+    results = []
+    for enabled in (False, True):
+        detector = FastDetectGPTDetector(precision_audit=enabled)
+        detector._torch = torch
+        detector._model = model
+        detector._tokenizer = lambda *args, **kwargs: {"input_ids": inputs}
+        score = detector.score("There are enough English words here.")
+        results.append((score, detector.last_details))
+    assert len(calls) == 2  # exactly one forward per score, with or without audit
+    assert results[0][0] == results[1][0] != 0.5
+    assert results[0][1]["raw_discrepancy"] == results[1][1]["raw_discrepancy"]
+    assert results[1][1]["abstention_reason"] is None
+    assert "reference_float32" not in results[0][1]
+    diagnostic = results[1][1]["reference_float32"]
+    assert diagnostic["status"] == "nonpositive_variance"
+    assert diagnostic["raw_discrepancy32"] is None
+    json.dumps(diagnostic, allow_nan=False)
+
+
+@pytest.mark.models
+def test_nonfinite_reference_audit_is_explicit_and_json_safe(torch):
+    from humanizer_bench.detectors.fast_detect_gpt import author32_self_discrepancy
+
+    result = author32_self_discrepancy(torch.tensor([[[float("nan"), 0.0]]]), torch.tensor([[0]]))
+    assert result["status"] == "nonfinite_moments"
+    assert result["raw_discrepancy32"] is None
+    json.dumps(result, allow_nan=False)
+
+
+def test_precision_audit_configuration_requires_boolean():
+    with pytest.raises(ValueError, match="precision_audit"):
+        FastDetectGPTDetector(precision_audit=1)

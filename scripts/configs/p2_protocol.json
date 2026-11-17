@@ -1,5 +1,8 @@
 {
-  "protocol_version": 1,
+  "protocol_version": 2,
+  "revision_authorized_on": "2026-11-17",
+  "revision_reason": "User authorized diagnosis after the original cross-precision validation failure. Mathematical equivalence now compares identical captured logits in float64; author32-versus-production64 numerical sensitivity is a separate audit. Production64, model, calibration objective and Gate P2 criteria remain unchanged; the old 1e-4 failure is retained rather than given a looser tolerance.",
+  "original_failed_validation": "results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json",
   "test_manifest": {
     "path": "results/hf-matched_length_none_20261117-2100.json",
     "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a"
@@ -11,7 +14,8 @@
   "model": {
     "model_name": "distilbert/distilgpt2",
     "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
-    "max_length": 512
+    "max_length": 512,
+    "precision_audit": true
   },
   "runtime": {"device": "cpu", "model_dtype": "torch.float32", "statistic_dtype": "torch.float64", "torch_num_threads": 4},
   "signal_rules": {
@@ -34,6 +38,25 @@
     "n_resamples": 1000,
     "seed": 0,
     "interval": "95% percentile, sorted index floor(p*B), clipped to B-1; conditional on fixed development cutoff"
+  },
+  "numerical_validation": {
+    "inputs": "15 fixed sanity and length-stress passages, disjoint from P1 and development texts",
+    "same_precision": "production64 versus pinned author function on exactly the same captured model logits cast to float64",
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-10,
+    "float32_comparison": "descriptive precision audit, not a replacement allclose threshold"
+  },
+  "precision_audit": {
+    "reference": "pinned author float32 expression on the same forward logits as production64; raw values and component moments archived per row",
+    "calibration": "freeze production c64 from development64; separately fit counterfactual c32 using development32 only with the same objective and tie rule; neither test values nor audit outcomes change c64",
+    "counterfactuals": ["test32 at production c64", "test32 at its own development-only c32"],
+    "missing_signal": "genuine production abstentions retain score 0.5 and human prediction; invalid or absent reference32 on a production-judged row makes audit incomplete, never a manufactured reference abstention",
+    "incomplete_audit": "report common-judged raw metrics and invalid row IDs; no counterfactual gate claim; require review before continuing",
+    "comparison": "shared matched-pair bootstrap draws for production and both counterfactuals; paired intervals for counterfactual-minus-production AUC, accuracy and FPR; exact prediction-flip IDs; cross-class raw-rank inversions and tie changes",
+    "cutoff_margin_bands": [1e-6, 1e-5, 1e-4, 1e-3, 1e-2],
+    "materiality_threshold": 0.001,
+    "materiality": "flag if absolute AUC, accuracy or FPR difference >= 0.001, prediction-disagreement rate >= 0.001, or any counterfactual Gate P2 verdict differs",
+    "failure_policy": "save all primary and audit results and stop for review when materiality is flagged or audit is incomplete; never change production precision, model or cutoff automatically"
   },
   "gate": {
     "primary_auc": "all-test operational API-score AUROC, including neutral scores",

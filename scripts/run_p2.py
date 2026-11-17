@@ -48,7 +48,13 @@ def validate_author(protocol):
     validated = json.loads(path.read_text())
     audit._require(validated["status"] == "completed" and validated["validation_passed"], "Author conformance validation did not pass")
     audit._require(validated["detector_source_sha256"] == audit._hash(ROOT / "humanizer_bench/detectors/fast_detect_gpt.py"), "Author conformance is stale for this detector source")
-    audit._require(all(validated["config"][key] == value for key, value in protocol["model"].items()), "Author conformance model settings differ from protocol")
+    config = validated["config"]
+    policy = {"validation_policy_version": 2, "comparison": "author64_same_captured_logits",
+              "same_precision_absolute_tolerance": protocol["numerical_validation"]["absolute_tolerance"],
+              "same_precision_relative_tolerance": protocol["numerical_validation"]["relative_tolerance"],
+              "precision_audit": True}
+    audit._require(all(config.get(key) == value for key, value in policy.items()), "Author conformance policy does not match the preregistered same-precision validation")
+    audit._require(all(config.get(key) == value for key, value in protocol["model"].items()), "Author conformance model settings differ from protocol")
     return validated
 
 
@@ -180,29 +186,137 @@ def choose_cutoff(rows):
             "candidate_count": len(candidates), "tie_rule": "highest raw-z cutoff", "n": len(rows)}
 
 
-def evaluate_gate(rows, *, n_bootstrap=1000, seed=0):
+def _pair_samples(rowsets, n_bootstrap, seed):
+    base = next(iter(rowsets.values()))
     pairs = defaultdict(list)
-    for row in rows:
-        pairs[row["pair_id"]].append(row)
-    audit._require(all(len(pair) == 2 and {r["label"] for r in pair} == {0, 1} for pair in pairs.values()), "Gate bootstrap requires complete matched pairs")
-    metrics = audit._metrics(rows)
-    rng, units = random.Random(seed), list(pairs.values())
-    samples = {key: [] for key in ("accuracy", "auc", "fpr", "abstention_rate")}
+    for i, row in enumerate(base):
+        pairs[row["pair_id"]].append(i)
+    audit._require(pairs and all(len(pair) == 2 and {base[i]["label"] for i in pair} == {0, 1} for pair in pairs.values()), "Gate bootstrap requires complete matched pairs")
+    audit._require(all([(r["pair_id"], r["label"]) for r in rows] == [(r["pair_id"], r["label"]) for r in base] for rows in rowsets.values()), "Precision variants are misaligned")
+    rng, units = random.Random(seed), [pairs[key] for key in sorted(pairs)]
+    samples = {name: {key: [] for key in ("accuracy", "auc", "fpr", "abstention_rate")} for name in rowsets}
     for _ in range(n_bootstrap):
-        sample = [row for _ in units for row in rng.choice(units)]
-        values = audit._metrics(sample)
-        for key in samples:
-            samples[key].append(values[key])
-    intervals = {}
-    for key, values in samples.items():
-        values.sort()
-        intervals[key] = [values[min(int(p * n_bootstrap), n_bootstrap - 1)] for p in (0.025, 0.975)]
+        ids = [i for _ in units for i in rng.choice(units)]
+        for name, rows in rowsets.items():
+            values = audit._metrics([rows[i] for i in ids])
+            for key in samples[name]:
+                samples[name][key].append(values[key])
+    return samples
+
+
+def _interval(values):
+    ordered = sorted(values)
+    return [ordered[min(int(p * len(ordered)), len(ordered) - 1)] for p in (0.025, 0.975)]
+
+
+def evaluate_gate(rows, *, n_bootstrap=1000, seed=0):
+    metrics = audit._metrics(rows)
+    samples = _pair_samples({"production": rows}, n_bootstrap, seed)["production"]
+    intervals = {key: _interval(values) for key, values in samples.items()}
     judged = [r for r in rows if r["raw_discrepancy"] is not None]
     metrics.update(ci_95=intervals, bootstrap_unit="matched pair_id", n_bootstrap=n_bootstrap, seed=seed,
                    raw_z_judged_n=len(judged), judged_coverage=len(judged) / len(rows),
                    raw_z_judged_auc=roc_auc([r["label"] for r in judged], [r["raw_discrepancy"] for r in judged]) if {r["label"] for r in judged} == {0, 1} else None,
                    gate_passed=intervals["auc"][0] > 0.5 and intervals["accuracy"][0] > 0.5)
     return metrics
+
+
+def _reference32(row):
+    return row.get("reference_float32", row.get("details", {}).get("reference_float32", {}))
+
+
+def _reference_rows(rows):
+    converted, invalid = [], []
+    for row in rows:
+        ref = _reference32(row)
+        raw = ref.get("raw_discrepancy32")
+        if row["raw_discrepancy"] is None:
+            converted.append({**row, "raw_discrepancy": None})
+        elif ref.get("status") == "valid" and raw is not None and math.isfinite(raw):
+            converted.append({**row, "raw_discrepancy": raw})
+        else:
+            status = ref.get("status", "missing_reference")
+            if status == "valid":
+                status = "missing_raw_discrepancy32" if raw is None else "nonfinite_raw_discrepancy32"
+            invalid.append({"row_id": row["row_id"], "status": status})
+    return converted, invalid
+
+
+def calibrate_reference32(development_rows):
+    converted, invalid = _reference_rows(development_rows)
+    if invalid:
+        return {"complete": False, "criterion_threshold": None,
+                "invalid_development_reference_rows": invalid, "invalid_development_reference_count": len(invalid)}
+    fitted = choose_cutoff(converted)
+    return {**fitted, "complete": True, "invalid_development_reference_rows": [], "invalid_development_reference_count": 0,
+            "scope": "counterfactual sensitivity only; never changes production64 cutoff"}
+
+
+def _rank_changes(common):
+    human = [(row["raw_discrepancy"], _reference32(row)["raw_discrepancy32"]) for row in common if row["label"] == 0]
+    ai = [(row["raw_discrepancy"], _reference32(row)["raw_discrepancy32"]) for row in common if row["label"] == 1]
+    changes = Counter(strict_inversions=0, ties_added_by_float32=0, ties_removed_by_float32=0)
+    for a64, a32 in ai:
+        for h64, h32 in human:
+            sign64, sign32 = (a64 > h64) - (a64 < h64), (a32 > h32) - (a32 < h32)
+            changes["strict_inversions"] += sign64 * sign32 < 0
+            changes["ties_added_by_float32"] += sign64 != 0 and sign32 == 0
+            changes["ties_removed_by_float32"] += sign64 == 0 and sign32 != 0
+    return {"cross_class_pairs": len(human) * len(ai), **changes}
+
+
+def precision_sensitivity(rows, calibration32, production_gate, *, criterion_threshold,
+                          n_bootstrap=1000, seed=0, materiality_threshold=0.001):
+    converted, invalid = _reference_rows(rows)
+    common = [row for row in rows if row["raw_discrepancy"] is not None and _reference32(row).get("status") == "valid"
+              and _reference32(row).get("raw_discrepancy32") is not None and math.isfinite(_reference32(row)["raw_discrepancy32"])]
+    labels = [r["label"] for r in common]
+    defined = set(labels) == {0, 1}
+    errors = [abs(r["raw_discrepancy"] - _reference32(r)["raw_discrepancy32"]) for r in common]
+    complete = calibration32["complete"] and not invalid
+    result = {"complete": complete, "invalid_test_reference_rows": invalid, "invalid_test_reference_count": len(invalid),
+              "invalid_development_reference_rows": calibration32["invalid_development_reference_rows"],
+              "genuine_production_abstention_ids": [r["row_id"] for r in rows if r["abstained"]],
+              "common_judged": {"n": len(common), "counts_by_label": dict(Counter(str(y) for y in labels)),
+                                 "raw_auc64": roc_auc(labels, [r["raw_discrepancy"] for r in common]) if defined else None,
+                                 "raw_auc32": roc_auc(labels, [_reference32(r)["raw_discrepancy32"] for r in common]) if defined else None,
+                                 "absolute_z_error": {"median": audit._quantile(errors, 0.5), "p95": audit._quantile(errors, 0.95), "max": max(errors)} if errors else None,
+                                 "rank_changes": _rank_changes(common)},
+              "counterfactuals": {}, "materiality_threshold": materiality_threshold,
+              "materiality_flag": False, "review_required": not complete,
+              "scope": "author32 audit on the same forward logits; production64 and its frozen development cutoff stay unchanged; genuine production abstentions retain their original policy"}
+    if not complete:
+        return result
+    from humanizer_bench.detectors.fast_detect_gpt import _score_from_discrepancy
+    rowsets = {"production64": rows}
+    cutoffs = {"float32_at_production_cutoff": criterion_threshold,
+               "float32_at_own_development_cutoff": calibration32["criterion_threshold"]}
+    for name, cutoff in cutoffs.items():
+        rowsets[name] = [{**row, "score": 0.5 if row["abstained"] else _score_from_discrepancy(row["raw_discrepancy"], cutoff),
+                         "prediction": 0 if row["abstained"] else int(row["raw_discrepancy"] > cutoff)} for row in converted]
+    samples = _pair_samples(rowsets, n_bootstrap, seed)
+    for name, cutoff in cutoffs.items():
+        variant = rowsets[name]
+        measured = audit._metrics(variant)
+        intervals = {key: _interval(values) for key, values in samples[name].items()}
+        verdict = intervals["auc"][0] > 0.5 and intervals["accuracy"][0] > 0.5
+        flips = [a["row_id"] for a, b in zip(rows, variant) if a["prediction"] != b["prediction"]]
+        differences = {key: measured[key] - production_gate[key] for key in ("auc", "accuracy", "fpr")}
+        paired_ci = {key: _interval([a - b for a, b in zip(samples[name][key], samples["production64"][key])]) for key in differences}
+        changed = verdict != production_gate["gate_passed"]
+        material = changed or len(flips) / len(rows) >= materiality_threshold or any(abs(value) >= materiality_threshold - 1e-15 for value in differences.values())
+        result["counterfactuals"][name] = {**measured, "criterion_threshold": cutoff, "ci_95": intervals,
+                                         "gate_passed": verdict, "gate_verdict_changed": changed,
+                                         "metric_differences": differences, "paired_difference_ci_95": paired_ci,
+                                         "prediction_flip_ids": flips, "prediction_disagreement_rate": len(flips) / len(rows),
+                                         "cutoff_margin_counts": {str(band): {"production64": sum(abs(r["raw_discrepancy"] - criterion_threshold) <= band for r in common),
+                                                                             "reference32": sum(abs(_reference32(r)["raw_discrepancy32"] - cutoff) <= band for r in common)} for band in (1e-6, 1e-5, 1e-4, 1e-3, 1e-2)},
+                                         "materiality_flag": material}
+        result["materiality_flag"] |= material
+    result["review_required"] = result["materiality_flag"]
+    result["bootstrap"] = {"unit": "matched pair_id", "shared_draws_across_all_variants": True, "n_resamples": n_bootstrap, "seed": seed,
+                            "differences": "counterfactual32 minus unchanged production64"}
+    return result
 
 
 def run(protocol_path=ROOT / "scripts/configs/p2_protocol.json", *, results_dir=ROOT / "results"):
@@ -219,6 +333,7 @@ def run(protocol_path=ROOT / "scripts/configs/p2_protocol.json", *, results_dir=
         record["protocol_path"], record["protocol_sha256"] = str(_path(protocol_path).resolve()), audit._hash(_path(protocol_path))
         protocol = json.loads(_path(protocol_path).read_text())
         record["config"] = protocol
+        audit._require(protocol["protocol_version"] == 2 and protocol["model"].get("precision_audit") is True, "P2 requires the frozen version-2 same-forward precision-audit protocol")
         validation = validate_author(protocol)
         record["author_validation"] = {"path": protocol["author_validation"]["path"], "sha256": protocol["author_validation"]["sha256"], "validation_passed": validation["validation_passed"]}
         preregistration = output.with_suffix(".preregistered.json")
@@ -237,6 +352,7 @@ def run(protocol_path=ROOT / "scripts/configs/p2_protocol.json", *, results_dir=
         if getattr(detector, "_model", None) is not None:
             audit._require(str(detector._model.device) == protocol["runtime"]["device"] and str(detector._model.dtype) == protocol["runtime"]["model_dtype"], "Loaded model runtime differs from protocol")
         calibration = choose_cutoff(dev_scores)
+        calibration["reference_float32"] = calibrate_reference32(dev_scores)
         calibration.update(development_score_sha256=record["development_score_artifact"]["sha256"], protocol_sha256=record["protocol_sha256"], frozen_at_utc=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"))
         calibration_path = output.with_suffix(".calibration.json")
         _write(calibration_path, calibration)
@@ -250,9 +366,14 @@ def run(protocol_path=ROOT / "scripts/configs/p2_protocol.json", *, results_dir=
         record["stage"] = "gate"
         record["gate"] = evaluate_gate(scores, n_bootstrap=protocol["bootstrap"]["n_resamples"], seed=protocol["bootstrap"]["seed"])
         gate = record["gate"]
+        record["precision_audit"] = precision_sensitivity(scores, calibration["reference_float32"], gate,
+                                                         criterion_threshold=calibration["criterion_threshold"],
+                                                         n_bootstrap=protocol["bootstrap"]["n_resamples"], seed=protocol["bootstrap"]["seed"],
+                                                         materiality_threshold=protocol["precision_audit"]["materiality_threshold"])
         record["results"] = [{"detector": detector.name, "attack": "none", "n": len(test), "acc_clean": gate["accuracy"],
                               "fpr_clean": gate["fpr"], "auc_clean": gate["auc"], "abstention_clean": gate["abstention_rate"], "ci_95": gate["ci_95"]}]
         audit._require(gate["gate_passed"], "Gate P2 failed: both all-test AUROC and fixed-cutoff accuracy 95% lower bounds must exceed 0.5; no retuning")
+        audit._require(not record["precision_audit"]["review_required"], "Precision audit requires review: materiality flagged or reference audit incomplete; production64 and its cutoff are unchanged")
         record["status"], record["stage"] = "completed", "completed"
     except BaseException as error:
         record["status"] = "failed"

@@ -2,47 +2,21 @@
 
 from __future__ import annotations
 
-import ast
 from datetime import datetime, timezone
 import hashlib
-from importlib.metadata import version
 import json
 import math
 from pathlib import Path
-import platform
-import subprocess
 import sys
 import time
 import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-REFERENCES = ROOT / "references/fast_detect_gpt"
-MODEL_REVISION = "2290a62682d06624634c1f46a6ad5be0f47f38aa"
-SANITY_TEXTS = (
-    "The brass key rested beside an unopened notebook on the kitchen table. At noon, Mira moved both objects into the drawer.",
-    "To test the small pump, fill the tank with clean water, open the inlet valve, and record the pressure every ten seconds.",
-    "A triangle has three sides. If each side has the same length, all three interior angles have the same size.",
+from scripts.diagnose_p2_precision import (  # noqa: E402
+    MODEL_PARAMS, MODEL_REVISION, REPEAT_COUNTS, SANITY_TEXTS, numerical_cases, _capture_once, _hash,
+    _load_author_function, _load_references, _provenance, _require, _same_tensor_checks,
 )
-
-
-def _hash(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def _require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def _load_author_function(path, expected_sha256, torch_module):
-    _require(_hash(path) == expected_sha256, f"Reference SHA256 mismatch: {path}")
-    functions = [node for node in ast.parse(Path(path).read_text()).body
-                 if isinstance(node, ast.FunctionDef) and node.name == "get_sampling_discrepancy_analytic"]
-    _require(len(functions) == 1, "Expected exactly one author analytic function")
-    namespace = {"torch": torch_module}
-    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
-    return namespace[functions[0].name], ast.dump(functions[0], include_attributes=False)
 
 
 def validate(*, results_dir=ROOT / "results"):
@@ -51,55 +25,43 @@ def validate(*, results_dir=ROOT / "results"):
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x"):
         pass
+    planned = numerical_cases()
     record = {
-        "schema_version": 1, "status": "running", "validation_passed": False,
+        "schema_version": 2, "status": "running", "validation_passed": False,
         "started_at_utc": started.isoformat().replace("+00:00", "Z"),
         "config": {"dataset": "independent fixed sanity passages; no P1/calibration texts",
-                   "n": len(SANITY_TEXTS), "split": "implementation-validation", "seed": 17,
+                   "validation_policy_version": 2, "comparison": "author64_same_captured_logits",
+                   "same_precision_absolute_tolerance": 1e-10,
+                   "same_precision_relative_tolerance": 1e-10,
+                   "n": len(planned), "base_passages": len(SANITY_TEXTS), "repeat_counts": list(REPEAT_COUNTS),
+                   "split": "implementation-validation", "seed": 17,
                    "detector": "fast_detect_gpt", "attacks": [], "threshold": 0.5,
                    "model_name": "distilbert/distilgpt2", "revision": MODEL_REVISION,
                    "device": "cpu", "model_dtype": "torch.float32",
                    "moment_dtype": "torch.float64", "torch_num_threads": 4,
-                   "max_length": 512, "criterion_threshold": 0.0,
+                   "max_length": 512, "criterion_threshold": 0.0, "precision_audit": True,
                    "toy_shape": [1, 7, 11], "toy_dtype": "float64",
-                   "absolute_tolerances": {"toy": 1e-10, "real_float32_logits": 1e-4}},
+                   "absolute_tolerances": {"toy": 1e-10, "real_same_float64": 1e-10},
+                   "real_same_float64_relative_tolerance": 1e-10,
+                   "cross_precision_float32": "diagnostic only; no 1e-4 acceptance criterion"},
         "provenance": {}, "reference_files": [], "toy_checks": [], "text_checks": [],
         "notes": ["Numerical implementation validation, not a detection-performance experiment.",
-                  "The implementation uses stable float64 centered moments; author real-logit arithmetic is float32.",
+                  "Real comparisons use the actual production forward captured by a hook, not a second forward.",
+                  "Formula equivalence compares float64 moments on identical captured float32 logits promoted to float64.",
+                  "Author float32 outputs are separate sensitivity diagnostics and do not determine formula conformance.",
                   "Threshold/probability calibration and the held-out performance gate are separate."],
     }
     try:
-        git = lambda *args: subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
-        detector_source = ROOT / "humanizer_bench/detectors/fast_detect_gpt.py"
-        record["detector_source_sha256"] = _hash(detector_source)
-        record["provenance"] = {
-            "git_commit": git("rev-parse", "HEAD"), "git_branch": git("branch", "--show-current"),
-            "git_status": git("status", "--porcelain"), "script_sha256": _hash(__file__),
-            "python": platform.python_version(), "platform": platform.platform(),
-            "versions": {p: version(p) for p in ("torch", "transformers", "datasets", "tokenizers")},
-        }
-        manifest_path = REFERENCES / "manifest.json"
-        manifest = json.loads(manifest_path.read_text())
-        record["reference_manifest"] = {"path": str(manifest_path.relative_to(ROOT)), "sha256": _hash(manifest_path)}
-        for entry in manifest["files"]:
-            path = REFERENCES / entry["path"]
-            actual = _hash(path)
-            record["reference_files"].append({**entry, "actual_sha256": actual})
-            _require(actual == entry["sha256"], f"Reference SHA256 mismatch: {path}")
+        record["provenance"] = _provenance(__file__)
+        record["provenance"]["precision_helper_sha256"] = _hash(ROOT / "scripts/diagnose_p2_precision.py")
+        record["detector_source_sha256"] = record["provenance"]["detector_source_sha256"]
         from humanizer_bench.detectors.fast_detect_gpt import FastDetectGPTDetector, analytic_self_discrepancy
         import torch
 
         torch.set_num_threads(4)
 
-        functions, trees = [], []
-        for folder in ("paper_era_author_repository", "author_repository"):
-            relative = f"{folder}/scripts/fast_detect_gpt.py"
-            entry = next(e for e in manifest["files"] if e["path"] == relative)
-            function, tree = _load_author_function(REFERENCES / relative, entry["sha256"], torch)
-            functions.append((folder, function))
-            trees.append(tree)
-        record["author_functions_identical_ast"] = trees[0] == trees[1]
-        _require(record["author_functions_identical_ast"], "Pinned author analytic definitions disagree")
+        functions, metadata = _load_references(torch)
+        record.update(metadata)
         generator = torch.Generator().manual_seed(17)
         logits = torch.randn((1, 7, 11), generator=generator, dtype=torch.float64)
         labels = torch.randint(11, (1, 7), generator=generator)
@@ -112,31 +74,25 @@ def validate(*, results_dir=ROOT / "results"):
             record["toy_checks"].append({"reference": name, "actual": actual, "expected": expected,
                                          "absolute_difference": difference, "passed": difference <= 1e-10})
             _require(difference <= 1e-10, f"Toy discrepancy differs from {name}")
-        detector = FastDetectGPTDetector(model_name="distilbert/distilgpt2", revision=MODEL_REVISION,
-                                        max_length=512, criterion_threshold=0.0)
-        for text in SANITY_TEXTS:
-            score = detector.score(text)
-            details = dict(detector.last_details)
-            encoded = detector._tokenizer(text, return_tensors="pt", truncation=True, max_length=512,
-                                         return_token_type_ids=False)
+        detector = FastDetectGPTDetector(**MODEL_PARAMS)
+        for plan in planned:
+            text = plan["text"]
+            captured = _capture_once(detector, text)
+            details, encoded = captured["details"], captured["inputs"]
             labels = encoded["input_ids"][:, 1:]
-            with torch.no_grad():
-                logits = detector._model(**encoded).logits[:, :-1]
+            logits = captured["logits"][:, :-1]
             aligned = details["scored_tokens"] == labels.shape[1] == logits.shape[1]
             actual = details["raw_discrepancy"]
-            check = {"text": text, "text_sha256": hashlib.sha256(text.encode()).hexdigest(),
-                     "input_token_ids": encoded["input_ids"].tolist()[0], "score": score,
+            check = {**plan,
+                     "input_token_ids": encoded["input_ids"].tolist()[0], "score": captured["score"],
                      "details": details, "logits_dtype": str(logits.dtype),
-                     "token_alignment_passed": aligned, "references": []}
+                     "captured_full_logits_sha256": hashlib.sha256(captured["logits"].cpu().numpy().tobytes()).hexdigest(),
+                     "token_alignment_passed": aligned}
             record["text_checks"].append(check)
             _require(aligned and actual is not None and math.isfinite(actual), "Invalid real-text token alignment or criterion")
-            for name, function in functions:
-                expected = function(logits, logits, labels)
-                _require(math.isfinite(expected), f"Nonfinite real-text author criterion: {name}")
-                difference = abs(actual - expected)
-                check["references"].append({"reference": name, "expected": expected,
-                                            "absolute_difference": difference, "passed": difference <= 1e-4})
-                _require(difference <= 1e-4, f"Real-text discrepancy differs from {name}")
+            check["same_tensor_checks"] = _same_tensor_checks(logits, labels, details, functions)
+        _require([check["case_id"] for check in record["text_checks"]] == [plan["case_id"] for plan in planned],
+                 "Author validation did not cover every predeclared numerical case")
         record["model"] = {"model_id": detector.model_name, "revision": detector.revision,
                            "device": str(detector._model.device), "dtype": str(detector._model.dtype),
                            "torch_num_threads": torch.get_num_threads()}

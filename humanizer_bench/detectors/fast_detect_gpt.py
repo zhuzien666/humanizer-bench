@@ -65,6 +65,54 @@ def analytic_self_discrepancy(logits, labels):
     }
 
 
+def author32_self_discrepancy(logits, labels):
+    """Audit the pinned author's float32 arithmetic on the same shifted logits.
+
+    This diagnostic deliberately retains E[L**2] - E[L]**2 and the author's
+    reduction order. Numerical failures here are recorded, not substituted
+    for the production float64 statistic or its abstention decision.
+    """
+    torch = require("torch")
+    if logits.ndim != 3 or labels.ndim != 2 or logits.shape[0] != 1:
+        raise ValueError("Expected one example with shifted logits and next-token labels")
+    if tuple(logits.shape[:2]) != tuple(labels.shape) or logits.shape[-1] == 0:
+        raise ValueError("Logit and next-token label shapes do not match")
+    result = {
+        "raw_discrepancy32": None, "status": "too_few_tokens",
+        "observed_log_likelihood32": None, "conditional_mean32": None,
+        "conditional_variance32": None, "centered_log_likelihood32": None,
+        "scored_tokens": labels.shape[1],
+    }
+    if labels.shape[1] == 0:
+        return result
+    values = logits.to(dtype=torch.float32)
+    log_probs = torch.log_softmax(values, dim=-1)
+    probabilities = torch.softmax(values, dim=-1)
+    observed = log_probs.gather(dim=-1, index=labels.unsqueeze(-1)).squeeze(-1)
+    mean = (probabilities * log_probs).sum(dim=-1)
+    variance = (probabilities * torch.square(log_probs)).sum(dim=-1) - torch.square(mean)
+    observed_total, mean_total = observed.sum(dim=-1), mean.sum(dim=-1)
+    variance_total = variance.sum(dim=-1)
+    numerator = observed_total - mean_total
+    components = {
+        "observed_log_likelihood32": observed_total.item(),
+        "conditional_mean32": mean_total.item(),
+        "conditional_variance32": variance_total.item(),
+        "centered_log_likelihood32": numerator.item(),
+    }
+    result.update({key: value if math.isfinite(value) else None for key, value in components.items()})
+    if not all(math.isfinite(value) for value in components.values()):
+        result["status"] = "nonfinite_moments"
+    elif components["conditional_variance32"] <= 0:
+        result["status"] = "nonpositive_variance"
+    else:
+        raw = (numerator / variance_total.sqrt()).mean().item()
+        result["status"] = "valid" if math.isfinite(raw) else "nonfinite_discrepancy"
+        if math.isfinite(raw):
+            result["raw_discrepancy32"] = raw
+    return result
+
+
 def _score_from_discrepancy(value, threshold):
     """Stable sigmoid while reserving exactly 0.5 for missing evidence."""
     if not math.isfinite(value) or not math.isfinite(threshold):
@@ -88,15 +136,19 @@ class FastDetectGPTDetector(BaseDetector):
     def __init__(
         self, model_name: str = "distilbert/distilgpt2", revision: str = _REVISION,
         max_length: int = 512, criterion_threshold: float = 0.0,
+        precision_audit: bool = False,
     ) -> None:
         if type(max_length) is not int or max_length < 2:
             raise ValueError("max_length must be an integer of at least two tokens")
         if not math.isfinite(criterion_threshold):
             raise ValueError("criterion_threshold must be finite")
+        if type(precision_audit) is not bool:
+            raise ValueError("precision_audit must be boolean")
         self.model_name = model_name
         self.revision = revision
         self.max_length = max_length
         self.criterion_threshold = float(criterion_threshold)
+        self.precision_audit = precision_audit
         self._torch = None
         self._tokenizer = None
         self._model = None
@@ -133,6 +185,10 @@ class FastDetectGPTDetector(BaseDetector):
         with self._torch.no_grad():
             logits = self._model(**encodings).logits[:, :-1, :]
             statistics = analytic_self_discrepancy(logits, input_ids[:, 1:])
+            if self.precision_audit:
+                # The float64 helper has returned and released its temporary
+                # arrays; reuse this forward's logits without another model pass.
+                self.last_details["reference_float32"] = author32_self_discrepancy(logits, input_ids[:, 1:])
         self.last_details.update(statistics)
         if statistics["raw_discrepancy"] is None:
             return 0.5
