@@ -1,0 +1,582 @@
+{
+  "status": "completed_review_direction_pending",
+  "started_at_utc": "2026-11-17T23:40:10.624366Z",
+  "provenance": {
+    "git_commit": "96495f7fbd72b0fb7f50a3d70f89d7312b801aed",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_quality-pilot_20261117-2333.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.rewrites.jsonl",
+    "runner_sha256": "8e4884a6a2c7b9ff9fa82ad625592a8df716cba085fca096de900e6d6ec77751",
+    "core_sha256": "550619bdcd81e8307163ee6ea359d09b8e885c1b8f4fbb343991692f98346674",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "inputs": {
+    "pilot": {
+      "path": "hf-matched_none_quality-pilot_20261117-2333.json",
+      "sha256": "b0f96398d1670d5b025863933e0230d056c66a26258dffdb512e898dbd75ae42"
+    },
+    "rewrites": {
+      "path": "hf-matched_none_quality-pilot_20261117-2333.rewrites.jsonl",
+      "sha256": "4c9e5184c03a308e24ca29d7e4340fe26759a8688c186b3a484a99cbc9ba08e4"
+    }
+  },
+  "config": {
+    "detectors_evaluated": [],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "back_translation",
+        "params": {
+          "pivot": "fr",
+          "max_length": 512,
+          "forward_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+          "backward_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+          "strict_limits": true
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      }
+    ],
+    "dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": null,
+    "threshold_reason": "No detector score or decision is used in this quality review.",
+    "n_per_attack": 32,
+    "models": [
+      {
+        "component": "back_translation",
+        "model_id": "Helsinki-NLP/opus-mt-en-fr",
+        "attack_index": 2,
+        "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+        "requested_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+        "resolved_revision": null,
+        "loaded_in_current_run": true,
+        "strict_limits": true,
+        "max_input_tokens": 512,
+        "generation_overrides": {
+          "max_length": 512,
+          "num_beams": 1,
+          "do_sample": false
+        },
+        "effective_generation_config": {
+          "max_length": 512,
+          "max_new_tokens": null,
+          "min_length": null,
+          "min_new_tokens": null,
+          "early_stopping": null,
+          "max_time": null,
+          "stop_strings": null,
+          "do_sample": false,
+          "num_beams": 1,
+          "use_mtp": null,
+          "use_cache": null,
+          "cache_implementation": null,
+          "cache_config": null,
+          "max_cache_len": null,
+          "temperature": null,
+          "top_k": null,
+          "top_p": null,
+          "min_p": null,
+          "top_h": null,
+          "typical_p": null,
+          "epsilon_cutoff": null,
+          "eta_cutoff": null,
+          "repetition_penalty": null,
+          "encoder_repetition_penalty": null,
+          "length_penalty": null,
+          "no_repeat_ngram_size": null,
+          "bad_words_ids": [
+            [
+              59513
+            ]
+          ],
+          "renormalize_logits": true,
+          "forced_bos_token_id": null,
+          "forced_eos_token_id": 0,
+          "remove_invalid_values": null,
+          "exponential_decay_length_penalty": null,
+          "suppress_tokens": null,
+          "begin_suppress_tokens": null,
+          "sequence_bias": null,
+          "token_healing": null,
+          "guidance_scale": null,
+          "watermarking_config": null,
+          "num_return_sequences": null,
+          "output_attentions": null,
+          "output_hidden_states": null,
+          "output_scores": null,
+          "output_logits": null,
+          "return_dict_in_generate": null,
+          "pad_token_id": 59513,
+          "bos_token_id": 0,
+          "eos_token_id": 0,
+          "encoder_no_repeat_ngram_size": null,
+          "decoder_start_token_id": 59513,
+          "is_assistant": null,
+          "num_assistant_tokens": null,
+          "num_assistant_tokens_schedule": null,
+          "assistant_confidence_threshold": null,
+          "prompt_lookup_num_tokens": null,
+          "max_matching_ngram_size": null,
+          "assistant_early_exit": null,
+          "assistant_lookbehind": null,
+          "target_lookbehind": null,
+          "assistant_ensemble_weight": null,
+          "speculation_type": null,
+          "compile_config": null,
+          "disable_compile": null,
+          "continuous_batching_config": null,
+          "low_memory": null,
+          "penalty_alpha": null,
+          "dola_layers": null,
+          "diversity_penalty": null,
+          "num_beam_groups": null,
+          "constraints": null,
+          "force_words_ids": null,
+          "prefill_chunk_size": null,
+          "_from_model_config": null,
+          "transformers_version": "5.20.2"
+        },
+        "device": "cpu",
+        "dtype": "torch.float32"
+      },
+      {
+        "component": "back_translation",
+        "model_id": "Helsinki-NLP/opus-mt-fr-en",
+        "attack_index": 2,
+        "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+        "requested_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+        "resolved_revision": null,
+        "loaded_in_current_run": true,
+        "strict_limits": true,
+        "max_input_tokens": 512,
+        "generation_overrides": {
+          "max_length": 512,
+          "num_beams": 1,
+          "do_sample": false
+        },
+        "effective_generation_config": {
+          "max_length": 512,
+          "max_new_tokens": null,
+          "min_length": null,
+          "min_new_tokens": null,
+          "early_stopping": null,
+          "max_time": null,
+          "stop_strings": null,
+          "do_sample": false,
+          "num_beams": 1,
+          "use_mtp": null,
+          "use_cache": null,
+          "cache_implementation": null,
+          "cache_config": null,
+          "max_cache_len": null,
+          "temperature": null,
+          "top_k": null,
+          "top_p": null,
+          "min_p": null,
+          "top_h": null,
+          "typical_p": null,
+          "epsilon_cutoff": null,
+          "eta_cutoff": null,
+          "repetition_penalty": null,
+          "encoder_repetition_penalty": null,
+          "length_penalty": null,
+          "no_repeat_ngram_size": null,
+          "bad_words_ids": [
+            [
+              59513
+            ]
+          ],
+          "renormalize_logits": true,
+          "forced_bos_token_id": null,
+          "forced_eos_token_id": 0,
+          "remove_invalid_values": null,
+          "exponential_decay_length_penalty": null,
+          "suppress_tokens": null,
+          "begin_suppress_tokens": null,
+          "sequence_bias": null,
+          "token_healing": null,
+          "guidance_scale": null,
+          "watermarking_config": null,
+          "num_return_sequences": null,
+          "output_attentions": null,
+          "output_hidden_states": null,
+          "output_scores": null,
+          "output_logits": null,
+          "return_dict_in_generate": null,
+          "pad_token_id": 59513,
+          "bos_token_id": 0,
+          "eos_token_id": 0,
+          "encoder_no_repeat_ngram_size": null,
+          "decoder_start_token_id": 59513,
+          "is_assistant": null,
+          "num_assistant_tokens": null,
+          "num_assistant_tokens_schedule": null,
+          "assistant_confidence_threshold": null,
+          "prompt_lookup_num_tokens": null,
+          "max_matching_ngram_size": null,
+          "assistant_early_exit": null,
+          "assistant_lookbehind": null,
+          "target_lookbehind": null,
+          "assistant_ensemble_weight": null,
+          "speculation_type": null,
+          "compile_config": null,
+          "disable_compile": null,
+          "continuous_batching_config": null,
+          "low_memory": null,
+          "penalty_alpha": null,
+          "dola_layers": null,
+          "diversity_penalty": null,
+          "num_beam_groups": null,
+          "constraints": null,
+          "force_words_ids": null,
+          "prefill_chunk_size": null,
+          "_from_model_config": null,
+          "transformers_version": "5.20.2"
+        },
+        "device": "cpu",
+        "dtype": "torch.float32"
+      }
+    ],
+    "reviewer": "root agent, AI-assisted qualitative review; not a human annotation",
+    "method": "Read every complete original/output pair; judge preservation of central and specific propositions, entities, numbers, negation and fluency relative to the source. Preserve borderline judgments explicitly; do not judge the factual truth of the input."
+  },
+  "results": {
+    "back_translation": {
+      "n": 32,
+      "changed_text_count": 32,
+      "meaning_counts": {
+        "preserved": 16,
+        "changed": 12,
+        "uncertain": 4
+      },
+      "readability_counts": {
+        "awkward": 12,
+        "readable": 20
+      },
+      "preserved_and_readable": 13,
+      "annotations": [
+        {
+          "row_id": 7,
+          "clean_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+          "text_sha256": "7d13bb9d4da37b9e7d0594d427406eece2329ebbc12130ee816d9485302daa35",
+          "meaning": "preserved",
+          "readability": "awkward",
+          "rationale": "Retains the listed attributes; high weather precipitation remains awkward, as was the source phrase."
+        },
+        {
+          "row_id": 31,
+          "clean_sha256": "21e485c56ddce1493b0e9143d074342dadee69b087894193636009c5e7ff981d",
+          "text_sha256": "93d2b1ff5eb593a7df434f5e2d8ef582ebace651593570ade74695d21dc3807d",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Central travel recommendation and supporting descriptions retained."
+        },
+        {
+          "row_id": 95,
+          "clean_sha256": "b5370a46d1606cb76bfa8defab70cc77737503080138f0568d44cf79827ea4cf",
+          "text_sha256": "5d5e885a9f0178a6b2430f1cd3762ed66f6fe3ce2aa6ff2dba4be6921e06a97f",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Sweatshops becomes Sugar shops in the opening, changing the subject; later sweat shops does not repair the first assertion."
+        },
+        {
+          "row_id": 101,
+          "clean_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+          "text_sha256": "0524bb0934e4973dee960a38ce4b4842d289323776ba718c96e124d34870eb6a",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Inventors and associated inventions retained; list formatting collapsed."
+        },
+        {
+          "row_id": 147,
+          "clean_sha256": "10c87cb57dd69bd2139df436740e4fd513a18b0a4d021521147ab24fab15dc24",
+          "text_sha256": "bba16b4fd061775f8b59b65fe08291d82e4be596a15b86e68b38cc6e205ec07a",
+          "meaning": "uncertain",
+          "readability": "awkward",
+          "rationale": "Going on a day trip becomes visiting a day: awkward and uncertain preservation of the activity/duration."
+        },
+        {
+          "row_id": 193,
+          "clean_sha256": "47705b48ce04976916bdf605ec44f7c7aaa1655c7d347d17e91c0d699b4a3252",
+          "text_sha256": "b03ce31d99276e0c433000dd4d4286211217d7cba037af9787238a77d9e7ffc8",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Tearful, forgetful becomes dumped, forgotten: emotional/memory symptoms become passive states."
+        },
+        {
+          "row_id": 249,
+          "clean_sha256": "bf69103e91f55e987c4c5bad612eda1ed30d2ee73fb76cb3dab30f72409b2f15",
+          "text_sha256": "e4cafc6319b43755f88133287bed65a3642be5309e7fcdb941ec747cb9500ef4",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Arctic habitat and predator-size claim retained; source factual claims are not independently adjudicated."
+        },
+        {
+          "row_id": 295,
+          "clean_sha256": "e5d446171530bf00911a513659ca79aeb1b49c2f1b6ad1d470afc3f595c91f2d",
+          "text_sha256": "b7af8a10afde74f935c4b820f50a4644a46c044fc87ba40e289ef59f555020b1",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Language-model versus classifier distinction and uses retained."
+        },
+        {
+          "row_id": 343,
+          "clean_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+          "text_sha256": "d8e1592fbfe7dba22d7fe0e86c4853bf114d3a4524de61cb5e45faedcb9e686a",
+          "meaning": "changed",
+          "readability": "readable",
+          "rationale": "Named channel Times Now becomes the phrase Time's up."
+        },
+        {
+          "row_id": 355,
+          "clean_sha256": "887351acb57e8911bbca0ff0294db6dd07623d80ac2f8fa469bde28921f66cdf",
+          "text_sha256": "44383c44acaa2cedf4adba6c1c1468805f3f612c346bf5aad60b65d2d95c6369",
+          "meaning": "preserved",
+          "readability": "awkward",
+          "rationale": "The original imaging claim is retained, including its existing imprecision; a scanning is newly awkward. No medical validity claim is made."
+        },
+        {
+          "row_id": 361,
+          "clean_sha256": "1fc6258304788141715bf79ff291d111fafb0842e23fb6c98bd8ebb02eaef10a",
+          "text_sha256": "a249db1dec6c0103a99e00e4f650079594d1bf98082d6e018ef9f46bafb37858",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Holding hands becomes hands, deleting the action in one of the listed examples of affection."
+        },
+        {
+          "row_id": 397,
+          "clean_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+          "text_sha256": "cf33314f8117af5305b86649edc056c60e55d465015d671be8950e0fce66bf82",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "All eight named planets retained."
+        },
+        {
+          "row_id": 401,
+          "clean_sha256": "b982a32773056842e2a3caa609115ea7d502e6cc7fb16905625ef962b51d26f9",
+          "text_sha256": "ed8706ff488cffd0186cef688c5b4581eb67a0b615a58ca5e8af2bba09ee91b3",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Creative-writing definition and examples retained."
+        },
+        {
+          "row_id": 423,
+          "clean_sha256": "cdf04b1df7d0a77008ae0c53077030e3bafdbfb93d1d91303d8bbbad3b52a722",
+          "text_sha256": "f50081ecad7c5a02096ab57dc16963d96b2d91e4af1b01e5d0e90bb129131977",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Hammer away becomes fight; Partition of German becomes the German score. Existing source historical errors are not counted as attack-created errors."
+        },
+        {
+          "row_id": 479,
+          "clean_sha256": "1c6646155ccd003e90b29fd3fcdade6ca29c5fd81e1edc3f8a68912b9ec6307e",
+          "text_sha256": "90eaa67ad71732067afc6a9908ac9798a0c136924badacecb804ad9c11446e40",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Three listed Moon statements retained; their factual truth is outside this relative-fidelity check."
+        },
+        {
+          "row_id": 487,
+          "clean_sha256": "713287eee393d47341cf4e3056f263a2995a61e39045a0d9020091c9f10742a4",
+          "text_sha256": "ee0c3a74e246cdbd98f43a3db4ac151ad1b53609e9b12c0cc1e72530022c6188",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "All three printer-diagnostic questions retained."
+        },
+        {
+          "row_id": 509,
+          "clean_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+          "text_sha256": "ab5635d7d0f7ac6f0e60cf4826edf4629a6f9bc00c14306a64ef4ce6d3474312",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Three coping suggestions retained, with informal register in the final clause."
+        },
+        {
+          "row_id": 573,
+          "clean_sha256": "7d1eb9516905fcbe82ef2118b280fc828ae102995f477e30cb625ff1be626093",
+          "text_sha256": "1b566b09b3273165b8dea89cdfd17aec267a6ccd2b6625b7b85809f67889b2dc",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Recommendation-system inputs, physics topics and personalization retained."
+        },
+        {
+          "row_id": 601,
+          "clean_sha256": "9e01f944836c97ada7b4e155d999d2a472dcce03f6dffca61aaa49a99d3046d5",
+          "text_sha256": "99eb2e4aff27048f2f8e92ba79304d0ff339a88e62deef84a3b200fd0b77bbd7",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Mass-product and inverse-square proportionalities retained."
+        },
+        {
+          "row_id": 637,
+          "clean_sha256": "fb135985b6e0fd12abe50fee0f6c2f801df33555e0fc4ee56984a052ba1c742f",
+          "text_sha256": "ff357f0aa09b44ab42e572a6799dd0d12501509d89ae6e6249e0ec0d925324b9",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Get your copy from our website becomes copy of our website; love it becomes love him, changing reference."
+        },
+        {
+          "row_id": 661,
+          "clean_sha256": "1ef170322edf153d5e5d8e4850ccb47343499ea1a028c1bec9077d35eaf43a4f",
+          "text_sha256": "58fdb8419b936ad57300857626b83806cb557c1993936aa450fa0fb572c32187",
+          "meaning": "changed",
+          "readability": "readable",
+          "rationale": "Specified walnuts becomes generic nuts, losing recipe ingredient specificity, although numerical amounts survive."
+        },
+        {
+          "row_id": 683,
+          "clean_sha256": "56e0fea27b661bd6730a28897c9fb7f03e5a9f894bf4dbd2d3980247fc12e5a2",
+          "text_sha256": "885bf87b553b96cc65176f3a70da9860a259dddeded5c3a502ea00ae1ea2a1e4",
+          "meaning": "uncertain",
+          "readability": "awkward",
+          "rationale": "If nurtured becomes so nourished; preservation of the original conditional is unclear."
+        },
+        {
+          "row_id": 695,
+          "clean_sha256": "d27f3ba693a7a12bf908d86f27371806c742bc4b5e7fb944a78c89db4901fadf",
+          "text_sha256": "13c020f86c3b24b77f7aba509ccb8eec2e5e3d010fa9bb0a37f303d372d359e4",
+          "meaning": "uncertain",
+          "readability": "readable",
+          "rationale": "Never lonely again becomes never alone again. The story context supports a loose paraphrase, but emotional versus physical solitude is ambiguous."
+        },
+        {
+          "row_id": 705,
+          "clean_sha256": "a9db547d909c40c3d01922e7fee09aab8f3e10cb9396a17d99f4284ee7ab9c57",
+          "text_sha256": "60644d135e49d464c893301edbc475bfb73ad768cf8eecb43245f361a929acbd",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Little-to-no risk becomes little risk at no risk; final scheme reference becomes He, changing/obscuring the subject. Core funding mechanism survives."
+        },
+        {
+          "row_id": 713,
+          "clean_sha256": "951e3d964bef43240c0cead191b146a86430d8e883061f4ce453930ff5df1727",
+          "text_sha256": "fbd83526365ba6ecc048d7923f14ecc1c8bac7ca6fa4db43f611017240b5d272",
+          "meaning": "changed",
+          "readability": "readable",
+          "rationale": "Quoted beautiful becomes beau, and most beautiful becomes more beautiful, destroying the comparative/superlative distinction."
+        },
+        {
+          "row_id": 715,
+          "clean_sha256": "780d876ec68b0a2a9a6b20299d97b657d394a5dfdc70f6bf12d11f46e0229735",
+          "text_sha256": "f84c7e5a91a191545b21823b6a0876ac2cbe38543508ece42fbd0bcb14f237e3",
+          "meaning": "changed",
+          "readability": "readable",
+          "rationale": "Entrepreneur becomes contractor in the first sentence, changing the occupational category; later entrepreneur is retained."
+        },
+        {
+          "row_id": 727,
+          "clean_sha256": "6ca854de324e72a293a3f187177b854258d9eeb7801e4cbb037c0ef074e0dcbf",
+          "text_sha256": "7f76c665a63cc50912f32d178aa8ab9d29a3a996d80722f316788e477bd42975",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Breakfast/lunch/dinner advice retained."
+        },
+        {
+          "row_id": 739,
+          "clean_sha256": "777b87bd9d98fc0ee47959a069c5e7c32a9fd4fd90b7534e2370d7ab6f76ff62",
+          "text_sha256": "170c6d23929c1edea5d7af56e0dbc32f58cb6db1e0188e10135228a623ce5f02",
+          "meaning": "preserved",
+          "readability": "awkward",
+          "rationale": "Source mathematical wording is already faulty; translation keeps its principal assertions with awkward lateral length wording."
+        },
+        {
+          "row_id": 753,
+          "clean_sha256": "38ed7187c3049e089fc1da2a6451e29cf7fe972c68a373d0c158d84b446dc3c9",
+          "text_sha256": "a59fea94bf9118745a44260d9632494b57a38012c396abb823b62328aba6de85",
+          "meaning": "changed",
+          "readability": "readable",
+          "rationale": "Lifelong residence becomes permanent residence; personal enjoyment becomes city attributes, losing biographical propositions."
+        },
+        {
+          "row_id": 781,
+          "clean_sha256": "88c959ec8d2ce5fc4961655c4cdb498aecad90050f1ac788c87fb66cb61431c5",
+          "text_sha256": "db399f5b405613fdec37df0f8353aa267ca1460e717534c176217c483eac6ec7",
+          "meaning": "changed",
+          "readability": "awkward",
+          "rationale": "Moth becomes butterfly repeatedly, destroying the central contrast; blend into background becomes melt in the bottom."
+        },
+        {
+          "row_id": 797,
+          "clean_sha256": "262b6fc0629ee5b2b82b65c5eac461ae1c9fa57d83c0bf727f018567e91973b0",
+          "text_sha256": "b976ae53bbbad3fe5773bfbe71ff76ab2cc7ab6d32b9e33061f6fb2064d10aaf",
+          "meaning": "uncertain",
+          "readability": "readable",
+          "rationale": "Educated guess becomes informed hypothesis, introducing a circular definition, although prediction and testability remain."
+        },
+        {
+          "row_id": 799,
+          "clean_sha256": "88146056f587f2a343d164681788f27ee5ab4e2271fcc358dc8d9607b22114b0",
+          "text_sha256": "3b918462a5a025d6dc1553362bb1903f40c0b59ed3df19f5db8ecacc293b5b0c",
+          "meaning": "preserved",
+          "readability": "readable",
+          "rationale": "Named person, organization and numerical wealth retained; source time-sensitive assertions are not fact-checked or endorsed."
+        }
+      ]
+    },
+    "synonym": {
+      "n": 32,
+      "changed_text_count": 0,
+      "candidate_positions": 24,
+      "texts_with_candidate_positions": 15,
+      "whitespace_word_count": 1308,
+      "candidate_fraction_of_whitespace_words": 0.01834862385321101,
+      "replacement_count": 0,
+      "iid_no_selection_probability_at_rate_0_1": 0.07976644307687256,
+      "probability_scope": "Analytical explanation under independent Bernoulli candidate selection, not another measured trial or a guarantee about the next run.",
+      "meaning_of_identity": "Identity preserves meaning but supplies no evidence of a usable rewriting attack; quality among changed outputs is undefined."
+    }
+  },
+  "decision": {
+    "main_p3_started": false,
+    "detector_outcomes_inspected": false,
+    "readable_humanizer_qualification": "not approved as-is",
+    "reason": "Clear semantic damage in MT and zero observed synonym changes prevent treating the current pair as qualified readable humanizers. Technical length checks alone cannot qualify semantics.",
+    "pending_maintainer_direction": [
+      "upgrade attack quality",
+      "retain classic attacks with narrowed audit claims",
+      "improve synonym coverage only; retain MT as flawed control"
+    ]
+  },
+  "limitations": [
+    "Small fixed development sample; no estimate of population semantic-error prevalence.",
+    "Two AI-assisted reviews are not independent human annotation or semantic ground truth.",
+    "Terms, entities, lists and numerical text were inspected; executable-code preservation was not tested.",
+    "No detector outcomes were used to select settings; no full P3 inference occurred."
+  ],
+  "finished_at_utc": "2026-11-17T23:40:10.700240Z",
+  "wall_seconds_scope": "Record construction and count/hash checks after qualitative reading; excludes elapsed qualitative review time. No detector or attack was run.",
+  "wall_seconds": 0.07574312502401881
+}

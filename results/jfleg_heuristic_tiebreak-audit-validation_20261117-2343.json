@@ -1,0 +1,2494 @@
+{
+  "schema_version": 1,
+  "run_type": "independent_c3_archive_validation",
+  "status": "completed",
+  "started_at_utc": "2026-11-17T23:47:49.894795Z",
+  "reviewer": "/root/p1_method_review",
+  "inputs": {
+    "summary": {
+      "path": "results/jfleg_heuristic_tiebreak-audit_20261117-2343.json",
+      "sha256": "7324399591ebd6553c92abee4061ef84195f9efee3a9c74a55fd54a8b1b563dc"
+    },
+    "scores": {
+      "path": "results/jfleg_heuristic_tiebreak-audit_20261117-2343.scores.jsonl",
+      "sha256": "5b06d0c857ff32b291f7475d27a144c3682994fd478828fcb43562c8c0ee66ee"
+    }
+  },
+  "config": {
+    "detector": {
+      "name": "heuristic",
+      "params": {}
+    },
+    "attacks": [],
+    "dataset": "jhu-clsp/jfleg",
+    "split": "test",
+    "seed": 0,
+    "threshold": 0.5,
+    "rules": [
+      "score > 0.5",
+      "score >= 0.5"
+    ],
+    "cohorts": [
+      {
+        "limit": 300,
+        "with_control": false
+      },
+      {
+        "limit": 600,
+        "with_control": true
+      }
+    ],
+    "n_bootstrap": 4000,
+    "bootstrap_seed": 0,
+    "offline_environment": {
+      "HF_HUB_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1"
+    }
+  },
+  "models": [],
+  "source_provenance": {
+    "git_commit": "96495f7fbd72b0fb7f50a3d70f89d7312b801aed",
+    "git_branch": "sprint",
+    "git_status": "M findings.md\n?? docs/p3_quality_report.md\n?? docs/raid_protocol_draft.md\n?? references/raid/\n?? results/hf-matched_none_quality-pilot_20261117-2333.independent-review.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.rewrites.jsonl\n?? results/hf-matched_none_quality-review_20261117-2340.json\n?? results/jfleg_heuristic_tiebreak-audit_20261117-2343.json\n?? scripts/audit_c3_tiebreak.py",
+    "runner_sha256": "8e4884a6a2c7b9ff9fa82ad625592a8df716cba085fca096de900e6d6ec77751",
+    "core_sha256": "550619bdcd81e8307163ee6ea359d09b8e885c1b8f4fbb343991692f98346674",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    },
+    "scripts/audit_c3_tiebreak.py_sha256": "84b8bdcd67c78d0df78a20932600fe2b1f7612b5fa01789c7feef997311a13a0",
+    "humanizer_bench/detectors/heuristic.py_sha256": "9a7b73b61043f7637eb4c925f71cd1f47be27ea193444b80c586f2551d0a13be",
+    "humanizer_bench/datasets/loaders.py_sha256": "371a31bee5353ac4a1dfdbfefa0a313c0829329d18bb54be87cc28b155ac4e9f",
+    "cached_dataset_main_ref": "8b9fb0e6b3456ed57c9ba5524ef9e26b01177750",
+    "dataset_ref_scope": "Local Hub ref observed before offline API loading; exact emitted examples are frozen in the score archive."
+  },
+  "provenance": {
+    "git_commit": "96495f7fbd72b0fb7f50a3d70f89d7312b801aed",
+    "git_branch": "sprint",
+    "git_status": "M findings.md\n?? docs/c3_tiebreak_report.md\n?? docs/p3_quality_report.md\n?? docs/raid_protocol_draft.md\n?? paper/\n?? references/raid/\n?? results/hf-matched_none_quality-pilot_20261117-2333.independent-review.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.rewrites.jsonl\n?? results/hf-matched_none_quality-review_20261117-2340.json\n?? results/jfleg_heuristic_tiebreak-audit_20261117-2343.json\n?? results/jfleg_heuristic_tiebreak-audit_20261117-2343.scores.jsonl\n?? scripts/audit_c3_tiebreak.py",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0"
+    },
+    "metrics_source_sha256": "0e3eecc56e2ac3d1485c53a7ea769bc2ea50ad9d2b53a4acb093d8a1de9fe9e5",
+    "base_detector_source_sha256": "196547923cc0e7c47a32ef838b2a49de4e9c3fb1aed7ae37bba32431ca9d0924"
+  },
+  "analysis_improvement": {
+    "type": "Archive-only correction to uncertainty estimation; no detector or corpus loader rerun.",
+    "reason": "The combined 600-row cohort includes two correlated observations from each of 294 learner sentences and 12 unpaired learner sentences. Its original row-paired bootstrap preserves the two decision rules but does not preserve learner/rewrite source clusters.",
+    "primary_600_rule": "Sample 306 source blocks with replacement: 294 adjacent learner/rewrite pairs and 12 singletons. Flatten all rows in each sampled block inside false_positive_rate. The bootstrap replicate row denominator may vary because block sizes are one or two.",
+    "helper": "humanizer_bench.metrics.bootstrap_ci_diff",
+    "n_bootstrap": 4000,
+    "seed": 0,
+    "ci": 0.95,
+    "difference_direction": "inclusive score>=0.5 FPR minus strict score>0.5 FPR",
+    "learners_only_300": "Retain the original row-paired bootstrap; each row is one source sentence.",
+    "original_600_interval": "Preserved in the input archive and copied below as historical/non-primary. It is not overwritten or silently relabeled as source-block inference."
+  },
+  "scope": "Current-version sentence-level JFLEG implementation audit; neither a reproduction target for historical 1.000/0.003 numbers nor a document-level P4 extension.",
+  "row_checks": {
+    "n_archived_rows": 900,
+    "text_hashes_verified": 900,
+    "strict_predictions_verified": 900,
+    "inclusive_predictions_verified": 900,
+    "neutral_indicators_verified": 900,
+    "per_row_rule_difference_violations": []
+  },
+  "current_predict_source_check": {
+    "strict_gt_confirmed_by_ast": true,
+    "method_line": 29,
+    "scope": "Source inspection only; predict/score were not invoked."
+  },
+  "views": [
+    {
+      "cohort": "learners_only_300",
+      "n": 300,
+      "corpus": {
+        "n": 300,
+        "counts_by_label": {
+          "0": 300
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg": 300
+        },
+        "sha256": "28a3de73b7fdb48367989533743f17b239c98b8690d465cbe9c858c3f5776977",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.9933333333333333
+      },
+      "inclusive": {
+        "false_positives": 298,
+        "fpr": 0.9933333333333333,
+        "accuracy": 0.006666666666666667,
+        "abstention_rate": 0.9933333333333333
+      },
+      "neutral_count": 298,
+      "fpr_difference_inclusive_minus_strict": 0.9933333333333333,
+      "original_row_paired_ci95_preserved": [
+        0.9833333333333333,
+        1.0
+      ],
+      "original_row_paired_ci95_recomputed": [
+        0.9833333333333333,
+        1.0
+      ],
+      "row_ci_reproduction_passed": true,
+      "row_ci_primary": true,
+      "row_ci_interpretation": "Row resampling is also source-sentence resampling within this single-member view; views overlap and are not independent studies.",
+      "nonneutral_row_ids": [
+        213,
+        268
+      ]
+    },
+    {
+      "cohort": "emitted_with_controls_600",
+      "n": 600,
+      "corpus": {
+        "n": 600,
+        "counts_by_label": {
+          "0": 600
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg": 306,
+          "jhu-clsp/jfleg:corrections": 294
+        },
+        "sha256": "223b6a27e389c66465e117c3aebb46eab3a6e929665303ba89f5e997e8b193a8",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.995
+      },
+      "inclusive": {
+        "false_positives": 597,
+        "fpr": 0.995,
+        "accuracy": 0.005,
+        "abstention_rate": 0.995
+      },
+      "neutral_count": 597,
+      "fpr_difference_inclusive_minus_strict": 0.995,
+      "original_row_paired_ci95_preserved": [
+        0.9883333333333333,
+        1.0
+      ],
+      "original_row_paired_ci95_recomputed": [
+        0.9883333333333333,
+        1.0
+      ],
+      "row_ci_reproduction_passed": true,
+      "row_ci_primary": false,
+      "row_ci_interpretation": "Non-primary historical interval: ignores within-source learner/rewrite clustering.",
+      "nonneutral_row_ids": [
+        169,
+        418,
+        526
+      ]
+    },
+    {
+      "cohort": "paired_learners",
+      "n": 294,
+      "corpus": {
+        "n": 294,
+        "counts_by_label": {
+          "0": 294
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg": 294
+        },
+        "sha256": "c18e929a28e2001b310f1e27bb82ee29415bbca79bd832b46ffd1b2577db793e",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.9931972789115646
+      },
+      "inclusive": {
+        "false_positives": 292,
+        "fpr": 0.9931972789115646,
+        "accuracy": 0.006802721088435374,
+        "abstention_rate": 0.9931972789115646
+      },
+      "neutral_count": 292,
+      "fpr_difference_inclusive_minus_strict": 0.9931972789115646,
+      "original_row_paired_ci95_preserved": [
+        0.9829931972789115,
+        1.0
+      ],
+      "original_row_paired_ci95_recomputed": [
+        0.9829931972789115,
+        1.0
+      ],
+      "row_ci_reproduction_passed": true,
+      "row_ci_primary": true,
+      "row_ci_interpretation": "Row resampling is also source-sentence resampling within this single-member view; views overlap and are not independent studies.",
+      "nonneutral_row_ids": [
+        418,
+        526
+      ]
+    },
+    {
+      "cohort": "paired_rewrites",
+      "n": 294,
+      "corpus": {
+        "n": 294,
+        "counts_by_label": {
+          "0": 294
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg:corrections": 294
+        },
+        "sha256": "42dba63194dc508f0e20d0c55734fdbe90c689ca919a0f20e9349eb9ef96daa8",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.9965986394557823
+      },
+      "inclusive": {
+        "false_positives": 293,
+        "fpr": 0.9965986394557823,
+        "accuracy": 0.003401360544217687,
+        "abstention_rate": 0.9965986394557823
+      },
+      "neutral_count": 293,
+      "fpr_difference_inclusive_minus_strict": 0.9965986394557823,
+      "original_row_paired_ci95_preserved": [
+        0.9897959183673469,
+        1.0
+      ],
+      "original_row_paired_ci95_recomputed": [
+        0.9897959183673469,
+        1.0
+      ],
+      "row_ci_reproduction_passed": true,
+      "row_ci_primary": true,
+      "row_ci_interpretation": "Row resampling is also source-sentence resampling within this single-member view; views overlap and are not independent studies.",
+      "nonneutral_row_ids": [
+        169
+      ]
+    }
+  ],
+  "combined_cohort_primary_source_block_inference": {
+    "cohort": "emitted_with_controls_600",
+    "n_rows": 600,
+    "n_source_blocks": 306,
+    "block_size_counts": {
+      "1": 12,
+      "2": 294
+    },
+    "singleton_row_ids": [
+      44,
+      107,
+      128,
+      135,
+      234,
+      245,
+      322,
+      383,
+      504,
+      509,
+      546,
+      555
+    ],
+    "blocks": [
+      {
+        "block_id": 0,
+        "row_ids": [
+          0,
+          1
+        ]
+      },
+      {
+        "block_id": 1,
+        "row_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "block_id": 2,
+        "row_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "block_id": 3,
+        "row_ids": [
+          6,
+          7
+        ]
+      },
+      {
+        "block_id": 4,
+        "row_ids": [
+          8,
+          9
+        ]
+      },
+      {
+        "block_id": 5,
+        "row_ids": [
+          10,
+          11
+        ]
+      },
+      {
+        "block_id": 6,
+        "row_ids": [
+          12,
+          13
+        ]
+      },
+      {
+        "block_id": 7,
+        "row_ids": [
+          14,
+          15
+        ]
+      },
+      {
+        "block_id": 8,
+        "row_ids": [
+          16,
+          17
+        ]
+      },
+      {
+        "block_id": 9,
+        "row_ids": [
+          18,
+          19
+        ]
+      },
+      {
+        "block_id": 10,
+        "row_ids": [
+          20,
+          21
+        ]
+      },
+      {
+        "block_id": 11,
+        "row_ids": [
+          22,
+          23
+        ]
+      },
+      {
+        "block_id": 12,
+        "row_ids": [
+          24,
+          25
+        ]
+      },
+      {
+        "block_id": 13,
+        "row_ids": [
+          26,
+          27
+        ]
+      },
+      {
+        "block_id": 14,
+        "row_ids": [
+          28,
+          29
+        ]
+      },
+      {
+        "block_id": 15,
+        "row_ids": [
+          30,
+          31
+        ]
+      },
+      {
+        "block_id": 16,
+        "row_ids": [
+          32,
+          33
+        ]
+      },
+      {
+        "block_id": 17,
+        "row_ids": [
+          34,
+          35
+        ]
+      },
+      {
+        "block_id": 18,
+        "row_ids": [
+          36,
+          37
+        ]
+      },
+      {
+        "block_id": 19,
+        "row_ids": [
+          38,
+          39
+        ]
+      },
+      {
+        "block_id": 20,
+        "row_ids": [
+          40,
+          41
+        ]
+      },
+      {
+        "block_id": 21,
+        "row_ids": [
+          42,
+          43
+        ]
+      },
+      {
+        "block_id": 22,
+        "row_ids": [
+          44
+        ]
+      },
+      {
+        "block_id": 23,
+        "row_ids": [
+          45,
+          46
+        ]
+      },
+      {
+        "block_id": 24,
+        "row_ids": [
+          47,
+          48
+        ]
+      },
+      {
+        "block_id": 25,
+        "row_ids": [
+          49,
+          50
+        ]
+      },
+      {
+        "block_id": 26,
+        "row_ids": [
+          51,
+          52
+        ]
+      },
+      {
+        "block_id": 27,
+        "row_ids": [
+          53,
+          54
+        ]
+      },
+      {
+        "block_id": 28,
+        "row_ids": [
+          55,
+          56
+        ]
+      },
+      {
+        "block_id": 29,
+        "row_ids": [
+          57,
+          58
+        ]
+      },
+      {
+        "block_id": 30,
+        "row_ids": [
+          59,
+          60
+        ]
+      },
+      {
+        "block_id": 31,
+        "row_ids": [
+          61,
+          62
+        ]
+      },
+      {
+        "block_id": 32,
+        "row_ids": [
+          63,
+          64
+        ]
+      },
+      {
+        "block_id": 33,
+        "row_ids": [
+          65,
+          66
+        ]
+      },
+      {
+        "block_id": 34,
+        "row_ids": [
+          67,
+          68
+        ]
+      },
+      {
+        "block_id": 35,
+        "row_ids": [
+          69,
+          70
+        ]
+      },
+      {
+        "block_id": 36,
+        "row_ids": [
+          71,
+          72
+        ]
+      },
+      {
+        "block_id": 37,
+        "row_ids": [
+          73,
+          74
+        ]
+      },
+      {
+        "block_id": 38,
+        "row_ids": [
+          75,
+          76
+        ]
+      },
+      {
+        "block_id": 39,
+        "row_ids": [
+          77,
+          78
+        ]
+      },
+      {
+        "block_id": 40,
+        "row_ids": [
+          79,
+          80
+        ]
+      },
+      {
+        "block_id": 41,
+        "row_ids": [
+          81,
+          82
+        ]
+      },
+      {
+        "block_id": 42,
+        "row_ids": [
+          83,
+          84
+        ]
+      },
+      {
+        "block_id": 43,
+        "row_ids": [
+          85,
+          86
+        ]
+      },
+      {
+        "block_id": 44,
+        "row_ids": [
+          87,
+          88
+        ]
+      },
+      {
+        "block_id": 45,
+        "row_ids": [
+          89,
+          90
+        ]
+      },
+      {
+        "block_id": 46,
+        "row_ids": [
+          91,
+          92
+        ]
+      },
+      {
+        "block_id": 47,
+        "row_ids": [
+          93,
+          94
+        ]
+      },
+      {
+        "block_id": 48,
+        "row_ids": [
+          95,
+          96
+        ]
+      },
+      {
+        "block_id": 49,
+        "row_ids": [
+          97,
+          98
+        ]
+      },
+      {
+        "block_id": 50,
+        "row_ids": [
+          99,
+          100
+        ]
+      },
+      {
+        "block_id": 51,
+        "row_ids": [
+          101,
+          102
+        ]
+      },
+      {
+        "block_id": 52,
+        "row_ids": [
+          103,
+          104
+        ]
+      },
+      {
+        "block_id": 53,
+        "row_ids": [
+          105,
+          106
+        ]
+      },
+      {
+        "block_id": 54,
+        "row_ids": [
+          107
+        ]
+      },
+      {
+        "block_id": 55,
+        "row_ids": [
+          108,
+          109
+        ]
+      },
+      {
+        "block_id": 56,
+        "row_ids": [
+          110,
+          111
+        ]
+      },
+      {
+        "block_id": 57,
+        "row_ids": [
+          112,
+          113
+        ]
+      },
+      {
+        "block_id": 58,
+        "row_ids": [
+          114,
+          115
+        ]
+      },
+      {
+        "block_id": 59,
+        "row_ids": [
+          116,
+          117
+        ]
+      },
+      {
+        "block_id": 60,
+        "row_ids": [
+          118,
+          119
+        ]
+      },
+      {
+        "block_id": 61,
+        "row_ids": [
+          120,
+          121
+        ]
+      },
+      {
+        "block_id": 62,
+        "row_ids": [
+          122,
+          123
+        ]
+      },
+      {
+        "block_id": 63,
+        "row_ids": [
+          124,
+          125
+        ]
+      },
+      {
+        "block_id": 64,
+        "row_ids": [
+          126,
+          127
+        ]
+      },
+      {
+        "block_id": 65,
+        "row_ids": [
+          128
+        ]
+      },
+      {
+        "block_id": 66,
+        "row_ids": [
+          129,
+          130
+        ]
+      },
+      {
+        "block_id": 67,
+        "row_ids": [
+          131,
+          132
+        ]
+      },
+      {
+        "block_id": 68,
+        "row_ids": [
+          133,
+          134
+        ]
+      },
+      {
+        "block_id": 69,
+        "row_ids": [
+          135
+        ]
+      },
+      {
+        "block_id": 70,
+        "row_ids": [
+          136,
+          137
+        ]
+      },
+      {
+        "block_id": 71,
+        "row_ids": [
+          138,
+          139
+        ]
+      },
+      {
+        "block_id": 72,
+        "row_ids": [
+          140,
+          141
+        ]
+      },
+      {
+        "block_id": 73,
+        "row_ids": [
+          142,
+          143
+        ]
+      },
+      {
+        "block_id": 74,
+        "row_ids": [
+          144,
+          145
+        ]
+      },
+      {
+        "block_id": 75,
+        "row_ids": [
+          146,
+          147
+        ]
+      },
+      {
+        "block_id": 76,
+        "row_ids": [
+          148,
+          149
+        ]
+      },
+      {
+        "block_id": 77,
+        "row_ids": [
+          150,
+          151
+        ]
+      },
+      {
+        "block_id": 78,
+        "row_ids": [
+          152,
+          153
+        ]
+      },
+      {
+        "block_id": 79,
+        "row_ids": [
+          154,
+          155
+        ]
+      },
+      {
+        "block_id": 80,
+        "row_ids": [
+          156,
+          157
+        ]
+      },
+      {
+        "block_id": 81,
+        "row_ids": [
+          158,
+          159
+        ]
+      },
+      {
+        "block_id": 82,
+        "row_ids": [
+          160,
+          161
+        ]
+      },
+      {
+        "block_id": 83,
+        "row_ids": [
+          162,
+          163
+        ]
+      },
+      {
+        "block_id": 84,
+        "row_ids": [
+          164,
+          165
+        ]
+      },
+      {
+        "block_id": 85,
+        "row_ids": [
+          166,
+          167
+        ]
+      },
+      {
+        "block_id": 86,
+        "row_ids": [
+          168,
+          169
+        ]
+      },
+      {
+        "block_id": 87,
+        "row_ids": [
+          170,
+          171
+        ]
+      },
+      {
+        "block_id": 88,
+        "row_ids": [
+          172,
+          173
+        ]
+      },
+      {
+        "block_id": 89,
+        "row_ids": [
+          174,
+          175
+        ]
+      },
+      {
+        "block_id": 90,
+        "row_ids": [
+          176,
+          177
+        ]
+      },
+      {
+        "block_id": 91,
+        "row_ids": [
+          178,
+          179
+        ]
+      },
+      {
+        "block_id": 92,
+        "row_ids": [
+          180,
+          181
+        ]
+      },
+      {
+        "block_id": 93,
+        "row_ids": [
+          182,
+          183
+        ]
+      },
+      {
+        "block_id": 94,
+        "row_ids": [
+          184,
+          185
+        ]
+      },
+      {
+        "block_id": 95,
+        "row_ids": [
+          186,
+          187
+        ]
+      },
+      {
+        "block_id": 96,
+        "row_ids": [
+          188,
+          189
+        ]
+      },
+      {
+        "block_id": 97,
+        "row_ids": [
+          190,
+          191
+        ]
+      },
+      {
+        "block_id": 98,
+        "row_ids": [
+          192,
+          193
+        ]
+      },
+      {
+        "block_id": 99,
+        "row_ids": [
+          194,
+          195
+        ]
+      },
+      {
+        "block_id": 100,
+        "row_ids": [
+          196,
+          197
+        ]
+      },
+      {
+        "block_id": 101,
+        "row_ids": [
+          198,
+          199
+        ]
+      },
+      {
+        "block_id": 102,
+        "row_ids": [
+          200,
+          201
+        ]
+      },
+      {
+        "block_id": 103,
+        "row_ids": [
+          202,
+          203
+        ]
+      },
+      {
+        "block_id": 104,
+        "row_ids": [
+          204,
+          205
+        ]
+      },
+      {
+        "block_id": 105,
+        "row_ids": [
+          206,
+          207
+        ]
+      },
+      {
+        "block_id": 106,
+        "row_ids": [
+          208,
+          209
+        ]
+      },
+      {
+        "block_id": 107,
+        "row_ids": [
+          210,
+          211
+        ]
+      },
+      {
+        "block_id": 108,
+        "row_ids": [
+          212,
+          213
+        ]
+      },
+      {
+        "block_id": 109,
+        "row_ids": [
+          214,
+          215
+        ]
+      },
+      {
+        "block_id": 110,
+        "row_ids": [
+          216,
+          217
+        ]
+      },
+      {
+        "block_id": 111,
+        "row_ids": [
+          218,
+          219
+        ]
+      },
+      {
+        "block_id": 112,
+        "row_ids": [
+          220,
+          221
+        ]
+      },
+      {
+        "block_id": 113,
+        "row_ids": [
+          222,
+          223
+        ]
+      },
+      {
+        "block_id": 114,
+        "row_ids": [
+          224,
+          225
+        ]
+      },
+      {
+        "block_id": 115,
+        "row_ids": [
+          226,
+          227
+        ]
+      },
+      {
+        "block_id": 116,
+        "row_ids": [
+          228,
+          229
+        ]
+      },
+      {
+        "block_id": 117,
+        "row_ids": [
+          230,
+          231
+        ]
+      },
+      {
+        "block_id": 118,
+        "row_ids": [
+          232,
+          233
+        ]
+      },
+      {
+        "block_id": 119,
+        "row_ids": [
+          234
+        ]
+      },
+      {
+        "block_id": 120,
+        "row_ids": [
+          235,
+          236
+        ]
+      },
+      {
+        "block_id": 121,
+        "row_ids": [
+          237,
+          238
+        ]
+      },
+      {
+        "block_id": 122,
+        "row_ids": [
+          239,
+          240
+        ]
+      },
+      {
+        "block_id": 123,
+        "row_ids": [
+          241,
+          242
+        ]
+      },
+      {
+        "block_id": 124,
+        "row_ids": [
+          243,
+          244
+        ]
+      },
+      {
+        "block_id": 125,
+        "row_ids": [
+          245
+        ]
+      },
+      {
+        "block_id": 126,
+        "row_ids": [
+          246,
+          247
+        ]
+      },
+      {
+        "block_id": 127,
+        "row_ids": [
+          248,
+          249
+        ]
+      },
+      {
+        "block_id": 128,
+        "row_ids": [
+          250,
+          251
+        ]
+      },
+      {
+        "block_id": 129,
+        "row_ids": [
+          252,
+          253
+        ]
+      },
+      {
+        "block_id": 130,
+        "row_ids": [
+          254,
+          255
+        ]
+      },
+      {
+        "block_id": 131,
+        "row_ids": [
+          256,
+          257
+        ]
+      },
+      {
+        "block_id": 132,
+        "row_ids": [
+          258,
+          259
+        ]
+      },
+      {
+        "block_id": 133,
+        "row_ids": [
+          260,
+          261
+        ]
+      },
+      {
+        "block_id": 134,
+        "row_ids": [
+          262,
+          263
+        ]
+      },
+      {
+        "block_id": 135,
+        "row_ids": [
+          264,
+          265
+        ]
+      },
+      {
+        "block_id": 136,
+        "row_ids": [
+          266,
+          267
+        ]
+      },
+      {
+        "block_id": 137,
+        "row_ids": [
+          268,
+          269
+        ]
+      },
+      {
+        "block_id": 138,
+        "row_ids": [
+          270,
+          271
+        ]
+      },
+      {
+        "block_id": 139,
+        "row_ids": [
+          272,
+          273
+        ]
+      },
+      {
+        "block_id": 140,
+        "row_ids": [
+          274,
+          275
+        ]
+      },
+      {
+        "block_id": 141,
+        "row_ids": [
+          276,
+          277
+        ]
+      },
+      {
+        "block_id": 142,
+        "row_ids": [
+          278,
+          279
+        ]
+      },
+      {
+        "block_id": 143,
+        "row_ids": [
+          280,
+          281
+        ]
+      },
+      {
+        "block_id": 144,
+        "row_ids": [
+          282,
+          283
+        ]
+      },
+      {
+        "block_id": 145,
+        "row_ids": [
+          284,
+          285
+        ]
+      },
+      {
+        "block_id": 146,
+        "row_ids": [
+          286,
+          287
+        ]
+      },
+      {
+        "block_id": 147,
+        "row_ids": [
+          288,
+          289
+        ]
+      },
+      {
+        "block_id": 148,
+        "row_ids": [
+          290,
+          291
+        ]
+      },
+      {
+        "block_id": 149,
+        "row_ids": [
+          292,
+          293
+        ]
+      },
+      {
+        "block_id": 150,
+        "row_ids": [
+          294,
+          295
+        ]
+      },
+      {
+        "block_id": 151,
+        "row_ids": [
+          296,
+          297
+        ]
+      },
+      {
+        "block_id": 152,
+        "row_ids": [
+          298,
+          299
+        ]
+      },
+      {
+        "block_id": 153,
+        "row_ids": [
+          300,
+          301
+        ]
+      },
+      {
+        "block_id": 154,
+        "row_ids": [
+          302,
+          303
+        ]
+      },
+      {
+        "block_id": 155,
+        "row_ids": [
+          304,
+          305
+        ]
+      },
+      {
+        "block_id": 156,
+        "row_ids": [
+          306,
+          307
+        ]
+      },
+      {
+        "block_id": 157,
+        "row_ids": [
+          308,
+          309
+        ]
+      },
+      {
+        "block_id": 158,
+        "row_ids": [
+          310,
+          311
+        ]
+      },
+      {
+        "block_id": 159,
+        "row_ids": [
+          312,
+          313
+        ]
+      },
+      {
+        "block_id": 160,
+        "row_ids": [
+          314,
+          315
+        ]
+      },
+      {
+        "block_id": 161,
+        "row_ids": [
+          316,
+          317
+        ]
+      },
+      {
+        "block_id": 162,
+        "row_ids": [
+          318,
+          319
+        ]
+      },
+      {
+        "block_id": 163,
+        "row_ids": [
+          320,
+          321
+        ]
+      },
+      {
+        "block_id": 164,
+        "row_ids": [
+          322
+        ]
+      },
+      {
+        "block_id": 165,
+        "row_ids": [
+          323,
+          324
+        ]
+      },
+      {
+        "block_id": 166,
+        "row_ids": [
+          325,
+          326
+        ]
+      },
+      {
+        "block_id": 167,
+        "row_ids": [
+          327,
+          328
+        ]
+      },
+      {
+        "block_id": 168,
+        "row_ids": [
+          329,
+          330
+        ]
+      },
+      {
+        "block_id": 169,
+        "row_ids": [
+          331,
+          332
+        ]
+      },
+      {
+        "block_id": 170,
+        "row_ids": [
+          333,
+          334
+        ]
+      },
+      {
+        "block_id": 171,
+        "row_ids": [
+          335,
+          336
+        ]
+      },
+      {
+        "block_id": 172,
+        "row_ids": [
+          337,
+          338
+        ]
+      },
+      {
+        "block_id": 173,
+        "row_ids": [
+          339,
+          340
+        ]
+      },
+      {
+        "block_id": 174,
+        "row_ids": [
+          341,
+          342
+        ]
+      },
+      {
+        "block_id": 175,
+        "row_ids": [
+          343,
+          344
+        ]
+      },
+      {
+        "block_id": 176,
+        "row_ids": [
+          345,
+          346
+        ]
+      },
+      {
+        "block_id": 177,
+        "row_ids": [
+          347,
+          348
+        ]
+      },
+      {
+        "block_id": 178,
+        "row_ids": [
+          349,
+          350
+        ]
+      },
+      {
+        "block_id": 179,
+        "row_ids": [
+          351,
+          352
+        ]
+      },
+      {
+        "block_id": 180,
+        "row_ids": [
+          353,
+          354
+        ]
+      },
+      {
+        "block_id": 181,
+        "row_ids": [
+          355,
+          356
+        ]
+      },
+      {
+        "block_id": 182,
+        "row_ids": [
+          357,
+          358
+        ]
+      },
+      {
+        "block_id": 183,
+        "row_ids": [
+          359,
+          360
+        ]
+      },
+      {
+        "block_id": 184,
+        "row_ids": [
+          361,
+          362
+        ]
+      },
+      {
+        "block_id": 185,
+        "row_ids": [
+          363,
+          364
+        ]
+      },
+      {
+        "block_id": 186,
+        "row_ids": [
+          365,
+          366
+        ]
+      },
+      {
+        "block_id": 187,
+        "row_ids": [
+          367,
+          368
+        ]
+      },
+      {
+        "block_id": 188,
+        "row_ids": [
+          369,
+          370
+        ]
+      },
+      {
+        "block_id": 189,
+        "row_ids": [
+          371,
+          372
+        ]
+      },
+      {
+        "block_id": 190,
+        "row_ids": [
+          373,
+          374
+        ]
+      },
+      {
+        "block_id": 191,
+        "row_ids": [
+          375,
+          376
+        ]
+      },
+      {
+        "block_id": 192,
+        "row_ids": [
+          377,
+          378
+        ]
+      },
+      {
+        "block_id": 193,
+        "row_ids": [
+          379,
+          380
+        ]
+      },
+      {
+        "block_id": 194,
+        "row_ids": [
+          381,
+          382
+        ]
+      },
+      {
+        "block_id": 195,
+        "row_ids": [
+          383
+        ]
+      },
+      {
+        "block_id": 196,
+        "row_ids": [
+          384,
+          385
+        ]
+      },
+      {
+        "block_id": 197,
+        "row_ids": [
+          386,
+          387
+        ]
+      },
+      {
+        "block_id": 198,
+        "row_ids": [
+          388,
+          389
+        ]
+      },
+      {
+        "block_id": 199,
+        "row_ids": [
+          390,
+          391
+        ]
+      },
+      {
+        "block_id": 200,
+        "row_ids": [
+          392,
+          393
+        ]
+      },
+      {
+        "block_id": 201,
+        "row_ids": [
+          394,
+          395
+        ]
+      },
+      {
+        "block_id": 202,
+        "row_ids": [
+          396,
+          397
+        ]
+      },
+      {
+        "block_id": 203,
+        "row_ids": [
+          398,
+          399
+        ]
+      },
+      {
+        "block_id": 204,
+        "row_ids": [
+          400,
+          401
+        ]
+      },
+      {
+        "block_id": 205,
+        "row_ids": [
+          402,
+          403
+        ]
+      },
+      {
+        "block_id": 206,
+        "row_ids": [
+          404,
+          405
+        ]
+      },
+      {
+        "block_id": 207,
+        "row_ids": [
+          406,
+          407
+        ]
+      },
+      {
+        "block_id": 208,
+        "row_ids": [
+          408,
+          409
+        ]
+      },
+      {
+        "block_id": 209,
+        "row_ids": [
+          410,
+          411
+        ]
+      },
+      {
+        "block_id": 210,
+        "row_ids": [
+          412,
+          413
+        ]
+      },
+      {
+        "block_id": 211,
+        "row_ids": [
+          414,
+          415
+        ]
+      },
+      {
+        "block_id": 212,
+        "row_ids": [
+          416,
+          417
+        ]
+      },
+      {
+        "block_id": 213,
+        "row_ids": [
+          418,
+          419
+        ]
+      },
+      {
+        "block_id": 214,
+        "row_ids": [
+          420,
+          421
+        ]
+      },
+      {
+        "block_id": 215,
+        "row_ids": [
+          422,
+          423
+        ]
+      },
+      {
+        "block_id": 216,
+        "row_ids": [
+          424,
+          425
+        ]
+      },
+      {
+        "block_id": 217,
+        "row_ids": [
+          426,
+          427
+        ]
+      },
+      {
+        "block_id": 218,
+        "row_ids": [
+          428,
+          429
+        ]
+      },
+      {
+        "block_id": 219,
+        "row_ids": [
+          430,
+          431
+        ]
+      },
+      {
+        "block_id": 220,
+        "row_ids": [
+          432,
+          433
+        ]
+      },
+      {
+        "block_id": 221,
+        "row_ids": [
+          434,
+          435
+        ]
+      },
+      {
+        "block_id": 222,
+        "row_ids": [
+          436,
+          437
+        ]
+      },
+      {
+        "block_id": 223,
+        "row_ids": [
+          438,
+          439
+        ]
+      },
+      {
+        "block_id": 224,
+        "row_ids": [
+          440,
+          441
+        ]
+      },
+      {
+        "block_id": 225,
+        "row_ids": [
+          442,
+          443
+        ]
+      },
+      {
+        "block_id": 226,
+        "row_ids": [
+          444,
+          445
+        ]
+      },
+      {
+        "block_id": 227,
+        "row_ids": [
+          446,
+          447
+        ]
+      },
+      {
+        "block_id": 228,
+        "row_ids": [
+          448,
+          449
+        ]
+      },
+      {
+        "block_id": 229,
+        "row_ids": [
+          450,
+          451
+        ]
+      },
+      {
+        "block_id": 230,
+        "row_ids": [
+          452,
+          453
+        ]
+      },
+      {
+        "block_id": 231,
+        "row_ids": [
+          454,
+          455
+        ]
+      },
+      {
+        "block_id": 232,
+        "row_ids": [
+          456,
+          457
+        ]
+      },
+      {
+        "block_id": 233,
+        "row_ids": [
+          458,
+          459
+        ]
+      },
+      {
+        "block_id": 234,
+        "row_ids": [
+          460,
+          461
+        ]
+      },
+      {
+        "block_id": 235,
+        "row_ids": [
+          462,
+          463
+        ]
+      },
+      {
+        "block_id": 236,
+        "row_ids": [
+          464,
+          465
+        ]
+      },
+      {
+        "block_id": 237,
+        "row_ids": [
+          466,
+          467
+        ]
+      },
+      {
+        "block_id": 238,
+        "row_ids": [
+          468,
+          469
+        ]
+      },
+      {
+        "block_id": 239,
+        "row_ids": [
+          470,
+          471
+        ]
+      },
+      {
+        "block_id": 240,
+        "row_ids": [
+          472,
+          473
+        ]
+      },
+      {
+        "block_id": 241,
+        "row_ids": [
+          474,
+          475
+        ]
+      },
+      {
+        "block_id": 242,
+        "row_ids": [
+          476,
+          477
+        ]
+      },
+      {
+        "block_id": 243,
+        "row_ids": [
+          478,
+          479
+        ]
+      },
+      {
+        "block_id": 244,
+        "row_ids": [
+          480,
+          481
+        ]
+      },
+      {
+        "block_id": 245,
+        "row_ids": [
+          482,
+          483
+        ]
+      },
+      {
+        "block_id": 246,
+        "row_ids": [
+          484,
+          485
+        ]
+      },
+      {
+        "block_id": 247,
+        "row_ids": [
+          486,
+          487
+        ]
+      },
+      {
+        "block_id": 248,
+        "row_ids": [
+          488,
+          489
+        ]
+      },
+      {
+        "block_id": 249,
+        "row_ids": [
+          490,
+          491
+        ]
+      },
+      {
+        "block_id": 250,
+        "row_ids": [
+          492,
+          493
+        ]
+      },
+      {
+        "block_id": 251,
+        "row_ids": [
+          494,
+          495
+        ]
+      },
+      {
+        "block_id": 252,
+        "row_ids": [
+          496,
+          497
+        ]
+      },
+      {
+        "block_id": 253,
+        "row_ids": [
+          498,
+          499
+        ]
+      },
+      {
+        "block_id": 254,
+        "row_ids": [
+          500,
+          501
+        ]
+      },
+      {
+        "block_id": 255,
+        "row_ids": [
+          502,
+          503
+        ]
+      },
+      {
+        "block_id": 256,
+        "row_ids": [
+          504
+        ]
+      },
+      {
+        "block_id": 257,
+        "row_ids": [
+          505,
+          506
+        ]
+      },
+      {
+        "block_id": 258,
+        "row_ids": [
+          507,
+          508
+        ]
+      },
+      {
+        "block_id": 259,
+        "row_ids": [
+          509
+        ]
+      },
+      {
+        "block_id": 260,
+        "row_ids": [
+          510,
+          511
+        ]
+      },
+      {
+        "block_id": 261,
+        "row_ids": [
+          512,
+          513
+        ]
+      },
+      {
+        "block_id": 262,
+        "row_ids": [
+          514,
+          515
+        ]
+      },
+      {
+        "block_id": 263,
+        "row_ids": [
+          516,
+          517
+        ]
+      },
+      {
+        "block_id": 264,
+        "row_ids": [
+          518,
+          519
+        ]
+      },
+      {
+        "block_id": 265,
+        "row_ids": [
+          520,
+          521
+        ]
+      },
+      {
+        "block_id": 266,
+        "row_ids": [
+          522,
+          523
+        ]
+      },
+      {
+        "block_id": 267,
+        "row_ids": [
+          524,
+          525
+        ]
+      },
+      {
+        "block_id": 268,
+        "row_ids": [
+          526,
+          527
+        ]
+      },
+      {
+        "block_id": 269,
+        "row_ids": [
+          528,
+          529
+        ]
+      },
+      {
+        "block_id": 270,
+        "row_ids": [
+          530,
+          531
+        ]
+      },
+      {
+        "block_id": 271,
+        "row_ids": [
+          532,
+          533
+        ]
+      },
+      {
+        "block_id": 272,
+        "row_ids": [
+          534,
+          535
+        ]
+      },
+      {
+        "block_id": 273,
+        "row_ids": [
+          536,
+          537
+        ]
+      },
+      {
+        "block_id": 274,
+        "row_ids": [
+          538,
+          539
+        ]
+      },
+      {
+        "block_id": 275,
+        "row_ids": [
+          540,
+          541
+        ]
+      },
+      {
+        "block_id": 276,
+        "row_ids": [
+          542,
+          543
+        ]
+      },
+      {
+        "block_id": 277,
+        "row_ids": [
+          544,
+          545
+        ]
+      },
+      {
+        "block_id": 278,
+        "row_ids": [
+          546
+        ]
+      },
+      {
+        "block_id": 279,
+        "row_ids": [
+          547,
+          548
+        ]
+      },
+      {
+        "block_id": 280,
+        "row_ids": [
+          549,
+          550
+        ]
+      },
+      {
+        "block_id": 281,
+        "row_ids": [
+          551,
+          552
+        ]
+      },
+      {
+        "block_id": 282,
+        "row_ids": [
+          553,
+          554
+        ]
+      },
+      {
+        "block_id": 283,
+        "row_ids": [
+          555
+        ]
+      },
+      {
+        "block_id": 284,
+        "row_ids": [
+          556,
+          557
+        ]
+      },
+      {
+        "block_id": 285,
+        "row_ids": [
+          558,
+          559
+        ]
+      },
+      {
+        "block_id": 286,
+        "row_ids": [
+          560,
+          561
+        ]
+      },
+      {
+        "block_id": 287,
+        "row_ids": [
+          562,
+          563
+        ]
+      },
+      {
+        "block_id": 288,
+        "row_ids": [
+          564,
+          565
+        ]
+      },
+      {
+        "block_id": 289,
+        "row_ids": [
+          566,
+          567
+        ]
+      },
+      {
+        "block_id": 290,
+        "row_ids": [
+          568,
+          569
+        ]
+      },
+      {
+        "block_id": 291,
+        "row_ids": [
+          570,
+          571
+        ]
+      },
+      {
+        "block_id": 292,
+        "row_ids": [
+          572,
+          573
+        ]
+      },
+      {
+        "block_id": 293,
+        "row_ids": [
+          574,
+          575
+        ]
+      },
+      {
+        "block_id": 294,
+        "row_ids": [
+          576,
+          577
+        ]
+      },
+      {
+        "block_id": 295,
+        "row_ids": [
+          578,
+          579
+        ]
+      },
+      {
+        "block_id": 296,
+        "row_ids": [
+          580,
+          581
+        ]
+      },
+      {
+        "block_id": 297,
+        "row_ids": [
+          582,
+          583
+        ]
+      },
+      {
+        "block_id": 298,
+        "row_ids": [
+          584,
+          585
+        ]
+      },
+      {
+        "block_id": 299,
+        "row_ids": [
+          586,
+          587
+        ]
+      },
+      {
+        "block_id": 300,
+        "row_ids": [
+          588,
+          589
+        ]
+      },
+      {
+        "block_id": 301,
+        "row_ids": [
+          590,
+          591
+        ]
+      },
+      {
+        "block_id": 302,
+        "row_ids": [
+          592,
+          593
+        ]
+      },
+      {
+        "block_id": 303,
+        "row_ids": [
+          594,
+          595
+        ]
+      },
+      {
+        "block_id": 304,
+        "row_ids": [
+          596,
+          597
+        ]
+      },
+      {
+        "block_id": 305,
+        "row_ids": [
+          598,
+          599
+        ]
+      }
+    ],
+    "fpr_difference_inclusive_minus_strict": 0.995,
+    "fpr_difference_source_block_paired_ci95": [
+      0.9883527454242929,
+      1.0
+    ],
+    "strict": {
+      "fpr_ci95": [
+        0.0,
+        0.0
+      ],
+      "human_only_accuracy_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "inclusive": {
+      "fpr_ci95": [
+        0.9883527454242929,
+        1.0
+      ],
+      "human_only_accuracy_ci95": [
+        0.0,
+        0.011647254575707155
+      ]
+    },
+    "abstention_rate_ci95": [
+      0.9883527454242929,
+      1.0
+    ],
+    "method": "bootstrap_ci_diff with 306 source blocks; metric flattens complete sampled blocks before false_positive_rate; 4000 resamples, seed 0, percentile 95% using the existing helper convention",
+    "metric_wrapper_source": "def block_fpr(labels, predictions):\n    return false_positive_rate([y for block in labels for y in block], [p for block in predictions for p in block])",
+    "row_paired_original_ci95_not_primary": [
+      0.9883333333333333,
+      1.0
+    ],
+    "analysis_status": "Primary combined-cohort uncertainty estimate supersedes the original row-paired CI for manuscript use; original point metrics and archived CI remain unchanged."
+  },
+  "limitations": [
+    "All examples are human; human-only accuracy is 1-FPR and does not establish AI detection performance.",
+    "Scores of exactly 0.5 mean no evidence. The large difference between decision rules is algebraically the abstention proportion, not a new detector-bias finding.",
+    "These are ordered samples from one sentence-level corpus and one detector; learner/correction views are overlapping descriptions, not independent replications.",
+    "Clustering accounts for a sentence and its rewrite, but not unavailable writer/document identifiers or other higher-level dependence.",
+    "The mixed 600-row original CI ignored source clustering. Its preservation here is historical transparency, not endorsement as the main interval.",
+    "No model scores, text, corpus rows, original metrics or original result files were changed. This is an archive-only analysis improvement."
+  ],
+  "original_files_unchanged": true,
+  "validation_passed": true,
+  "finished_at_utc": "2026-11-17T23:47:53.287884Z",
+  "wall_seconds": 3.393352999992203,
+  "wall_seconds_scope": "Archive integrity, arithmetic recomputation and bootstrap analysis only; no detector or dataset loading."
+}

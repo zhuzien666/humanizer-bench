@@ -94,3 +94,50 @@ Use the frozen production64 cutoff `-0.3237347833091946` for later P3 conditions
 This is a calibrated small-surrogate result on the P1 common-support population,
 with remaining genre/topic limits. Attack robustness and paper-model reproduction
 are not established by this gate.
+
+## P3 development-only attack quality checkpoint
+
+**Readable-attack qualification not approved as-is; full matrix not started.**
+The score-blind 32-text pilot saved all 128 outputs in
+`results/hf-matched_none_quality-pilot_20261117-2333.rewrites.jsonl`, with complete
+configuration and diagnostics in its same-stem JSON. MT changed all 32 texts, but
+root judged 12 meaning-changed, 4 uncertain and 16 preserved; only 13 were both
+preserved and readable. An independent AI-assisted review identified the same clear
+entity/concept failures, with disagreements on two borderline labels. These are
+qualitative checks on a small development sample, not human annotations or a
+population quality estimate. All 182 MT legs passed truncation/cap/blank checks;
+technical termination is insufficient evidence of fidelity.
+
+Synonym substitution changed 0/32 texts. The saved diagnostics contain only 24
+candidate positions across 15 texts and 1,308 words, followed by fixed 0.1 sampling.
+This tests almost no rewriting and cannot establish detector robustness. Root's
+per-row labels and calculated counts are in
+`results/hf-matched_none_quality-review_20261117-2340.json`;
+`docs/p3_quality_report.md` explains the issues and pending attack-direction choice.
+No detector was scored in this pilot and no attack setting was selected on detector
+outcomes. The maintainer selected completing P3 followed by a small, separately
+specified RAID validation before paper writing.
+
+## C3 current-version archival audit
+
+**Convention mechanism supported with new traceable rates, not the historical
+summary's exact combination.**
+`results/jfleg_heuristic_tiebreak-audit_20261117-2343.json` and its 900-row score
+archive preserve two overlapping JFLEG cohorts. For the first 300 learner
+sentences, current heuristic scores abstain on 298/300 (0.9933333333). Inclusive
+`>= 0.5` FPR is 298/300; strict `> 0.5` FPR is 0/300. Their paired difference
+interval is [0.9833333333, 1.0], 4,000 resamples, seed 0. Both rules have the same
+abstention rate. Strict human-only accuracy 1.0 therefore supplies no evidence of
+machine-text detection ability.
+
+The old 1.000/0.003 combination is not reconstructed by this audit and lacks a
+complete historical archive in the allowed paper evidence. Use the new
+current-version numbers rather than importing the sprint's historical summary.
+The raw mixed-600-row interval does not preserve source clusters and is not a
+primary estimate; independent archive validation supplies its block version.
+This is an evidence-completeness check on the original sentence-level design,
+not the optional P4 document-level extension. Report: `docs/c3_tiebreak_report.md`.
+`results/jfleg_heuristic_tiebreak-audit-validation_20261117-2343.json` independently
+verifies all archive identities, counts and row intervals. For the mixed 600-row
+view it retains 294 pairs plus 12 singletons and gives source-block difference CI
+[0.9883527454242929, 1.0], rather than substituting the original row interval.

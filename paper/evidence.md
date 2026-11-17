@@ -1,0 +1,187 @@
+# 论文证据索引
+
+这是供后续写作核对的证据索引，不是最终论文，也不把计划或会话记录当成测量。所有下列数值在写本文件时重新从列明的源文件读取；展示值可四舍五入，阈值和配置以原 JSON 为准。JSON 定位使用零起始数组下标。
+
+**当前边界：P3 完整矩阵尚未运行；现有质量试点未通过 readable-humanizer 资格审查。RAID 是用户同意稍后补做的工作，尚无本索引可引用的 RAID 测量。**
+
+## 1. 允许引用的文件及身份
+
+| 标识 | 实际文件 | 源状态 | 用途 |
+| --- | --- | --- | --- |
+| P0 | [hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-0736.json](../results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-0736.json) | `completed` | 原始运行器 Gate；长度混杂尚未处理 |
+| P0R | [hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.json](../results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.json) | `completed` | P0 重放并保存逐条分数、改写 |
+| P1 | [hf-mixed_length+mechanisms_clean+attacks_20261117-2053.json](../results/hf-mixed_length+mechanisms_clean+attacks_20261117-2053.json) | `completed` | 长度分布、留出分类、逐条状态转移 |
+| P1D | [hf-mixed_length+mechanisms_decision_20261117-2055.json](../results/hf-mixed_length+mechanisms_decision_20261117-2055.json) | `completed` | P1 判断及明确的支持/不支持边界 |
+| MATCH | [hf-matched_length_none_20261117-2100.json](../results/hf-matched_length_none_20261117-2100.json) | `completed` | 冻结的联合长度匹配语料及分布 |
+| MATCHV | [hf-matched_validation_none_20261117-2101.json](../results/hf-matched_validation_none_20261117-2101.json) | `completed` | 匹配、去重、来源身份和加载验证 |
+| F32FAIL | [hf-matched_fast_detect_gpt_author-validation_20261117-2120.json](../results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json) | `failed` | 原始跨精度容差失败；不得覆盖 |
+| F32STOP | [hf-matched_fast_detect_gpt_stop_20261117-2123.json](../results/hf-matched_fast_detect_gpt_stop_20261117-2123.json) | `stopped` | 原失败后的停点与未运行工作记录 |
+| DIAG | [hf-matched_fast_detect_gpt_precision-diagnosis_20261117-2151.json](../results/hf-matched_fast_detect_gpt_precision-diagnosis_20261117-2151.json) | `completed` | 相同 logits 的精度诊断与张量归档 |
+| CONFORM | [hf-matched_fast_detect_gpt_author-validation_20261117-2152.json](../results/hf-matched_fast_detect_gpt_author-validation_20261117-2152.json) | `completed` | 修订验证政策下的同精度公式一致性 |
+| P2 | [hf-matched_fast_detect_gpt_clean_20261117-2155.json](../results/hf-matched_fast_detect_gpt_clean_20261117-2155.json) | `completed` | 独立开发集校准、固定测试、精度敏感性 |
+| P2V | [hf-matched_fast_detect_gpt_precision-validation_20261117-2159.json](../results/hf-matched_fast_detect_gpt_precision-validation_20261117-2159.json) | `completed` | 从持久化分数复核 P2 点估计及队列身份 |
+| QPILOT | [hf-matched_none_quality-pilot_20261117-2333.json](../results/hf-matched_none_quality-pilot_20261117-2333.json) | `completed_pending_quality_review` | 只生成改写，不运行检测器的质量试点 |
+| QREVIEW | [hf-matched_none_quality-review_20261117-2340.json](../results/hf-matched_none_quality-review_20261117-2340.json) | `completed_review_direction_pending` | 逐条质量判断、候选覆盖和资格决定 |
+| C3NOW | [jfleg_heuristic_tiebreak-audit_20261117-2343.json](../results/jfleg_heuristic_tiebreak-audit_20261117-2343.json) | `completed` | 当前版本 JFLEG/heuristic 阈值规则审计及逐条存档 |
+| C3V | [jfleg_heuristic_tiebreak-audit-validation_20261117-2343.json](../results/jfleg_heuristic_tiebreak-audit-validation_20261117-2343.json) | `completed` | 逐条归档独立验证及混合组来源块区间 |
+| JFLEG | [examples/nonnative_fpr.md](../examples/nonnative_fpr.md) | 已有测量说明，非本轮重跑 | C2 既有配对结果及 C3 历史机制说明 |
+
+P0R 的 `score_artifact`、`rewrite_artifact`，P1 的 `heldout_predictions_artifact`，MATCH 的 `corpus_artifact`，P2 的 `development_score_artifact` 与 `score_artifact`，QPILOT 的 `rewrite_artifact` 均指向相邻的逐条存档；路径、行数及 SHA256 以各自清单为准。除 JFLEG 旧说明外，重建环境和代码身份优先查源 JSON 的 `config`、`provenance`、`models`。
+
+## 2. C1：攻击与检测器相关的响应——现有初步证据，主张仍待 P3
+
+可引用的最窄陈述：在未校正长度混杂的 P0 样本上，两个检测器对句子合并和字符噪声的响应不同。不能据此宣布对保持可读性的人类化攻击具有一般性鲁棒性规律，也没有完成交互效应的专门统计检验。下表弃权率以全体文本为分母；C2 的旧表则按各自人类组报告。
+
+| P0 组合 | n | clean accuracy | attacked accuracy | drop 及配对 95% CI | clean FPR | clean / attacked abstention | JSON 定位 |
+| --- | ---: | ---: | ---: | --- | ---: | --- | --- |
+| heuristic × sentence_merge | 2000 | 0.5875 | 0.558 | 0.0295; [0.015, 0.0435] | 0.139 | 0.4655 / 0.5075 | P0 `results[0]` |
+| heuristic × noise | 2000 | 0.5875 | 0.588 | -0.0005; [-0.0015, 0] | 0.139 | 0.4655 / 0.4655 | P0 `results[1]` |
+| perplexity × sentence_merge | 2000 | 0.716 | 0.6965 | 0.0195; [0.0135, 0.0255] | 0.083 | 0.069 / 0.069 | P0 `results[2]` |
+| perplexity × noise | 2000 | 0.716 | 0.47 | 0.246; [0.2275, 0.2665] | 0.083 | 0.069 / 0.069 | P0 `results[3]` |
+
+特别限制：P1D `noise_limitation` 将字符删除、重复和大小写扰动定为破坏性对照，不能将它当成现实中保持可读性的人类化改写。P0 `results[3].drop` 的测量本身保留；攻击场景的解释需要降格。
+
+### 逐条失效机制：只支持部分原假说
+
+状态编码：H=主动判成人类，U=中性弃权，A=判成 AI。以下 AI 真值样本的漏判，不能称为对人类作者的误报。所有人类文本在这些攻击中保持原样。
+
+| 源定位 | 逐条结果 | 可以写什么 |
+| --- | --- | --- |
+| P1D `mechanism_decision.heuristic_sentence_merge` | 丢失正确判定 134，恢复正确 75，净损失 59；其中 A→U=65、A→H=69；H→U=19 | heuristic 同时发生弃权和主动漏判，不能写成全部由抽走信号造成。 |
+| P1D `mechanism_decision.heuristic_new_abstention_guards` | 新增弃权 84，其中少于两句 84，少于五个英文词 0 | 新增弃权与句子统计量失去计算条件一致；这仍不是全部准确率变化的解释。 |
+| P1D `mechanism_decision.perplexity.sentence_merge` | 新增主动漏判 39；新增正确 0；净弃权变化 0；弃权集合不变=`true` | 支持“错误发生在已判断样本中”的操作性区分；“污染语言信号”仍是解释，不是已识别的因果机制。 |
+| P1D `mechanism_decision.perplexity.noise` | 新增主动漏判 492；新增正确 0；净弃权变化 0；弃权集合不变=`true` | 支持“错误发生在已判断样本中”的操作性区分；“污染语言信号”仍是解释，不是已识别的因果机制。 |
+
+精确样本 ID 与完整转移矩阵：P1 `mechanisms[0..3].by_label["0"/"1"]`。P1D `mechanism_decision.claim_supported` 明确为 `partial`。
+
+## 3. P1：原始语料存在显著长度混杂；修复只控制可观察长度
+
+标签：`0` 为 AG News 人类文本，`1` 为 Alpaca AI 文本。长度分别为 `len(text.split())` 和 Unicode 字符数；分位数用源文件注明的线性插值约定。
+
+| 长度/标签 | n | Q1 | 中位数 | Q3 | min / max | JSON 定位 |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| words / 0 | 1000 | 27 | 38 | 47 | 11 / 134 | P1 `length_distributions.words.by_label["0"]` |
+| words / 1 | 1000 | 8 | 23 | 66 | 1 / 322 | P1 `length_distributions.words.by_label["1"]` |
+| characters / 0 | 1000 | 166 | 242 | 290.25 | 100 / 862 | P1 `length_distributions.characters.by_label["0"]` |
+| characters / 1 | 1000 | 44 | 145.5 | 416 | 1 / 2232 | P1 `length_distributions.characters.by_label["1"]` |
+
+| 长度 | 精确离散分布重叠 | 固定宽度直方图重叠 | KS 距离 | JSON 定位 |
+| --- | ---: | ---: | ---: | --- |
+| words | 0.359 | 0.389 | 0.425 | P1 `length_distributions.words` |
+| characters | 0.269 | 0.367 | 0.445 | P1 `length_distributions.characters` |
+
+重叠为两类归一化频数逐项最小值的和；直方图重叠依赖已记录的分箱宽度。不要把它直接当成分类器的泛化准确率。
+
+| 仅长度的留出模型 | accuracy / 95% CI | AUC | FPR | abstention | 相对 PPL accuracy 的配对差值 / 95% CI | JSON 定位 |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| words/stump | 0.7125 / [0.6925, 0.732] | 0.70182 | 0.029 | 0 | -0.0035 / [-0.032, 0.028] | P1 `length_classifiers.words.stump` |
+| words/histogram | 0.794 / [0.777, 0.8115] | 0.8499955 | 0.16 | 0 | 0.078 / [0.053, 0.108] | P1 `length_classifiers.words.histogram` |
+| characters/stump | 0.7225 / [0.7025, 0.742] | 0.71244 | 0.019 | 0 | 0.0065 / [-0.022, 0.0375] | P1 `length_classifiers.characters.stump` |
+| characters/histogram | 0.793 / [0.7745, 0.81] | 0.8581205 | 0.119 | 0 | 0.077 / [0.0515, 0.104] | P1 `length_classifiers.characters.histogram` |
+
+这些是监督式语料标签分类器；其训练叶/箱中频率等于 0.5 时是类别平票，并非检测器拒绝判断。训练、分折、区间和特征定义见 P1 `config`；固定折预测的 bootstrap 不包括重新拟合模型的不确定性。
+
+判断依据：P1D `corpus_decision` 判为 substantial observed length confounding，并决定在 P2 前替换原始 P0 语料。
+
+反证边界：P0 内部按词数精确匹配后仅保留每类 359 条、覆盖 0.359；PPL clean accuracy=0.824512535、AUC=0.910072082、FPR=0.0974930362、abstention=0.00139275766。源：P1D `corpus_decision.evidence.matched_subset`。这不支持“PPL 的全部分离均由长度造成”；子集的目标总体与题材仍不同，不能把前后指标差当成长度的因果效应。
+
+### 冻结的后续基准语料
+
+- MATCH `corpus.n`=4000；`corpus.counts_by_label` 为 {"0": 2000, "1": 2000}；联合精确匹配空格词数和 Unicode 字符数。
+- MATCH `matching.available_pairs`=15406，`matching.selected_pairs`=2000。不是按语义内容配对，也不是 learner 的人工改写。
+- MATCH `distributions.words.by_label["0"/"1"]`：两类 Q1/median/Q3 均为 27/40/53；`distributions.characters` 的对应三项为 165/243/322。
+- MATCH `distributions.words/characters`：精确重叠均为 1，KS 均为 0；`length_classifiers` 的预先固定长度探针 accuracy/AUC 均为 0.5。这是匹配与共同留出折构造的验证，不是独立的作者身份能力证据。
+- MATCHV `duplicate_audit`：唯一文本 4000，额外重复行 0；`validation` 记录哈希、候选身份、配对折和重复检查通过。
+- MATCH `limitations`、P1D `corpus_decision.repair.remaining_limitations`：题材、任务、BPE 长度、风格和生成器构成未匹配；公共支持子样本不代表完整语料或现实作者总体。
+
+## 4. P2：小模型 Fast-DetectGPT 代理通过 clean Gate；不是论文模型复现
+
+P2 `config.model` 固定 `distilbert/distilgpt2`、revision `2290a62682d06624634c1f46a6ad5be0f47f38aa`；同一模型作为采样分布与评分分布。P0R 的 PPL 也使用该基础模型，不能把这两种统计量视为独立基础语言模型的证据。`config.scope` 明确不是论文大模型配置复现，不是实际生成器的白盒访问，sigmoid 不是已校准作者身份概率。
+
+开发数据：`config.development_pairs`=400 对；`calibration.n`=800。测试：`config.test_pairs`=2000 对，`gate.n`=4000。P2V `checks` 验证开发/测试候选 ID 与精确文本重叠均为零。
+
+固定边界：P2 `calibration.criterion_threshold`=`-0.3237347833091946`；仅使用开发集拟合，在测试前写盘。`calibration.reference_float32.criterion_threshold`=`-0.3235195726156235` 只用于精度反事实，不替换生产边界。
+
+| 测试指标 | 点估计 | 配对 95% CI | JSON 定位 |
+| --- | ---: | --- | --- |
+| accuracy | 0.8715 | [0.86075, 0.88125] | P2 `gate.accuracy`、`gate.ci_95.accuracy` |
+| auc | 0.94292375 | [0.93552275, 0.94978225] | P2 `gate.auc`、`gate.ci_95.auc` |
+| fpr | 0.148 | [0.132, 0.1645] | P2 `gate.fpr`、`gate.ci_95.fpr` |
+| abstention_rate | 0.0005 | [0, 0.00125] | P2 `gate.abstention_rate`、`gate.ci_95.abstention_rate` |
+
+P2 `gate.gate_passed`=`true`：预先规定 accuracy 和 operational AUC 的区间下界均须高于机会值。区间单位为 `gate.bootstrap_unit`，重采样次数为 1000，种子为 0，条件是已固定的开发集阈值。
+
+条件诊断另列：P2 `gate.raw_z_judged_n`=3998，`judged_coverage`=0.9995，`raw_z_judged_auc`=0.943014765；它不能替代包含弃权样本的 operational 指标。
+
+### 精度失败、诊断、修订验证和影响均要保留
+
+- F32FAIL `text_checks[0].references[0].absolute_difference`=0.0001684017927077175，超过原 `config.absolute_tolerances.real_float32_logits`=0.0001。旧失败和 F32STOP 都保留；不要改写成从未失败。
+- DIAG `original_failure_reconstruction` 重现旧值，`cases[*].repeat_forward`、`same_tensor_checks` 分开记录同输入、同 logits 和精度比较；这只是数值实现诊断，未拟合检测阈值。
+- CONFORM `config.n`=15，`comparison`=`author64_same_captured_logits`；同精度绝对/相对容差分别为 1e-10/1e-10，`validation_passed`=`true`。这是另行授权的验证政策，不是给旧跨精度失败换一个宽松容差。
+
+- P2 `precision_audit.common_judged.absolute_z_error`：中位数 0.000265081524，p95 0.000402143439，最大 0.000551933709。`common_judged.rank_changes.strict_inversions`=17；不要写成所有排序完全相同。
+- P2V `precision_comparisons.float32_at_production_cutoff`：预测翻转 0，accuracy/FPR/abstention 与生产分支相同，AUC 差=1.75e-06，Gate 结论保持通过。
+- P2V `precision_comparisons.float32_at_own_development_cutoff`：预测翻转 0，accuracy/FPR/abstention 与生产分支相同，AUC 差=1.75e-06，Gate 结论保持通过。
+- P2 `precision_audit.materiality_flag` 与 `review_required` 均为 false；该结论只覆盖这份 clean 测试，不能推定将来攻击后仍无精度影响。
+
+## 5. C2：JFLEG 既有配对结果的可引用位置与边界
+
+唯一允许的旧结果来源为 JFLEG 文档；本次没有重新运行它。定位 `## Matched sample`、`## Measured result` 及其后解释段。原表保留如下：
+
+| Group | Pairs | FPR (score > 0.5) | Abstention (score = 0.5) |
+| --- | ---: | ---: | ---: |
+| Learner originals | 294 | 0.003 (1/294) | 0.003 (1/294) |
+| Matched human rewrites | 294 | 0.024 (7/294) | 0.003 (1/294) |
+
+JFLEG `## Measured result` 表后段：learner 比自身改写更 AI-like 的比例为 **12.2%（36/294）**，配对样本 bootstrap 区间 **[0.088, 0.163]**，重采样 **4,000**、种子 **0**；没有分数平票。该区间是配对胜率的区间，不是两组 FPR 之差的区间。
+
+可以写：该检测器在这个有序、句子级配对样本上的方向与“learner 更易被指控”假说相反。必须一起写：一个检测器、一个语料、句子级、有限有序样本；corrections 是流利度编辑，不是独立 native 作者群体；编辑可能改变语法之外的内容；低人类 FPR 不能证明检测准确率。具体环境和模型标识见 JFLEG `## Reproduce`，不要将旧环境写成本轮 P2 的版本。
+
+## 6. C3：当前版本审计可引用，历史环境缺口仍须区分
+
+当前可引用的主证据为 C3NOW，不再依赖缺少旧分数存档的历史汇总。此审计使用当前 heuristic 和原有 JFLEG 句子级采样设计；不声称重现旧环境，也不是 P4 文档级扩展。
+
+C3NOW `results[0].cohort`=`learners_only_300`，共 300 条人类 learner 句子；`neutral_count`=298。每条预测变化都由 `score == 0.5` 触发，完整文本、分数、两种预测规则、中性标记和来源在 `score_artifact` 指向的 JSONL。
+
+| 规则 | 人类误报数 | FPR | accuracy | abstention | JSON 定位 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `score > 0.5` | 0/300 | 0 | 1 | 0.9933333333 | C3NOW `results[0].strict` |
+| `score >= 0.5` | 298/300 | 0.9933333333 | 0.006666666667 | 0.9933333333 | C3NOW `results[0].inclusive` |
+
+同样本 inclusive−strict FPR 差=0.9933333333，配对 95% CI=[0.9833333333, 1]；定位 `results[0].fpr_difference_inclusive_minus_strict`、`fpr_difference_paired_ci95`，重采样次数 4000、种子 0。主例只用 learner 句子，以句子为重采样单位。它展示规则记账差异，不估计识别机器文本的能力。
+
+补充视图：C3NOW `results[1]` 的 emitted cohort 共 600 行，其中 learner=306、correction=294，中性 597，strict 误报 0。原 audit 的 mixed-cohort row-bootstrap 区间不保留 learner/correction 来源块，**不得作为该混合视图的主要不确定性结果**。C3V `combined_cohort_primary_source_block_inference` 保留 294 对及 12 单例共 306 来源块，得到主要差值区间 [0.9883527454242929, 1.0]；原行区间保留未改。这次两者数值很近，不声称来源聚类必然使区间变宽。C3V 也核对了全部文本/分数哈希、各视图 corpus hash、逐条预测差异及原行区间。
+
+C3NOW `score_artifact.row_count`=900 是两个重叠 cohort 的记录行数，不是同样数量的独立句子。`results[2]`、`results[3]` 是同一 emitted cohort 的匹配 learner/correction 视图，也不是新的独立研究。
+
+范围限制：低 strict FPR 与表面高 accuracy 来自几乎全部弃权，不能证明公平性、机器文本敏感度或文档级有效性。C3 只针对本项目明确定义的 no-evidence 状态，不意味着任意概率分类器在任意阈值上的平票都等于弃权。
+
+历史缺口仍需保留：JFLEG 旧文档 `## Why the old heuristic example was misleading` 只明确记载旧例 `FPR = 1.000` 与 `>=` 机制；sprint/decisions 中“99.3% 弃权、strict 后 FPR 0.003”没有对应旧分数存档。当前新测量的具体率与它不同，应引用新测量原值，不能拼成历史复现。JFLEG 旧结果表里的 0.003 属于 PPL learner 组，不能借作 heuristic 历史 strict FPR。
+
+辅助说明见 [docs/c3_tiebreak_report.md](../docs/c3_tiebreak_report.md)；论文数值仍引 C3NOW 及其后续独立验证 JSON。C2 的 PPL 配对结论保持单独来源和旧环境范围。
+
+## 7. P3 当前阻碍：技术改写完成不等于合格可读攻击
+
+QPILOT `corpus.n`=32、只含 AI 文本；`scope` 明确不运行检测器、未用检测器结果选择攻击设置。`rewrite_artifact.row_count`=128 是四种攻击的改写记录，不是完整矩阵评分。
+
+| 攻击 | pilot n | 发生改写 | 资格证据/定位 |
+| --- | ---: | ---: | --- |
+| sentence_merge | 32 | 23 | QPILOT `results[0]` |
+| noise | 32 | 32 | QPILOT `results[1]` |
+| back_translation | 32 | 32 | QPILOT `results[2]` |
+| synonym | 32 | 0 | QPILOT `results[3]` |
+
+QREVIEW `results.back_translation`：语义 preserved=16、changed=12、uncertain=4；readable=20、awkward=12；同时语义保留且可读=13。逐条理由、row_id 和文本哈希在 `annotations`。
+
+QREVIEW `results.synonym`：候选位置 24、有候选的文本 15、实际替换 0。没有 changed 输出，因此不能用恒等输出宣称同义替换已通过可读性/语义保持验证，更不能用潜在零 drop 宣称检测器鲁棒。
+
+QREVIEW `decision.main_p3_started`=`false`；`decision.readable_humanizer_qualification`=`not approved as-is`。`limitations` 限定这是小规模固定开发样本上的 AI 辅助定性审查，不是独立人类标注，也不是总体语义错误率的估计。
+
+## 8. 后续写作前必须补齐/核对
+
+- P3 主表：等待真正的完整矩阵与配对区间存档；不能用 P0、质量 pilot 或计划表代替。
+- 攻击资格：保留 MT 语义损失和 synonym 覆盖结果；若改变攻击策略，先说明选择依据并重新记录质量检查，不按检测结果筛选。
+- C3：引用当前新审计的主 learner 结果；补入独立来源块验证文件后再使用 mixed-cohort 不确定性估计，保留历史环境缺口。
+- RAID：用户同意后续补做；在结果落盘前不写外部有效性或跨域稳健性结论。
+- C2：继续引用现有说明并带完整范围限制；文档级 non-native 扩展尚不是本索引已有证据。
+- 每张表按使用的具体源文件和 JSON key 引用；不要用本文的四舍五入展示值替代原始存档。

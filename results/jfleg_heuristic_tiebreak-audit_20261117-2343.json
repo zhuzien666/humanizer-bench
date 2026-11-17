@@ -1,0 +1,210 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-17T23:43:57.603235Z",
+  "provenance": {
+    "git_commit": "96495f7fbd72b0fb7f50a3d70f89d7312b801aed",
+    "git_branch": "sprint",
+    "git_status": "M findings.md\n?? docs/p3_quality_report.md\n?? docs/raid_protocol_draft.md\n?? references/raid/\n?? results/hf-matched_none_quality-pilot_20261117-2333.independent-review.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.json\n?? results/hf-matched_none_quality-pilot_20261117-2333.rewrites.jsonl\n?? results/hf-matched_none_quality-review_20261117-2340.json\n?? results/jfleg_heuristic_tiebreak-audit_20261117-2343.json\n?? scripts/audit_c3_tiebreak.py",
+    "runner_sha256": "8e4884a6a2c7b9ff9fa82ad625592a8df716cba085fca096de900e6d6ec77751",
+    "core_sha256": "550619bdcd81e8307163ee6ea359d09b8e885c1b8f4fbb343991692f98346674",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    },
+    "scripts/audit_c3_tiebreak.py_sha256": "84b8bdcd67c78d0df78a20932600fe2b1f7612b5fa01789c7feef997311a13a0",
+    "humanizer_bench/detectors/heuristic.py_sha256": "9a7b73b61043f7637eb4c925f71cd1f47be27ea193444b80c586f2551d0a13be",
+    "humanizer_bench/datasets/loaders.py_sha256": "371a31bee5353ac4a1dfdbfefa0a313c0829329d18bb54be87cc28b155ac4e9f",
+    "cached_dataset_main_ref": "8b9fb0e6b3456ed57c9ba5524ef9e26b01177750",
+    "dataset_ref_scope": "Local Hub ref observed before offline API loading; exact emitted examples are frozen in the score archive."
+  },
+  "config": {
+    "detector": {
+      "name": "heuristic",
+      "params": {}
+    },
+    "attacks": [],
+    "dataset": "jhu-clsp/jfleg",
+    "split": "test",
+    "seed": 0,
+    "threshold": 0.5,
+    "rules": [
+      "score > 0.5",
+      "score >= 0.5"
+    ],
+    "cohorts": [
+      {
+        "limit": 300,
+        "with_control": false
+      },
+      {
+        "limit": 600,
+        "with_control": true
+      }
+    ],
+    "n_bootstrap": 4000,
+    "bootstrap_seed": 0,
+    "offline_environment": {
+      "HF_HUB_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1"
+    }
+  },
+  "models": [],
+  "results": [
+    {
+      "cohort": "learners_only_300",
+      "n": 300,
+      "source_cohort": "learners_only_300",
+      "corpus": {
+        "n": 300,
+        "counts_by_label": {
+          "0": 300
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg": 300
+        },
+        "sha256": "28a3de73b7fdb48367989533743f17b239c98b8690d465cbe9c858c3f5776977",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.9933333333333333
+      },
+      "inclusive": {
+        "false_positives": 298,
+        "fpr": 0.9933333333333333,
+        "accuracy": 0.00666666666666671,
+        "abstention_rate": 0.9933333333333333
+      },
+      "neutral_count": 298,
+      "fpr_difference_inclusive_minus_strict": 0.9933333333333333,
+      "fpr_difference_paired_ci95": [
+        0.9833333333333333,
+        1.0
+      ],
+      "interval_scope": "Row-paired percentile bootstrap for this cohort; overlapping views are descriptive, not independent studies."
+    },
+    {
+      "cohort": "emitted_with_controls_600",
+      "n": 600,
+      "source_cohort": "emitted_with_controls_600",
+      "corpus": {
+        "n": 600,
+        "counts_by_label": {
+          "0": 600
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg": 306,
+          "jhu-clsp/jfleg:corrections": 294
+        },
+        "sha256": "223b6a27e389c66465e117c3aebb46eab3a6e929665303ba89f5e997e8b193a8",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.995
+      },
+      "inclusive": {
+        "false_positives": 597,
+        "fpr": 0.995,
+        "accuracy": 0.0050000000000000044,
+        "abstention_rate": 0.995
+      },
+      "neutral_count": 597,
+      "fpr_difference_inclusive_minus_strict": 0.995,
+      "fpr_difference_paired_ci95": [
+        0.9883333333333333,
+        1.0
+      ],
+      "interval_scope": "Row-paired percentile bootstrap for this cohort; overlapping views are descriptive, not independent studies."
+    },
+    {
+      "cohort": "paired_learners",
+      "n": 294,
+      "source_cohort": "emitted_with_controls_600",
+      "corpus": {
+        "n": 294,
+        "counts_by_label": {
+          "0": 294
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg": 294
+        },
+        "sha256": "c18e929a28e2001b310f1e27bb82ee29415bbca79bd832b46ffd1b2577db793e",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.9931972789115646
+      },
+      "inclusive": {
+        "false_positives": 292,
+        "fpr": 0.9931972789115646,
+        "accuracy": 0.006802721088435382,
+        "abstention_rate": 0.9931972789115646
+      },
+      "neutral_count": 292,
+      "fpr_difference_inclusive_minus_strict": 0.9931972789115646,
+      "fpr_difference_paired_ci95": [
+        0.9829931972789115,
+        1.0
+      ],
+      "interval_scope": "Row-paired percentile bootstrap for this cohort; overlapping views are descriptive, not independent studies."
+    },
+    {
+      "cohort": "paired_rewrites",
+      "n": 294,
+      "source_cohort": "emitted_with_controls_600",
+      "corpus": {
+        "n": 294,
+        "counts_by_label": {
+          "0": 294
+        },
+        "counts_by_source": {
+          "jhu-clsp/jfleg:corrections": 294
+        },
+        "sha256": "42dba63194dc508f0e20d0c55734fdbe90c689ca919a0f20e9349eb9ef96daa8",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "strict": {
+        "false_positives": 0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "abstention_rate": 0.9965986394557823
+      },
+      "inclusive": {
+        "false_positives": 293,
+        "fpr": 0.9965986394557823,
+        "accuracy": 0.003401360544217691,
+        "abstention_rate": 0.9965986394557823
+      },
+      "neutral_count": 293,
+      "fpr_difference_inclusive_minus_strict": 0.9965986394557823,
+      "fpr_difference_paired_ci95": [
+        0.9897959183673469,
+        1.0
+      ],
+      "interval_scope": "Row-paired percentile bootstrap for this cohort; overlapping views are descriptive, not independent studies."
+    }
+  ],
+  "scope": "Current implementation audit using the original sentence-level corpus and sample designs; not a replication of a missing historical environment/archive, and not a P4 document-level extension.",
+  "score_artifact": {
+    "path": "jfleg_heuristic_tiebreak-audit_20261117-2343.scores.jsonl",
+    "sha256": "5b06d0c857ff32b291f7475d27a144c3682994fd478828fcb43562c8c0ee66ee",
+    "row_count": 900,
+    "complete": true
+  },
+  "finished_at_utc": "2026-11-17T23:43:59.758339Z",
+  "wall_seconds": 2.155037832999369
+}
