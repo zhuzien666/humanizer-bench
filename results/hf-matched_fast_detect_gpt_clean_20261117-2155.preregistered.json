@@ -1,0 +1,108 @@
+{
+  "status": "preregistered_before_scoring",
+  "started_at_utc": "2026-11-17T21:55:02.691577Z",
+  "protocol": {
+    "protocol_version": 2,
+    "revision_authorized_on": "2026-11-17",
+    "revision_reason": "User authorized diagnosis after the original cross-precision validation failure. Mathematical equivalence now compares identical captured logits in float64; author32-versus-production64 numerical sensitivity is a separate audit. Production64, model, calibration objective and Gate P2 criteria remain unchanged; the old 1e-4 failure is retained rather than given a looser tolerance.",
+    "original_failed_validation": "results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json",
+    "test_manifest": {
+      "path": "results/hf-matched_length_none_20261117-2100.json",
+      "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a"
+    },
+    "author_validation": {
+      "path": "results/hf-matched_fast_detect_gpt_author-validation_20261117-2152.json",
+      "sha256": "c431c1c6628d512f86104ea77acc1d81bf839b1b16f97ab5db33f27a5c530a42"
+    },
+    "test_pairs": 2000,
+    "development_pairs": 400,
+    "selection_seed": 0,
+    "model": {
+      "model_name": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "max_length": 512,
+      "precision_audit": true
+    },
+    "runtime": {
+      "device": "cpu",
+      "model_dtype": "torch.float32",
+      "statistic_dtype": "torch.float64",
+      "torch_num_threads": 4
+    },
+    "signal_rules": {
+      "minimum_English_words": 5,
+      "word_regex": "[A-Za-z']+",
+      "minimum_scored_tokens": 1,
+      "zero_conditional_variance": "abstain",
+      "nonfinite_logits_or_variance": "fail"
+    },
+    "development_selection": "same seed-0 joint word/character pair sequence as P1, after frozen test prefix; exclude test candidate IDs and exact text hashes; unique development texts across both labels; no replacement",
+    "calibration": {
+      "objective": "balanced accuracy on all development rows, abstentions predict human",
+      "candidates": "midpoints of adjacent unique valid raw z plus nextafter exterior endpoints",
+      "tie_rule": "highest raw-z cutoff",
+      "score_mapping": "stable sigmoid(z-cutoff), uncalibrated monotone score; valid rounded .5 nudged in strict-decision direction; .5 reserved for inability to judge",
+      "decision": "API score > 0.5; fixed higher z means more AI"
+    },
+    "bootstrap": {
+      "unit": "matched pair_id, resample both members together",
+      "n_resamples": 1000,
+      "seed": 0,
+      "interval": "95% percentile, sorted index floor(p*B), clipped to B-1; conditional on fixed development cutoff"
+    },
+    "numerical_validation": {
+      "inputs": "15 fixed sanity and length-stress passages, disjoint from P1 and development texts",
+      "same_precision": "production64 versus pinned author function on exactly the same captured model logits cast to float64",
+      "absolute_tolerance": 1e-10,
+      "relative_tolerance": 1e-10,
+      "float32_comparison": "descriptive precision audit, not a replacement allclose threshold",
+      "diagnosis_artifact": {
+        "path": "results/hf-matched_fast_detect_gpt_precision-diagnosis_20261117-2151.json",
+        "sha256": "847b80ee6ed1cbdde6d461bc8e99c3f2f08643202bae765910d0cfed6bea92c9",
+        "p1_test_text_overlap": 0
+      }
+    },
+    "precision_audit": {
+      "reference": "pinned author float32 expression on the same forward logits as production64; raw values and component moments archived per row",
+      "calibration": "freeze production c64 from development64; separately fit counterfactual c32 using development32 only with the same objective and tie rule; neither test values nor audit outcomes change c64",
+      "counterfactuals": [
+        "test32 at production c64",
+        "test32 at its own development-only c32"
+      ],
+      "missing_signal": "genuine production abstentions retain score 0.5 and human prediction; invalid or absent reference32 on a production-judged row makes audit incomplete, never a manufactured reference abstention",
+      "incomplete_audit": "report common-judged raw metrics and invalid row IDs; no counterfactual gate claim; require review before continuing",
+      "comparison": "shared matched-pair bootstrap draws for production and both counterfactuals; paired intervals for counterfactual-minus-production AUC, accuracy and FPR; exact prediction-flip IDs; cross-class raw-rank inversions and tie changes",
+      "cutoff_margin_bands": [
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "materiality_threshold": 0.001,
+      "materiality": "flag if absolute AUC, accuracy or FPR difference >= 0.001, prediction-disagreement rate >= 0.001, or any counterfactual Gate P2 verdict differs",
+      "failure_policy": "save all primary and audit results and stop for review when materiality is flagged or audit is incomplete; never change production precision, model or cutoff automatically"
+    },
+    "gate": {
+      "primary_auc": "all-test operational API-score AUROC, including neutral scores",
+      "pass": "AUROC 95% lower bound > 0.5 AND fixed-development-cutoff accuracy 95% lower bound > 0.5",
+      "failure_policy": "save failed result and stop; no sign reversal, test-driven calibration or model substitution"
+    },
+    "scope": "Fast-DetectGPT analytic statistic with a distilgpt2 self-sampling/self-scoring surrogate; not a published-model reproduction, not source-generator white-box access, and sigmoid output is not a calibrated authorship probability"
+  },
+  "protocol_sha256": "94642c9ac0d7364c465b6a57436d295fbecbe2083653397f7d85458f19b5ba25",
+  "provenance": {
+    "git_commit": "ce4d1f93ba27fe90887b8254e4dc8de6a0bc092c",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_fast_detect_gpt_clean_20261117-2155.json",
+    "script_sha256": "2850481351db754df7c9a90cc5c06eebb97dad82d8c05ee167bb7b6cd0b1eb9f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    }
+  }
+}

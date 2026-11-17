@@ -69,5 +69,28 @@ by float32 statistic arithmetic; the first case's numerator error dominates.
 
 Sources: `results/hf-matched_fast_detect_gpt_precision-diagnosis_20261117-2151.json`
 and `results/hf-matched_fast_detect_gpt_author-validation_20261117-2152.json`.
-No probe rank or fixed-cutoff decisions change. Full P2 performance/precision impact is
-the next measurement, using unchanged production64 and development-only calibration.
+No probe rank or fixed-cutoff decisions change. The full P2 experiment below measures
+performance and precision impact using unchanged production64 and development-only calibration.
+
+## P2 performance and practical precision impact
+
+**P2 passed.** `results/hf-matched_fast_detect_gpt_clean_20261117-2155.json` records
+800 development and 4,000 unchanged test rows. Test accuracy is 0.8715
+[0.86075, 0.88125], operational AUC 0.94292375 [0.93552275, 0.94978225], FPR 0.148
+and abstention 0.0005. Both preregistered lower bounds exceed chance. The high FPR
+(296/2,000 human texts) remains a material scope limitation for actual accusations.
+
+Author32 at either the production64 cutoff or its own development-only cutoff changes
+zero hard predictions. Accuracy, FPR and abstention are identical. AUC differs by
+0.00000175, paired 95% CI [-0.0000015, 0.0000055]; both counterfactual Gate verdicts pass,
+with no materiality flag. Raw ranks do have 17 cross-class inversions, so numerical
+identity must not be claimed. Maximum test raw-score difference is 0.0005519337.
+
+`results/hf-matched_fast_detect_gpt_precision-validation_20261117-2159.json` verifies
+saved score hashes, cohort identities, development/test/probe disjointness and both
+precision decision branches without new inference or threshold fitting.
+
+Use the frozen production64 cutoff `-0.3237347833091946` for later P3 conditions.
+This is a calibrated small-surrogate result on the P1 common-support population,
+with remaining genre/topic limits. Attack robustness and paper-model reproduction
+are not established by this gate.

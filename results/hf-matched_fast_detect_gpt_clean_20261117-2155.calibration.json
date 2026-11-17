@@ -1,0 +1,21 @@
+{
+  "criterion_threshold": -0.3237347833091946,
+  "development_balanced_accuracy": 0.87375,
+  "candidate_count": 801,
+  "tie_rule": "highest raw-z cutoff",
+  "n": 800,
+  "reference_float32": {
+    "criterion_threshold": -0.3235195726156235,
+    "development_balanced_accuracy": 0.87375,
+    "candidate_count": 801,
+    "tie_rule": "highest raw-z cutoff",
+    "n": 800,
+    "complete": true,
+    "invalid_development_reference_rows": [],
+    "invalid_development_reference_count": 0,
+    "scope": "counterfactual sensitivity only; never changes production64 cutoff"
+  },
+  "development_score_sha256": "8375a31117bc5012cc28f75db194c92917dfca0657f56962c0a6c048df256523",
+  "protocol_sha256": "94642c9ac0d7364c465b6a57436d295fbecbe2083653397f7d85458f19b5ba25",
+  "frozen_at_utc": "2026-11-17T21:55:30.473930Z"
+}

@@ -1,5 +1,66 @@
 # P2 numerical validation and diagnosis
 
+## Current outcome: P2 passed
+
+The preregistered distilgpt2 surrogate passes Gate P2 on the unchanged, joint-length
+matched 4,000-row P1 test corpus after one threshold calibration on 800 disjoint
+development rows. Every score includes production64 and same-forward author32
+statistics where the detector can judge the input.
+
+Primary experiment: `results/hf-matched_fast_detect_gpt_clean_20261117-2155.json`.
+Persisted-row and cohort checks:
+`results/hf-matched_fast_detect_gpt_precision-validation_20261117-2159.json`.
+These confirm unchanged P1 test identities, valid archive hashes and no candidate/text
+overlap between development and test. None of the 15 numerical probes overlaps either
+cohort. The development threshold was written before test scoring and never adjusted
+using test data.
+
+| Primary metric | Test result | Matched-pair bootstrap 95% CI |
+|---|---:|---:|
+| Accuracy | 0.8715 | [0.86075, 0.88125] |
+| Operational API-score AUROC | 0.94292375 | [0.93552275, 0.94978225] |
+| FPR | 0.1480 | [0.1320, 0.1645] |
+| Abstention rate | 0.0005 | [0, 0.00125] |
+
+Source: the primary experiment's `gate`. Both required lower bounds exceed 0.5.
+The two abstentions are AI rows and remain in denominators. The FPR corresponds to
+296 of 2,000 human texts being flagged; passing this research gate does not establish
+suitability for accusation. The model setting, genre confound and calibration differ
+from the original P0 run, so the two runs' headline accuracies are not a direct comparison.
+
+### Does arithmetic precision affect this result?
+
+The production cutoff is `-0.3237347833091946`; the independently fitted development32
+cutoff is `-0.3235195726156235`. Both were frozen before test evaluation. Using author32
+at either cutoff changes **none of the 4,000 hard decisions**. Accuracy, FPR, abstention
+and the Gate verdict remain identical. The production64 cutoff is retained.
+
+| Comparison with production64 | author32 at c64 | author32 at development c32 |
+|---|---:|---:|
+| Prediction flips | 0 | 0 |
+| Accuracy difference | 0 | 0 |
+| FPR difference | 0 | 0 |
+| Operational AUC difference | +0.00000175 | +0.00000175 |
+| Paired 95% CI for AUC difference | [-0.0000015, 0.0000055] | [-0.0000015, 0.0000055] |
+| Gate verdict changed | No | No |
+
+Source: the primary experiment's `precision_audit`. The paired difference intervals
+use shared matched-pair bootstrap draws. The interval lies well inside the predeclared
+0.001 materiality scale. No precision review flag is raised.
+
+There are 3,998 jointly judged test rows. Their absolute raw-statistic error has median
+`0.00026508152389218`, 95th percentile `0.00040214343927393866`, and maximum
+`0.0005519337085914122`. Seventeen of 3,996,000 cross-class ranked pairs reverse order;
+raw ranks are therefore not identical. The practical consequence is the small AUC
+difference above, with zero classification changes. No reference32 result is invalid.
+The full-test errors exceed the short probe's maximum, illustrating why the actual
+corpus audit was necessary.
+
+The evidence supports numerical stability of the P2 conclusion for this checkpoint,
+corpus and cutoff policy. It establishes neither universal precision equivalence,
+robustness to P3 attacks, nor reproduction of the paper's larger-model performance.
+P3 can reuse the frozen production64 detector and development cutoff.
+
 ## Resumed diagnosis
 
 The maintainer resumed work and authorized a tolerance policy tied to the research
@@ -42,10 +103,9 @@ in these checks. Historical forward equality cannot be proved retroactively beca
 the old run did not archive logits; the new run nevertheless reproduces the entire old
 gap on one tensor. Original-case tensors are now saved losslessly in the diagnosis NPZ.
 
-The production float64 statistic is unchanged. Revised conformance has passed, and the
-frozen P2 protocol now also saves same-forward author32 diagnostics for development and
-test data. Actual metric, decision and Gate sensitivity must be measured on that full
-experiment before claiming practical equivalence; the 15 probes alone are insufficient.
+The production float64 statistic is unchanged. Revised conformance passed before the
+full P2 experiment. The held-out sensitivity results above now quantify its practical
+effect; the 15 probes alone would have been insufficient.
 
 ## Original checkpoint outcome
 
