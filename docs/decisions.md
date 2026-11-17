@@ -173,3 +173,28 @@ the summary records the archive hash, expected and actual row counts, and comple
 Keeping the actual attacked text also enables length, readability and truncation checks.
 Failed runs retain their valid partial archive and are marked incomplete. The original
 P0 summary predates these archives; obtain its rows by one explicitly verified replay.
+
+---
+
+## 11. Necessary research references may be downloaded
+
+**Authorized by the maintainer on 2026-11-17:** “允许下载所有你觉得必要的材料”.
+This extends the original corpus/model-only network restriction to necessary papers,
+author implementations, documentation and other research materials. Record their
+sources and immutable versions locally. Repository work, experiments and model inference
+remain local; pushing, opening pull requests and using `gh` remain outside the task.
+
+## 12. P2's small-model gate uses independent decision calibration
+
+**Decided before new scores:** use one pinned distilgpt2 surrogate for the analytical
+Fast-DetectGPT statistic, calibrate a single cutoff on a new 400-pair development set,
+and evaluate the frozen P1 2,000-per-class test corpus once. The development data must
+exclude test candidate IDs and exact text. Both accuracy and AUROC need pair-bootstrap
+95% lower bounds above chance; the full protocol is `docs/p2_protocol.md`.
+
+**Why:** the paper evaluates raw-statistic AUROC across thresholds and supplies no
+universal cutoff. Its demos' probability mappings depend on particular larger models
+and reference data. Transferring those mappings would be unjustified. Spending part
+of the frozen test corpus on calibration would also shrink P3 below its intended size.
+This is a separately documented small-model variant, with a stricter operational gate
+than the original paper's primary AUROC criterion.

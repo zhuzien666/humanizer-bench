@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from functools import wraps
+from types import SimpleNamespace
 
 import pytest
 
@@ -308,3 +309,44 @@ def test_runner_uses_saved_corpus_without_hub_and_records_input(
     clean = [r for r in rows if r["attack_index"] is None]
     assert [r["source"] for r in clean] == [example.source for example in examples]
     assert [r["text"] for r in clean] == [example.text for example in examples]
+
+
+def test_detector_details_are_archived_immediately_per_score(
+    tmp_path, monkeypatch, config, examples
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    original = experiment.HeuristicDetector.score
+
+    def with_details(self, text):
+        self.last_details = {"raw_discrepancy": float(len(text)), "scored_tokens": len(text.split())}
+        return original(self, text)
+
+    monkeypatch.setattr(experiment.HeuristicDetector, "score", with_details)
+    output = experiment.run_experiment(config, results_dir=tmp_path)
+    summary = json.loads(output.read_text())
+    rows = [json.loads(line) for line in (output.parent / summary["score_artifact"]["path"]).read_text().splitlines()]
+    for row in rows:
+        assert row["details"]["raw_discrepancy"] == len(row["text"])
+        assert row["details"]["scored_tokens"] == len(row["text"].split())
+
+
+def test_fast_detect_gpt_factory_and_model_provenance(config):
+    config["detectors"] = [{"name": "fast_detect_gpt", "params": {"criterion_threshold": 1.25}}]
+    resolved, components = experiment._resolve_config(config)
+    detector = components["detectors"][0]
+    assert detector.name == "fast_detect_gpt"
+    params = resolved["detectors"][0]["params"]
+    assert params["model_name"] == "distilbert/distilgpt2"
+    assert params["revision"] == "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+    assert params["max_length"] == 512
+    assert params["criterion_threshold"] == 1.25
+    detector._model = SimpleNamespace(device="cpu", dtype="torch.float32", config=SimpleNamespace(_commit_hash=params["revision"]))
+    detector._torch = SimpleNamespace(get_num_threads=lambda: 4)
+    metadata = experiment._model_info(components)[0]
+    assert metadata["model_id"] == params["model_name"]
+    assert metadata["revision"] == params["revision"]
+    assert metadata["max_input_tokens"] == params["max_length"]
+    assert metadata["criterion_threshold"] == params["criterion_threshold"]
+    assert metadata["dtype"] == "torch.float32"
+    assert "uncalibrated" in metadata["score_mapping"]

@@ -32,7 +32,7 @@ from humanizer_bench.attacks import (  # noqa: E402
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
-from humanizer_bench.detectors import HeuristicDetector, PerplexityDetector  # noqa: E402
+from humanizer_bench.detectors import FastDetectGPTDetector, HeuristicDetector, PerplexityDetector  # noqa: E402
 from humanizer_bench.detectors.base import BaseDetector  # noqa: E402
 from humanizer_bench.metrics import abstention_rate, false_positive_rate  # noqa: E402
 from humanizer_bench.runner import run_matrix  # noqa: E402
@@ -68,7 +68,7 @@ def _resolve_config(config):
         raise ValueError("n_bootstrap must be positive")
     factories = {
         "dataset": {"hf-mixed": load_hf_dataset, "nonnative": NonNativeDataset, "hf-matched": SavedCorpusDataset},
-        "detectors": {"heuristic": HeuristicDetector, "perplexity": PerplexityDetector},
+        "detectors": {"heuristic": HeuristicDetector, "perplexity": PerplexityDetector, "fast_detect_gpt": FastDetectGPTDetector},
         "attacks": {
             "sentence_merge": SentenceMergeAttack,
             "noise": NoiseAttack,
@@ -162,14 +162,18 @@ class _RecordedDetector(BaseDetector):
         score = float(self.detector.score(text))
         if not math.isfinite(score) or not 0 <= score <= 1:
             raise ValueError("Detector score must be finite and in [0, 1]")
-        self.artifact.write({
+        row = {
             "row_id": row_id, "label": example.label, "source": example.source,
             "detector": self.name, "detector_index": self.index,
             "condition": "clean" if attack_index is None else self.attacks[attack_index].name,
             "attack_index": attack_index, "score": score,
             "prediction": int(score > self.threshold), "abstained": score == 0.5,
             "text": text, "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-        })
+        }
+        details = getattr(self.detector, "last_details", None)
+        if details is not None:
+            row["details"] = details
+        self.artifact.write(row)
         self.scores.append(score)
         return score
 
@@ -229,6 +233,24 @@ def _model_info(components):
                     revision=getattr(model.config, "_commit_hash", None),
                     device=str(model.device), dtype=str(model.dtype),
                     max_input_tokens=512,
+                    torch_num_threads=detector._torch.get_num_threads(),
+                )
+            models.append(entry)
+        if isinstance(detector, FastDetectGPTDetector):
+            entry = {
+                "component": detector.name, "model_id": detector.model_name,
+                "revision": detector.revision, "sampling_model_id": detector.model_name,
+                "sampling_model_revision": detector.revision,
+                "max_input_tokens": detector.max_length, "minimum_english_words": 5,
+                "criterion_threshold": detector.criterion_threshold,
+                "conditional_moments_dtype": "torch.float64",
+                "score_mapping": "uncalibrated sigmoid(raw_discrepancy - criterion_threshold); valid ties nudged away from reserved 0.5",
+            }
+            if detector._model is not None:
+                model = detector._model
+                entry.update(
+                    resolved_revision=getattr(model.config, "_commit_hash", None),
+                    device=str(model.device), dtype=str(model.dtype),
                     torch_num_threads=detector._torch.get_num_threads(),
                 )
             models.append(entry)

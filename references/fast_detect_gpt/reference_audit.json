@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "audited_at_utc": "2026-11-17T21:13:30.947814Z",
+  "scope": "Primary-reference download and read-only audit; no detectors, benchmarks, or project edits performed.",
+  "manifest_path": "manifest.json",
+  "paper": {
+    "arxiv_id": "2310.05130v3",
+    "title": "Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature",
+    "url": "https://arxiv.org/abs/2310.05130v3",
+    "pdf_url": "https://arxiv.org/pdf/2310.05130v3",
+    "license": "CC BY 4.0",
+    "definition_sections": [
+      "2.3, equations 2-5",
+      "Appendix A: settings and AUROC",
+      "Appendix B: equations 6-7"
+    ],
+    "paper_page_14_visually_checked": true
+  },
+  "current_author_repository": {
+    "url": "https://github.com/baoguangsheng/fast-detect-gpt",
+    "commit": "971b05202bac2bb504d60c0ac0812fea7a8f7c82",
+    "commit_utc": "2026-02-07T07:18:26Z",
+    "license": "MIT"
+  },
+  "paper_era_author_repository": {
+    "commit": "ad79b4737da4cded191de37b960e154317c7f2f9",
+    "commit_utc": "2024-07-16T09:27:58Z",
+    "selection": "Latest main-branch commit at or before 2024-12-17T00:00:00Z, matching paper v3 publication era"
+  },
+  "analytic_statistic": {
+    "log_probabilities": "ell_t(v)=log_softmax(scoring_logits_t)[v]",
+    "reference_probabilities": "q_t(v)=softmax(reference_logits_t)[v]",
+    "conditional_mean": "mu_t=sum_v q_t(v)*ell_t(v)",
+    "conditional_variance": "var_t=sum_v q_t(v)*ell_t(v)^2-mu_t^2",
+    "criterion": "z=sum_t(ell_t(observed_token_t)-mu_t)/sqrt(sum_t var_t)",
+    "normalization": "Sums over scored positions and square root of summed conditional variances. Do not divide by a per-token standard deviation or by the token count again.",
+    "score_direction": "Higher z is more machine-like.",
+    "next_token_alignment": "labels=input_ids[:,1:]; logits=model(**tokenized).logits[:,:-1]; the initial input token is not scored.",
+    "self_reference": "q=p is explicitly permitted by equation5; one model forward pass.",
+    "fixed_context": "All alternative-token probabilities are conditioned on the original prefix, not on sampled prefixes.",
+    "different_models": "Author code asserts identical next-token token IDs and crops vocabulary to the smaller size. A one-model implementation avoids cross-tokenizer assumptions.",
+    "author_preprocessing": "Single example; return_tensors=pt, padding=True, return_token_type_ids=False. Research script has no explicit truncation; demo uses truncation=True. Any fixed512 cap is our recorded variant."
+  },
+  "thresholds_and_probability": {
+    "paper": "Appendix A evaluates AUROC across thresholds, not a universal epsilon; Algorithm1 applies z>epsilon.",
+    "current_demo": "Normal-density posterior with equal class priors and model-pair-specific developer-fitted parameters; sigma1 approximately2*sigma0. This mapping can be nonmonotone in the tails.",
+    "paper_era_demo": "ProbEstimator reads human and machine criteria from reference JSONs. Radius is sorted absolute criterion distance index100 (101st-nearest combined reference value). It counts strict interval membership and returns fake/(real+fake). Comment identifies ChatGPT/GPT4 test-result references.",
+    "transfer_warning": "Neither the published larger-model probability parameters nor its reference-score bank calibrates a different checkpoint.",
+    "recommendation": "Preserve raw z for primary AUC. Prespecify a separate calibration set and threshold rule before evaluating held-out labels if thresholded accuracy is required; record this as supervised decision calibration rather than zero-shot score derivation."
+  },
+  "settings_and_model_choice": {
+    "white_box_definition": "Scoring with the actual model that generated the AI texts. q=p alone does not make unknown-generator Alpaca evaluation white-box.",
+    "paper_main_english_smallest_model": "gpt2-xl,1.5B parameters. Fixed black-box models are GPT-J6B sampling with GPT-Neo2.7B scoring.",
+    "feasible_cpu_variant": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "parameters_model_card": 82000000,
+      "reason": "Already cached and already used by the existing perplexity comparator; isolates the effect of the statistic without loading a second model.",
+      "classification": "Small-model black-box analytical Fast-DetectGPT variant, not reproduction of published model settings or headline performance."
+    }
+  },
+  "verification_recommendations": [
+    "Extract the original analytic function by AST to avoid unrelated author-script imports.",
+    "Compare tiny-vocabulary analytic moments with complete conditional sequence enumeration.",
+    "Check token shifting, fixed-prefix conditioning, zero-variance/too-short operational abstention, and finite outputs.",
+    "Validate against the exact pinned author function on fixed nonexperimental logits; preserve raw criterion, input/scored token counts, missing-signal reason, checkpoint revision and preprocessing in score artifacts.",
+    "Do not change model, score direction or threshold after a failed held-out gate to make it pass."
+  ],
+  "static_source_comparison": {
+    "current_and_paper_era_analytic_function_identical_AST": true,
+    "analytic_function_ast_sha256": "4c35205119e99d05237ab2b2355c2f97008654e08fb7dffe810ec9b005b6cbd8"
+  },
+  "author_script_caveat": "Current research experiment calls load_tokenizer with three arguments, whereas its current model.py helper accepts two. Use the pinned analytic function for equation validation rather than claiming the unmodified current experiment CLI is runnable."
+}
