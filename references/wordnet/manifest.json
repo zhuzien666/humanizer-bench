@@ -1,0 +1,24 @@
+{
+  "resource": "Princeton WordNet",
+  "version": "3.0",
+  "distributor": "official nltk/nltk_data repository",
+  "revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+  "source_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip",
+  "downloaded_at_utc": "2026-11-17T23:23:35.810776Z",
+  "local_archive_path": ".cache/corpora/wordnet.zip",
+  "sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+  "bytes": 10775600,
+  "format_documentation": "https://wordnet.princeton.edu/documentation/wndb5wn",
+  "package_metadata_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.xml",
+  "license": {
+    "path": "references/wordnet/LICENSE",
+    "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f",
+    "source": "wordnet/LICENSE inside the original corpus archive"
+  },
+  "readme": {
+    "path": "references/wordnet/README",
+    "sha256": "adad8d28ddea1db05b67ba1ac23506b025d29e0bcbf23bb35dde346089d8808d"
+  },
+  "lookup_policy": "Only lowercase single ASCII alphabetic exact lemmas of at least four letters; source and replacement must each occur in exactly one synset across all parts of speech and share that synset; no morphology guessing or context disambiguation.",
+  "limitations": "Conservative dictionary substitution does not guarantee contextual meaning, idiomaticity, or grammatical agreement. Attack coverage and readable/meaning-preserving quality must be evaluated separately before interpreting detector changes."
+}

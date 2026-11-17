@@ -1,0 +1,72 @@
+{
+  "dataset": {
+    "name": "hf-matched",
+    "params": {
+      "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    }
+  },
+  "detectors": [
+    {
+      "name": "heuristic",
+      "params": {}
+    },
+    {
+      "name": "perplexity",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+      }
+    },
+    {
+      "name": "fast_detect_gpt",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "name": "sentence_merge",
+      "params": {
+        "rate": 1.0,
+        "seed": 0
+      }
+    },
+    {
+      "name": "noise",
+      "params": {
+        "rate": 0.05,
+        "seed": 0
+      }
+    },
+    {
+      "name": "back_translation",
+      "params": {
+        "pivot": "fr",
+        "max_length": 512,
+        "forward_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+        "backward_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+        "strict_limits": true
+      }
+    },
+    {
+      "name": "synonym",
+      "params": {
+        "rate": 0.1,
+        "seed": 0,
+        "wordnet_path": ".cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+      }
+    }
+  ],
+  "seed": 0,
+  "threshold": 0.5,
+  "with_ci": false,
+  "n_bootstrap": 1000,
+  "ci_seed": 0
+}

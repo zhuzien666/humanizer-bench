@@ -36,8 +36,9 @@ class PerplexityDetector(BaseDetector):
 
     name = "perplexity"
 
-    def __init__(self, model_name: str = "distilbert/distilgpt2") -> None:
+    def __init__(self, model_name: str = "distilbert/distilgpt2", revision: str | None = None) -> None:
         self.model_name = model_name
+        self.revision = revision
         self._tokenizer = None
         self._model = None
         self._torch = None
@@ -51,8 +52,9 @@ class PerplexityDetector(BaseDetector):
         transformers = require("transformers")
 
         self._torch = torch
-        self._tokenizer = transformers.AutoTokenizer.from_pretrained(self.model_name)
-        self._model = transformers.AutoModelForCausalLM.from_pretrained(self.model_name)
+        options = {"revision": self.revision} if self.revision is not None else {}
+        self._tokenizer = transformers.AutoTokenizer.from_pretrained(self.model_name, **options)
+        self._model = transformers.AutoModelForCausalLM.from_pretrained(self.model_name, **options)
         self._model.eval()
 
     def score(self, text: str) -> float:

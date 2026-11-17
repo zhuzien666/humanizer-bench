@@ -1,9 +1,8 @@
 """Back-translation attack via Helsinki-NLP MarianMT.
 
-Round-trips text ``EN -> pivot language -> EN`` so the paraphrase preserves
-meaning while changing surface form -- the classic "laundering" attack on
-AI-text detectors. The selling point is fluency: unlike character noise, the
-output should read like ordinary (if slightly bland) prose.
+Round-trips text ``EN -> pivot language -> EN`` to change surface form while
+aiming to preserve meaning. Token-limit diagnostics expose possible text loss;
+they do not establish semantic fidelity or readability.
 
 Requires the ``models`` extra (``pip install -e '.[models]'``). The heavy
 imports are deferred to first use and both translation models are cached on
@@ -38,13 +37,26 @@ class BackTranslationAttack(BaseAttack):
             ``opus-mt-en-{pivot}`` and ``opus-mt-{pivot}-en`` models.
         max_length: Maximum token length for translation inputs and outputs.
             Longer inputs are truncated.
+        forward_revision: Optional immutable EN -> pivot model/tokenizer revision.
+        backward_revision: Optional immutable pivot -> EN model/tokenizer revision.
+        strict_limits: Fail on input truncation, any output length-limit hit
+            (including forced EOS), or blank output for nonblank input.
+            False retains the legacy behavior.
     """
 
     name = "back_translation"
 
-    def __init__(self, pivot: str = "fr", max_length: int = 256) -> None:
+    def __init__(
+        self, pivot: str = "fr", max_length: int = 256, *,
+        forward_revision: str | None = None, backward_revision: str | None = None,
+        strict_limits: bool = False,
+    ) -> None:
         self.pivot = pivot
         self.max_length = max_length
+        self.forward_revision = forward_revision
+        self.backward_revision = backward_revision
+        self.strict_limits = strict_limits
+        self.last_details = None
         self._torch = None
         #: (tokenizer, model) for EN -> pivot; loaded lazily by :meth:`_load`.
         self._forward = None
@@ -60,30 +72,54 @@ class BackTranslationAttack(BaseAttack):
         transformers = require("transformers")
 
         self._torch = torch
+        forward_options = {"revision": self.forward_revision} if self.forward_revision is not None else {}
+        backward_options = {"revision": self.backward_revision} if self.backward_revision is not None else {}
         self._forward = (
             transformers.MarianTokenizer.from_pretrained(
-                f"Helsinki-NLP/opus-mt-en-{self.pivot}"
+                f"Helsinki-NLP/opus-mt-en-{self.pivot}", **forward_options
             ),
             transformers.MarianMTModel.from_pretrained(
-                f"Helsinki-NLP/opus-mt-en-{self.pivot}"
+                f"Helsinki-NLP/opus-mt-en-{self.pivot}", **forward_options
             ),
         )
         self._backward = (
             transformers.MarianTokenizer.from_pretrained(
-                f"Helsinki-NLP/opus-mt-{self.pivot}-en"
+                f"Helsinki-NLP/opus-mt-{self.pivot}-en", **backward_options
             ),
             transformers.MarianMTModel.from_pretrained(
-                f"Helsinki-NLP/opus-mt-{self.pivot}-en"
+                f"Helsinki-NLP/opus-mt-{self.pivot}-en", **backward_options
             ),
         )
         self._forward[1].eval()
         self._backward[1].eval()
 
-    def _translate(self, text: str, tokenizer, model) -> str:
+    def _models(self):
+        models = {}
+        for leg, language, revision, loaded in (
+            ("forward", f"en-{self.pivot}", self.forward_revision, self._forward),
+            ("backward", f"{self.pivot}-en", self.backward_revision, self._backward),
+        ):
+            models[leg] = {
+                "model_id": f"Helsinki-NLP/opus-mt-{language}", "requested_revision": revision,
+                "resolved_revision": getattr(getattr(loaded[1], "config", None), "_commit_hash", None) if loaded else None,
+            }
+        return models
+
+    def _translate(self, text: str, tokenizer, model, *, audit=None) -> str:
         """Translate ``text`` with one MarianMT model (greedy = deterministic)."""
+        audit = audit if audit is not None else {}
+        audit.update(input_text=text, input_tokens_before=None, input_tokens_used=None,
+                     input_truncated=None, generated_tokens=None, eos_hit=None,
+                     output_limit_hit=None, blank_output=None, output_text=None)
+        untruncated = tokenizer(text, return_tensors="pt", truncation=False)
         inputs = tokenizer(
             text, return_tensors="pt", truncation=True, max_length=self.max_length
         )
+        before, used = len(untruncated["input_ids"][0]), len(inputs["input_ids"][0])
+        audit.update(input_tokens_before=before, input_tokens_used=used, input_truncated=used < before)
+        leg = audit.get("leg", "translation")
+        if self.strict_limits and audit["input_truncated"]:
+            raise ValueError(f"Back translation {leg}: input truncated from {before} to {used} tokens")
         with self._torch.no_grad():
             generated = model.generate(
                 **inputs,
@@ -91,14 +127,41 @@ class BackTranslationAttack(BaseAttack):
                 num_beams=1,  # greedy decoding: deterministic for a fixed model
                 do_sample=False,
             )
-        return tokenizer.decode(generated[0], skip_special_tokens=True)
+        sequence = generated[0]
+        output = tokenizer.decode(sequence, skip_special_tokens=True)
+        eos_ids = getattr(getattr(model, "generation_config", None), "eos_token_id", None)
+        if eos_ids is None:
+            eos_ids = getattr(getattr(model, "config", None), "eos_token_id", None)
+        if eos_ids is None:
+            eos_ids = getattr(tokenizer, "eos_token_id", None)
+        eos_ids = [] if eos_ids is None else list(eos_ids) if isinstance(eos_ids, (list, tuple)) else [eos_ids]
+        forced_eos = getattr(getattr(model, "generation_config", None), "forced_eos_token_id", None)
+        if forced_eos is None:
+            forced_eos = getattr(getattr(model, "config", None), "forced_eos_token_id", None)
+        forced_ids = [] if forced_eos is None else list(forced_eos) if isinstance(forced_eos, (list, tuple)) else [forced_eos]
+        # Decoder-start tokens are not generated termination events.
+        eos_hit = any(int(token) in eos_ids for token in sequence[1:])
+        audit.update(generated_tokens=len(sequence), eos_token_ids=eos_ids, eos_hit=eos_hit,
+                     output_limit_hit=len(sequence) >= self.max_length,
+                     forced_eos_token_id=forced_eos,
+                     possible_forced_eos_at_limit=len(sequence) >= self.max_length and bool(len(sequence)) and int(sequence[-1]) in forced_ids,
+                     blank_output=not bool(output.strip()), output_text=output)
+        if self.strict_limits and audit["output_limit_hit"]:
+            ending = " with EOS (possibly forced)" if eos_hit else " without EOS"
+            raise ValueError(f"Back translation {leg}: output reached {self.max_length} tokens{ending}")
+        if self.strict_limits and text.strip() and audit["blank_output"]:
+            raise ValueError(f"Back translation {leg}: blank output for nonblank input")
+        return output
 
-    def _round_trip(self, text: str) -> str:
+    def _round_trip(self, text: str, *, audit=None) -> str:
         """Translate one sentence ``text`` EN -> pivot -> EN."""
         forward_tokenizer, forward_model = self._forward
         backward_tokenizer, backward_model = self._backward
-        pivoted = self._translate(text, forward_tokenizer, forward_model)
-        return self._translate(pivoted, backward_tokenizer, backward_model)
+        audit = audit if audit is not None else {}
+        audit["forward"] = {"leg": "forward", **self._models()["forward"]}
+        pivoted = self._translate(text, forward_tokenizer, forward_model, audit=audit["forward"])
+        audit["backward"] = {"leg": "backward", **self._models()["backward"]}
+        return self._translate(pivoted, backward_tokenizer, backward_model, audit=audit["backward"])
 
     def transform(self, text: str) -> str:
         """Return the EN -> pivot -> EN paraphrase of ``text``.
@@ -108,7 +171,31 @@ class BackTranslationAttack(BaseAttack):
         drop trailing sentences. Each sentence is round-tripped independently
         and the results are reassembled in the original order.
         """
-        if not text.strip():
-            return text
-        self._load()
-        return " ".join(self._round_trip(s) for s in _split_sentences(text))
+        sentences = _split_sentences(text)
+        self.last_details = {
+            "status": "running", "input_text": text, "partial_output_text": "",
+            "pivot": self.pivot, "max_length": self.max_length, "strict_limits": self.strict_limits,
+            "explicit_generation_options": {"max_length": self.max_length, "num_beams": 1, "do_sample": False},
+            "generation_length_convention": "generated_tokens counts the complete returned decoder sequence, including its start and EOS tokens",
+            "models": self._models(), "n_source_sentences": len(sentences),
+            "n_output_sentences": 0, "sentences": [],
+            "scope": "Token-limit diagnostics do not validate readability or preservation of meaning.",
+        }
+        output = []
+        try:
+            if text.strip():
+                self._load()
+                for index, sentence in enumerate(sentences):
+                    audit = {"sentence_index": index, "source_text": sentence}
+                    self.last_details["sentences"].append(audit)
+                    output.append(self._round_trip(sentence, audit=audit))
+                    self.last_details["partial_output_text"] = " ".join(output)
+                    self.last_details["n_output_sentences"] = len(_split_sentences(self.last_details["partial_output_text"]))
+            result = " ".join(output) if text.strip() else text
+            self.last_details.update(status="completed", output_text=result)
+            return result
+        except BaseException as error:
+            self.last_details.update(status="failed", error={"type": type(error).__name__, "message": str(error)})
+            raise
+        finally:
+            self.last_details["models"] = self._models()

@@ -351,3 +351,144 @@ def test_fast_detect_gpt_factory_and_model_provenance(config):
     assert metadata["dtype"] == "torch.float32"
     assert metadata["precision_audit"] is False
     assert "uncalibrated" in metadata["score_mapping"]
+
+
+def test_synonym_factory_resolves_resource_from_repository(config, tmp_path):
+    config["attacks"] = [{"name": "synonym", "params": {
+        "wordnet_path": os.path.relpath(tmp_path / "wordnet.zip", experiment.ROOT),
+        "wordnet_sha256": "a" * 64,
+    }}]
+    resolved, components = experiment._resolve_config(config)
+    assert components["attacks"][0].name == "synonym"
+    assert resolved["attacks"][0]["params"]["wordnet_path"] == str((tmp_path / "wordnet.zip").resolve())
+
+
+def test_attack_details_are_saved_with_completed_rewrites(tmp_path, monkeypatch, config, examples):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    original = experiment.SentenceMergeAttack.transform
+
+    def transform(self, text):
+        self.last_details = {"input_length": len(text), "quality_audit": "available"}
+        return original(self, text)
+
+    monkeypatch.setattr(experiment.SentenceMergeAttack, "transform", transform)
+    summary = json.loads(experiment.run_experiment(config, results_dir=tmp_path).read_text())
+    rows = [json.loads(line) for line in (tmp_path / summary["rewrite_artifact"]["path"]).read_text().splitlines()]
+    assert all(row["details"]["input_length"] == len(row["clean_text"]) for row in rows)
+
+
+def test_complete_rewrites_from_failed_scoring_run_can_be_reused(
+    tmp_path, monkeypatch, config, examples
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    original_score = experiment.HeuristicDetector.score
+
+    def fail(*args):
+        raise RuntimeError("model unavailable")
+
+    monkeypatch.setattr(experiment.HeuristicDetector, "score", fail)
+    with pytest.raises(RuntimeError, match="model unavailable"):
+        experiment.run_experiment(config, results_dir=tmp_path / "source")
+    source = next((tmp_path / "source").glob("*.json"))
+    old = json.loads(source.read_text())
+    assert old["status"] == "failed" and old["rewrite_artifact"]["complete"]
+    old["models"] = [{"component": "original_attack_model", "revision": "immutable-original"}]
+    source.write_text(json.dumps(old))
+    monkeypatch.setattr(experiment.HeuristicDetector, "score", original_score)
+    monkeypatch.setattr(experiment.SentenceMergeAttack, "transform", lambda *args: pytest.fail("cached attack was recomputed"))
+    config["threshold"] = 0.6
+    config["detectors"] *= 2
+    config["reuse_rewrites_from"] = {"path": str(source), "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+    output = experiment.run_experiment(config, results_dir=tmp_path / "replay")
+    replay = json.loads(output.read_text())
+    assert replay["status"] == "completed"
+    assert replay["rewrite_artifact"]["complete"]
+    assert replay["rewrite_reuse"]["source_models"] == old["models"]
+    assert replay["rewrite_reuse"]["source_summary"]["sha256"] == config["reuse_rewrites_from"]["sha256"]
+    assert (output.parent / replay["rewrite_artifact"]["path"]).read_bytes() == (source.parent / old["rewrite_artifact"]["path"]).read_bytes()
+
+
+@pytest.mark.parametrize("problem", ["summary_hash", "rewrite_hash", "parameters", "corpus", "identity", "duplicate", "incomplete"])
+def test_rewrite_reuse_rejects_mismatches_before_transform(
+    tmp_path, monkeypatch, config, examples, problem
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    source = experiment.run_experiment(config, results_dir=tmp_path / "source")
+    old = json.loads(source.read_text())
+    archive = source.parent / old["rewrite_artifact"]["path"]
+    if problem == "rewrite_hash":
+        archive.write_text(archive.read_text() + " ")
+    if problem in {"identity", "duplicate"}:
+        rows = [json.loads(line) for line in archive.read_text().splitlines()]
+        if problem == "identity":
+            rows[0]["label"] = 0
+        else:
+            rows[1] = rows[0]
+        archive.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        old["rewrite_artifact"]["sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if problem == "incomplete":
+        old["rewrite_artifact"]["complete"] = False
+    source.write_text(json.dumps(old))
+    config["reuse_rewrites_from"] = {"path": str(source), "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+    if problem == "summary_hash":
+        config["reuse_rewrites_from"]["sha256"] = "0" * 64
+    elif problem == "parameters":
+        config["attacks"] = [{"name": "sentence_merge", "params": {"rate": 0.0}}]
+    elif problem == "corpus":
+        changed = [*examples[:-1], Example("Changed human text for cache validation.", 0, "human-corpus")]
+        monkeypatch.setattr(experiment, "load_hf_dataset", wraps(experiment.load_hf_dataset)(lambda **kwargs: changed))
+    monkeypatch.setattr(experiment.SentenceMergeAttack, "transform", lambda *args: pytest.fail("invalid cache reached an attack"))
+    with pytest.raises(ValueError, match="[Cc]ache"):
+        experiment.run_experiment(config, results_dir=tmp_path / "replay")
+    failed = json.loads(next((tmp_path / "replay").glob("*.json")).read_text())
+    assert failed["status"] == "failed"
+    assert failed["rewrite_artifact"]["row_count"] == 0
+
+
+def test_translation_metadata_preserves_requested_pins_and_effective_options():
+    attack = experiment.BackTranslationAttack(forward_revision="a" * 40, backward_revision="b" * 40, strict_limits=True)
+    model = SimpleNamespace(
+        config=SimpleNamespace(_commit_hash=None), device="cpu", dtype="torch.float32",
+        generation_config=SimpleNamespace(to_dict=lambda: {"num_beams": 4, "max_length": 512, "eos_token_id": 0}),
+    )
+    attack._forward = attack._backward = (None, model)
+    metadata = experiment._model_info({"attacks": [attack]})
+    assert [r["revision"] for r in metadata] == ["a" * 40, "b" * 40]
+    for row in metadata:
+        assert row["loaded_in_current_run"]
+        assert row["strict_limits"]
+        assert row["effective_generation_config"]["num_beams"] == 1
+        assert row["effective_generation_config"]["max_length"] == attack.max_length
+        assert row["effective_generation_config"]["eos_token_id"] == 0
+        assert row["effective_generation_config"]["do_sample"] is False
+    attack._forward = attack._backward = None
+    unloaded = experiment._model_info({"attacks": [attack]})
+    assert all(not row["loaded_in_current_run"] for row in unloaded)
+    assert all(row["effective_generation_config"] is None for row in unloaded)
+
+
+def test_failed_attack_partial_diagnostics_survive_in_summary(tmp_path, monkeypatch, config, examples):
+    monkeypatch.setattr(experiment, "load_hf_dataset", wraps(experiment.load_hf_dataset)(lambda **kwargs: examples))
+
+    def fail(self, text):
+        self.last_details = {"status": "failed", "partial_output_text": "Completed first sentence."}
+        raise RuntimeError("failed translation tail")
+
+    monkeypatch.setattr(experiment.SentenceMergeAttack, "transform", fail)
+    with pytest.raises(RuntimeError, match="translation tail"):
+        experiment.run_experiment(config, results_dir=tmp_path)
+    record = json.loads(next(tmp_path.glob("*.json")).read_text())
+    assert record["error"]["attack_failures"][0]["details"]["partial_output_text"]
+    assert record["rewrite_artifact"]["row_count"] == 0
+
+
+def test_perplexity_metadata_retains_requested_revision_without_config_hash():
+    detector = experiment.PerplexityDetector(revision="a" * 40)
+    detector._model = SimpleNamespace(config=SimpleNamespace(_commit_hash=None), device="cpu", dtype="torch.float32")
+    detector._torch = SimpleNamespace(get_num_threads=lambda: 4)
+    metadata = experiment._model_info({"detectors": [detector]})[0]
+    assert metadata["revision"] == metadata["requested_revision"] == "a" * 40
+    assert metadata["resolved_revision"] is None

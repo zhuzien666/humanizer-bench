@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from humanizer_bench.attacks import (  # noqa: E402
-    BackTranslationAttack, NoiseAttack, SentenceMergeAttack,
+    BackTranslationAttack, NoiseAttack, SentenceMergeAttack, WordNetSynonymAttack,
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
@@ -47,6 +47,8 @@ def _resolve_spec(spec, factories, seed=None):
         params.setdefault("human_dataset", "fancyzhx/ag_news")
     if spec["name"] == "hf-matched" and "path" in params:
         params["path"] = str((ROOT / Path(params["path"])).resolve())
+    if spec["name"] == "synonym" and "wordnet_path" in params:
+        params["wordnet_path"] = str((ROOT / Path(params["wordnet_path"])).resolve())
     signature = inspect.signature(factory)
     if seed is not None and "seed" in signature.parameters:
         params.setdefault("seed", seed)
@@ -57,9 +59,14 @@ def _resolve_spec(spec, factories, seed=None):
 
 def _resolve_config(config):
     defaults = dict(seed=0, threshold=0.5, with_ci=False, n_bootstrap=1000, ci_seed=0)
-    if set(config) - (set(defaults) | {"dataset", "detectors", "attacks"}):
+    if set(config) - (set(defaults) | {"dataset", "detectors", "attacks", "reuse_rewrites_from"}):
         raise ValueError("Unknown experiment options")
     effective = defaults | config
+    if "reuse_rewrites_from" in effective:
+        reuse = effective["reuse_rewrites_from"]
+        if not isinstance(reuse, dict) or set(reuse) != {"path", "sha256"}:
+            raise ValueError("Cached rewrite input requires path and sha256")
+        effective["reuse_rewrites_from"] = {**reuse, "path": str((ROOT / Path(reuse["path"])).resolve())}
     if not 0 <= effective["threshold"] <= 1:
         raise ValueError("threshold must be in [0, 1]")
     if not isinstance(effective["seed"], int):
@@ -73,6 +80,7 @@ def _resolve_config(config):
             "sentence_merge": SentenceMergeAttack,
             "noise": NoiseAttack,
             "back_translation": BackTranslationAttack,
+            "synonym": WordNetSynonymAttack,
         },
     }
     components = {}
@@ -181,13 +189,15 @@ class _RecordedDetector(BaseDetector):
 class _RecordedAttack(BaseAttack):
     """Archive each completed transformation before any detector is scored."""
 
-    def __init__(self, attack, index, examples, artifact):
+    def __init__(self, attack, index, examples, artifact, cache=None):
         self.attack = attack
         self.name = attack.name
         self.index = index
         self.ai_examples = [(i, e) for i, e in enumerate(examples) if e.label == 1]
         self.artifact = artifact
         self.position = 0
+        self.cache = cache
+        self.failure_details = None
 
     def transform(self, text):
         if self.position >= len(self.ai_examples):
@@ -195,15 +205,30 @@ class _RecordedAttack(BaseAttack):
         row_id, example = self.ai_examples[self.position]
         if text != example.text:
             raise ValueError("Unexpected run_matrix attack text order")
-        transformed = self.attack(text)
+        if self.cache is not None:
+            saved = self.cache[self.index, row_id]
+            transformed, details = saved["text"], saved.get("details")
+        else:
+            try:
+                transformed = self.attack(text)
+            except BaseException:
+                self.failure_details = {
+                    "row_id": row_id, "attack_index": self.index, "attack": self.name,
+                    "details": getattr(self.attack, "last_details", None),
+                }
+                raise
+            details = getattr(self.attack, "last_details", None)
         if not isinstance(transformed, str):
             raise ValueError("Attack must return a string")
-        self.artifact.write({
+        row = {
             "row_id": row_id, "attack_index": self.index, "attack": self.name,
             "label": example.label, "source": example.source,
             "clean_text": text, "clean_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "text": transformed, "text_sha256": hashlib.sha256(transformed.encode("utf-8")).hexdigest(),
-        })
+        }
+        if details is not None:
+            row["details"] = details
+        self.artifact.write(row)
         self.position += 1
         return transformed
 
@@ -222,15 +247,58 @@ def _corpus_info(examples):
     }
 
 
+def _load_rewrite_cache(spec, config, corpus, examples):
+    """Accept only a complete, hash-verified archive for byte-identical inputs."""
+    def check(condition, message):
+        if not condition:
+            raise ValueError(f"Cached rewrites: {message}")
+
+    summary_path = Path(spec["path"])
+    raw = summary_path.read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == spec["sha256"], "summary hash mismatch")
+    source = json.loads(raw)
+    check(source["config"]["attacks"] == config["attacks"], "attack parameters differ")
+    check(source["corpus"]["sha256"] == corpus["sha256"], "corpus hash differs")
+    artifact = source["rewrite_artifact"]
+    check(artifact["complete"] is True and artifact["schema_version"] == 1, "archive is incomplete or unsupported")
+    archive_path = summary_path.parent / artifact["path"]
+    raw = archive_path.read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == artifact["sha256"], "archive hash mismatch")
+    expected = {(a, i) for a in range(len(config["attacks"])) for i, e in enumerate(examples) if e.label == 1}
+    rows = [json.loads(line) for line in raw.decode("utf-8").splitlines()]
+    check(len(rows) == artifact["row_count"] == artifact["expected_rows"] == len(expected), "archive row count mismatch")
+    cached = {}
+    for row in rows:
+        a, i = row["attack_index"], row["row_id"]
+        key = a, i
+        check(type(a) is int and type(i) is int and key in expected and key not in cached, "duplicate or invalid row identity")
+        example = examples[i]
+        check(row["attack"] == config["attacks"][a]["name"], "attack name differs")
+        check((row["label"], row["source"], row["clean_text"]) == (example.label, example.source, example.text), "source identity differs")
+        check(row["clean_sha256"] == hashlib.sha256(example.text.encode("utf-8")).hexdigest(), "clean-text hash differs")
+        check(isinstance(row["text"], str) and row["text_sha256"] == hashlib.sha256(row["text"].encode("utf-8")).hexdigest(), "rewritten-text hash differs")
+        cached[key] = row
+    check(set(cached) == expected, "missing rewrite rows")
+    return cached, {
+        "source_summary": {**spec, "status": source["status"], "provenance": source["provenance"]},
+        "source_rewrite_artifact": {**artifact, "path": str(archive_path.resolve())},
+        "source_models": source.get("models", []),
+        "scope": "complete original rewrites replayed without loading or executing current attack models",
+    }
+
+
 def _model_info(components):
     models = []
     for detector in components.get("detectors", []):
         if isinstance(detector, PerplexityDetector):
-            entry = {"component": detector.name, "model_id": detector.model_name}
+            requested = getattr(detector, "revision", None)
+            entry = {"component": detector.name, "model_id": detector.model_name,
+                     "requested_revision": requested, "revision": requested}
             if detector._model is not None:
                 model = detector._model
                 entry.update(
-                    revision=getattr(model.config, "_commit_hash", None),
+                    revision=getattr(model.config, "_commit_hash", None) or requested,
+                    resolved_revision=getattr(model.config, "_commit_hash", None),
                     device=str(model.device), dtype=str(model.dtype),
                     max_input_tokens=512,
                     torch_num_threads=detector._torch.get_num_threads(),
@@ -255,14 +323,27 @@ def _model_info(components):
                     torch_num_threads=detector._torch.get_num_threads(),
                 )
             models.append(entry)
-    for attack in components.get("attacks", []):
+    for index, attack in enumerate(components.get("attacks", [])):
         if isinstance(attack, BackTranslationAttack):
-            for lang, loaded in ((f"en-{attack.pivot}", attack._forward),
-                                 (f"{attack.pivot}-en", attack._backward)):
-                models.append({
+            for lang, requested, loaded in (
+                (f"en-{attack.pivot}", attack.forward_revision, attack._forward),
+                (f"{attack.pivot}-en", attack.backward_revision, attack._backward),
+            ):
+                resolved = getattr(getattr(loaded[1], "config", None), "_commit_hash", None) if loaded else None
+                overrides = {"max_length": attack.max_length, "num_beams": 1, "do_sample": False}
+                generation = getattr(loaded[1], "generation_config", None) if loaded else None
+                inherited = generation.to_dict() if hasattr(generation, "to_dict") else {}
+                entry = {
                     "component": attack.name, "model_id": f"Helsinki-NLP/opus-mt-{lang}",
-                    "revision": getattr(loaded[1].config, "_commit_hash", None) if loaded else None,
-                })
+                    "attack_index": index, "revision": resolved or requested,
+                    "requested_revision": requested, "resolved_revision": resolved,
+                    "loaded_in_current_run": loaded is not None, "strict_limits": attack.strict_limits,
+                    "max_input_tokens": attack.max_length, "generation_overrides": overrides,
+                    "effective_generation_config": inherited | overrides if loaded else None,
+                }
+                if loaded:
+                    entry.update(device=str(loaded[1].device), dtype=str(loaded[1].dtype))
+                models.append(entry)
     return models
 
 
@@ -308,6 +389,7 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
     components = {}
     score_artifact = None
     rewrite_artifact = None
+    recorded_attacks = []
     try:
         score_artifact = _ScoreArtifact(output.with_suffix(".scores.jsonl"))
         record["score_artifact"] = score_artifact.manifest()
@@ -330,6 +412,11 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         if effective["dataset"]["name"] == "hf-mixed" and limit is not None:
             if any(record["corpus"]["counts_by_label"].get(label, 0) != limit for label in ("0", "1")):
                 raise ValueError(f"Expected {limit} examples per class; got {record['corpus']['counts_by_label']}")
+        cache = None
+        if "reuse_rewrites_from" in effective:
+            cache, record["rewrite_reuse"] = _load_rewrite_cache(
+                effective["reuse_rewrites_from"], effective, record["corpus"], examples,
+            )
         n = len(examples)
         score_artifact.expected_rows = n * len(components["detectors"]) * (1 + len(components["attacks"]))
         record["score_artifact"] = score_artifact.manifest()
@@ -341,7 +428,7 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
             for i, d in enumerate(components["detectors"])
         ]
         recorded_attacks = [
-            _RecordedAttack(attack, i, examples, rewrite_artifact)
+            _RecordedAttack(attack, i, examples, rewrite_artifact, cache=cache)
             for i, attack in enumerate(components["attacks"])
         ]
         print(f"Evaluating {n} texts across {len(recorded)} detectors and {len(components['attacks'])} attacks", flush=True)
@@ -370,6 +457,9 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
             "type": type(error).__name__, "message": str(error),
             "traceback": traceback.format_exc(),
         }
+        failures = [attack.failure_details for attack in recorded_attacks if attack.failure_details is not None]
+        if failures:
+            record["error"]["attack_failures"] = failures
         raise
     finally:
         if score_artifact is not None:
