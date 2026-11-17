@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from functools import wraps
 
 import pytest
@@ -240,3 +241,70 @@ def test_attack_failure_preserves_completed_rewrites_before_any_scoring(
     assert summary["score_artifact"]["row_count"] == 0
     path = tmp_path / artifact["path"]
     assert artifact["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@pytest.fixture
+def saved_corpus(tmp_path, examples):
+    rows = [{
+        "row_id": i, "label": example.label, "source": example.source,
+        "text": example.text, "text_sha256": hashlib.sha256(example.text.encode()).hexdigest(),
+        "candidate_row_id": i + 10, "pair_id": i % 2,
+        "word_count": len(example.text.split()), "char_count": len(example.text), "fold": i % 2,
+    } for i, example in enumerate(examples)]
+    path = tmp_path / "matched.corpus.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    return path, rows
+
+
+def test_saved_corpus_verifies_hash_and_is_repeatable(saved_corpus, examples):
+    from humanizer_bench.datasets import SavedCorpusDataset
+
+    path, _ = saved_corpus
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    dataset = SavedCorpusDataset(str(path), digest)
+    assert list(dataset) == list(dataset) == examples
+    path.write_text(path.read_text().replace("The dog", "The fox"))
+    # A materialized dataset is repeatable; a fresh load must verify its input.
+    assert list(dataset) == examples
+    with pytest.raises(ValueError, match="hash"):
+        list(SavedCorpusDataset(str(path), digest))
+
+
+@pytest.mark.parametrize("changed", [
+    {"row_id": 8}, {"label": 2}, {"label": True},
+    {"text": "   "}, {"text_sha256": "0" * 64},
+])
+def test_saved_corpus_rejects_invalid_rows(saved_corpus, changed):
+    from humanizer_bench.datasets import SavedCorpusDataset
+
+    path, rows = saved_corpus
+    rows[0].update(changed)
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(ValueError):
+        list(SavedCorpusDataset(str(path), digest))
+
+
+def test_runner_uses_saved_corpus_without_hub_and_records_input(
+    tmp_path, monkeypatch, config, examples, saved_corpus
+):
+    path, _ = saved_corpus
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    relative = os.path.relpath(path, experiment.ROOT)
+    config["dataset"] = {"name": "hf-matched", "params": {"path": relative, "sha256": digest}}
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+    output = experiment.run_experiment(config, results_dir=tmp_path / "results")
+    record = json.loads(output.read_text())
+    assert record["status"] == "completed"
+    params = record["config"]["dataset"]["params"]
+    assert params == {"path": str(path.resolve()), "sha256": digest}
+    assert record["corpus"]["input_artifact"] == params
+    assert record["corpus"]["n"] == len(examples)
+    assert "archive" in record["protocol"]["sampling"]
+    assert "P0" not in record["protocol"]["scope"]
+    rows = [json.loads(line) for line in (output.parent / record["score_artifact"]["path"]).read_text().splitlines()]
+    clean = [r for r in rows if r["attack_index"] is None]
+    assert [r["source"] for r in clean] == [example.source for example in examples]
+    assert [r["text"] for r in clean] == [example.text for example in examples]

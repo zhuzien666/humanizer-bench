@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-11-17T20:55:58.645090Z",
+  "provenance": {
+    "git_commit": "dbe76ca03c134d2b6723930bd2de97f5e04782c2",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-mixed_length+mechanisms_clean+attacks_20261117-2053.analysis.jsonl\n?? results/hf-mixed_length+mechanisms_clean+attacks_20261117-2053.json",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    },
+    "analysis_library_sha256": "0e8e3e0e4c243ac2469ee8937ab0f86f6eeec7bc105dafb6a1ba2bb67aca4be5",
+    "decision_authoring": "Codex judgment based on the cited immutable analysis and replay archives; no detectors or attacks rerun."
+  },
+  "inputs": [
+    {
+      "path": "results/hf-mixed_length+mechanisms_clean+attacks_20261117-2053.json",
+      "sha256": "5a00eb4ce3a2314676ee3ccb3e0d94d012aea1b709e609ba2f89b747cbe52ce2"
+    },
+    {
+      "path": "results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.json",
+      "sha256": "5f2ef9e98f2d57e0c79729957df6287bba38dd12fbfb17a13122587761cd33f2"
+    }
+  ],
+  "config": {
+    "dataset": {
+      "name": "hf-mixed",
+      "params": {
+        "ai_dataset": "tatsu-lab/alpaca",
+        "human_dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "limit": 1000,
+        "ai_text_field": "output",
+        "human_text_field": "text"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      }
+    ],
+    "threshold": 0.5,
+    "seed": 0,
+    "n_bootstrap": 1000,
+    "n": 2000,
+    "models": [
+      {
+        "component": "perplexity",
+        "model_id": "distilbert/distilgpt2",
+        "revision": null,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "max_input_tokens": 512,
+        "torch_num_threads": 4
+      }
+    ]
+  },
+  "corpus_decision": {
+    "verdict": "substantial observed length confounding; replace raw P0 corpus before P2",
+    "evidence": {
+      "word_histogram_oof": {
+        "accuracy": 0.794,
+        "accuracy_ci_95": [
+          0.777,
+          0.8115
+        ],
+        "fpr": 0.16,
+        "auc": 0.8499955,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "accuracy_minus_perplexity": 0.07800000000000007,
+        "accuracy_difference_paired_ci_95": [
+          0.052999999999999936,
+          0.10799999999999998
+        ]
+      },
+      "raw_perplexity": {
+        "acc_clean": 0.716,
+        "auc_clean": 0.805739,
+        "fpr_clean": 0.083,
+        "abstention_clean": 0.069
+      },
+      "word_distribution": {
+        "by_label": {
+          "0": {
+            "n": 1000,
+            "min": 11,
+            "q1": 27.0,
+            "median": 38.0,
+            "q3": 47.0,
+            "max": 134
+          },
+          "1": {
+            "n": 1000,
+            "min": 1,
+            "q1": 8.0,
+            "median": 23.0,
+            "q3": 66.0,
+            "max": 322
+          }
+        },
+        "quantile_convention": "Hyndman-Fan type 7: linear interpolation at (n-1)*p",
+        "exact_overlap": 0.359,
+        "histogram_overlap": 0.389,
+        "histogram_interval_rule": "left closed, right open",
+        "ks_distance": 0.42500000000000016
+      },
+      "matched_subset": {
+        "n_per_class": 359,
+        "coverage": 0.359,
+        "perplexity_clean": {
+          "detector": "perplexity",
+          "detector_index": 1,
+          "attack_index": null,
+          "condition": "clean",
+          "n": 718,
+          "accuracy": 0.8245125348189415,
+          "fpr": 0.09749303621169916,
+          "auc": 0.9100720819981223,
+          "auc_defined": true,
+          "abstention_rate": 0.001392757660167131
+        }
+      }
+    },
+    "reason": "Word count alone separates corpus labels better than the fixed perplexity decision rule; its paired accuracy advantage interval excludes zero. Raw P0 is unsuitable as the main benchmark.",
+    "not_supported": "The measurements do not show that all perplexity separation is a length artifact: its AUC remains high on the exact-word-count matched subset. That subset changes the target population and retains genre/topic confounding.",
+    "repair": {
+      "method": "seeded exact joint matching on whitespace word count and Unicode character count",
+      "candidate_pool": "all valid train rows through existing load_hf_dataset API",
+      "seed": 0,
+      "target_per_class": 2000,
+      "replacement": false,
+      "evaluation": "fixed five-fold length audits; paired examples held out together",
+      "remaining_limitations": [
+        "instruction responses versus news articles",
+        "uncontrolled BPE token lengths, topic, style and generator mixture",
+        "common-support subsample, not causal pairs or a representative population sample"
+      ]
+    }
+  },
+  "mechanism_decision": {
+    "claim_supported": "partial",
+    "heuristic_sentence_merge": {
+      "n": 1000,
+      "state_transitions": {
+        "H": {
+          "H": 100,
+          "U": 19,
+          "A": 75
+        },
+        "U": {
+          "H": 0,
+          "U": 492,
+          "A": 0
+        },
+        "A": {
+          "H": 69,
+          "U": 65,
+          "A": 180
+        }
+      },
+      "lost_correct": 134,
+      "gained_correct": 75,
+      "net_lost_correct": 59,
+      "lost_correct_into_abstention": 65,
+      "active_to_active_lost_correct": 69,
+      "net_abstention_change": 84,
+      "abstaining_ids_unchanged": false
+    },
+    "heuristic_new_abstention_guards": {
+      "newly_neutral_rows": 84,
+      "fewer_than_two_sentences": 84,
+      "fewer_than_five_english_words": 0
+    },
+    "interpretation": "Signal removal occurs, but heuristic failure is mixed: 65 correct decisions enter abstention, 69 correct decisions become active false negatives, and 75 prior false negatives become correct. Another 19 already incorrect decisions enter abstention. Thus 134 losses minus 75 gains gives 59 net losses, while 84 rows newly abstain.",
+    "perplexity": {
+      "sentence_merge": {
+        "n": 1000,
+        "state_transitions": {
+          "H": {
+            "H": 347,
+            "U": 0,
+            "A": 0
+          },
+          "U": {
+            "H": 0,
+            "U": 138,
+            "A": 0
+          },
+          "A": {
+            "H": 39,
+            "U": 0,
+            "A": 476
+          }
+        },
+        "lost_correct": 39,
+        "gained_correct": 0,
+        "net_lost_correct": 39,
+        "lost_correct_into_abstention": 0,
+        "active_to_active_lost_correct": 39,
+        "net_abstention_change": 0,
+        "abstaining_ids_unchanged": true
+      },
+      "noise": {
+        "n": 1000,
+        "state_transitions": {
+          "H": {
+            "H": 347,
+            "U": 0,
+            "A": 0
+          },
+          "U": {
+            "H": 0,
+            "U": 138,
+            "A": 0
+          },
+          "A": {
+            "H": 492,
+            "U": 0,
+            "A": 23
+          }
+        },
+        "lost_correct": 492,
+        "gained_correct": 0,
+        "net_lost_correct": 492,
+        "lost_correct_into_abstention": 0,
+        "active_to_active_lost_correct": 492,
+        "net_abstention_change": 0,
+        "abstaining_ids_unchanged": true
+      }
+    },
+    "perplexity_interpretation": "The same 138 AI rows abstain before and after each attack. Sentence merge creates 39 and noise creates 492 additional false negatives among judged texts, with no compensating corrections. This supports the operational distinction from abstention; linguistic signal pollution remains an interpretation rather than a causal finding.",
+    "confidence": "high for saved-row accounting; limited causal interpretation"
+  },
+  "noise_limitation": "Character deletion, duplication and case swaps deliberately damage writing. Noise is a destructive control, not a realistic readable humanizer. C1's practical robustness claim needs readable attacks such as back-translation and synonym substitution.",
+  "next_action": "prepare and validate the fixed matched P1 corpus; continue only after its validation passes",
+  "finished_at_utc": "2026-11-17T20:55:58.722798Z",
+  "wall_seconds": 0.07771737498114817
+}

@@ -31,7 +31,7 @@ from humanizer_bench.attacks import (  # noqa: E402
     BackTranslationAttack, NoiseAttack, SentenceMergeAttack,
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
-from humanizer_bench.datasets import NonNativeDataset, load_hf_dataset  # noqa: E402
+from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
 from humanizer_bench.detectors import HeuristicDetector, PerplexityDetector  # noqa: E402
 from humanizer_bench.detectors.base import BaseDetector  # noqa: E402
 from humanizer_bench.metrics import abstention_rate, false_positive_rate  # noqa: E402
@@ -45,6 +45,8 @@ def _resolve_spec(spec, factories, seed=None):
     params = dict(spec.get("params", {}))
     if spec["name"] == "hf-mixed":
         params.setdefault("human_dataset", "fancyzhx/ag_news")
+    if spec["name"] == "hf-matched" and "path" in params:
+        params["path"] = str((ROOT / Path(params["path"])).resolve())
     signature = inspect.signature(factory)
     if seed is not None and "seed" in signature.parameters:
         params.setdefault("seed", seed)
@@ -65,7 +67,7 @@ def _resolve_config(config):
     if effective["with_ci"] and effective["n_bootstrap"] <= 0:
         raise ValueError("n_bootstrap must be positive")
     factories = {
-        "dataset": {"hf-mixed": load_hf_dataset, "nonnative": NonNativeDataset},
+        "dataset": {"hf-mixed": load_hf_dataset, "nonnative": NonNativeDataset, "hf-matched": SavedCorpusDataset},
         "detectors": {"heuristic": HeuristicDetector, "perplexity": PerplexityDetector},
         "attacks": {
             "sentence_merge": SentenceMergeAttack,
@@ -290,13 +292,18 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         record["rewrite_artifact"] = rewrite_artifact.manifest()
         effective, components = _resolve_config(config)
         record["config"] = effective
+        if effective["dataset"]["name"] == "hf-matched":
+            record["protocol"]["sampling"] = "all rows of the hash-verified local matched archive, in saved row_id order; no shuffle"
+            record["protocol"]["scope"] = "fixed corpus prepared in P1; matching method and remaining confounds are recorded in the corpus preparation manifest"
         random.seed(effective["seed"])
         print("Loading corpus", flush=True)
         examples = list(components["dataset"][0])
         record["corpus"] = _corpus_info(examples)
+        if effective["dataset"]["name"] == "hf-matched":
+            record["corpus"]["input_artifact"] = dict(effective["dataset"]["params"])
         if not examples:
             raise ValueError("Corpus is empty")
-        limit = effective["dataset"]["params"]["limit"]
+        limit = effective["dataset"]["params"].get("limit")
         if effective["dataset"]["name"] == "hf-mixed" and limit is not None:
             if any(record["corpus"]["counts_by_label"].get(label, 0) != limit for label in ("0", "1")):
                 raise ValueError(f"Expected {limit} examples per class; got {record['corpus']['counts_by_label']}")

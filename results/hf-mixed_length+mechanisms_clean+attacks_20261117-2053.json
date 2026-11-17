@@ -1,0 +1,5250 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-11-17T20:53:35.835570Z",
+  "provenance": {
+    "git_commit": "dbe76ca03c134d2b6723930bd2de97f5e04782c2",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-mixed_length+mechanisms_clean+attacks_20261117-2053.json",
+    "script_sha256": "0e8e3e0e4c243ac2469ee8937ab0f86f6eeec7bc105dafb6a1ba2bb67aca4be5",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    }
+  },
+  "config": {
+    "experiment_path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.json",
+    "experiment_sha256": "5f2ef9e98f2d57e0c79729957df6287bba38dd12fbfb17a13122587761cd33f2",
+    "reference_path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-0736.json",
+    "reference_sha256": "5e235cc092887cfa8112a2e3905dadc9150e1ff2d9a87ccdf0c34b32cb328f72",
+    "seed": 0,
+    "folds": 5,
+    "n_bootstrap": 1000,
+    "features": {
+      "words": "len(text.split())",
+      "characters": "len(text), Unicode code points"
+    },
+    "models": [
+      "train-accuracy-optimal decision stump",
+      "fixed ten-quantile-bin training-frequency classifier"
+    ],
+    "decision_threshold": 0.5,
+    "bin_widths": {
+      "words": 10,
+      "characters": 50
+    }
+  },
+  "noise_limitation": "Character deletion, duplication and case swaps deliberately damage writing. Noise is a destructive control, not a realistic readable humanizer. C1's practical robustness claim needs readable attacks such as back-translation and synonym substitution.",
+  "validated_experiment": {
+    "config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": true,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-mixed",
+        "params": {
+          "ai_dataset": "tatsu-lab/alpaca",
+          "human_dataset": "fancyzhx/ag_news",
+          "split": "train",
+          "limit": 1000,
+          "ai_text_field": "output",
+          "human_text_field": "text"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2"
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "sentence_merge",
+          "params": {
+            "rate": 1.0,
+            "seed": 0
+          }
+        },
+        {
+          "name": "noise",
+          "params": {
+            "rate": 0.05,
+            "seed": 0
+          }
+        }
+      ]
+    },
+    "corpus": {
+      "n": 2000,
+      "counts_by_label": {
+        "1": 1000,
+        "0": 1000
+      },
+      "counts_by_source": {
+        "tatsu-lab/alpaca": 1000,
+        "fancyzhx/ag_news": 1000
+      },
+      "sha256": "bb87b0a3a42bde8da05186975635e84f9ea1e558d7371cbd4b60be9d1727223e",
+      "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+    },
+    "models": [
+      {
+        "component": "perplexity",
+        "model_id": "distilbert/distilgpt2",
+        "revision": null,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "max_input_tokens": 512,
+        "torch_num_threads": 4
+      }
+    ],
+    "provenance": {
+      "git_commit": "bdf433b8de2a8fe84b69a68626585d66804b3498",
+      "git_branch": "sprint",
+      "git_status": "?? scripts/analyze_p1.py\n?? tests/test_p1_analysis.py",
+      "runner_sha256": "8d42ea1ab9065f68de3722b5054d4f464f89bab7c3b3eba58956f1dc63d81a6c",
+      "core_sha256": "9af37f731f3c6d03f575fc8fb131691e62bad7bafa98a583c8d70a64dfdbaa95",
+      "python": "3.12.15",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "datasets": "5.1.0",
+        "huggingface-hub": "2.2.0",
+        "tokenizers": "0.23.3"
+      }
+    },
+    "score_artifact": {
+      "schema_version": 1,
+      "path": "hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.scores.jsonl",
+      "row_count": 12000,
+      "expected_rows": 12000,
+      "complete": true,
+      "sha256": "7ea4e720dee497e4f8905c775d94ccf2eb417cfa2ff8f52374e27af67ded2261"
+    },
+    "reference_point_metrics_match": true,
+    "reference_provenance": {
+      "git_commit": "ae31536b648b1695a45d213ecc10f9f65ffb8a34",
+      "git_branch": "sprint",
+      "git_status": "",
+      "runner_sha256": "933113f399739ee6bbce01692094f4da39437cb9de5bc53fc66da8419bb31f64",
+      "core_sha256": "9af37f731f3c6d03f575fc8fb131691e62bad7bafa98a583c8d70a64dfdbaa95",
+      "python": "3.12.15",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "datasets": "5.1.0",
+        "huggingface-hub": "2.2.0",
+        "tokenizers": "0.23.3"
+      }
+    }
+  },
+  "length_distributions": {
+    "words": {
+      "by_label": {
+        "0": {
+          "n": 1000,
+          "min": 11,
+          "q1": 27.0,
+          "median": 38.0,
+          "q3": 47.0,
+          "max": 134
+        },
+        "1": {
+          "n": 1000,
+          "min": 1,
+          "q1": 8.0,
+          "median": 23.0,
+          "q3": 66.0,
+          "max": 322
+        }
+      },
+      "quantile_convention": "Hyndman-Fan type 7: linear interpolation at (n-1)*p",
+      "exact_overlap": 0.359,
+      "histogram_overlap": 0.389,
+      "histogram_edges": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "histogram_interval_rule": "left closed, right open",
+      "histogram_counts": {
+        "0": [
+          0,
+          61,
+          227,
+          246,
+          260,
+          114,
+          45,
+          18,
+          5,
+          6,
+          6,
+          6,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          296,
+          173,
+          71,
+          51,
+          57,
+          57,
+          72,
+          38,
+          62,
+          34,
+          29,
+          10,
+          18,
+          9,
+          3,
+          2,
+          4,
+          3,
+          3,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "ks_distance": 0.42500000000000016
+    },
+    "characters": {
+      "by_label": {
+        "0": {
+          "n": 1000,
+          "min": 100,
+          "q1": 166.0,
+          "median": 242.0,
+          "q3": 290.25,
+          "max": 862
+        },
+        "1": {
+          "n": 1000,
+          "min": 1,
+          "q1": 44.0,
+          "median": 145.5,
+          "q3": 416.0,
+          "max": 2232
+        }
+      },
+      "quantile_convention": "Hyndman-Fan type 7: linear interpolation at (n-1)*p",
+      "exact_overlap": 0.269,
+      "histogram_overlap": 0.367,
+      "histogram_edges": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200,
+        1250,
+        1300,
+        1350,
+        1400,
+        1450,
+        1500,
+        1550,
+        1600,
+        1650,
+        1700,
+        1750,
+        1800,
+        1850,
+        1900,
+        1950,
+        2000,
+        2050,
+        2100,
+        2150,
+        2200,
+        2250
+      ],
+      "histogram_interval_rule": "left closed, right open",
+      "histogram_counts": {
+        "0": [
+          0,
+          0,
+          179,
+          165,
+          189,
+          247,
+          89,
+          59,
+          28,
+          15,
+          5,
+          3,
+          3,
+          3,
+          11,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "1": [
+          272,
+          168,
+          66,
+          45,
+          51,
+          37,
+          53,
+          43,
+          46,
+          40,
+          50,
+          31,
+          28,
+          11,
+          14,
+          13,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "ks_distance": 0.44500000000000034
+    }
+  },
+  "length_classifiers": {
+    "words": {
+      "stump": {
+        "accuracy": 0.7125,
+        "accuracy_ci_95": [
+          0.6925,
+          0.732
+        ],
+        "fpr": 0.029,
+        "auc": 0.70182,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "fold_fits": [
+          {
+            "threshold": 17.5,
+            "leaf_scores": [
+              0.9394736842105263,
+              0.36311475409836064
+            ]
+          },
+          {
+            "threshold": 17.5,
+            "leaf_scores": [
+              0.9404145077720207,
+              0.3599670510708402
+            ]
+          },
+          {
+            "threshold": 17.5,
+            "leaf_scores": [
+              0.9420654911838791,
+              0.3541147132169576
+            ]
+          },
+          {
+            "threshold": 17.5,
+            "leaf_scores": [
+              0.9389312977099237,
+              0.35708367854183926
+            ]
+          },
+          {
+            "threshold": 17.5,
+            "leaf_scores": [
+              0.9388297872340425,
+              0.36519607843137253
+            ]
+          }
+        ],
+        "accuracy_minus_perplexity": -0.0034999999999999476,
+        "accuracy_difference_paired_ci_95": [
+          -0.03200000000000003,
+          0.028000000000000025
+        ]
+      },
+      "histogram": {
+        "accuracy": 0.794,
+        "accuracy_ci_95": [
+          0.777,
+          0.8115
+        ],
+        "fpr": 0.16,
+        "auc": 0.8499955,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "fold_fits": [
+          {
+            "edges": [
+              6.0,
+              14.0,
+              22.0,
+              29.0,
+              36.0,
+              42.0,
+              48.0,
+              59.0,
+              82.0
+            ],
+            "bin_scores": [
+              1.0,
+              0.9672131147540983,
+              0.4551282051282051,
+              0.2375,
+              0.1870967741935484,
+              0.10967741935483871,
+              0.2,
+              0.33962264150943394,
+              0.639751552795031,
+              0.8757763975155279
+            ],
+            "bin_counts": [
+              [
+                0,
+                135
+              ],
+              [
+                6,
+                177
+              ],
+              [
+                85,
+                71
+              ],
+              [
+                122,
+                38
+              ],
+              [
+                126,
+                29
+              ],
+              [
+                138,
+                17
+              ],
+              [
+                140,
+                35
+              ],
+              [
+                105,
+                54
+              ],
+              [
+                58,
+                103
+              ],
+              [
+                20,
+                141
+              ]
+            ]
+          },
+          {
+            "edges": [
+              6.0,
+              13.0,
+              21.0,
+              28.0,
+              35.5,
+              42.0,
+              48.0,
+              59.0,
+              81.0
+            ],
+            "bin_scores": [
+              1.0,
+              0.9824561403508771,
+              0.5724137931034483,
+              0.17543859649122806,
+              0.23163841807909605,
+              0.14893617021276595,
+              0.1871345029239766,
+              0.30538922155688625,
+              0.61875,
+              0.8633540372670807
+            ],
+            "bin_counts": [
+              [
+                0,
+                136
+              ],
+              [
+                3,
+                168
+              ],
+              [
+                62,
+                83
+              ],
+              [
+                141,
+                30
+              ],
+              [
+                136,
+                41
+              ],
+              [
+                120,
+                21
+              ],
+              [
+                139,
+                32
+              ],
+              [
+                116,
+                51
+              ],
+              [
+                61,
+                99
+              ],
+              [
+                22,
+                139
+              ]
+            ]
+          },
+          {
+            "edges": [
+              6.0,
+              13.0,
+              21.0,
+              28.0,
+              35.0,
+              41.0,
+              47.0,
+              58.0,
+              82.0
+            ],
+            "bin_scores": [
+              1.0,
+              0.9777777777777777,
+              0.5961538461538461,
+              0.20238095238095238,
+              0.23529411764705882,
+              0.1592356687898089,
+              0.13372093023255813,
+              0.25949367088607594,
+              0.6204819277108434,
+              0.8695652173913043
+            ],
+            "bin_counts": [
+              [
+                0,
+                129
+              ],
+              [
+                4,
+                176
+              ],
+              [
+                63,
+                93
+              ],
+              [
+                134,
+                34
+              ],
+              [
+                117,
+                36
+              ],
+              [
+                132,
+                25
+              ],
+              [
+                149,
+                23
+              ],
+              [
+                117,
+                41
+              ],
+              [
+                63,
+                103
+              ],
+              [
+                21,
+                140
+              ]
+            ]
+          },
+          {
+            "edges": [
+              6.0,
+              13.0,
+              21.0,
+              28.0,
+              36.0,
+              42.0,
+              48.0,
+              58.0,
+              81.10000000000014
+            ],
+            "bin_scores": [
+              1.0,
+              0.9766081871345029,
+              0.581081081081081,
+              0.14545454545454545,
+              0.21348314606741572,
+              0.1390728476821192,
+              0.17682926829268292,
+              0.30666666666666664,
+              0.6477272727272727,
+              0.8625
+            ],
+            "bin_counts": [
+              [
+                0,
+                137
+              ],
+              [
+                4,
+                167
+              ],
+              [
+                62,
+                86
+              ],
+              [
+                141,
+                24
+              ],
+              [
+                140,
+                38
+              ],
+              [
+                130,
+                21
+              ],
+              [
+                135,
+                29
+              ],
+              [
+                104,
+                46
+              ],
+              [
+                62,
+                114
+              ],
+              [
+                22,
+                138
+              ]
+            ]
+          },
+          {
+            "edges": [
+              7.0,
+              14.0,
+              22.0,
+              29.0,
+              36.0,
+              42.0,
+              48.0,
+              59.0,
+              81.0
+            ],
+            "bin_scores": [
+              1.0,
+              0.9759036144578314,
+              0.46496815286624205,
+              0.21875,
+              0.2138364779874214,
+              0.14583333333333334,
+              0.1871345029239766,
+              0.31952662721893493,
+              0.6196319018404908,
+              0.8571428571428571
+            ],
+            "bin_counts": [
+              [
+                0,
+                150
+              ],
+              [
+                4,
+                162
+              ],
+              [
+                84,
+                73
+              ],
+              [
+                125,
+                35
+              ],
+              [
+                125,
+                34
+              ],
+              [
+                123,
+                21
+              ],
+              [
+                139,
+                32
+              ],
+              [
+                115,
+                54
+              ],
+              [
+                62,
+                101
+              ],
+              [
+                23,
+                138
+              ]
+            ]
+          }
+        ],
+        "accuracy_minus_perplexity": 0.07800000000000007,
+        "accuracy_difference_paired_ci_95": [
+          0.052999999999999936,
+          0.10799999999999998
+        ]
+      }
+    },
+    "characters": {
+      "stump": {
+        "accuracy": 0.7225,
+        "accuracy_ci_95": [
+          0.7025,
+          0.742
+        ],
+        "fpr": 0.019,
+        "auc": 0.71244,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "fold_fits": [
+          {
+            "threshold": 111.5,
+            "leaf_scores": [
+              0.9606299212598425,
+              0.3560295324036095
+            ]
+          },
+          {
+            "threshold": 111.5,
+            "leaf_scores": [
+              0.9638242894056848,
+              0.3520197856553998
+            ]
+          },
+          {
+            "threshold": 111.5,
+            "leaf_scores": [
+              0.9597989949748744,
+              0.34775374376039936
+            ]
+          },
+          {
+            "threshold": 111.5,
+            "leaf_scores": [
+              0.9540816326530612,
+              0.3526490066225166
+            ]
+          },
+          {
+            "threshold": 111.5,
+            "leaf_scores": [
+              0.9652406417112299,
+              0.35807504078303426
+            ]
+          }
+        ],
+        "accuracy_minus_perplexity": 0.006500000000000061,
+        "accuracy_difference_paired_ci_95": [
+          -0.02200000000000002,
+          0.03749999999999998
+        ]
+      },
+      "histogram": {
+        "accuracy": 0.793,
+        "accuracy_ci_95": [
+          0.7745,
+          0.81
+        ],
+        "fpr": 0.119,
+        "auc": 0.8581205,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "fold_fits": [
+          {
+            "edges": [
+              36.900000000000006,
+              80.0,
+              137.0,
+              177.60000000000002,
+              228.0,
+              262.0,
+              295.0,
+              371.20000000000005,
+              505.0
+            ],
+            "bin_scores": [
+              1.0,
+              1.0,
+              0.41875,
+              0.19875776397515527,
+              0.21518987341772153,
+              0.15527950310559005,
+              0.1375,
+              0.39751552795031053,
+              0.610062893081761,
+              0.8695652173913043
+            ],
+            "bin_counts": [
+              [
+                0,
+                160
+              ],
+              [
+                0,
+                159
+              ],
+              [
+                93,
+                67
+              ],
+              [
+                129,
+                32
+              ],
+              [
+                124,
+                34
+              ],
+              [
+                136,
+                25
+              ],
+              [
+                138,
+                22
+              ],
+              [
+                97,
+                64
+              ],
+              [
+                62,
+                97
+              ],
+              [
+                21,
+                140
+              ]
+            ]
+          },
+          {
+            "edges": [
+              37.0,
+              78.0,
+              136.0,
+              173.0,
+              225.5,
+              262.4,
+              296.0,
+              369.20000000000005,
+              505.0
+            ],
+            "bin_scores": [
+              1.0,
+              1.0,
+              0.48125,
+              0.16049382716049382,
+              0.2422360248447205,
+              0.18125,
+              0.1518987341772152,
+              0.36419753086419754,
+              0.5723270440251572,
+              0.8571428571428571
+            ],
+            "bin_counts": [
+              [
+                0,
+                159
+              ],
+              [
+                0,
+                158
+              ],
+              [
+                83,
+                77
+              ],
+              [
+                136,
+                26
+              ],
+              [
+                122,
+                39
+              ],
+              [
+                131,
+                29
+              ],
+              [
+                134,
+                24
+              ],
+              [
+                103,
+                59
+              ],
+              [
+                68,
+                91
+              ],
+              [
+                23,
+                138
+              ]
+            ]
+          },
+          {
+            "edges": [
+              37.0,
+              75.0,
+              131.0,
+              168.60000000000002,
+              218.0,
+              255.0,
+              290.29999999999995,
+              365.20000000000005,
+              505.0
+            ],
+            "bin_scores": [
+              1.0,
+              1.0,
+              0.5123456790123457,
+              0.18012422360248448,
+              0.29559748427672955,
+              0.15625,
+              0.11801242236024845,
+              0.28125,
+              0.5974842767295597,
+              0.8695652173913043
+            ],
+            "bin_counts": [
+              [
+                0,
+                157
+              ],
+              [
+                0,
+                160
+              ],
+              [
+                79,
+                83
+              ],
+              [
+                132,
+                29
+              ],
+              [
+                112,
+                47
+              ],
+              [
+                135,
+                25
+              ],
+              [
+                142,
+                19
+              ],
+              [
+                115,
+                45
+              ],
+              [
+                64,
+                95
+              ],
+              [
+                21,
+                140
+              ]
+            ]
+          },
+          {
+            "edges": [
+              36.900000000000006,
+              75.80000000000001,
+              134.39999999999998,
+              172.0,
+              221.0,
+              260.4,
+              296.0,
+              368.20000000000005,
+              506.10000000000014
+            ],
+            "bin_scores": [
+              1.0,
+              1.0,
+              0.45625,
+              0.17721518987341772,
+              0.225,
+              0.15432098765432098,
+              0.11392405063291139,
+              0.3765432098765432,
+              0.63125,
+              0.8625
+            ],
+            "bin_counts": [
+              [
+                0,
+                160
+              ],
+              [
+                0,
+                160
+              ],
+              [
+                87,
+                73
+              ],
+              [
+                130,
+                28
+              ],
+              [
+                124,
+                36
+              ],
+              [
+                137,
+                25
+              ],
+              [
+                140,
+                18
+              ],
+              [
+                101,
+                61
+              ],
+              [
+                59,
+                101
+              ],
+              [
+                22,
+                138
+              ]
+            ]
+          },
+          {
+            "edges": [
+              39.0,
+              80.0,
+              138.0,
+              177.60000000000002,
+              226.5,
+              262.0,
+              297.29999999999995,
+              368.4000000000001,
+              504.0
+            ],
+            "bin_scores": [
+              1.0,
+              1.0,
+              0.43125,
+              0.20987654320987653,
+              0.23125,
+              0.19230769230769232,
+              0.1402439024390244,
+              0.38125,
+              0.5759493670886076,
+              0.845679012345679
+            ],
+            "bin_counts": [
+              [
+                0,
+                157
+              ],
+              [
+                0,
+                161
+              ],
+              [
+                91,
+                69
+              ],
+              [
+                128,
+                34
+              ],
+              [
+                123,
+                37
+              ],
+              [
+                126,
+                30
+              ],
+              [
+                141,
+                23
+              ],
+              [
+                99,
+                61
+              ],
+              [
+                67,
+                91
+              ],
+              [
+                25,
+                137
+              ]
+            ]
+          }
+        ],
+        "accuracy_minus_perplexity": 0.07700000000000007,
+        "accuracy_difference_paired_ci_95": [
+          0.05149999999999999,
+          0.10400000000000009
+        ]
+      }
+    }
+  },
+  "perplexity_length_relationship": {
+    "words": {
+      "within_class_spearman": {
+        "0": 0.4682029399344395,
+        "1": 0.6634303262869151
+      }
+    },
+    "characters": {
+      "within_class_spearman": {
+        "0": 0.42298036761516644,
+        "1": 0.6592968777829954
+      }
+    },
+    "word_strata": [
+      {
+        "lower_inclusive": 0,
+        "upper_exclusive": 10,
+        "n": 296,
+        "accuracy": 0.05067567567567568,
+        "fpr": null,
+        "auc": null,
+        "auc_defined": false,
+        "abstention_rate": 0.4560810810810811
+      },
+      {
+        "lower_inclusive": 10,
+        "upper_exclusive": 20,
+        "n": 234,
+        "accuracy": 0.405982905982906,
+        "fpr": 0.01639344262295082,
+        "auc": 0.8650620676584857,
+        "auc_defined": true,
+        "abstention_rate": 0.008547008547008548
+      },
+      {
+        "lower_inclusive": 20,
+        "upper_exclusive": 40,
+        "n": 595,
+        "accuracy": 0.8957983193277311,
+        "fpr": 0.046511627906976744,
+        "auc": 0.9271132984438359,
+        "auc_defined": true,
+        "abstention_rate": 0.0016806722689075631
+      },
+      {
+        "lower_inclusive": 40,
+        "upper_exclusive": 80,
+        "n": 661,
+        "accuracy": 0.8880484114977307,
+        "fpr": 0.12814645308924486,
+        "auc": 0.9663697286694999,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      {
+        "lower_inclusive": 80,
+        "upper_exclusive": 160,
+        "n": 196,
+        "accuracy": 0.9387755102040817,
+        "fpr": 0.13793103448275862,
+        "auc": 0.985339665496593,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      {
+        "lower_inclusive": 160,
+        "upper_exclusive": 320,
+        "n": 17,
+        "accuracy": 1.0,
+        "fpr": null,
+        "auc": null,
+        "auc_defined": false,
+        "abstention_rate": 0.0
+      },
+      {
+        "lower_inclusive": 320,
+        "upper_exclusive": 640,
+        "n": 1,
+        "accuracy": 1.0,
+        "fpr": null,
+        "auc": null,
+        "auc_defined": false,
+        "abstention_rate": 0.0
+      },
+      {
+        "lower_inclusive": 640,
+        "upper_exclusive": null,
+        "n": 0,
+        "accuracy": null,
+        "fpr": null,
+        "auc": null,
+        "auc_defined": false,
+        "abstention_rate": null
+      }
+    ]
+  },
+  "mechanisms": [
+    {
+      "detector": "heuristic",
+      "detector_index": 0,
+      "attack": "sentence_merge",
+      "attack_index": 0,
+      "by_label": {
+        "0": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 422,
+              "U": 0,
+              "A": 0
+            },
+            "U": {
+              "H": 0,
+              "U": 439,
+              "A": 0
+            },
+            "A": {
+              "H": 0,
+              "U": 0,
+              "A": 139
+            }
+          },
+          "lost_correct": 0,
+          "gained_correct": 0,
+          "net_lost_correct": 0,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 0,
+          "active_to_active_lost_correct_ids": [],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        },
+        "1": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 100,
+              "U": 19,
+              "A": 75
+            },
+            "U": {
+              "H": 0,
+              "U": 492,
+              "A": 0
+            },
+            "A": {
+              "H": 69,
+              "U": 65,
+              "A": 180
+            }
+          },
+          "lost_correct": 134,
+          "gained_correct": 75,
+          "net_lost_correct": 59,
+          "lost_correct_into_abstention": 65,
+          "lost_correct_into_abstention_ids": [
+            3,
+            6,
+            36,
+            39,
+            115,
+            163,
+            178,
+            208,
+            217,
+            227,
+            238,
+            251,
+            259,
+            287,
+            294,
+            310,
+            313,
+            362,
+            365,
+            374,
+            375,
+            415,
+            417,
+            418,
+            419,
+            424,
+            426,
+            431,
+            440,
+            448,
+            469,
+            492,
+            504,
+            543,
+            563,
+            573,
+            577,
+            586,
+            598,
+            599,
+            622,
+            625,
+            635,
+            648,
+            651,
+            662,
+            670,
+            677,
+            683,
+            718,
+            722,
+            741,
+            804,
+            816,
+            832,
+            856,
+            859,
+            866,
+            932,
+            960,
+            962,
+            980,
+            991,
+            997,
+            998
+          ],
+          "active_to_active_lost_correct": 69,
+          "active_to_active_lost_correct_ids": [
+            2,
+            13,
+            40,
+            43,
+            46,
+            48,
+            72,
+            85,
+            87,
+            88,
+            165,
+            201,
+            205,
+            219,
+            247,
+            255,
+            260,
+            261,
+            267,
+            271,
+            300,
+            314,
+            333,
+            336,
+            380,
+            385,
+            420,
+            423,
+            442,
+            450,
+            454,
+            460,
+            462,
+            465,
+            489,
+            505,
+            517,
+            535,
+            537,
+            546,
+            548,
+            555,
+            560,
+            597,
+            632,
+            644,
+            650,
+            656,
+            659,
+            663,
+            675,
+            679,
+            751,
+            755,
+            782,
+            789,
+            823,
+            846,
+            860,
+            883,
+            896,
+            918,
+            921,
+            923,
+            929,
+            951,
+            965,
+            977,
+            992
+          ],
+          "entered_abstention_ids": [
+            3,
+            6,
+            36,
+            39,
+            44,
+            49,
+            115,
+            163,
+            178,
+            208,
+            217,
+            227,
+            238,
+            251,
+            259,
+            281,
+            287,
+            294,
+            310,
+            313,
+            362,
+            365,
+            374,
+            375,
+            384,
+            410,
+            415,
+            417,
+            418,
+            419,
+            424,
+            426,
+            431,
+            440,
+            448,
+            469,
+            492,
+            493,
+            504,
+            529,
+            539,
+            543,
+            563,
+            573,
+            577,
+            586,
+            598,
+            599,
+            622,
+            625,
+            635,
+            643,
+            648,
+            649,
+            651,
+            657,
+            662,
+            670,
+            677,
+            683,
+            718,
+            722,
+            729,
+            741,
+            744,
+            761,
+            762,
+            783,
+            791,
+            804,
+            816,
+            832,
+            856,
+            859,
+            866,
+            879,
+            932,
+            960,
+            962,
+            970,
+            980,
+            991,
+            997,
+            998
+          ],
+          "left_abstention_ids": [],
+          "net_abstention_change": 84,
+          "abstaining_ids_unchanged": false,
+          "entered_abstention_guard_triggered_ids": [
+            3,
+            6,
+            36,
+            39,
+            44,
+            49,
+            115,
+            163,
+            178,
+            208,
+            217,
+            227,
+            238,
+            251,
+            259,
+            281,
+            287,
+            294,
+            310,
+            313,
+            362,
+            365,
+            374,
+            375,
+            384,
+            410,
+            415,
+            417,
+            418,
+            419,
+            424,
+            426,
+            431,
+            440,
+            448,
+            469,
+            492,
+            493,
+            504,
+            529,
+            539,
+            543,
+            563,
+            573,
+            577,
+            586,
+            598,
+            599,
+            622,
+            625,
+            635,
+            643,
+            648,
+            649,
+            651,
+            657,
+            662,
+            670,
+            677,
+            683,
+            718,
+            722,
+            729,
+            741,
+            744,
+            761,
+            762,
+            783,
+            791,
+            804,
+            816,
+            832,
+            856,
+            859,
+            866,
+            879,
+            932,
+            960,
+            962,
+            970,
+            980,
+            991,
+            997,
+            998
+          ],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        }
+      },
+      "interpretation": "Mixed mechanism: neutral-state transitions and/or errors among judged examples coexist.",
+      "scope": "Operational transition accounting; it does not establish a causal linguistic mechanism."
+    },
+    {
+      "detector": "heuristic",
+      "detector_index": 0,
+      "attack": "noise",
+      "attack_index": 1,
+      "by_label": {
+        "0": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 422,
+              "U": 0,
+              "A": 0
+            },
+            "U": {
+              "H": 0,
+              "U": 439,
+              "A": 0
+            },
+            "A": {
+              "H": 0,
+              "U": 0,
+              "A": 139
+            }
+          },
+          "lost_correct": 0,
+          "gained_correct": 0,
+          "net_lost_correct": 0,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 0,
+          "active_to_active_lost_correct_ids": [],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        },
+        "1": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 193,
+              "U": 0,
+              "A": 1
+            },
+            "U": {
+              "H": 0,
+              "U": 492,
+              "A": 0
+            },
+            "A": {
+              "H": 0,
+              "U": 0,
+              "A": 314
+            }
+          },
+          "lost_correct": 0,
+          "gained_correct": 1,
+          "net_lost_correct": -1,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 0,
+          "active_to_active_lost_correct_ids": [],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        }
+      },
+      "interpretation": "No newly incorrect AI decisions to attribute.",
+      "scope": "Operational transition accounting; it does not establish a causal linguistic mechanism."
+    },
+    {
+      "detector": "perplexity",
+      "detector_index": 1,
+      "attack": "sentence_merge",
+      "attack_index": 0,
+      "by_label": {
+        "0": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 917,
+              "U": 0,
+              "A": 0
+            },
+            "U": {
+              "H": 0,
+              "U": 0,
+              "A": 0
+            },
+            "A": {
+              "H": 0,
+              "U": 0,
+              "A": 83
+            }
+          },
+          "lost_correct": 0,
+          "gained_correct": 0,
+          "net_lost_correct": 0,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 0,
+          "active_to_active_lost_correct_ids": [],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        },
+        "1": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 347,
+              "U": 0,
+              "A": 0
+            },
+            "U": {
+              "H": 0,
+              "U": 138,
+              "A": 0
+            },
+            "A": {
+              "H": 39,
+              "U": 0,
+              "A": 476
+            }
+          },
+          "lost_correct": 39,
+          "gained_correct": 0,
+          "net_lost_correct": 39,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 39,
+          "active_to_active_lost_correct_ids": [
+            6,
+            44,
+            83,
+            140,
+            164,
+            283,
+            313,
+            314,
+            319,
+            374,
+            388,
+            439,
+            443,
+            475,
+            532,
+            543,
+            556,
+            563,
+            594,
+            638,
+            649,
+            662,
+            695,
+            698,
+            718,
+            722,
+            729,
+            732,
+            761,
+            762,
+            782,
+            835,
+            864,
+            866,
+            878,
+            879,
+            885,
+            959,
+            977
+          ],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        }
+      },
+      "interpretation": "All newly incorrect AI decisions occur among judged examples; the abstaining example set is unchanged.",
+      "scope": "Operational transition accounting; it does not establish a causal linguistic mechanism."
+    },
+    {
+      "detector": "perplexity",
+      "detector_index": 1,
+      "attack": "noise",
+      "attack_index": 1,
+      "by_label": {
+        "0": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 917,
+              "U": 0,
+              "A": 0
+            },
+            "U": {
+              "H": 0,
+              "U": 0,
+              "A": 0
+            },
+            "A": {
+              "H": 0,
+              "U": 0,
+              "A": 83
+            }
+          },
+          "lost_correct": 0,
+          "gained_correct": 0,
+          "net_lost_correct": 0,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 0,
+          "active_to_active_lost_correct_ids": [],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        },
+        "1": {
+          "n": 1000,
+          "state_transitions": {
+            "H": {
+              "H": 347,
+              "U": 0,
+              "A": 0
+            },
+            "U": {
+              "H": 0,
+              "U": 138,
+              "A": 0
+            },
+            "A": {
+              "H": 492,
+              "U": 0,
+              "A": 23
+            }
+          },
+          "lost_correct": 492,
+          "gained_correct": 0,
+          "net_lost_correct": 492,
+          "lost_correct_into_abstention": 0,
+          "lost_correct_into_abstention_ids": [],
+          "active_to_active_lost_correct": 492,
+          "active_to_active_lost_correct_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            38,
+            39,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48,
+            65,
+            67,
+            69,
+            72,
+            77,
+            79,
+            80,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            90,
+            92,
+            93,
+            96,
+            100,
+            101,
+            104,
+            107,
+            111,
+            115,
+            118,
+            121,
+            124,
+            134,
+            138,
+            140,
+            143,
+            145,
+            146,
+            158,
+            159,
+            160,
+            162,
+            163,
+            164,
+            165,
+            166,
+            171,
+            175,
+            177,
+            178,
+            183,
+            184,
+            197,
+            199,
+            201,
+            204,
+            205,
+            206,
+            208,
+            212,
+            213,
+            215,
+            216,
+            217,
+            221,
+            222,
+            227,
+            228,
+            229,
+            233,
+            234,
+            235,
+            237,
+            238,
+            242,
+            247,
+            249,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            260,
+            261,
+            262,
+            263,
+            264,
+            267,
+            271,
+            272,
+            273,
+            281,
+            283,
+            294,
+            295,
+            297,
+            298,
+            300,
+            301,
+            307,
+            308,
+            309,
+            310,
+            311,
+            313,
+            314,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            325,
+            328,
+            330,
+            331,
+            334,
+            335,
+            337,
+            338,
+            339,
+            342,
+            343,
+            344,
+            345,
+            347,
+            349,
+            353,
+            355,
+            356,
+            361,
+            365,
+            369,
+            373,
+            374,
+            375,
+            377,
+            380,
+            381,
+            382,
+            384,
+            385,
+            386,
+            387,
+            388,
+            389,
+            393,
+            400,
+            401,
+            404,
+            405,
+            414,
+            417,
+            418,
+            419,
+            420,
+            422,
+            423,
+            424,
+            426,
+            427,
+            430,
+            435,
+            436,
+            439,
+            441,
+            442,
+            443,
+            444,
+            446,
+            447,
+            449,
+            450,
+            454,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471,
+            472,
+            473,
+            476,
+            477,
+            478,
+            481,
+            483,
+            484,
+            488,
+            496,
+            497,
+            500,
+            502,
+            505,
+            506,
+            508,
+            509,
+            511,
+            513,
+            514,
+            516,
+            519,
+            523,
+            524,
+            528,
+            530,
+            532,
+            534,
+            535,
+            537,
+            540,
+            541,
+            543,
+            544,
+            546,
+            547,
+            548,
+            549,
+            552,
+            553,
+            554,
+            555,
+            556,
+            557,
+            559,
+            560,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            568,
+            569,
+            570,
+            571,
+            572,
+            573,
+            574,
+            575,
+            576,
+            578,
+            581,
+            582,
+            586,
+            590,
+            592,
+            594,
+            597,
+            598,
+            599,
+            600,
+            601,
+            602,
+            604,
+            611,
+            618,
+            623,
+            625,
+            626,
+            628,
+            631,
+            632,
+            635,
+            638,
+            639,
+            640,
+            643,
+            644,
+            646,
+            648,
+            649,
+            650,
+            653,
+            654,
+            655,
+            656,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            666,
+            667,
+            668,
+            669,
+            670,
+            671,
+            672,
+            673,
+            675,
+            677,
+            678,
+            679,
+            682,
+            683,
+            690,
+            691,
+            694,
+            695,
+            698,
+            701,
+            703,
+            704,
+            705,
+            707,
+            708,
+            709,
+            712,
+            714,
+            715,
+            717,
+            718,
+            719,
+            720,
+            722,
+            727,
+            731,
+            732,
+            736,
+            739,
+            743,
+            747,
+            749,
+            751,
+            755,
+            756,
+            757,
+            761,
+            762,
+            766,
+            768,
+            773,
+            774,
+            776,
+            781,
+            782,
+            783,
+            784,
+            785,
+            786,
+            794,
+            796,
+            798,
+            799,
+            802,
+            803,
+            804,
+            805,
+            807,
+            808,
+            813,
+            815,
+            816,
+            818,
+            819,
+            820,
+            822,
+            823,
+            825,
+            826,
+            830,
+            833,
+            834,
+            835,
+            839,
+            841,
+            842,
+            845,
+            846,
+            848,
+            849,
+            850,
+            851,
+            852,
+            853,
+            855,
+            856,
+            857,
+            858,
+            860,
+            861,
+            862,
+            864,
+            866,
+            867,
+            868,
+            870,
+            875,
+            878,
+            879,
+            882,
+            883,
+            885,
+            886,
+            888,
+            896,
+            897,
+            899,
+            900,
+            901,
+            904,
+            910,
+            911,
+            912,
+            916,
+            918,
+            919,
+            921,
+            922,
+            923,
+            924,
+            926,
+            927,
+            929,
+            930,
+            937,
+            938,
+            939,
+            942,
+            943,
+            945,
+            948,
+            951,
+            952,
+            955,
+            956,
+            957,
+            958,
+            959,
+            961,
+            962,
+            963,
+            964,
+            965,
+            966,
+            967,
+            968,
+            969,
+            970,
+            971,
+            977,
+            980,
+            983,
+            985,
+            987,
+            989,
+            992,
+            994,
+            995,
+            997,
+            998,
+            999
+          ],
+          "entered_abstention_ids": [],
+          "left_abstention_ids": [],
+          "net_abstention_change": 0,
+          "abstaining_ids_unchanged": true,
+          "entered_abstention_guard_triggered_ids": [],
+          "entered_abstention_without_word_sentence_guard_ids": []
+        }
+      },
+      "interpretation": "All newly incorrect AI decisions occur among judged examples; the abstaining example set is unchanged.",
+      "scope": "Operational transition accounting; it does not establish a causal linguistic mechanism."
+    }
+  ],
+  "exact_length_matched_subset": {
+    "method": "seeded exact whitespace-word-count matching; equal class counts at each length; matched pairs assigned to same held-out fold",
+    "row_ids": [
+      0,
+      2,
+      6,
+      10,
+      12,
+      13,
+      17,
+      22,
+      26,
+      28,
+      32,
+      36,
+      38,
+      39,
+      40,
+      43,
+      44,
+      48,
+      49,
+      55,
+      65,
+      67,
+      72,
+      73,
+      79,
+      84,
+      88,
+      92,
+      93,
+      94,
+      96,
+      100,
+      101,
+      106,
+      107,
+      115,
+      116,
+      121,
+      128,
+      135,
+      140,
+      143,
+      145,
+      149,
+      150,
+      152,
+      153,
+      156,
+      158,
+      159,
+      164,
+      166,
+      168,
+      169,
+      170,
+      171,
+      172,
+      178,
+      183,
+      190,
+      194,
+      197,
+      199,
+      205,
+      208,
+      213,
+      214,
+      215,
+      217,
+      219,
+      221,
+      227,
+      228,
+      229,
+      233,
+      234,
+      235,
+      236,
+      237,
+      240,
+      247,
+      250,
+      251,
+      252,
+      260,
+      261,
+      265,
+      271,
+      273,
+      281,
+      283,
+      287,
+      289,
+      291,
+      294,
+      295,
+      302,
+      307,
+      310,
+      311,
+      312,
+      313,
+      314,
+      318,
+      319,
+      320,
+      324,
+      331,
+      336,
+      344,
+      351,
+      355,
+      356,
+      361,
+      362,
+      365,
+      372,
+      373,
+      374,
+      375,
+      378,
+      380,
+      381,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      392,
+      393,
+      395,
+      400,
+      412,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      422,
+      423,
+      424,
+      426,
+      428,
+      435,
+      438,
+      439,
+      440,
+      441,
+      448,
+      450,
+      453,
+      454,
+      457,
+      458,
+      460,
+      464,
+      465,
+      466,
+      467,
+      469,
+      477,
+      478,
+      482,
+      483,
+      485,
+      488,
+      489,
+      491,
+      492,
+      493,
+      499,
+      502,
+      504,
+      514,
+      516,
+      517,
+      519,
+      521,
+      524,
+      530,
+      532,
+      535,
+      543,
+      544,
+      545,
+      547,
+      548,
+      554,
+      556,
+      559,
+      560,
+      562,
+      563,
+      567,
+      569,
+      570,
+      571,
+      572,
+      574,
+      576,
+      577,
+      582,
+      583,
+      586,
+      588,
+      590,
+      594,
+      596,
+      597,
+      598,
+      599,
+      604,
+      618,
+      619,
+      620,
+      622,
+      623,
+      628,
+      631,
+      635,
+      643,
+      647,
+      651,
+      652,
+      659,
+      660,
+      661,
+      662,
+      663,
+      665,
+      666,
+      667,
+      668,
+      670,
+      671,
+      673,
+      677,
+      678,
+      679,
+      682,
+      683,
+      690,
+      691,
+      692,
+      695,
+      697,
+      698,
+      700,
+      706,
+      708,
+      710,
+      714,
+      715,
+      718,
+      719,
+      722,
+      725,
+      731,
+      732,
+      738,
+      739,
+      743,
+      744,
+      745,
+      746,
+      747,
+      751,
+      752,
+      755,
+      761,
+      762,
+      765,
+      773,
+      774,
+      776,
+      781,
+      782,
+      783,
+      788,
+      794,
+      796,
+      803,
+      804,
+      805,
+      806,
+      808,
+      813,
+      815,
+      816,
+      818,
+      819,
+      821,
+      822,
+      825,
+      830,
+      831,
+      832,
+      835,
+      845,
+      849,
+      852,
+      854,
+      855,
+      856,
+      858,
+      859,
+      860,
+      864,
+      866,
+      868,
+      871,
+      874,
+      878,
+      879,
+      882,
+      883,
+      886,
+      888,
+      889,
+      894,
+      897,
+      900,
+      903,
+      904,
+      910,
+      911,
+      912,
+      913,
+      918,
+      920,
+      923,
+      926,
+      929,
+      930,
+      934,
+      937,
+      939,
+      941,
+      945,
+      946,
+      948,
+      951,
+      955,
+      959,
+      960,
+      961,
+      962,
+      965,
+      970,
+      973,
+      977,
+      979,
+      980,
+      995,
+      997,
+      998,
+      999,
+      1006,
+      1008,
+      1012,
+      1014,
+      1015,
+      1021,
+      1025,
+      1029,
+      1030,
+      1031,
+      1032,
+      1035,
+      1037,
+      1038,
+      1039,
+      1040,
+      1042,
+      1044,
+      1046,
+      1049,
+      1055,
+      1056,
+      1057,
+      1058,
+      1059,
+      1064,
+      1065,
+      1066,
+      1070,
+      1071,
+      1076,
+      1082,
+      1085,
+      1096,
+      1099,
+      1100,
+      1101,
+      1106,
+      1108,
+      1115,
+      1118,
+      1122,
+      1131,
+      1132,
+      1133,
+      1136,
+      1138,
+      1140,
+      1144,
+      1156,
+      1159,
+      1163,
+      1164,
+      1165,
+      1166,
+      1167,
+      1170,
+      1171,
+      1172,
+      1173,
+      1176,
+      1177,
+      1180,
+      1181,
+      1183,
+      1186,
+      1187,
+      1188,
+      1189,
+      1190,
+      1191,
+      1194,
+      1195,
+      1196,
+      1198,
+      1199,
+      1200,
+      1203,
+      1209,
+      1212,
+      1217,
+      1218,
+      1219,
+      1220,
+      1225,
+      1230,
+      1232,
+      1235,
+      1236,
+      1237,
+      1239,
+      1241,
+      1242,
+      1244,
+      1245,
+      1246,
+      1248,
+      1250,
+      1253,
+      1257,
+      1260,
+      1264,
+      1267,
+      1268,
+      1270,
+      1271,
+      1273,
+      1274,
+      1279,
+      1281,
+      1284,
+      1285,
+      1286,
+      1287,
+      1288,
+      1289,
+      1290,
+      1291,
+      1293,
+      1299,
+      1300,
+      1303,
+      1306,
+      1307,
+      1309,
+      1315,
+      1318,
+      1319,
+      1323,
+      1325,
+      1326,
+      1328,
+      1339,
+      1340,
+      1342,
+      1345,
+      1348,
+      1353,
+      1355,
+      1358,
+      1359,
+      1360,
+      1361,
+      1368,
+      1369,
+      1372,
+      1373,
+      1374,
+      1375,
+      1377,
+      1378,
+      1379,
+      1380,
+      1381,
+      1382,
+      1383,
+      1384,
+      1385,
+      1386,
+      1388,
+      1390,
+      1392,
+      1395,
+      1399,
+      1400,
+      1401,
+      1402,
+      1408,
+      1410,
+      1412,
+      1413,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1422,
+      1423,
+      1424,
+      1425,
+      1427,
+      1434,
+      1436,
+      1439,
+      1443,
+      1446,
+      1448,
+      1449,
+      1450,
+      1458,
+      1460,
+      1461,
+      1466,
+      1468,
+      1469,
+      1473,
+      1474,
+      1478,
+      1479,
+      1499,
+      1506,
+      1513,
+      1514,
+      1515,
+      1516,
+      1521,
+      1522,
+      1525,
+      1526,
+      1530,
+      1531,
+      1533,
+      1534,
+      1535,
+      1536,
+      1537,
+      1538,
+      1539,
+      1544,
+      1545,
+      1547,
+      1554,
+      1555,
+      1556,
+      1562,
+      1563,
+      1566,
+      1572,
+      1577,
+      1579,
+      1582,
+      1584,
+      1585,
+      1589,
+      1594,
+      1595,
+      1603,
+      1604,
+      1609,
+      1610,
+      1616,
+      1618,
+      1632,
+      1636,
+      1637,
+      1641,
+      1648,
+      1649,
+      1651,
+      1654,
+      1656,
+      1661,
+      1664,
+      1666,
+      1667,
+      1668,
+      1669,
+      1674,
+      1677,
+      1679,
+      1682,
+      1693,
+      1709,
+      1714,
+      1715,
+      1720,
+      1724,
+      1726,
+      1729,
+      1731,
+      1732,
+      1733,
+      1738,
+      1739,
+      1740,
+      1742,
+      1743,
+      1744,
+      1749,
+      1751,
+      1752,
+      1757,
+      1758,
+      1763,
+      1767,
+      1768,
+      1771,
+      1772,
+      1776,
+      1777,
+      1778,
+      1780,
+      1784,
+      1785,
+      1787,
+      1788,
+      1793,
+      1799,
+      1800,
+      1802,
+      1805,
+      1806,
+      1809,
+      1811,
+      1812,
+      1823,
+      1826,
+      1829,
+      1831,
+      1833,
+      1837,
+      1841,
+      1846,
+      1854,
+      1855,
+      1856,
+      1858,
+      1859,
+      1863,
+      1864,
+      1866,
+      1867,
+      1870,
+      1872,
+      1873,
+      1877,
+      1881,
+      1889,
+      1893,
+      1896,
+      1898,
+      1903,
+      1904,
+      1910,
+      1911,
+      1912,
+      1920,
+      1922,
+      1937,
+      1947,
+      1949,
+      1950,
+      1951,
+      1953,
+      1954,
+      1959,
+      1962,
+      1963,
+      1966,
+      1971,
+      1977,
+      1981,
+      1982,
+      1983,
+      1988,
+      1990,
+      1991,
+      1998,
+      1999
+    ],
+    "n": 718,
+    "coverage": 0.359,
+    "common_support_available": true,
+    "counts_by_label": {
+      "1": 359,
+      "0": 359
+    },
+    "matched_pair_row_ids": [
+      [
+        1812,
+        731
+      ],
+      [
+        1739,
+        178
+      ],
+      [
+        1006,
+        457
+      ],
+      [
+        1395,
+        945
+      ],
+      [
+        1180,
+        894
+      ],
+      [
+        1632,
+        400
+      ],
+      [
+        1709,
+        380
+      ],
+      [
+        1279,
+        955
+      ],
+      [
+        1651,
+        999
+      ],
+      [
+        1203,
+        247
+      ],
+      [
+        1021,
+        287
+      ],
+      [
+        1831,
+        0
+      ],
+      [
+        1379,
+        415
+      ],
+      [
+        1829,
+        48
+      ],
+      [
+        1841,
+        260
+      ],
+      [
+        1416,
+        482
+      ],
+      [
+        1122,
+        690
+      ],
+      [
+        1267,
+        567
+      ],
+      [
+        1873,
+        874
+      ],
+      [
+        1889,
+        619
+      ],
+      [
+        1133,
+        599
+      ],
+      [
+        1170,
+        806
+      ],
+      [
+        1669,
+        250
+      ],
+      [
+        1384,
+        265
+      ],
+      [
+        1780,
+        320
+      ],
+      [
+        1242,
+        435
+      ],
+      [
+        1582,
+        965
+      ],
+      [
+        1740,
+        423
+      ],
+      [
+        1772,
+        576
+      ],
+      [
+        1788,
+        313
+      ],
+      [
+        1264,
+        998
+      ],
+      [
+        1385,
+        55
+      ],
+      [
+        1359,
+        43
+      ],
+      [
+        1566,
+        886
+      ],
+      [
+        1963,
+        659
+      ],
+      [
+        1674,
+        977
+      ],
+      [
+        1903,
+        483
+      ],
+      [
+        1962,
+        372
+      ],
+      [
+        1318,
+        32
+      ],
+      [
+        1422,
+        228
+      ],
+      [
+        1136,
+        574
+      ],
+      [
+        1246,
+        388
+      ],
+      [
+        1589,
+        715
+      ],
+      [
+        1183,
+        344
+      ],
+      [
+        1260,
+        962
+      ],
+      [
+        1911,
+        237
+      ],
+      [
+        1046,
+        761
+      ],
+      [
+        1035,
+        416
+      ],
+      [
+        1417,
+        135
+      ],
+      [
+        1055,
+        17
+      ],
+      [
+        1070,
+        365
+      ],
+      [
+        1239,
+        164
+      ],
+      [
+        1784,
+        73
+      ],
+      [
+        1667,
+        171
+      ],
+      [
+        1144,
+        355
+      ],
+      [
+        1386,
+        312
+      ],
+      [
+        1618,
+        855
+      ],
+      [
+        1668,
+        691
+      ],
+      [
+        1388,
+        236
+      ],
+      [
+        1413,
+        2
+      ],
+      [
+        1166,
+        307
+      ],
+      [
+        1530,
+        36
+      ],
+      [
+        1506,
+        424
+      ],
+      [
+        1752,
+        374
+      ],
+      [
+        1648,
+        832
+      ],
+      [
+        1274,
+        710
+      ],
+      [
+        1138,
+        781
+      ],
+      [
+        1981,
+        934
+      ],
+      [
+        1237,
+        995
+      ],
+      [
+        1225,
+        361
+      ],
+      [
+        1743,
+        708
+      ],
+      [
+        1864,
+        373
+      ],
+      [
+        1951,
+        911
+      ],
+      [
+        1990,
+        683
+      ],
+      [
+        1577,
+        384
+      ],
+      [
+        1954,
+        560
+      ],
+      [
+        1991,
+        199
+      ],
+      [
+        1306,
+        662
+      ],
+      [
+        1281,
+        852
+      ],
+      [
+        1418,
+        677
+      ],
+      [
+        1287,
+        197
+      ],
+      [
+        1230,
+        194
+      ],
+      [
+        1859,
+        44
+      ],
+      [
+        1448,
+        559
+      ],
+      [
+        1328,
+        545
+      ],
+      [
+        1787,
+        521
+      ],
+      [
+        1030,
+        864
+      ],
+      [
+        1949,
+        67
+      ],
+      [
+        1771,
+        860
+      ],
+      [
+        1401,
+        671
+      ],
+      [
+        1846,
+        121
+      ],
+      [
+        1572,
+        100
+      ],
+      [
+        1547,
+        420
+      ],
+      [
+        1854,
+        803
+      ],
+      [
+        1419,
+        422
+      ],
+      [
+        1373,
+        438
+      ],
+      [
+        1108,
+        667
+      ],
+      [
+        1303,
+        467
+      ],
+      [
+        1904,
+        751
+      ],
+      [
+        1666,
+        88
+      ],
+      [
+        1636,
+        604
+      ],
+      [
+        1656,
+        856
+      ],
+      [
+        1563,
+        697
+      ],
+      [
+        1679,
+        383
+      ],
+      [
+        1912,
+        13
+      ],
+      [
+        1458,
+        819
+      ],
+      [
+        1802,
+        6
+      ],
+      [
+        1823,
+        997
+      ],
+      [
+        1049,
+        821
+      ],
+      [
+        1171,
+        739
+      ],
+      [
+        1424,
+        283
+      ],
+      [
+        1345,
+        586
+      ],
+      [
+        1466,
+        65
+      ],
+      [
+        1115,
+        499
+      ],
+      [
+        1196,
+        774
+      ],
+      [
+        1893,
+        319
+      ],
+      [
+        1268,
+        948
+      ],
+      [
+        1270,
+        385
+      ],
+      [
+        1217,
+        281
+      ],
+      [
+        1731,
+        960
+      ],
+      [
+        1284,
+        450
+      ],
+      [
+        1390,
+        920
+      ],
+      [
+        1682,
+        722
+      ],
+      [
+        1040,
+        26
+      ],
+      [
+        1478,
+        929
+      ],
+      [
+        1811,
+        743
+      ],
+      [
+        1253,
+        773
+      ],
+      [
+        1291,
+        973
+      ],
+      [
+        1014,
+        469
+      ],
+      [
+        1300,
+        835
+      ],
+      [
+        1058,
+        149
+      ],
+      [
+        1392,
+        782
+      ],
+      [
+        1377,
+        392
+      ],
+      [
+        1289,
+        871
+      ],
+      [
+        1188,
+        979
+      ],
+      [
+        1012,
+        682
+      ],
+      [
+        1947,
+        169
+      ],
+      [
+        1910,
+        93
+      ],
+      [
+        1190,
+        145
+      ],
+      [
+        1309,
+        492
+      ],
+      [
+        1065,
+        386
+      ],
+      [
+        1514,
+        714
+      ],
+      [
+        1400,
+        233
+      ],
+      [
+        1167,
+        897
+      ],
+      [
+        1726,
+        96
+      ],
+      [
+        1348,
+        913
+      ],
+      [
+        1177,
+        159
+      ],
+      [
+        1799,
+        289
+      ],
+      [
+        1015,
+        590
+      ],
+      [
+        1449,
+        295
+      ],
+      [
+        1163,
+        815
+      ],
+      [
+        1423,
+        961
+      ],
+      [
+        1187,
+        583
+      ],
+      [
+        1937,
+        718
+      ],
+      [
+        1579,
+        544
+      ],
+      [
+        1220,
+        859
+      ],
+      [
+        1959,
+        643
+      ],
+      [
+        1369,
+        441
+      ],
+      [
+        1273,
+        331
+      ],
+      [
+        1288,
+        229
+      ],
+      [
+        1664,
+        845
+      ],
+      [
+        1106,
+        623
+      ],
+      [
+        1806,
+        868
+      ],
+      [
+        1360,
+        765
+      ],
+      [
+        1715,
+        115
+      ],
+      [
+        1539,
+        491
+      ],
+      [
+        1982,
+        12
+      ],
+      [
+        1877,
+        661
+      ],
+      [
+        1339,
+        745
+      ],
+      [
+        1100,
+        234
+      ],
+      [
+        1118,
+        670
+      ],
+      [
+        1286,
+        548
+      ],
+      [
+        1038,
+        273
+      ],
+      [
+        1325,
+        128
+      ],
+      [
+        1212,
+        208
+      ],
+      [
+        1767,
+        271
+      ],
+      [
+        1793,
+        49
+      ],
+      [
+        1131,
+        418
+      ],
+      [
+        1340,
+        596
+      ],
+      [
+        1436,
+        904
+      ],
+      [
+        1479,
+        692
+      ],
+      [
+        1140,
+        598
+      ],
+      [
+        1554,
+        426
+      ],
+      [
+        1898,
+        858
+      ],
+      [
+        1235,
+        516
+      ],
+      [
+        1867,
+        700
+      ],
+      [
+        1064,
+        535
+      ],
+      [
+        1307,
+        543
+      ],
+      [
+        1031,
+        678
+      ],
+      [
+        1610,
+        488
+      ],
+      [
+        1896,
+        94
+      ],
+      [
+        1538,
+        666
+      ],
+      [
+        1446,
+        395
+      ],
+      [
+        1758,
+        622
+      ],
+      [
+        1977,
+        660
+      ],
+      [
+        1096,
+        38
+      ],
+      [
+        1378,
+        153
+      ],
+      [
+        1200,
+        519
+      ],
+      [
+        1855,
+        594
+      ],
+      [
+        1029,
+        448
+      ],
+      [
+        1181,
+        569
+      ],
+      [
+        1800,
+        150
+      ],
+      [
+        1450,
+        813
+      ],
+      [
+        1358,
+        485
+      ],
+      [
+        1778,
+        732
+      ],
+      [
+        1368,
+        930
+      ],
+      [
+        1101,
+        816
+      ],
+      [
+        1198,
+        22
+      ],
+      [
+        1525,
+        92
+      ],
+      [
+        1165,
+        951
+      ],
+      [
+        1720,
+        172
+      ],
+      [
+        1257,
+        291
+      ],
+      [
+        1521,
+        101
+      ],
+      [
+        1785,
+        152
+      ],
+      [
+        1732,
+        251
+      ],
+      [
+        1999,
+        478
+      ],
+      [
+        1616,
+        746
+      ],
+      [
+        1439,
+        620
+      ],
+      [
+        1164,
+        464
+      ],
+      [
+        1383,
+        302
+      ],
+      [
+        1920,
+        647
+      ],
+      [
+        1285,
+        547
+      ],
+      [
+        1361,
+        572
+      ],
+      [
+        1544,
+        375
+      ],
+      [
+        1733,
+        378
+      ],
+      [
+        1176,
+        213
+      ],
+      [
+        1513,
+        889
+      ],
+      [
+        1555,
+        183
+      ],
+      [
+        1250,
+        878
+      ],
+      [
+        1460,
+        866
+      ],
+      [
+        1076,
+        577
+      ],
+      [
+        1057,
+        888
+      ],
+      [
+        1319,
+        752
+      ],
+      [
+        1381,
+        493
+      ],
+      [
+        1037,
+        72
+      ],
+      [
+        1353,
+        631
+      ],
+      [
+        1156,
+        582
+      ],
+      [
+        1469,
+        554
+      ],
+      [
+        1693,
+        808
+      ],
+      [
+        1499,
+        937
+      ],
+      [
+        1833,
+        805
+      ],
+      [
+        1738,
+        10
+      ],
+      [
+        1677,
+        738
+      ],
+      [
+        1044,
+        652
+      ],
+      [
+        1245,
+        205
+      ],
+      [
+        1837,
+        39
+      ],
+      [
+        1966,
+        900
+      ],
+      [
+        1132,
+        532
+      ],
+      [
+        1536,
+        597
+      ],
+      [
+        1461,
+        28
+      ],
+      [
+        1881,
+        158
+      ],
+      [
+        1545,
+        156
+      ],
+      [
+        1355,
+        524
+      ],
+      [
+        1408,
+        417
+      ],
+      [
+        1326,
+        588
+      ],
+      [
+        1186,
+        168
+      ],
+      [
+        1412,
+        618
+      ],
+      [
+        1299,
+        663
+      ],
+      [
+        1380,
+        143
+      ],
+      [
+        1323,
+        318
+      ],
+      [
+        1315,
+        504
+      ],
+      [
+        1402,
+        804
+      ],
+      [
+        1236,
+        381
+      ],
+      [
+        1805,
+        530
+      ],
+      [
+        1661,
+        514
+      ],
+      [
+        1998,
+        912
+      ],
+      [
+        1535,
+        356
+      ],
+      [
+        1729,
+        673
+      ],
+      [
+        1199,
+        706
+      ],
+      [
+        1473,
+        219
+      ],
+      [
+        1066,
+        465
+      ],
+      [
+        1522,
+        939
+      ],
+      [
+        1410,
+        883
+      ],
+      [
+        1654,
+        214
+      ],
+      [
+        1533,
+        796
+      ],
+      [
+        1826,
+        362
+      ],
+      [
+        1241,
+        215
+      ],
+      [
+        1562,
+        458
+      ],
+      [
+        1983,
+        440
+      ],
+      [
+        1863,
+        794
+      ],
+      [
+        1526,
+        831
+      ],
+      [
+        1866,
+        788
+      ],
+      [
+        1776,
+        959
+      ],
+      [
+        1609,
+        825
+      ],
+      [
+        1399,
+        419
+      ],
+      [
+        1585,
+        166
+      ],
+      [
+        1099,
+        314
+      ],
+      [
+        1537,
+        882
+      ],
+      [
+        1637,
+        556
+      ],
+      [
+        1191,
+        562
+      ],
+      [
+        1809,
+        923
+      ],
+      [
+        1382,
+        240
+      ],
+      [
+        1209,
+        635
+      ],
+      [
+        1219,
+        719
+      ],
+      [
+        1042,
+        570
+      ],
+      [
+        1604,
+        830
+      ],
+      [
+        1159,
+        489
+      ],
+      [
+        1195,
+        453
+      ],
+      [
+        1988,
+        40
+      ],
+      [
+        1375,
+        725
+      ],
+      [
+        1556,
+        926
+      ],
+      [
+        1218,
+        261
+      ],
+      [
+        1872,
+        744
+      ],
+      [
+        1082,
+        783
+      ],
+      [
+        1757,
+        252
+      ],
+      [
+        1603,
+        439
+      ],
+      [
+        1515,
+        324
+      ],
+      [
+        1372,
+        980
+      ],
+      [
+        1751,
+        818
+      ],
+      [
+        1953,
+        79
+      ],
+      [
+        1248,
+        393
+      ],
+      [
+        1039,
+        776
+      ],
+      [
+        1443,
+        84
+      ],
+      [
+        1172,
+        668
+      ],
+      [
+        1516,
+        941
+      ],
+      [
+        1374,
+        412
+      ],
+      [
+        1059,
+        466
+      ],
+      [
+        1425,
+        311
+      ],
+      [
+        1649,
+        903
+      ],
+      [
+        1742,
+        918
+      ],
+      [
+        1531,
+        460
+      ],
+      [
+        1194,
+        336
+      ],
+      [
+        1768,
+        698
+      ],
+      [
+        1427,
+        217
+      ],
+      [
+        1032,
+        351
+      ],
+      [
+        1468,
+        571
+      ],
+      [
+        1724,
+        563
+      ],
+      [
+        1641,
+        477
+      ],
+      [
+        1056,
+        822
+      ],
+      [
+        1594,
+        227
+      ],
+      [
+        1434,
+        747
+      ],
+      [
+        1777,
+        294
+      ],
+      [
+        1856,
+        235
+      ],
+      [
+        1189,
+        116
+      ],
+      [
+        1085,
+        651
+      ],
+      [
+        1584,
+        946
+      ],
+      [
+        1858,
+        970
+      ],
+      [
+        1870,
+        879
+      ],
+      [
+        1008,
+        221
+      ],
+      [
+        1293,
+        755
+      ],
+      [
+        1714,
+        190
+      ],
+      [
+        1534,
+        170
+      ],
+      [
+        1474,
+        910
+      ],
+      [
+        1290,
+        502
+      ],
+      [
+        1749,
+        387
+      ],
+      [
+        1025,
+        106
+      ],
+      [
+        1271,
+        849
+      ],
+      [
+        1342,
+        428
+      ],
+      [
+        1420,
+        310
+      ],
+      [
+        1244,
+        454
+      ],
+      [
+        1744,
+        665
+      ],
+      [
+        1763,
+        628
+      ],
+      [
+        1950,
+        854
+      ],
+      [
+        1232,
+        762
+      ],
+      [
+        1971,
+        695
+      ],
+      [
+        1173,
+        679
+      ],
+      [
+        1922,
+        107
+      ],
+      [
+        1071,
+        517
+      ],
+      [
+        1595,
+        140
+      ]
+    ],
+    "word_distributions": {
+      "by_label": {
+        "0": {
+          "n": 359,
+          "min": 11,
+          "q1": 26.5,
+          "median": 43.0,
+          "q3": 58.0,
+          "max": 134
+        },
+        "1": {
+          "n": 359,
+          "min": 11,
+          "q1": 26.5,
+          "median": 43.0,
+          "q3": 58.0,
+          "max": 134
+        }
+      },
+      "quantile_convention": "Hyndman-Fan type 7: linear interpolation at (n-1)*p",
+      "exact_overlap": 1.0,
+      "histogram_overlap": 1.0,
+      "histogram_edges": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140
+      ],
+      "histogram_interval_rule": "left closed, right open",
+      "histogram_counts": {
+        "0": [
+          0,
+          44,
+          71,
+          51,
+          57,
+          55,
+          45,
+          12,
+          5,
+          6,
+          6,
+          3,
+          3,
+          1
+        ],
+        "1": [
+          0,
+          44,
+          71,
+          51,
+          57,
+          55,
+          45,
+          12,
+          5,
+          6,
+          6,
+          3,
+          3,
+          1
+        ]
+      },
+      "ks_distance": 0.0
+    },
+    "detectors": [
+      {
+        "detector": "heuristic",
+        "detector_index": 0,
+        "attack_index": null,
+        "condition": "clean",
+        "n": 718,
+        "accuracy": 0.6211699164345403,
+        "fpr": 0.20055710306406685,
+        "auc": 0.6203086568229608,
+        "auc_defined": true,
+        "abstention_rate": 0.3328690807799443
+      },
+      {
+        "detector": "heuristic",
+        "detector_index": 0,
+        "attack_index": 0,
+        "condition": "sentence_merge",
+        "n": 718,
+        "accuracy": 0.5473537604456824,
+        "fpr": 0.20055710306406685,
+        "auc": 0.6077350424034574,
+        "auc_defined": true,
+        "abstention_rate": 0.42479108635097496
+      },
+      {
+        "detector": "heuristic",
+        "detector_index": 0,
+        "attack_index": 1,
+        "condition": "noise",
+        "n": 718,
+        "accuracy": 0.6211699164345403,
+        "fpr": 0.20055710306406685,
+        "auc": 0.6200564862159667,
+        "auc_defined": true,
+        "abstention_rate": 0.3328690807799443
+      },
+      {
+        "detector": "perplexity",
+        "detector_index": 1,
+        "attack_index": null,
+        "condition": "clean",
+        "n": 718,
+        "accuracy": 0.8245125348189415,
+        "fpr": 0.09749303621169916,
+        "auc": 0.9100720819981223,
+        "auc_defined": true,
+        "abstention_rate": 0.001392757660167131
+      },
+      {
+        "detector": "perplexity",
+        "detector_index": 1,
+        "attack_index": 0,
+        "condition": "sentence_merge",
+        "n": 718,
+        "accuracy": 0.7799442896935933,
+        "fpr": 0.09749303621169916,
+        "auc": 0.8871361954050636,
+        "auc_defined": true,
+        "abstention_rate": 0.001392757660167131
+      },
+      {
+        "detector": "perplexity",
+        "detector_index": 1,
+        "attack_index": 1,
+        "condition": "noise",
+        "n": 718,
+        "accuracy": 0.4735376044568245,
+        "fpr": 0.09749303621169916,
+        "auc": 0.19168845679347615,
+        "auc_defined": true,
+        "abstention_rate": 0.001392757660167131
+      }
+    ],
+    "length_classifiers": {
+      "stump": {
+        "accuracy": 0.5,
+        "accuracy_ci_95": [
+          0.4623955431754875,
+          0.5348189415041783
+        ],
+        "fpr": 0.0,
+        "auc": 0.5,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "fold_fits": [
+          {
+            "threshold": 10.5,
+            "leaf_scores": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "threshold": 10.5,
+            "leaf_scores": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "threshold": 11.5,
+            "leaf_scores": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "threshold": 10.5,
+            "leaf_scores": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "threshold": 10.5,
+            "leaf_scores": [
+              0.5,
+              0.5
+            ]
+          }
+        ]
+      },
+      "histogram": {
+        "accuracy": 0.5,
+        "accuracy_ci_95": [
+          0.4623955431754875,
+          0.5348189415041783
+        ],
+        "fpr": 0.0,
+        "auc": 0.5,
+        "abstention_rate": 0.0,
+        "score_semantics": "training leaf/bin AI proportion; 0.5 is a class tie, not detector abstention",
+        "fold_fits": [
+          {
+            "edges": [
+              19.0,
+              23.0,
+              29.0,
+              35.0,
+              43.0,
+              47.80000000000001,
+              54.099999999999966,
+              60.0,
+              71.0
+            ],
+            "bin_scores": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "bin_counts": [
+              [
+                26,
+                26
+              ],
+              [
+                31,
+                31
+              ],
+              [
+                27,
+                27
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                30,
+                30
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                27,
+                27
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                30,
+                30
+              ]
+            ]
+          },
+          {
+            "edges": [
+              18.300000000000004,
+              22.0,
+              28.0,
+              34.20000000000002,
+              42.0,
+              48.0,
+              55.099999999999966,
+              62.0,
+              69.0
+            ],
+            "bin_scores": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "bin_counts": [
+              [
+                29,
+                29
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                28,
+                28
+              ],
+              [
+                33,
+                33
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                33,
+                33
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                31,
+                31
+              ],
+              [
+                30,
+                30
+              ]
+            ]
+          },
+          {
+            "edges": [
+              18.0,
+              23.0,
+              28.900000000000006,
+              35.20000000000002,
+              43.0,
+              48.80000000000001,
+              56.0,
+              64.0,
+              72.70000000000005
+            ],
+            "bin_scores": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "bin_counts": [
+              [
+                25,
+                25
+              ],
+              [
+                32,
+                32
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                32,
+                32
+              ],
+              [
+                27,
+                27
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                30,
+                30
+              ],
+              [
+                29,
+                29
+              ]
+            ]
+          },
+          {
+            "edges": [
+              19.0,
+              24.0,
+              29.0,
+              35.20000000000002,
+              44.0,
+              49.0,
+              56.0,
+              64.0,
+              69.0
+            ],
+            "bin_scores": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "bin_counts": [
+              [
+                27,
+                27
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                35,
+                35
+              ],
+              [
+                28,
+                28
+              ],
+              [
+                27,
+                27
+              ],
+              [
+                27,
+                27
+              ],
+              [
+                32,
+                32
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                33,
+                33
+              ]
+            ]
+          },
+          {
+            "edges": [
+              19.0,
+              22.0,
+              28.0,
+              35.0,
+              42.0,
+              47.0,
+              55.0,
+              64.0,
+              70.0
+            ],
+            "bin_scores": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "bin_counts": [
+              [
+                28,
+                28
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                23,
+                23
+              ],
+              [
+                35,
+                35
+              ],
+              [
+                27,
+                27
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                35,
+                35
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                29,
+                29
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "heldout_predictions_artifact": {
+    "path": "hf-mixed_length+mechanisms_clean+attacks_20261117-2053.analysis.jsonl",
+    "row_count": 9436,
+    "sha256": "5204b6c8b1348176be6ffe4c034bb81d79ce0f08625d0a83986a1786e1b126a7"
+  },
+  "interpretation_limits": [
+    "The length model predicts source/corpus label, not authorship independently of genre.",
+    "Similar length and perplexity accuracy does not establish that all detector separation is caused by length.",
+    "Matching controls observed word count only; topic, genre, BPE length and editing effects can remain.",
+    "The matched subset changes the target population; its metrics are not a causal full-versus-matched effect.",
+    "Fixed-fold bootstrap intervals describe these held-out predictions and do not include model-refitting uncertainty."
+  ],
+  "finished_at_utc": "2026-11-17T20:53:38.923281Z",
+  "wall_seconds": 3.087650583998766
+}
