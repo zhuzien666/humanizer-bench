@@ -1,0 +1,147 @@
+# Decision log
+
+Why the project is shaped the way it is. Each entry records a decision, what was tried
+first, and the evidence that settled it. The point is that none of these should have to be
+rediscovered: if you are about to change one, read the entry first.
+
+`docs/architecture.md` says *what* the interfaces are. This file says *why*.
+
+---
+
+## 1. A neutral score means "no evidence", and an abstention is not an accusation
+
+**Decided:** `0.5` is reserved for "this detector cannot judge this input."
+`BaseDetector.predict()` compares with a strict `>`, so a score sitting exactly on the
+threshold is never reported as AI.
+
+**What happened first:** `predict()` used `>=`. The heuristic detector estimates variance
+across sentence lengths, so on a single sentence it has nothing to measure and returns
+`0.5`. JFLEG rows are single sentences. The detector abstained on 99.3% of the corpus, and
+every one of those abstentions was scored as an accusation, producing a false-positive
+rate of **1.000**. The number looked like a finding. It was a tie-break convention.
+
+**Why the fix alone was not enough:** making the comparison strict turned the same data
+into **0.003**, which reads like a clean bill of health and is exactly as empty. The
+second number is the more dangerous one, because 1.000 invites scrutiny and 0.003 does
+not. See decision 2.
+
+Tracked in issue #16.
+
+---
+
+## 2. Abstention rate is reported beside every rate metric
+
+**Decided:** `abstention_rate(y_scores)` is part of the metrics suite and appears next to
+FPR and accuracy in `RunResult` and in the formatted output.
+
+**Why:** abstentions stay in the denominator of accuracy and FPR. Without the abstention
+rate alongside, a corpus the detector could not judge at all still yields a confident
+looking number, and nothing in the output distinguishes it from a corpus the detector
+judged fairly.
+
+**The rule this generalizes to:** a measurement that cannot come out empty is not a
+measurement. Prefer a reported quantity that makes emptiness visible over a note in the
+prose saying to watch out for it.
+
+---
+
+## 3. The non-native FPR study uses matched pairs, not two corpora
+
+**Decided:** compare each JFLEG learner sentence against one of the fluent native rewrites
+JFLEG itself ships in its `corrections` field. Both members of a pair carry `label=0`.
+
+**What was planned first:** compare JFLEG's FPR against a separate human corpus. That
+design cannot answer the question, because topic, genre and length move together with
+fluency. In an earlier pairing, **sentence length alone separated the two corpora at 0.92
+accuracy** — whatever such a comparison measured, it was not fluency.
+
+**Result, 294 matched pairs:** learner FPR 0.003 against 0.024 for the rewrites; a learner
+sentence scored more machine-like than its own rewrite in 12.2% of pairs (paired bootstrap
+95% CI [0.088, 0.163], 4,000 resamples, seed 0). **The direction is opposite to the
+hypothesis.** Perplexity scoring rewards fluent, predictable prose, and learner writing is
+not that.
+
+**Scope, which must be restated anywhere this result appears:** one detector, one corpus,
+sentence level, an ordered sample. These are fluency corrections rather than independently
+authored native text, so editing can change more than grammar and the comparison does not
+establish a causal fluency effect. A low FPR on human-only data says nothing about
+detection accuracy.
+
+Full write-up: `examples/nonnative_fpr.md`. Tracked in issue #5.
+
+---
+
+## 4. Paired differences get a paired bootstrap
+
+**Decided:** `bootstrap_ci_diff` draws one index set per iteration and uses it for both
+prediction vectors, keeping the difference.
+
+**Why:** `acc_clean` and `acc_attacked` are measured on the same examples, so subtracting
+their marginal intervals assumes independence that is not there. On one 120-example case,
+subtracting gave `[+0.000, +0.292]` and the paired resample gave `[+0.092, +0.208]` —
+2.5x too wide, and the wide version touches zero, which reads as "possibly no effect."
+
+The same reasoning applies to the 12.2% figure in decision 3: it is a confidence interval
+for the proportion of pairs, not for a difference of two FPRs, and it must not be
+described as the latter.
+
+---
+
+## 5. Tests assert properties, not produced values
+
+**Decided:** a regression test asserts something the data makes true, not a number the
+current implementation returns.
+
+**What happened:** a test asserted `fpr == 1.0`. That 1.0 was a product of the `>=`
+convention in decision 1. When the convention changed, the test broke — and changing it to
+`fpr == 0.0` would have been the same mistake again, pinning a different convention.
+It now asserts the abstention rate (every fake row is a single sentence, which no
+convention can change) and that an abstention is not an accusation.
+
+**The check on the check:** run a new test against the broken version first. If it passes
+there, it tested nothing. This caught a missing regression test for the overflow fix in
+decision 6, where the suite count had not moved.
+
+---
+
+## 6. The logistic is written in two branches on purpose
+
+**Decided:** `perplexity.py` branches on the sign of the logit rather than computing
+`1 / (1 + exp(-logit))` directly.
+
+**Why:** `math.exp` raises `OverflowError` past roughly 709, which a perplexity above
+about 8,900 reaches. This is not hypothetical: 2 of the first 250 JFLEG sentences crash
+the single-expression form. On the negative branch the exponent stays negative, so an
+extreme value underflows quietly toward 0.0 instead of raising, which is why the fix needs
+no clamping constant.
+
+The two forms agree to within 2 ULP over 200,000 random perplexities, and classification
+never differs.
+
+---
+
+## 7. CI has an aggregate job with a fixed name
+
+**Decided:** `.github/workflows/ci.yml` defines an `all tests` job with `if: always()` and
+`needs: test`, and branch protection requires that name.
+
+**Why:** GitHub names matrix jobs `test (3.10)`, `test (3.11)` and so on, and branch
+protection stores required checks as literal strings. Every change to the Python matrix
+silently invalidates the required check, which either blocks all merges or stops gating
+them. The aggregate job's name does not depend on the matrix.
+
+This surfaced when `ubuntu-latest` moved to Ubuntu 26.04 and dropped Python 3.9, which
+broke CI through no change of ours. The project's floor is now 3.10.
+
+---
+
+## 8. Pair by adjacency, never by index across two lists
+
+**Decided:** consumers of `NonNativeDataset(with_control=True)` walk the stream pairwise
+and check the `:corrections` source tag.
+
+**Why:** the loader emits a learner sentence followed by its rewrite, but a learner with no
+usable rewrite is emitted unpaired. Splitting the stream into two lists and zipping them
+misaligns every pair after the first gap. That bug produced **30.6%** where the correct
+figure is **12.2%**, and nothing in the output looked wrong. Unequal list lengths are the
+alarm.
