@@ -1,11 +1,13 @@
 """The experiment entry point must preserve evidence, including failures."""
 
+import hashlib
 import json
 from functools import wraps
 
 import pytest
 
 from humanizer_bench.datasets import Example
+from humanizer_bench.metrics import abstention_rate, accuracy, false_positive_rate, roc_auc
 from scripts import run_experiment as experiment
 
 
@@ -96,3 +98,145 @@ def test_detector_failure_retains_provenance(tmp_path, monkeypatch, config, exam
     assert record["corpus"]["n"] == len(examples)
     assert record["error"]["type"] == "RuntimeError"
     assert record["provenance"]["git_commit"]
+
+
+def test_saved_scores_reconstruct_results_with_duplicate_components(
+    tmp_path, monkeypatch, config, examples
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    config["detectors"] *= 2
+    config["attacks"] = [
+        {"name": "sentence_merge", "params": {"rate": 1.0}},
+        {"name": "sentence_merge", "params": {"rate": 0.0}},
+    ]
+    output = experiment.run_experiment(config, results_dir=tmp_path)
+    summary = json.loads(output.read_text())
+    artifact = summary["score_artifact"]
+    path = output.parent / artifact["path"]
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    assert artifact["complete"]
+    assert artifact["row_count"] == artifact["expected_rows"] == len(rows)
+    assert len(rows) == len(examples) * 2 * 3
+    assert artifact["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    rewrite_manifest = summary["rewrite_artifact"]
+    rewrite_path = output.parent / rewrite_manifest["path"]
+    rewrites = [json.loads(line) for line in rewrite_path.read_text().splitlines()]
+    assert rewrite_manifest["complete"]
+    assert rewrite_manifest["row_count"] == rewrite_manifest["expected_rows"] == len(rewrites)
+    assert len(rewrites) == sum(e.label == 1 for e in examples) * len(config["attacks"])
+    assert rewrite_manifest["sha256"] == hashlib.sha256(rewrite_path.read_bytes()).hexdigest()
+    by_rewrite = {(r["attack_index"], r["row_id"]): r for r in rewrites}
+    assert len(by_rewrite) == len(rewrites)
+    for rewrite in rewrites:
+        example = examples[rewrite["row_id"]]
+        assert rewrite["label"] == example.label == 1
+        assert rewrite["source"] == example.source
+        assert rewrite["clean_text"] == example.text
+        assert rewrite["clean_sha256"] == hashlib.sha256(example.text.encode()).hexdigest()
+        assert rewrite["text_sha256"] == hashlib.sha256(rewrite["text"].encode()).hexdigest()
+    keys = {(r["detector_index"], r["attack_index"], r["row_id"]) for r in rows}
+    assert len(keys) == len(rows)
+    for row in rows:
+        assert row["label"] == examples[row["row_id"]].label
+        assert row["source"] == examples[row["row_id"]].source
+        assert row["text_sha256"] == hashlib.sha256(row["text"].encode()).hexdigest()
+        assert row["prediction"] == int(row["score"] > config["threshold"])
+        assert row["abstained"] == (row["score"] == 0.5)
+        if row["attack_index"] is None or row["label"] == 0:
+            assert row["text"] == examples[row["row_id"]].text
+        else:
+            rewrite = by_rewrite[row["attack_index"], row["row_id"]]
+            assert row["text"] == rewrite["text"]
+            assert row["text_sha256"] == rewrite["text_sha256"]
+    for index, result in enumerate(summary["results"]):
+        detector_index, attack_index = divmod(index, len(config["attacks"]))
+        clean = [r for r in rows if r["detector_index"] == detector_index and r["attack_index"] is None]
+        attacked = [r for r in rows if r["detector_index"] == detector_index and r["attack_index"] == attack_index]
+        assert [r["row_id"] for r in clean] == [r["row_id"] for r in attacked] == list(range(len(examples)))
+        labels = [r["label"] for r in clean]
+        assert result["acc_clean"] == accuracy(labels, [r["prediction"] for r in clean])
+        assert result["acc_attacked"] == accuracy(labels, [r["prediction"] for r in attacked])
+        assert result["fpr_clean"] == false_positive_rate(labels, [r["prediction"] for r in clean])
+        assert result["fpr_attacked"] == false_positive_rate(labels, [r["prediction"] for r in attacked])
+        assert result["auc_clean"] == roc_auc(labels, [r["score"] for r in clean])
+        assert result["abstention_clean"] == abstention_rate([r["score"] for r in clean])
+        assert result["abstention_attacked"] == abstention_rate([r["score"] for r in attacked])
+
+
+def test_scores_are_streamed_and_partial_failure_is_preserved(
+    tmp_path, monkeypatch, config, examples
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    score = experiment.HeuristicDetector.score
+    calls = 0
+
+    def fail_after_one(self, text):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            # The first valid score must be readable before the run finishes.
+            saved = next(tmp_path.glob("*.scores.jsonl")).read_text().splitlines()
+            assert len(saved) == 1
+            assert json.loads(saved[0])["row_id"] == 0
+            raise RuntimeError("interrupted scoring")
+        return score(self, text)
+
+    monkeypatch.setattr(experiment.HeuristicDetector, "score", fail_after_one)
+    with pytest.raises(RuntimeError, match="interrupted scoring"):
+        experiment.run_experiment(config, results_dir=tmp_path)
+    summary = json.loads(next(tmp_path.glob("*.json")).read_text())
+    artifact = summary["score_artifact"]
+    assert summary["status"] == "failed"
+    assert artifact["row_count"] == 1 < artifact["expected_rows"]
+    assert not artifact["complete"]
+    assert len((tmp_path / artifact["path"]).read_text().splitlines()) == 1
+    # Attack generation completed before the detector failed, so it is reusable.
+    assert summary["rewrite_artifact"]["complete"]
+
+
+@pytest.mark.parametrize("invalid_score", [float("nan"), float("inf"), -0.01, 1.01])
+def test_invalid_scores_fail_without_contaminating_saved_rows(
+    tmp_path, monkeypatch, config, examples, invalid_score
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    monkeypatch.setattr(experiment.HeuristicDetector, "score", lambda *args: invalid_score)
+    with pytest.raises(ValueError, match="finite.*\\[0, 1\\]"):
+        experiment.run_experiment(config, results_dir=tmp_path)
+    summary = json.loads(next(tmp_path.glob("*.json")).read_text())
+    assert summary["status"] == "failed"
+    assert summary["score_artifact"]["row_count"] == 0
+    assert not summary["score_artifact"]["complete"]
+
+
+def test_attack_failure_preserves_completed_rewrites_before_any_scoring(
+    tmp_path, monkeypatch, config, examples
+):
+    loader = wraps(experiment.load_hf_dataset)(lambda **kwargs: examples)
+    monkeypatch.setattr(experiment, "load_hf_dataset", loader)
+    transform = experiment.SentenceMergeAttack.transform
+    calls = 0
+
+    def fail_after_one(self, text):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            saved = next(tmp_path.glob("*.rewrites.jsonl")).read_text().splitlines()
+            assert len(saved) == 1
+            assert json.loads(saved[0])["clean_text"] == examples[0].text
+            raise RuntimeError("interrupted translation")
+        return transform(self, text)
+
+    monkeypatch.setattr(experiment.SentenceMergeAttack, "transform", fail_after_one)
+    with pytest.raises(RuntimeError, match="interrupted translation"):
+        experiment.run_experiment(config, results_dir=tmp_path)
+    summary = json.loads(next(tmp_path.glob("*.json")).read_text())
+    artifact = summary["rewrite_artifact"]
+    assert summary["status"] == "failed"
+    assert artifact["row_count"] == 1 < artifact["expected_rows"]
+    assert not artifact["complete"]
+    assert summary["score_artifact"]["row_count"] == 0
+    path = tmp_path / artifact["path"]
+    assert artifact["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()

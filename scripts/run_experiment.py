@@ -14,6 +14,7 @@ import hashlib
 from importlib.metadata import PackageNotFoundError, version
 import inspect
 import json
+import math
 from pathlib import Path
 import platform
 import random
@@ -29,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 from humanizer_bench.attacks import (  # noqa: E402
     BackTranslationAttack, NoiseAttack, SentenceMergeAttack,
 )
+from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, load_hf_dataset  # noqa: E402
 from humanizer_bench.detectors import HeuristicDetector, PerplexityDetector  # noqa: E402
 from humanizer_bench.detectors.base import BaseDetector  # noqa: E402
@@ -109,18 +111,95 @@ def _provenance():
     }
 
 
-class _RecordedDetector(BaseDetector):
-    """Observe scores from the existing loop without changing its decisions."""
+class _ScoreArtifact:
+    """Flush JSONL rows so failed runs retain completed scores or rewrites."""
 
-    def __init__(self, detector):
+    def __init__(self, path):
+        self.path = path
+        self.handle = path.open("x", encoding="utf-8", buffering=1, newline="\n")
+        self.digest = hashlib.sha256()
+        self.row_count = 0
+        self.expected_rows = None
+
+    def write(self, row):
+        line = json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n"
+        self.handle.write(line)
+        self.digest.update(line.encode("utf-8"))
+        self.row_count += 1
+
+    def manifest(self, completed=False):
+        return {
+            "schema_version": 1, "path": self.path.name,
+            "row_count": self.row_count, "expected_rows": self.expected_rows,
+            "complete": completed and self.row_count == self.expected_rows,
+            "sha256": self.digest.hexdigest(),
+        }
+
+
+class _RecordedDetector(BaseDetector):
+    """Observe the loop's clean pass, then one pass per attack, in row order."""
+
+    def __init__(self, detector, index, examples, attacks, threshold, artifact):
         self.detector = detector
         self.name = detector.name
+        self.index = index
+        self.examples = examples
+        self.attacks = attacks
+        self.threshold = threshold
+        self.artifact = artifact
         self.scores = []
 
     def score(self, text):
-        score = self.detector.score(text)
+        condition_index, row_id = divmod(len(self.scores), len(self.examples))
+        if condition_index > len(self.attacks):
+            raise ValueError("Unexpected run_matrix scoring pass")
+        example = self.examples[row_id]
+        attack_index = condition_index - 1 if condition_index else None
+        if (attack_index is None or example.label == 0) and text != example.text:
+            raise ValueError("Unexpected run_matrix clean/human text order")
+        score = float(self.detector.score(text))
+        if not math.isfinite(score) or not 0 <= score <= 1:
+            raise ValueError("Detector score must be finite and in [0, 1]")
+        self.artifact.write({
+            "row_id": row_id, "label": example.label, "source": example.source,
+            "detector": self.name, "detector_index": self.index,
+            "condition": "clean" if attack_index is None else self.attacks[attack_index].name,
+            "attack_index": attack_index, "score": score,
+            "prediction": int(score > self.threshold), "abstained": score == 0.5,
+            "text": text, "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        })
         self.scores.append(score)
         return score
+
+
+class _RecordedAttack(BaseAttack):
+    """Archive each completed transformation before any detector is scored."""
+
+    def __init__(self, attack, index, examples, artifact):
+        self.attack = attack
+        self.name = attack.name
+        self.index = index
+        self.ai_examples = [(i, e) for i, e in enumerate(examples) if e.label == 1]
+        self.artifact = artifact
+        self.position = 0
+
+    def transform(self, text):
+        if self.position >= len(self.ai_examples):
+            raise ValueError("Unexpected run_matrix attack count")
+        row_id, example = self.ai_examples[self.position]
+        if text != example.text:
+            raise ValueError("Unexpected run_matrix attack text order")
+        transformed = self.attack(text)
+        if not isinstance(transformed, str):
+            raise ValueError("Attack must return a string")
+        self.artifact.write({
+            "row_id": row_id, "attack_index": self.index, "attack": self.name,
+            "label": example.label, "source": example.source,
+            "clean_text": text, "clean_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "text": transformed, "text_sha256": hashlib.sha256(transformed.encode("utf-8")).hexdigest(),
+        })
+        self.position += 1
+        return transformed
 
 
 def _corpus_info(examples):
@@ -183,7 +262,7 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
     with output.open("x"):
         pass
     record = {
-        "schema_version": 1, "status": "running",
+        "schema_version": 2, "status": "running",
         "started_at_utc": started.isoformat().replace("+00:00", "Z"),
         "config": config, "provenance": provenance,
         "protocol": {
@@ -194,12 +273,21 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
             "attack_scope": "AI rows only; each attack starts from clean text and is shared across detectors",
             "confidence_intervals": "95% percentile bootstrap; paired bootstrap for clean-minus-attacked drop",
             "scope": "P0 infrastructure gate; corpus genre and length confounds are unassessed until P1",
+            "score_rows": "one row per detector, condition, and example; zero-based row_id indexes the clean corpus; indices disambiguate duplicate names",
+            "rewrite_rows": "one row per AI example and attack, saved immediately after transformation; complete archives survive later scoring failure",
         },
         "corpus": None, "models": [], "results": [],
+        "score_artifact": None, "rewrite_artifact": None,
     }
     _write(output, record)
     components = {}
+    score_artifact = None
+    rewrite_artifact = None
     try:
+        score_artifact = _ScoreArtifact(output.with_suffix(".scores.jsonl"))
+        record["score_artifact"] = score_artifact.manifest()
+        rewrite_artifact = _ScoreArtifact(output.with_suffix(".rewrites.jsonl"))
+        record["rewrite_artifact"] = rewrite_artifact.manifest()
         effective, components = _resolve_config(config)
         record["config"] = effective
         random.seed(effective["seed"])
@@ -212,11 +300,23 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         if effective["dataset"]["name"] == "hf-mixed" and limit is not None:
             if any(record["corpus"]["counts_by_label"].get(label, 0) != limit for label in ("0", "1")):
                 raise ValueError(f"Expected {limit} examples per class; got {record['corpus']['counts_by_label']}")
-        recorded = [_RecordedDetector(d) for d in components["detectors"]]
         n = len(examples)
+        score_artifact.expected_rows = n * len(components["detectors"]) * (1 + len(components["attacks"]))
+        record["score_artifact"] = score_artifact.manifest()
+        rewrite_artifact.expected_rows = sum(e.label == 1 for e in examples) * len(components["attacks"])
+        record["rewrite_artifact"] = rewrite_artifact.manifest()
+        _write(output, record)
+        recorded = [
+            _RecordedDetector(d, i, examples, components["attacks"], effective["threshold"], score_artifact)
+            for i, d in enumerate(components["detectors"])
+        ]
+        recorded_attacks = [
+            _RecordedAttack(attack, i, examples, rewrite_artifact)
+            for i, attack in enumerate(components["attacks"])
+        ]
         print(f"Evaluating {n} texts across {len(recorded)} detectors and {len(components['attacks'])} attacks", flush=True)
         matrix = run_matrix(
-            recorded, components["attacks"], dataset=examples,
+            recorded, recorded_attacks, dataset=examples,
             **{key: effective[key] for key in ("threshold", "with_ci", "n_bootstrap", "ci_seed")},
         )
         labels = [e.label for e in examples]
@@ -225,6 +325,8 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
                 raise ValueError("Unexpected run_matrix score order or count")
             for attack_index in range(len(components["attacks"])):
                 result = matrix[index * len(components["attacks"]) + attack_index].as_dict()
+                result["detector_index"] = index
+                result["attack_index"] = attack_index
                 scores = detector.scores[n * (attack_index + 1):n * (attack_index + 2)]
                 result["abstention_attacked"] = abstention_rate(scores)
                 result["fpr_attacked"] = false_positive_rate(
@@ -240,6 +342,12 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         }
         raise
     finally:
+        if score_artifact is not None:
+            score_artifact.handle.close()
+            record["score_artifact"] = score_artifact.manifest(record["status"] == "completed")
+        if rewrite_artifact is not None:
+            rewrite_artifact.handle.close()
+            record["rewrite_artifact"] = rewrite_artifact.manifest(completed=True)
         record["models"] = _model_info(components)
         record["finished_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         record["wall_seconds"] = time.perf_counter() - clock

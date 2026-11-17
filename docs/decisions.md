@@ -145,3 +145,31 @@ usable rewrite is emitted unpaired. Splitting the stream into two lists and zipp
 misaligns every pair after the first gap. That bug produced **30.6%** where the correct
 figure is **12.2%**, and nothing in the output looked wrong. Unequal list lengths are the
 alarm.
+
+---
+
+## 9. Character noise is a destructive sensitivity control
+
+**Decided:** report the noise attack as a control for sensitivity to character corruption.
+Readable humanizer robustness needs evidence from back-translation and synonym
+substitution, with the outputs' readability and meaning checked separately.
+
+**Why:** noise inserts typographical errors, whereas a practical humanizer is expected to
+return readable prose. The perplexity accuracy drop of 0.246 in
+`results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-0736.json` is a real
+measurement on the original corpus. Its attack scenario supplies limited evidence about
+realistic humanizer use. C1 must carry this scope limit wherever that number appears.
+
+---
+
+## 10. Preserve the text and every score during an experiment
+
+**Decided:** each experiment summary references a same-stem `.scores.jsonl`. Its rows
+include clean and attacked text, score, label, source, prediction, abstention, text hash,
+and stable example, detector and attack indices. Each completed score is flushed to disk;
+the summary records the archive hash, expected and actual row counts, and completeness.
+
+**Why:** additional analyses of expensive attacks must be possible from saved evidence.
+Keeping the actual attacked text also enables length, readability and truncation checks.
+Failed runs retain their valid partial archive and are marked incomplete. The original
+P0 summary predates these archives; obtain its rows by one explicitly verified replay.
