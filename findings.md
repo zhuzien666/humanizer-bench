@@ -57,3 +57,17 @@ the P2 performance gate remain unrun; P3 has not started.
 Source: `results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json`.
 Report: `docs/p2_report.md`. The protocol remains fail-closed with no accepted
 author-conformance artifact.
+
+## Resumed P2 numerical diagnosis
+
+The maintainer authorized further diagnosis with a practical tolerance policy. The
+original failed record remains unchanged. On 15 fixed sanity/length probes, repeated
+forwards are bitwise identical. The same-logit, same-float64 local/author formula
+comparison has maximum error `4.090061622719077e-12`, and the revised 15-case conformance
+artifact passes. The old gap is fully reproduced on one captured tensor and is caused
+by float32 statistic arithmetic; the first case's numerator error dominates.
+
+Sources: `results/hf-matched_fast_detect_gpt_precision-diagnosis_20261117-2151.json`
+and `results/hf-matched_fast_detect_gpt_author-validation_20261117-2152.json`.
+No probe rank or fixed-cutoff decisions change. Full P2 performance/precision impact is
+the next measurement, using unchanged production64 and development-only calibration.
