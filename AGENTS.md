@@ -33,12 +33,20 @@ once; read it before changing an existing convention.
 
 ## Setup
 
+Every shell command you run starts in a fresh shell. `source .venv/bin/activate` does
+**not** carry over to your next command, so activation is useless here and a bare `pytest`
+exits 127. Call the virtualenv by absolute path in every command:
+
 ```bash
-source .venv/bin/activate      # Python 3.12, already built
-pip install -e ".[models]"     # torch/transformers; needed for every real experiment
-pytest -q                      # expect 103
-pytest -m "not models"         # fast path while developing
+.venv/bin/python -m pytest -q              # expect 103
+.venv/bin/python -m pytest -m "not models" # fast path while developing
+.venv/bin/python -m pytest -m models       # the model-backed tests, needs the extra below
+.venv/bin/python -m pip install -e ".[models]"   # torch/transformers, for real experiments
+.venv/bin/python scripts/run_experiment.py ...   # same rule for every script
 ```
+
+The virtualenv is Python 3.12 and already built. The same applies to `cd`: it does not
+persist either, so write paths relative to the repository root or absolute.
 
 ## Run experiments through the Python API, not the CLI
 
@@ -110,7 +118,8 @@ rather than refactoring it away. Reasoning is in `docs/decisions.md`.
 
 ## Reporting
 
-Run `pytest -q` before handing work back; it must not drop below the count on `main`.
+Run `.venv/bin/python -m pytest -q` before handing work back; it must not drop below
+the count on `main`.
 Report the number you measured, not the number you expected. If a result is implausible,
 say so rather than rounding toward the expected answer. Do not describe work as verified
 unless you ran the verification.
