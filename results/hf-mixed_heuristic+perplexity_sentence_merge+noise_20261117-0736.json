@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-11-17T07:36:23.063345Z",
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": true,
+    "n_bootstrap": 1000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "hf-mixed",
+      "params": {
+        "ai_dataset": "tatsu-lab/alpaca",
+        "human_dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "limit": 1000,
+        "ai_text_field": "output",
+        "human_text_field": "text"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "git_commit": "ae31536b648b1695a45d213ecc10f9f65ffb8a34",
+    "git_branch": "sprint",
+    "git_status": "",
+    "runner_sha256": "933113f399739ee6bbce01692094f4da39437cb9de5bc53fc66da8419bb31f64",
+    "core_sha256": "9af37f731f3c6d03f575fc8fb131691e62bad7bafa98a583c8d70a64dfdbaa95",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "protocol": {
+    "sampling": "first nonblank rows in split order; no shuffle; AI corpus then human corpus for hf-mixed",
+    "labels": {
+      "0": "human",
+      "1": "AI"
+    },
+    "decision_rule": "score > threshold",
+    "abstention": "score == 0.5; stays in metric denominators",
+    "attack_scope": "AI rows only; each attack starts from clean text and is shared across detectors",
+    "confidence_intervals": "95% percentile bootstrap; paired bootstrap for clean-minus-attacked drop",
+    "scope": "P0 infrastructure gate; corpus genre and length confounds are unassessed until P1"
+  },
+  "corpus": {
+    "n": 2000,
+    "counts_by_label": {
+      "1": 1000,
+      "0": 1000
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 1000,
+      "fancyzhx/ag_news": 1000
+    },
+    "sha256": "bb87b0a3a42bde8da05186975635e84f9ea1e558d7371cbd4b60be9d1727223e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "max_input_tokens": 512,
+      "torch_num_threads": 4
+    }
+  ],
+  "results": [
+    {
+      "detector": "heuristic",
+      "attack": "sentence_merge",
+      "n": 2000,
+      "acc_clean": 0.5875,
+      "acc_attacked": 0.558,
+      "drop": 0.02949999999999997,
+      "fpr_clean": 0.139,
+      "auc_clean": 0.6576815,
+      "abstention_clean": 0.4655,
+      "ci_95": {
+        "acc_clean": [
+          0.5635,
+          0.61
+        ],
+        "acc_attacked": [
+          0.5355,
+          0.579
+        ],
+        "fpr_clean": [
+          0.11869436201780416,
+          0.16148445336008024
+        ],
+        "drop": [
+          0.015000000000000013,
+          0.04349999999999998
+        ]
+      },
+      "abstention_attacked": 0.5075,
+      "fpr_attacked": 0.139
+    },
+    {
+      "detector": "heuristic",
+      "attack": "noise",
+      "n": 2000,
+      "acc_clean": 0.5875,
+      "acc_attacked": 0.588,
+      "drop": -0.0004999999999999449,
+      "fpr_clean": 0.139,
+      "auc_clean": 0.6576815,
+      "abstention_clean": 0.4655,
+      "ci_95": {
+        "acc_clean": [
+          0.5635,
+          0.61
+        ],
+        "acc_attacked": [
+          0.564,
+          0.6105
+        ],
+        "fpr_clean": [
+          0.11869436201780416,
+          0.16148445336008024
+        ],
+        "drop": [
+          -0.0015000000000000568,
+          0.0
+        ]
+      },
+      "abstention_attacked": 0.4655,
+      "fpr_attacked": 0.139
+    },
+    {
+      "detector": "perplexity",
+      "attack": "sentence_merge",
+      "n": 2000,
+      "acc_clean": 0.716,
+      "acc_attacked": 0.6965,
+      "drop": 0.019499999999999962,
+      "fpr_clean": 0.083,
+      "auc_clean": 0.805739,
+      "abstention_clean": 0.069,
+      "ci_95": {
+        "acc_clean": [
+          0.695,
+          0.7345
+        ],
+        "acc_attacked": [
+          0.676,
+          0.7155
+        ],
+        "fpr_clean": [
+          0.06585612968591692,
+          0.1
+        ],
+        "drop": [
+          0.013499999999999956,
+          0.025500000000000078
+        ]
+      },
+      "abstention_attacked": 0.069,
+      "fpr_attacked": 0.083
+    },
+    {
+      "detector": "perplexity",
+      "attack": "noise",
+      "n": 2000,
+      "acc_clean": 0.716,
+      "acc_attacked": 0.47,
+      "drop": 0.246,
+      "fpr_clean": 0.083,
+      "auc_clean": 0.805739,
+      "abstention_clean": 0.069,
+      "ci_95": {
+        "acc_clean": [
+          0.695,
+          0.7345
+        ],
+        "acc_attacked": [
+          0.448,
+          0.4905
+        ],
+        "fpr_clean": [
+          0.06585612968591692,
+          0.1
+        ],
+        "drop": [
+          0.22749999999999998,
+          0.26649999999999996
+        ]
+      },
+      "abstention_attacked": 0.069,
+      "fpr_attacked": 0.083
+    }
+  ],
+  "finished_at_utc": "2026-11-17T07:38:22.329769Z",
+  "wall_seconds": 119.26626150001539
+}
