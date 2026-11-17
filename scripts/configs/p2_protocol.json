@@ -1,0 +1,44 @@
+{
+  "protocol_version": 1,
+  "test_manifest": {
+    "path": "results/hf-matched_length_none_20261117-2100.json",
+    "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a"
+  },
+  "author_validation": {"path": null, "sha256": null},
+  "test_pairs": 2000,
+  "development_pairs": 400,
+  "selection_seed": 0,
+  "model": {
+    "model_name": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "max_length": 512
+  },
+  "runtime": {"device": "cpu", "model_dtype": "torch.float32", "statistic_dtype": "torch.float64", "torch_num_threads": 4},
+  "signal_rules": {
+    "minimum_English_words": 5,
+    "word_regex": "[A-Za-z']+",
+    "minimum_scored_tokens": 1,
+    "zero_conditional_variance": "abstain",
+    "nonfinite_logits_or_variance": "fail"
+  },
+  "development_selection": "same seed-0 joint word/character pair sequence as P1, after frozen test prefix; exclude test candidate IDs and exact text hashes; unique development texts across both labels; no replacement",
+  "calibration": {
+    "objective": "balanced accuracy on all development rows, abstentions predict human",
+    "candidates": "midpoints of adjacent unique valid raw z plus nextafter exterior endpoints",
+    "tie_rule": "highest raw-z cutoff",
+    "score_mapping": "stable sigmoid(z-cutoff), uncalibrated monotone score; valid rounded .5 nudged in strict-decision direction; .5 reserved for inability to judge",
+    "decision": "API score > 0.5; fixed higher z means more AI"
+  },
+  "bootstrap": {
+    "unit": "matched pair_id, resample both members together",
+    "n_resamples": 1000,
+    "seed": 0,
+    "interval": "95% percentile, sorted index floor(p*B), clipped to B-1; conditional on fixed development cutoff"
+  },
+  "gate": {
+    "primary_auc": "all-test operational API-score AUROC, including neutral scores",
+    "pass": "AUROC 95% lower bound > 0.5 AND fixed-development-cutoff accuracy 95% lower bound > 0.5",
+    "failure_policy": "save failed result and stop; no sign reversal, test-driven calibration or model substitution"
+  },
+  "scope": "Fast-DetectGPT analytic statistic with a distilgpt2 self-sampling/self-scoring surrogate; not a published-model reproduction, not source-generator white-box access, and sigmoid output is not a calibrated authorship probability"
+}

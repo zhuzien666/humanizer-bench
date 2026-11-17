@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "validation_passed": false,
+  "started_at_utc": "2026-11-17T21:20:23.491444Z",
+  "config": {
+    "dataset": "independent fixed sanity passages; no P1/calibration texts",
+    "n": 3,
+    "split": "implementation-validation",
+    "seed": 17,
+    "detector": "fast_detect_gpt",
+    "attacks": [],
+    "threshold": 0.5,
+    "model_name": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "device": "cpu",
+    "model_dtype": "torch.float32",
+    "moment_dtype": "torch.float64",
+    "torch_num_threads": 4,
+    "max_length": 512,
+    "criterion_threshold": 0.0,
+    "toy_shape": [
+      1,
+      7,
+      11
+    ],
+    "toy_dtype": "float64",
+    "absolute_tolerances": {
+      "toy": 1e-10,
+      "real_float32_logits": 0.0001
+    }
+  },
+  "provenance": {
+    "git_commit": "103d3f2f0ed3aeb1ab1e52a6db00aadd88628169",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json\n?? scripts/configs/p2_protocol.json\n?? scripts/run_p2.py\n?? tests/test_p2.py",
+    "script_sha256": "bf791b68eac67bde1bc171ede4c52659e3085a1db7e038d731a929e5666f4dce",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "reference_files": [
+    {
+      "path": "author_repository/README.md",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/README.md",
+      "sha256": "996ba5321fdf250dca37527386d69398f188c011608e4d3ad5ae00ccadea643a",
+      "bytes": 4082,
+      "actual_sha256": "996ba5321fdf250dca37527386d69398f188c011608e4d3ad5ae00ccadea643a"
+    },
+    {
+      "path": "author_repository/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/LICENSE",
+      "sha256": "3f49eca8e2cff129eb14135d570f98466830fbb8377c18261d43e176084dba48",
+      "bytes": 1071,
+      "actual_sha256": "3f49eca8e2cff129eb14135d570f98466830fbb8377c18261d43e176084dba48"
+    },
+    {
+      "path": "author_repository/main.sh",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/main.sh",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/main.sh",
+      "sha256": "dfac2496daf54f601d8f49d4c025a73a8c389a1651eae3c2ee46971bb40cc483",
+      "bytes": 3847,
+      "actual_sha256": "dfac2496daf54f601d8f49d4c025a73a8c389a1651eae3c2ee46971bb40cc483"
+    },
+    {
+      "path": "author_repository/main_ext.sh",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/main_ext.sh",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/main_ext.sh",
+      "sha256": "24e67ea31fa8c83099621ff8a2322fee958d75576e4ddacaef5a39feb332dd34",
+      "bytes": 3543,
+      "actual_sha256": "24e67ea31fa8c83099621ff8a2322fee958d75576e4ddacaef5a39feb332dd34"
+    },
+    {
+      "path": "author_repository/gpt3to4.sh",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/gpt3to4.sh",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/gpt3to4.sh",
+      "sha256": "09ad4e03e71ce81a554afce3eb1f1f906f0d4f5543f5f229649be998b7de03e7",
+      "bytes": 4478,
+      "actual_sha256": "09ad4e03e71ce81a554afce3eb1f1f906f0d4f5543f5f229649be998b7de03e7"
+    },
+    {
+      "path": "author_repository/requirements.txt",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/requirements.txt",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/requirements.txt",
+      "sha256": "3f0af8ca6e7acfaaf32715ebb555ff6e76d23a877301c1208e2a5e5afda3374e",
+      "bytes": 78,
+      "actual_sha256": "3f0af8ca6e7acfaaf32715ebb555ff6e76d23a877301c1208e2a5e5afda3374e"
+    },
+    {
+      "path": "author_repository/scripts/fast_detect_gpt.py",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/scripts/fast_detect_gpt.py",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/scripts/fast_detect_gpt.py",
+      "sha256": "70fcdafca0182a4e5f9773d82f435cf06610f291bca60ff726ef0d2ff255a929",
+      "bytes": 8096,
+      "actual_sha256": "70fcdafca0182a4e5f9773d82f435cf06610f291bca60ff726ef0d2ff255a929"
+    },
+    {
+      "path": "author_repository/scripts/local_infer.py",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/scripts/local_infer.py",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/scripts/local_infer.py",
+      "sha256": "4cbe06cdb456df729ce9eede14505757775bc388f4c17d762a6b28f57b169cb0",
+      "bytes": 5482,
+      "actual_sha256": "4cbe06cdb456df729ce9eede14505757775bc388f4c17d762a6b28f57b169cb0"
+    },
+    {
+      "path": "author_repository/scripts/model.py",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/scripts/model.py",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/971b05202bac2bb504d60c0ac0812fea7a8f7c82/scripts/model.py",
+      "sha256": "7d847ef3aa14b164d958a257d7f00d90ce07ddc28dcd99ef03189418a4b9de9c",
+      "bytes": 3386,
+      "actual_sha256": "7d847ef3aa14b164d958a257d7f00d90ce07ddc28dcd99ef03189418a4b9de9c"
+    },
+    {
+      "path": "2310.05130v3.pdf",
+      "source_url": "https://arxiv.org/pdf/2310.05130v3",
+      "resolved_url": "https://arxiv.org/pdf/2310.05130v3",
+      "sha256": "4cb2f768f8b815cdce2bf2ceba61722d015cd6b7644ca147177270f5e6a42415",
+      "bytes": 910135,
+      "actual_sha256": "4cb2f768f8b815cdce2bf2ceba61722d015cd6b7644ca147177270f5e6a42415"
+    },
+    {
+      "path": "paper_era_author_repository/README.md",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/README.md",
+      "sha256": "0e8a0ad00491388b5ec8090bb5dc53db772a710286247d67078b06e7e67db602",
+      "bytes": 3417,
+      "role": "paper-era source snapshot",
+      "actual_sha256": "0e8a0ad00491388b5ec8090bb5dc53db772a710286247d67078b06e7e67db602"
+    },
+    {
+      "path": "paper_era_author_repository/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/LICENSE",
+      "sha256": "3f49eca8e2cff129eb14135d570f98466830fbb8377c18261d43e176084dba48",
+      "bytes": 1071,
+      "role": "paper-era source snapshot",
+      "actual_sha256": "3f49eca8e2cff129eb14135d570f98466830fbb8377c18261d43e176084dba48"
+    },
+    {
+      "path": "paper_era_author_repository/scripts/fast_detect_gpt.py",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/scripts/fast_detect_gpt.py",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/scripts/fast_detect_gpt.py",
+      "sha256": "cbf56736c14f24461bd4c305a09de03d5fea1410017b3142187f81f849318b61",
+      "bytes": 8047,
+      "role": "paper-era source snapshot",
+      "actual_sha256": "cbf56736c14f24461bd4c305a09de03d5fea1410017b3142187f81f849318b61"
+    },
+    {
+      "path": "paper_era_author_repository/scripts/local_infer.py",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/scripts/local_infer.py",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/scripts/local_infer.py",
+      "sha256": "c03f8ef7322e9f7f45b2b5ecd639dfc612567db042c1796fb60a5ea6b3b2a6c8",
+      "bytes": 4306,
+      "role": "paper-era source snapshot",
+      "actual_sha256": "c03f8ef7322e9f7f45b2b5ecd639dfc612567db042c1796fb60a5ea6b3b2a6c8"
+    },
+    {
+      "path": "paper_era_author_repository/scripts/model.py",
+      "source_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/scripts/model.py",
+      "resolved_url": "https://raw.githubusercontent.com/baoguangsheng/fast-detect-gpt/ad79b4737da4cded191de37b960e154317c7f2f9/scripts/model.py",
+      "sha256": "38717fd5782923aa4e96b4bc2d46d29f8515edfe7a607e68dbb2d7fd80ea9249",
+      "bytes": 3305,
+      "role": "paper-era source snapshot",
+      "actual_sha256": "38717fd5782923aa4e96b4bc2d46d29f8515edfe7a607e68dbb2d7fd80ea9249"
+    },
+    {
+      "path": "distilgpt2-2290a626-model-card.md",
+      "source_url": "https://huggingface.co/distilbert/distilgpt2/raw/2290a62682d06624634c1f46a6ad5be0f47f38aa/README.md",
+      "resolved_url": "https://huggingface.co/distilbert/distilgpt2/raw/2290a62682d06624634c1f46a6ad5be0f47f38aa/README.md",
+      "sha256": "111f8d09ac565c745d91df88929147159eaa62b2e58e03943a2e03c1a1439ad7",
+      "bytes": 10992,
+      "downloaded_at_utc": "2026-11-17T21:13:30.946408Z",
+      "actual_sha256": "111f8d09ac565c745d91df88929147159eaa62b2e58e03943a2e03c1a1439ad7"
+    }
+  ],
+  "toy_checks": [
+    {
+      "reference": "paper_era_author_repository",
+      "actual": -3.3742690337923698,
+      "expected": -3.374269033792371,
+      "absolute_difference": 1.3322676295501878e-15,
+      "passed": true
+    },
+    {
+      "reference": "author_repository",
+      "actual": -3.3742690337923698,
+      "expected": -3.374269033792371,
+      "absolute_difference": 1.3322676295501878e-15,
+      "passed": true
+    }
+  ],
+  "text_checks": [
+    {
+      "text": "The brass key rested beside an unopened notebook on the kitchen table. At noon, Mira moved both objects into the drawer.",
+      "text_sha256": "4a0dd4cf75a9a69046793096c59d21d9fe571e9e959e336352bbb852129bea8e",
+      "input_token_ids": [
+        464,
+        20422,
+        1994,
+        29263,
+        13970,
+        281,
+        555,
+        26350,
+        20922,
+        319,
+        262,
+        9592,
+        3084,
+        13,
+        1629,
+        19613,
+        11,
+        7381,
+        64,
+        3888,
+        1111,
+        5563,
+        656,
+        262,
+        33451,
+        13
+      ],
+      "score": 0.20854480961438027,
+      "details": {
+        "raw_discrepancy": -1.333719331815901,
+        "observed_log_likelihood": -122.35855731028241,
+        "conditional_mean": -104.94851906215217,
+        "conditional_variance": 170.40037967510222,
+        "centered_log_likelihood": -17.410038248130235,
+        "scored_tokens": 25,
+        "abstention_reason": null,
+        "criterion_threshold": 0.0
+      },
+      "logits_dtype": "torch.float32",
+      "token_alignment_passed": true,
+      "references": [
+        {
+          "reference": "paper_era_author_repository",
+          "expected": -1.3335509300231934,
+          "absolute_difference": 0.0001684017927077175,
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Numerical implementation validation, not a detection-performance experiment.",
+    "The implementation uses stable float64 centered moments; author real-logit arithmetic is float32.",
+    "Threshold/probability calibration and the held-out performance gate are separate."
+  ],
+  "detector_source_sha256": "15d2c40942f7597534a317014cf707a07968951d61d74a67c049e2b511f559d9",
+  "reference_manifest": {
+    "path": "references/fast_detect_gpt/manifest.json",
+    "sha256": "e10a2403aabb8a74730da2be444822c4a1e1f95ebac3dcb72618b14e51ea91e1"
+  },
+  "author_functions_identical_ast": true,
+  "error": {
+    "type": "ValueError",
+    "message": "Real-text discrepancy differs from paper_era_author_repository",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/validate_p2_reference.py\", line 139, in validate\n    _require(difference <= 1e-4, f\"Real-text discrepancy differs from {name}\")\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/validate_p2_reference.py\", line 35, in _require\n    raise ValueError(message)\nValueError: Real-text discrepancy differs from paper_era_author_repository\n"
+  },
+  "finished_at_utc": "2026-11-17T21:20:26.922046Z",
+  "wall_seconds": 3.4304973339894786
+}

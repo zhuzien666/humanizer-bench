@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_type": "validation_checkpoint_decision",
+  "status": "stopped",
+  "started_at_utc": "2026-11-17T21:23:53.945281Z",
+  "provenance": {
+    "git_commit": "103d3f2f0ed3aeb1ab1e52a6db00aadd88628169",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json\n?? scripts/configs/p2_protocol.json\n?? scripts/run_p2.py\n?? tests/test_p2.py",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    },
+    "analysis_library_sha256": "0e8e3e0e4c243ac2469ee8937ab0f86f6eeec7bc105dafb6a1ba2bb67aca4be5"
+  },
+  "source_validation": {
+    "path": "results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json",
+    "sha256": "80e6035e2f8ffb0af1ce34e5f3b44e3acc5e73474ac68b8469c8dc26062089b3"
+  },
+  "config": {
+    "dataset": "independent fixed sanity passages; no P1/calibration texts",
+    "n": 3,
+    "split": "implementation-validation",
+    "seed": 17,
+    "detector": "fast_detect_gpt",
+    "attacks": [],
+    "threshold": 0.5,
+    "model_name": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "device": "cpu",
+    "model_dtype": "torch.float32",
+    "moment_dtype": "torch.float64",
+    "torch_num_threads": 4,
+    "max_length": 512,
+    "criterion_threshold": 0.0,
+    "toy_shape": [
+      1,
+      7,
+      11
+    ],
+    "toy_dtype": "float64",
+    "absolute_tolerances": {
+      "toy": 1e-10,
+      "real_float32_logits": 0.0001
+    }
+  },
+  "detector_source_sha256": "15d2c40942f7597534a317014cf707a07968951d61d74a67c049e2b511f559d9",
+  "planned_protocol": {
+    "path": "scripts/configs/p2_protocol.json",
+    "sha256": "3151f21b0c78f7aaa014f4eb7e867949ef78f8c8879f281502545d7b3a3f1576",
+    "author_validation_fields_remain_unset": true
+  },
+  "evidence": {
+    "toy_reference_absolute_differences": [
+      1.3322676295501878e-15,
+      1.3322676295501878e-15
+    ],
+    "real_texts_completed_before_stop": 1,
+    "first_real_actual": -1.333719331815901,
+    "first_real_author": -1.3335509300231934,
+    "first_real_absolute_difference": 0.0001684017927077175,
+    "preregistered_absolute_tolerance": 0.0001,
+    "first_real_token_alignment_passed": true,
+    "scored_tokens": 25
+  },
+  "judgment": {
+    "validation_passed": false,
+    "action": "Stop P2 at numerical author-conformance checkpoint under maintainer gate policy.",
+    "interpretation": "Implementation conformance did not meet the fixed real-logit tolerance. This is not a held-out detection-performance failure and does not establish that the published method fails.",
+    "possible_explanation": "Stable float64 centered-moment implementation versus the reference float32 arithmetic is a hypothesis; it has not been isolated by additional diagnostics.",
+    "no_post_failure_changes": [
+      "tolerance",
+      "model",
+      "numerical_statistic",
+      "score_direction",
+      "criterion_threshold"
+    ],
+    "not_run": [
+      "development corpus preparation",
+      "development scoring",
+      "threshold calibration",
+      "held-out P2 performance gate",
+      "P3 attacks or matrix"
+    ],
+    "next_required_work": "A separately resumed numerical diagnosis comparing arithmetic precision on identical logits, preserving this failed record and the original acceptance rule."
+  },
+  "finished_at_utc": "2026-11-17T21:23:54.014362Z",
+  "wall_seconds": 0.06903449998935685,
+  "software_tests": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q",
+    "last_line": "158 passed in 19.96s",
+    "scope": "Software test suite only; the independent numerical-conformance validation remains failed.",
+    "source_sha256": {
+      "scripts/run_p2.py": "08f49423261641a9637b2c6850bc3e9fd206bc64d50db81f3cd3129b79b9895e",
+      "scripts/configs/p2_protocol.json": "3151f21b0c78f7aaa014f4eb7e867949ef78f8c8879f281502545d7b3a3f1576",
+      "tests/test_p2.py": "a2538efe992ee35c43cfa8ea0187fb0b16bb73f4a66ab73d0b65a47c6c535039",
+      "humanizer_bench/detectors/fast_detect_gpt.py": "15d2c40942f7597534a317014cf707a07968951d61d74a67c049e2b511f559d9"
+    }
+  }
+}

@@ -37,6 +37,23 @@ length distributions have overlap 1 and KS 0; fixed held-out probes have accurac
 folds, valid hashes and repeatable loading. The reusable runner configuration is
 `scripts/configs/p1_matched.json`.
 
-P1 is complete. P2's reference-definition check is pending permission to download its
-original paper and author implementation under the current corpus/model-only network
-constraint. P2 and P3 measurements have not been run.
+P1 is complete. Necessary reference downloads were subsequently authorized and completed.
+P2 and P3 detection-performance measurements have not been run.
+
+## P2 numerical implementation checkpoint
+
+**Validation failed; further experiment work stopped.**
+The float64 toy comparison matches the pinned author analytical functions within
+`1.3322676295501878e-15`. The first real passage's local statistic is
+`-1.333719331815901`, versus the author function's `-1.3335509300231934` on float32
+logits. Absolute difference `0.0001684017927077175` exceeds the fixed `0.0001` tolerance.
+Token alignment passes. No tolerance, model or statistic was adjusted after failure.
+
+Arithmetic precision is a possible explanation requiring a separately resumed diagnosis.
+This is not evidence of a held-out detection-performance failure or a failed reproduction
+of the paper's larger-model settings. Development scoring, threshold calibration and
+the P2 performance gate remain unrun; P3 has not started.
+
+Source: `results/hf-matched_fast_detect_gpt_author-validation_20261117-2120.json`.
+Report: `docs/p2_report.md`. The protocol remains fail-closed with no accepted
+author-conformance artifact.

@@ -145,10 +145,10 @@ The configuration was resolved and all 4,000 examples loaded successfully. Detec
 have not yet been evaluated on this new full corpus; the earlier 0.9101 perplexity AUC
 belongs to the 359-per-class P0 subset, not to this new selection.
 
-P1 is complete. P2's paper-definition check awaits permission to obtain the original
-Fast-DetectGPT paper and author implementation: the standing network constraint permits
-only corpus and model downloads, and neither reference is present locally. No P2
-detector has been presented as a validated reproduction or evaluated for its gate.
+P1 is complete. The maintainer subsequently authorized necessary reference downloads.
+P2's reference materials have been archived, and work stopped at a failed numerical
+implementation-validation checkpoint before development or test evaluation. The current
+status and evidence are in `docs/p2_report.md`.
 
 ## Noise's role in the paper
 
