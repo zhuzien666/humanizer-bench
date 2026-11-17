@@ -1,0 +1,42 @@
+{
+  "dataset": {
+    "name": "hf-matched",
+    "params": {
+      "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    }
+  },
+  "detectors": [
+    {
+      "name": "heuristic",
+      "params": {}
+    },
+    {
+      "name": "perplexity",
+      "params": {
+        "model_name": "distilbert/distilgpt2"
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "name": "sentence_merge",
+      "params": {
+        "rate": 1.0,
+        "seed": 0
+      }
+    },
+    {
+      "name": "noise",
+      "params": {
+        "rate": 0.05,
+        "seed": 0
+      }
+    }
+  ],
+  "seed": 0,
+  "threshold": 0.5,
+  "with_ci": true,
+  "n_bootstrap": 1000,
+  "ci_seed": 0
+}

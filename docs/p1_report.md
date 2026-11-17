@@ -121,6 +121,35 @@ and does not control tokenization or topic. Equal-length pairs are sampling cont
 not semantically matched human/AI versions of the same document. These limits remain
 part of any later C1 claim.
 
+### Frozen corpus validation
+
+The repair completed successfully. Source:
+`results/hf-matched_length_none_20261117-2100.json`; independent archive/load checks:
+`results/hf-matched_validation_none_20261117-2101.json`.
+
+The full candidate pool contains 51,974 nonblank AI and 120,000 human texts, with
+15,406 available joint-length pairs. The frozen selection contains 2,000 examples per
+class. Both classes have word-count Q1/median/Q3 of 27/40/53 and character-count
+Q1/median/Q3 of 165/243/322. Their complete empirical distributions match exactly
+for both features: overlap 1 and KS distance 0. The two held-out length probes each
+have accuracy and AUC 0.5 for both features. These are construction checks of the
+control, rather than independent authorship evidence.
+
+All 4,000 candidate row IDs and all 4,000 selected text strings are distinct. There
+are no exact-text duplicates within either label, across labels, or across stored folds.
+All 2,000 pairs contain one row per label, have identical joint lengths and stay in
+the same fold. File and text hashes, repeatable loading and full class counts pass.
+
+`scripts/configs/p1_matched.json` points to this immutable local archive by SHA256.
+The configuration was resolved and all 4,000 examples loaded successfully. Detectors
+have not yet been evaluated on this new full corpus; the earlier 0.9101 perplexity AUC
+belongs to the 359-per-class P0 subset, not to this new selection.
+
+P1 is complete. P2's paper-definition check awaits permission to obtain the original
+Fast-DetectGPT paper and author implementation: the standing network constraint permits
+only corpus and model downloads, and neither reference is present locally. No P2
+detector has been presented as a validated reproduction or evaluated for its gate.
+
 ## Noise's role in the paper
 
 Noise deliberately deletes or duplicates characters and changes case. Its measured

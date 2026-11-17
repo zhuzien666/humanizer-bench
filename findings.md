@@ -26,3 +26,17 @@ The same result and decision files contain full transition tables and row IDs.
 `docs/p1_report.md` is the report. Noise remains a destructive control; readable
 attacks must support practical C1 claims. No claim about realistic humanizer robustness
 is confirmed by this checkpoint.
+
+## Fixed P1 corpus
+
+**Validation passed:** `results/hf-matched_length_none_20261117-2100.json` freezes
+2,000 examples per class with exact joint word/character-count matching. Both marginal
+length distributions have overlap 1 and KS 0; fixed held-out probes have accuracy/AUC
+0.5 by construction. `results/hf-matched_validation_none_20261117-2101.json` confirms
+4,000 unique source rows and unique text strings, balanced complete pairs, preserved
+folds, valid hashes and repeatable loading. The reusable runner configuration is
+`scripts/configs/p1_matched.json`.
+
+P1 is complete. P2's reference-definition check is pending permission to download its
+original paper and author implementation under the current corpus/model-only network
+constraint. P2 and P3 measurements have not been run.

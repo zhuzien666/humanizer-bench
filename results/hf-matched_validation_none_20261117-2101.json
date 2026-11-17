@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-17T21:01:42.146857Z",
+  "provenance": {
+    "git_commit": "45be047b5191f6d644c221d11754439e70f129cc",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_length_none_20261117-2100.corpus.jsonl\n?? results/hf-matched_length_none_20261117-2100.json\n?? results/hf-matched_length_none_20261117-2100.length_predictions.jsonl",
+    "core_sha256": "d7b54e3cce4c2c09be35c7f93fdca4d2387dd2baaf834dc3023eb388932dc8fb",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    },
+    "runner_library_sha256": "43d01fd5e5b837444d9f1329603de41098f6582e7231dfa824b047d5f32d591d",
+    "validation_method": "SavedCorpusDataset verification plus explicit row, pair, fold, histogram, and exact-text identity checks; all input configuration and hashes recorded."
+  },
+  "config": {
+    "preparation_path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.json",
+    "preparation_sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a",
+    "seed": 0,
+    "threshold": 0.5,
+    "models": [],
+    "attacks": [],
+    "dataset": {
+      "name": "hf-matched",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+      }
+    },
+    "source_loader": {
+      "ai_dataset": "tatsu-lab/alpaca",
+      "human_dataset": "fancyzhx/ag_news",
+      "split": "train",
+      "limit": null,
+      "ai_text_field": "output",
+      "human_text_field": "text"
+    }
+  },
+  "corpus": {
+    "n": 4000,
+    "counts_by_label": {
+      "0": 2000,
+      "1": 2000
+    },
+    "counts_by_source": {
+      "fancyzhx/ag_news": 2000,
+      "tatsu-lab/alpaca": 2000
+    },
+    "sha256": "08a820ad991b3f9ace4f147b356b8a39d0ab946b234bd7cff04de38f8429820e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "candidate_pool": {
+    "n": 171974,
+    "counts_by_label": {
+      "1": 51974,
+      "0": 120000
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 51974,
+      "fancyzhx/ag_news": 120000
+    },
+    "sha256": "6ca4a0d1d4b6c49e6b5178eb1b23180b9dee34a5a8113f5997e200ecd0e84573",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+    "sources": {
+      "fancyzhx/ag_news": {
+        "n": 120000,
+        "counts_by_label": {
+          "0": 120000
+        },
+        "counts_by_source": {
+          "fancyzhx/ag_news": 120000
+        },
+        "sha256": "3bb8e2840a883a385ad11c2cef4f2913a850ff4698b672a57114d22cdc9cbf38",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "tatsu-lab/alpaca": {
+        "n": 51974,
+        "counts_by_label": {
+          "1": 51974
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 51974
+        },
+        "sha256": "7553889e7c9f040869a6e2af20fa42f55aed48e03c64b8025a8b5254b852d3cb",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      }
+    }
+  },
+  "matching": {
+    "available_pairs": 15406,
+    "requested_pairs": 2000,
+    "unmatched_candidate_counts_by_label": {
+      "0": 104594,
+      "1": 36568
+    },
+    "selected_pairs": 2000,
+    "unselected_available_pairs": 13406,
+    "dropped_candidate_counts_by_label": {
+      "0": 118000,
+      "1": 49974
+    }
+  },
+  "models": [],
+  "duplicate_audit": {
+    "method": "exact text identity; extra rows are group size minus one; cross-fold groups span multiple stored fold IDs",
+    "unique_texts": 4000,
+    "extra_duplicate_rows": 0,
+    "within_label_extra_rows": {
+      "0": 0,
+      "1": 0
+    },
+    "cross_label_groups": 0,
+    "cross_fold_duplicate_groups": 0,
+    "duplicate_group_text_sha256": []
+  },
+  "validation": {
+    "loader_repeatable": true,
+    "hashes_verified": true,
+    "unique_candidate_rows": 4000,
+    "balanced_joint_length_pairs": 2000,
+    "pair_folds_preserved": true,
+    "word_and_character_overlap": 1.0,
+    "word_and_character_ks": 0.0,
+    "length_probe_accuracy_and_auc": 0.5
+  },
+  "finished_at_utc": "2026-11-17T21:01:42.214885Z",
+  "wall_seconds": 0.0679754159937147,
+  "runner_configuration_validation": {
+    "path": "scripts/configs/p1_matched.json",
+    "sha256": "e607c0304cc16aeb7982a7c320cc99214e823c0fc2a5a2e6ce294379a777ff52",
+    "resolved_and_loaded_examples": 4000,
+    "detector_or_attack_invoked": false
+  }
+}
