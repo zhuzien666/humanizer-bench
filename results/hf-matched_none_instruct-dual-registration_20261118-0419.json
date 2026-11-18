@@ -1,0 +1,358 @@
+{
+  "status": "frozen_before_confirmation_outputs",
+  "created_at_utc": "2026-11-18T04:19:45.962472+00:00",
+  "run_type": "exploration-informed revised supplementary confirmation registration; no generation",
+  "provenance": {
+    "git_commit": "ed44f8cb556a7c0689e9c9abcf883528dba085a9",
+    "git_branch": "sprint",
+    "git_status": "M docs/decisions.md\n?? docs/p3_instruct_dual_confirmation_protocol.md\n?? results/hf-matched_none_instruct-confirmation-token-preflight_20261118-0418.json",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "authorization": {
+    "user_selected": "做双口径补充确认（推荐）：量化细节漂移，再决定能否作为受限攻击条件进入 P3",
+    "local_date": "2026-11-17",
+    "original_exploration_gate_passed": false
+  },
+  "protocol": {
+    "path": "docs/p3_instruct_dual_confirmation_protocol.md",
+    "sha256": "a6faa2cd21b6370ae448c8af669186ebbca65b8aa6ce0fa3be9e2c67e71462c4",
+    "independent_pre_output_protocol_review": "No blocking ambiguity; core/checklist, conservative cross-review joint, protected content, once-only and scope rules reviewed."
+  },
+  "inputs": [
+    {
+      "path": "docs/p3_instruct_dual_confirmation_protocol.md",
+      "sha256": "a6faa2cd21b6370ae448c8af669186ebbca65b8aa6ce0fa3be9e2c67e71462c4",
+      "bytes": 9192
+    },
+    {
+      "path": "docs/p3_instruct_trial_protocol.md",
+      "sha256": "b21c55f885ece3289afea62cc86d3a3f460bd776344ccbde720251d829fd48c9",
+      "bytes": 6662
+    },
+    {
+      "path": "scripts/configs/p3_quality_qwen3_instruct.json",
+      "sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41",
+      "bytes": 1808
+    },
+    {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "bytes": 4782
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.json",
+      "sha256": "2b88bd44adf34be26ebad2747094f3fad5796c3f5aebdf9c610d8177bd6ed417",
+      "bytes": 8898
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.decision.json",
+      "sha256": "4df05902d946db75f614a09aae6fb6504049d38c3835c97d32ed95d3649b3354",
+      "bytes": 22451
+    },
+    {
+      "path": "results/hf-matched_none_instruct-confirmation-token-preflight_20261118-0418.json",
+      "sha256": "9bd7396baa654fd9ce739965dcd2c57b484e5e0b628980f6173ffc603079cfb6",
+      "bytes": 698169
+    },
+    {
+      "path": "scripts/pilot_attack_quality.py",
+      "sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40",
+      "bytes": 8103
+    },
+    {
+      "path": "scripts/run_experiment.py",
+      "sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+      "bytes": 26329
+    },
+    {
+      "path": "humanizer_bench/attacks/instruct_paraphrase.py",
+      "sha256": "667a15b656831a8643cfc0528bc7421f40559f4a312fc932d0be75dfc4993d09",
+      "bytes": 11114
+    }
+  ],
+  "config": {
+    "quality_config_path": "scripts/configs/p3_quality_qwen3_instruct.json",
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "instruct_paraphrase",
+          "params": {
+            "model_name": "mlx-community/Qwen3-8B-4bit",
+            "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+            "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+            "user_prefix": "Paraphrase this passage:\n\n",
+            "max_input_tokens": 4096,
+            "max_new_tokens": 512
+          }
+        }
+      ]
+    },
+    "dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "P2 development AI; fixed attack-selection-held-out confirmation",
+    "selection_manifest": "results/hf-matched_none_quality-split_20261118-0156.json",
+    "selection_manifest_sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+    "selection_group": "confirmation",
+    "selected_row_ids": [
+      11,
+      17,
+      19,
+      55,
+      57,
+      105,
+      107,
+      125,
+      155,
+      167,
+      171,
+      221,
+      225,
+      229,
+      253,
+      261,
+      279,
+      289,
+      293,
+      297,
+      301,
+      307,
+      313,
+      319,
+      331,
+      341,
+      363,
+      367,
+      375,
+      377,
+      393,
+      403,
+      413,
+      415,
+      419,
+      421,
+      425,
+      429,
+      431,
+      453,
+      457,
+      465,
+      483,
+      499,
+      505,
+      537,
+      541,
+      579,
+      597,
+      607,
+      613,
+      633,
+      645,
+      659,
+      663,
+      665,
+      669,
+      687,
+      693,
+      717,
+      735,
+      761,
+      777,
+      791
+    ],
+    "selection_seed": 73,
+    "generation_seed": 0,
+    "threshold": 0.5,
+    "detectors_evaluated": []
+  },
+  "models": [
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 0,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 512,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": false
+    }
+  ],
+  "corpus": {
+    "n": 64,
+    "counts_by_label": {
+      "1": 64
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 64
+    },
+    "sha256": "c3d407b722ae167f9f3bf0bf099e0d9c2918673e6155876c1c5d73eb67b6138e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "runtime_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "mlx-metal": "0.32.4",
+    "tokenizers": "0.23.3"
+  },
+  "execution_wrapper": {
+    "sha256": "2c1b87257977e42246373191452c6ff978eaa48321fc40690912dcf88a49782d",
+    "source": "import hashlib\nimport json\nimport subprocess\nimport sys\nimport time\nfrom datetime import datetime, timezone\nfrom importlib.metadata import version\nfrom pathlib import Path\n\nROOT = Path('/Users/zienzhu/Developer/humanizer-bench')\nsys.path.insert(0, str(ROOT))\nregistration_path = Path(sys.argv[1]).resolve()\nregistration = json.loads(registration_path.read_text())\nassert registration['status'] == 'frozen_before_confirmation_outputs'\ndef digest(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\nassert digest(Path(__file__)) == registration['execution_wrapper']['sha256']\nfor entry in registration['inputs']:\n    assert digest(ROOT/entry['path']) == entry['sha256'], entry['path']\nfor package, expected in registration['runtime_versions'].items():\n    assert version(package) == expected, package\nassert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip(), 'Commit registration before generation'\nassert not list((ROOT/'results').glob('hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_*')), 'A confirmation attempt already exists'\nmarker_path = ROOT/registration['one_shot_marker_path']\nstarted = datetime.now(timezone.utc)\nclock = time.perf_counter()\nmarker = {\n    'status':'running', 'started_at_utc':started.isoformat(),\n    'registration':{'path':str(registration_path.relative_to(ROOT)),'sha256':digest(registration_path)},\n    'protocol':registration['protocol'], 'config':registration['config'],\n    'models':registration['models'], 'corpus':registration['corpus'],\n    'runtime_versions':registration['runtime_versions'],\n    'scope':'One supplementary confirmation, no detector scoring, no automatic retry.'}\nwith marker_path.open('x') as handle:\n    json.dump(marker,handle,ensure_ascii=False,indent=2)\n    handle.write('\\n')\ntry:\n    from scripts.pilot_attack_quality import pilot\n    from scripts.run_experiment import _provenance\n    marker['provenance'] = _provenance()\n    result = pilot(\n        ROOT/'scripts/configs/p3_quality_qwen3_instruct.json',\n        results_dir=ROOT/'results', seed=73,\n        selection_spec={'path':'results/hf-matched_none_quality-split_20261118-0156.json',\n                        'sha256':'f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73',\n                        'group':'confirmation'},\n        run_label='qwen3-instruct-confirmation-dual')\n    summary = json.loads(result.read_text())\n    assert summary['status'] == 'completed_pending_quality_review'\n    assert summary['corpus']['n'] == 64\n    assert summary['corpus']['sha256'] == registration['corpus']['sha256']\n    marker['status'] = 'completed_pending_dual_quality_review'\nexcept BaseException as error:\n    marker['status'] = 'failed'\n    marker['error'] = {'type':type(error).__name__,'message':str(error)}\n    raise\nfinally:\n    marker['artifacts'] = [\n        {'path':str(path.relative_to(ROOT)),'sha256':digest(path),'bytes':path.stat().st_size}\n        for path in sorted((ROOT/'results').glob('hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_*'))\n    ]\n    marker['finished_at_utc'] = datetime.now(timezone.utc).isoformat()\n    marker['wall_seconds'] = time.perf_counter()-clock\n    marker_path.write_text(json.dumps(marker,ensure_ascii=False,indent=2)+'\\n')\n    print(json.dumps({'marker':str(marker_path),'status':marker['status']},ensure_ascii=False),flush=True)\n"
+  },
+  "one_shot_marker_path": "results/hf-matched_none_instruct-dual-attempt_20261118-0419.json",
+  "screens": {
+    "strict_preserved_58_reported_only": true,
+    "both_reviewers_joint_core_retained_and_not_degraded_min": 58,
+    "both_reviewers_not_degraded_min": 61,
+    "both_reviewers_effective_rewrite_min": 22,
+    "original_rubric_severe_max": 0,
+    "new_globally_broken_max": 0,
+    "technical_failures_max": 0
+  },
+  "initial_checks": {
+    "preflight_passed": true,
+    "no_confirmation_result_or_partial_exists": true,
+    "full_pytest_final_line": "275 passed in 24.37s"
+  },
+  "wall_seconds": 0.06250908301444724,
+  "wall_seconds_scope": "Registration construction only; preflight and prior tests measured separately."
+}

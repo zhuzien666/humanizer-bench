@@ -277,3 +277,26 @@ retroactively passed, and no 64-row confirmation output has been generated.
 Zero observed severe errors is not by itself a measured core-fidelity guarantee.
 Do not tune the prompt, relabel the seven changes, or automatically promote a
 broader supplemental endpoint into strict-equivalence C1 evidence.
+
+## 17. Authorize one revised dual-endpoint supplementary confirmation
+
+The maintainer explicitly chose the dual-endpoint supplementary confirmation on
+2026-11-17 (local date). Before any of the 64 outputs, freeze
+`docs/p3_instruct_dual_confirmation_protocol.md`, its hashed registration and
+the unchanged model/prompt/config. The independent protocol review found no
+blocking ambiguity. The original strict failure and all historical labels stay
+unchanged. The new target is a possible restricted readable-rewrite condition
+with measured drift, not strict-equivalence qualification.
+
+Keep strict meaning/readability/severity and separately require positive
+core-content checks for graded drift D0/D1/D2/DU. New practical eligibility uses
+the conservative cross-review intersection: at least 58/64 jointly core-retained
+and not degraded, at least 61/64 not degraded, at least 22 effective rewrites,
+with zero original-rubric severe/new-broken/technical failures. Uncertainty and
+eligibility disagreement do not count positively. Modal/action/quantity changes
+are not automatically peripheral. No score-based output selection or repairs.
+
+Run the original frozen confirmation group once, through the Python API, after
+the 64-input tokenizer preflight. A one-shot wrapper must link the frozen
+protocol/config/registration to actual results. Full P3 attack-set selection
+and Gate acceptance remain separate; this does not qualify synonym substitution.
