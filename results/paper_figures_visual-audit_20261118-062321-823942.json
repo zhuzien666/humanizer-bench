@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "validation_passed": true,
+  "started_at_utc": "2026-11-18T06:23:21.823942+00:00",
+  "scope": "Visual QA of archived ECDF outputs; no detector, attack, inference, or bootstrap run",
+  "provenance": {
+    "git_commit": "fc748783113f06de0e986b72d49194450ef61451",
+    "git_branch": "sprint",
+    "git_status": "?? paper/figures/\n?? paper/paper.md\n?? results/figure-runtime-pip_20261118-0612.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl\n?? results/hf-matched_none_four-control-attempt_20261118-0609.json\n?? results/paper_figures_20261118-062046-874741.json\n?? results/paper_figures_20261118-062113-783253.json\n?? results/paper_figures_20261118-062149-105583.json\n?? scripts/figstyle.py\n?? scripts/plot_paper.py\n?? tests/test_paper_plots.py",
+    "script_sha256": "145e91f354571b99f105e7a8e395c21fd0b3332670168d1461582f6779094e6f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    }
+  },
+  "input_manifest": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-062149-105583.json",
+    "sha256": "3d009648d0c197e19aead580bedf42e0abf621f6a2d9b961f0f991ed4e23505b",
+    "bytes": 15751
+  },
+  "outputs_checked": [
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/paper/figures/word_count_ecdf_20261118-062149-105583.svg",
+      "sha256": "e7d7cabb79e3457c4aa5b3f26d8698b372b04107f37cca5de7897186dacedbad",
+      "bytes": 63384
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/paper/figures/word_count_ecdf_20261118-062149-105583.pdf",
+      "sha256": "03773557b0e9cbf2e6e381ad0cba9d1a8493925521d504b2d4733f99d02679f4",
+      "bytes": 19615
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/paper/figures/word_count_ecdf_20261118-062149-105583.png",
+      "sha256": "1dff9274dd2d3c4ec24604db8f38e9f1346bfc9cde88477d1f86b7b6f1c802a1",
+      "bytes": 141681
+    }
+  ],
+  "method": "Opened the final PNG through view_image and inspected rendered layout; verified output hashes after inspection",
+  "visual_checks": {
+    "legible_shared_legend": true,
+    "color_and_linestyle_redundancy": true,
+    "panel_letters_and_titles_clear": true,
+    "counts_outside_data_region": true,
+    "annotations_do_not_cover_curves": true,
+    "no_clipped_labels_or_axes": true,
+    "all_observations_retained": true,
+    "shared_log_word_axis_explicit": true
+  },
+  "size": {
+    "width_inches": 7.0,
+    "height_inches": 3.0,
+    "png_pixels": [
+      2100,
+      900
+    ],
+    "dpi": 300,
+    "basis": "Draft width; target venue class/textwidth has not been selected or measured"
+  },
+  "sources_verified": "P0 replay matches original config/corpus/point metrics, exactly 2000 clean rows; P1 4000 and RAID 1000 physical/semantic corpus hashes and labels/sources verified",
+  "evidence_policy": "ECDF from saved raw texts only. Forest generator exists, but no P3/RAID forest generated before real completed analyses are available. No confidence intervals recomputed.",
+  "tests": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q tests/test_paper_plots.py",
+    "last_line": "8 passed in 0.02s",
+    "initial_red": "ModuleNotFoundError: No module named plot_paper before new implementation"
+  },
+  "project_runtime_check": {
+    "numpy": "2.5.4",
+    "matplotlib_installed": false,
+    "isolated_plot_numpy": "2.5.5",
+    "isolated_plot_matplotlib": "3.11.2",
+    "frozen_dependency_diff_against_fc74878": []
+  },
+  "source_files": [
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/plot_paper.py",
+      "sha256": "b7d0b0e901925ee4d869c7424bdee930f049ef48775423faebbf75cd22319c71",
+      "bytes": 16311
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/figstyle.py",
+      "sha256": "e93232350a24a1b9f2a61345067bec61482aa0e2e3dc87f54481663cce30b308",
+      "bytes": 2138
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/tests/test_paper_plots.py",
+      "sha256": "12681a80f65266d41a3462a9743850e968f29bd189b5469b161b97d0e41dff0b",
+      "bytes": 3041
+    }
+  ],
+  "prior_render_attempts": [
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-062046-874741.json",
+        "sha256": "bb0628d2fb0b40a3063ea67baa9b3b6fe2264c712daa7ae744f9e842b3b2d042",
+        "bytes": 15351
+      },
+      "outcome": "Failed shared-axis letter bbox layout; failure logged; corrected in owned plotting code only"
+    },
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-062113-783253.json",
+        "sha256": "eb2639b51b93a9f5ffb235612f75c0138d8d008e840f70f89e74b6b36f591a3f",
+        "bytes": 15678
+      },
+      "outcome": "Successful draft with annotations crossing curves; retained as superseded, not selected"
+    }
+  ],
+  "limitations": [
+    "Draft physical width and serif fallback font; venue typography requires a later template-specific pass",
+    "The two detector families using distilgpt2 are not independent model architectures",
+    "Plot completion does not substitute for any study Gate or justify a semantic attack-quality claim"
+  ],
+  "finished_at_utc": "2026-11-18T06:23:21.894645+00:00",
+  "wall_seconds": 0.070553999976255
+}

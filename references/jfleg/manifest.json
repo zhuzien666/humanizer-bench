@@ -1,0 +1,78 @@
+{
+  "status": "completed",
+  "run_type": "primary reference download, no inference",
+  "started_at_utc": "2026-11-18T06:26:38.670137+00:00",
+  "provenance": {
+    "git_commit": "fc748783113f06de0e986b72d49194450ef61451",
+    "git_branch": "sprint",
+    "git_status": "?? docs/raid_final_protocol.md\n?? paper/figures/\n?? paper/paper.md\n?? references/jfleg/\n?? results/figure-runtime-pip_20261118-0612.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl\n?? results/hf-matched_none_four-control-attempt_20261118-0609.json\n?? results/paper_figures_20261118-062046-874741.json\n?? results/paper_figures_20261118-062113-783253.json\n?? results/paper_figures_20261118-062149-105583.json\n?? results/paper_figures_visual-audit_20261118-062321-823942.json\n?? scripts/figstyle.py\n?? scripts/plot_paper.py\n?? tests/test_paper_plots.py",
+    "runner_sha256": "a973c5c3d875387e59a9f56d516a022a4d23ca752dd9317ef2c636862cc0250f",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "reference": {
+    "title": "JFLEG: A Fluency Corpus and Benchmark for Grammatical Error Correction",
+    "authors": [
+      "Courtney Napoles",
+      "Keisuke Sakaguchi",
+      "Joel Tetreault"
+    ],
+    "year": 2017,
+    "venue": "EACL Volume2 Short Papers",
+    "pages": "229-234",
+    "primary_url": "https://aclanthology.org/E17-2037/"
+  },
+  "files": [
+    {
+      "url": "https://aclanthology.org/E17-2037/",
+      "resolved_url": "https://aclanthology.org/E17-2037/",
+      "http_status": 200,
+      "headers": {
+        "Date": "Wed, 18 Nov 2026 06:26:39 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Last-Modified": "Tue, 17 Nov 2026 02:08:21 GMT",
+        "ETag": "\"9668-6606f5e5d6180\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "38504",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "path": "references/jfleg/E17-2037.html",
+      "sha256": "f74576827fe537c13e2378b3100838678c02aa4f092a9b700e7f7b029063154e",
+      "bytes": 38504
+    },
+    {
+      "url": "https://aclanthology.org/E17-2037.pdf",
+      "resolved_url": "https://aclanthology.org/E17-2037.pdf",
+      "http_status": 200,
+      "headers": {
+        "Date": "Wed, 18 Nov 2026 06:26:39 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Last-Modified": "Sat, 01 Apr 2017 17:40:30 GMT",
+        "ETag": "\"284a7-54c1e6c1dc481\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "165031",
+        "Connection": "close",
+        "Content-Type": "application/pdf"
+      },
+      "path": "references/jfleg/E17-2037.pdf",
+      "sha256": "c6ab811fe2633511bd40e0b3ab7fe02eb4b0ec123363e42eda99257c7aa26318",
+      "bytes": 165031
+    }
+  ],
+  "finished_at_utc": "2026-11-18T06:26:39.989845+00:00",
+  "wall_seconds": 1.3197138750110753
+}

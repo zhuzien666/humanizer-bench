@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "started_at_utc": "2026-11-18T06:20:46.874741+00:00",
+  "config": {
+    "figure": "ecdf",
+    "width_inches": 7.0,
+    "width_basis": "Provisional draft; venue class/textwidth not yet selected or measured",
+    "seed": null,
+    "detectors_executed": [],
+    "attacks_executed": [],
+    "bootstrap_resamples": 0
+  },
+  "method": {
+    "words": "len(text.split()), exact ECDF; all observations retained with no bins or truncation",
+    "axis": "Shared log10 word-count axis and CDF [0,1]",
+    "intervals": "Use saved pointwise/familywise intervals verbatim; separate 12-contrast family per study",
+    "figure_gate": "Plots describe saved evidence; completed analysis does not replace study Gate acceptance"
+  },
+  "provenance": {
+    "git_commit": "fc748783113f06de0e986b72d49194450ef61451",
+    "git_branch": "sprint",
+    "git_status": "?? paper/paper.md\n?? results/figure-runtime-pip_20261118-0612.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl\n?? results/hf-matched_none_four-control-attempt_20261118-0609.json\n?? results/paper_figures_20261118-062046-874741.json\n?? scripts/figstyle.py\n?? scripts/plot_paper.py\n?? tests/test_paper_plots.py",
+    "script_sha256": "1b1f260f6d7e9ea7a39fe448134057f06d7ae88c16b70cadc49f748d9a76d206",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.5"
+    },
+    "helper_sources": [
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/figstyle.py",
+        "sha256": "88c2957e40c4cbdea7d5eda8b9e64933358140575c59cb2d52a6f5673095b7da",
+        "bytes": 2084
+      },
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/analyze_p1.py",
+        "sha256": "145e91f354571b99f105e7a8e395c21fd0b3332670168d1461582f6779094e6f",
+        "bytes": 28701
+      },
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/_jsonl.py",
+        "sha256": "197f5d684c0ce8e6418d1e4f3f64a6ea8787319749db44bba9118e5c95987c23",
+        "bytes": 661
+      },
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/datasets/saved.py",
+        "sha256": "a6756482e28fbca91b2e5e5497e5e91c53992cc65c80f6c316e8eb3bfb5fd328",
+        "bytes": 2509
+      }
+    ]
+  },
+  "plot_runtime": {
+    "python_executable": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "process_pythonpath": "/private/tmp/humanizer-bench-paper-plot-20261118",
+    "process_mplconfigdir": "/private/tmp/humanizer-bench-paper-mplconfig-20261118",
+    "project_environment_modified": false,
+    "pip_download_report": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/figure-runtime-pip_20261118-0612.json",
+      "sha256": "52f179cca33a0c63d04ecdfe24ae121fcde58210092488bf774554c739abed05",
+      "bytes": 271177
+    },
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0",
+      "contourpy": "1.4.0",
+      "fonttools": "4.68.0",
+      "kiwisolver": "1.5.1",
+      "cycler": "0.12.1",
+      "packaging": "26.3",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    },
+    "downloads": [
+      {
+        "name": "matplotlib",
+        "version": "3.11.2",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/a6/c4/7f5f3601ee69baf072c0c7d3ce60c03e0618621c5a56c34a62a460e29d11/matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "ef31985c4dedb5f1424e1aec6849a47dd37689cb7fa3c20b1b82187f26806261"
+            },
+            "hash": "sha256=ef31985c4dedb5f1424e1aec6849a47dd37689cb7fa3c20b1b82187f26806261"
+          }
+        }
+      },
+      {
+        "name": "contourpy",
+        "version": "1.4.0",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/dd/f5/c5bf67522d49a2222f3154fe46879451d26f0e35ece41770758a64ea78cb/contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8"
+            },
+            "hash": "sha256=c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8"
+          }
+        }
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+            },
+            "hash": "sha256=85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+          }
+        }
+      },
+      {
+        "name": "fonttools",
+        "version": "4.68.0",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/15/63/f332b2099599b4911786a6f6fd69552fdd5ae6a45cfaffb0c881092f36c8/fonttools-4.68.0-cp312-cp312-macosx_10_13_universal2.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "f265c85432c398d86f26add143423924a4747879b2dce001a3ffe0a5fed30638"
+            },
+            "hash": "sha256=f265c85432c398d86f26add143423924a4747879b2dce001a3ffe0a5fed30638"
+          }
+        }
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.1",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/84/e5/bdb34e21523e01dceda064d63713f3bdec91388af24fba1eca7ea5e85864/kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1"
+            },
+            "hash": "sha256=1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1"
+          }
+        }
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/8a/92/6de34324a266b73c04ba977db5864b9016500076b26f09078a565f527d34/numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "a3856a97e48ed8371c680fb04120b99fbcc29f2076ebe6dc3deb34f77947c5ca"
+            },
+            "hash": "sha256=a3856a97e48ed8371c680fb04120b99fbcc29f2076ebe6dc3deb34f77947c5ca"
+          }
+        }
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+            },
+            "hash": "sha256=d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+          }
+        }
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/39/4b/f2ed53d83aa44ac19599ac0a54897f867fafb95f406980d1e24083f8cbe3/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+            },
+            "hash": "sha256=fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+          }
+        }
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.3",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+            },
+            "hash": "sha256=ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+          }
+        }
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+            },
+            "hash": "sha256=a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+          }
+        }
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "download_info": {
+          "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+            },
+            "hash": "sha256=0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+          }
+        }
+      }
+    ],
+    "matplotlib_path": "/private/tmp/humanizer-bench-paper-plot-20261118/matplotlib/__init__.py",
+    "matplotlib_backend": "Agg"
+  },
+  "length_sources": [
+    {
+      "archive_summary": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.json",
+        "sha256": "5f2ef9e98f2d57e0c79729957df6287bba38dd12fbfb17a13122587761cd33f2",
+        "bytes": 6736
+      },
+      "original_reference": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-0736.json",
+        "sha256": "5e235cc092887cfa8112a2e3905dadc9150e1ff2d9a87ccdf0c34b32cb328f72",
+        "bytes": 5578
+      },
+      "score_artifact": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-mixed_heuristic+perplexity_sentence_merge+noise_20261117-2050.scores.jsonl",
+        "sha256": "7ea4e720dee497e4f8905c775d94ccf2eb417cfa2ff8f52374e27af67ded2261",
+        "bytes": 6433330
+      },
+      "corpus": {
+        "n": 2000,
+        "counts_by_label": {
+          "1": 1000,
+          "0": 1000
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 1000,
+          "fancyzhx/ag_news": 1000
+        },
+        "sha256": "bb87b0a3a42bde8da05186975635e84f9ea1e558d7371cbd4b60be9d1727223e",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "selection": "detector_index=0, attack_index=null; one clean row per example",
+      "verification": "Exact config, corpus metadata/hash and all point metrics agree with original P0"
+    },
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.json",
+        "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a",
+        "bytes": 22929
+      },
+      "corpus_artifact": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f",
+        "bytes": 1999484
+      },
+      "corpus": {
+        "n": 4000,
+        "counts_by_label": {
+          "0": 2000,
+          "1": 2000
+        },
+        "counts_by_source": {
+          "fancyzhx/ag_news": 2000,
+          "tatsu-lab/alpaca": 2000
+        },
+        "sha256": "08a820ad991b3f9ace4f147b356b8a39d0ab946b234bd7cff04de38f8429820e",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      }
+    },
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.json",
+        "sha256": "5073b3fd003701de9f7a34b39c9a0f4c811caa09f22162a3547b1fce1be44b92",
+        "bytes": 2340779
+      },
+      "corpus_artifact": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+        "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071",
+        "bytes": 2395020
+      },
+      "corpus": {
+        "n": 1000,
+        "counts_by_label": {
+          "0": 500,
+          "1": 500
+        },
+        "counts_by_source": {
+          "liamdugan/raid:news:human": 250,
+          "liamdugan/raid:news:gpt3": 250,
+          "liamdugan/raid:reviews:human": 250,
+          "liamdugan/raid:reviews:gpt3": 250
+        },
+        "sha256": "54a31eda0a093b32fb37c8d9480e557bd48b23af765f8885460f76a83ea5187c",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      }
+    }
+  ],
+  "length_distributions": {
+    "Original P0": {
+      "0": {
+        "n": 1000,
+        "minimum": 11,
+        "q1": 27.0,
+        "median": 38.0,
+        "q3": 47.0,
+        "maximum": 134
+      },
+      "1": {
+        "n": 1000,
+        "minimum": 1,
+        "q1": 8.0,
+        "median": 23.0,
+        "q3": 66.0,
+        "maximum": 322
+      }
+    },
+    "Length-matched P1": {
+      "0": {
+        "n": 2000,
+        "minimum": 11,
+        "q1": 27.0,
+        "median": 40.0,
+        "q3": 53.0,
+        "maximum": 118
+      },
+      "1": {
+        "n": 2000,
+        "minimum": 11,
+        "q1": 27.0,
+        "median": 40.0,
+        "q3": 53.0,
+        "maximum": 118
+      }
+    },
+    "Source-paired RAID": {
+      "0": {
+        "n": 500,
+        "minimum": 19,
+        "q1": 209.75,
+        "median": 313.0,
+        "q3": 461.0,
+        "maximum": 1492
+      },
+      "1": {
+        "n": 500,
+        "minimum": 4,
+        "q1": 94.0,
+        "median": 132.5,
+        "q3": 193.0,
+        "maximum": 413
+      }
+    }
+  },
+  "error": {
+    "type": "AttributeError",
+    "message": "'NoneType' object has no attribute 'transformed'",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/plot_paper.py\", line 252, in render\n    paths += draw_lengths(panels, Path(figures_dir) / f\"word_count_ecdf_{stamp}\", width)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/plot_paper.py\", line 161, in draw_lengths\n    figstyle.panel_letters(fig, axes)\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/figstyle.py\", line 42, in panel_letters\n    bbox = ax.yaxis.get_tightbbox(renderer).transformed(fig.transFigure.inverted())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'transformed'\n"
+  },
+  "finished_at_utc": "2026-11-18T06:20:58.369640+00:00",
+  "wall_seconds": 11.494401292002294
+}
