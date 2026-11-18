@@ -43,7 +43,10 @@ class ContextualSynonymAttack(BaseAttack):
         max_fraction: float = 0.1, min_log_probability: float = -6.0,
         max_log_probability_loss: float = 1.0, context_words: int = 64,
         max_context_tokens: int = 512,
+        require_unique_source_sense: bool = True,
     ) -> None:
+        if type(require_unique_source_sense) is not bool:
+            raise ValueError("require_unique_source_sense must be boolean")
         if not math.isfinite(max_fraction) or not 0 <= max_fraction <= 1:
             raise ValueError("max_fraction must be in [0, 1]")
         if not math.isfinite(min_log_probability) or min_log_probability > 0:
@@ -63,6 +66,7 @@ class ContextualSynonymAttack(BaseAttack):
         self.max_fraction, self.min_log_probability = max_fraction, min_log_probability
         self.max_log_probability_loss = max_log_probability_loss
         self.context_words, self.max_context_tokens = context_words, max_context_tokens
+        self.require_unique_source_sense = require_unique_source_sense
         self._torch = self._model = self._tokenizer = None
         self._wordnet = self._tagger = self._span_tokenizer = None
         self._resources_verified = False
@@ -139,11 +143,18 @@ class ContextualSynonymAttack(BaseAttack):
             return None
         synsets = {synset.name(): synset for synset in self._wordnet.synsets(source, pos=_POS[tags[index]])
                    if any(lemma.name() == source for lemma in synset.lemmas())}
-        if len(synsets) != 1:
+        record["source_senses"] = sorted(synsets)
+        if not synsets or self.require_unique_source_sense and len(synsets) != 1:
             record["skip_reason"] = "source_polysemous_for_pos" if synsets else "source_not_exact_wordnet_lemma"
             return None
-        synset = next(iter(synsets.values()))
-        options = sorted({lemma.name() for lemma in synset.lemmas() if _WORD.fullmatch(lemma.name())} - {source})
+        support = {}
+        for name, synset in sorted(synsets.items()):
+            for lemma in synset.lemmas():
+                word = lemma.name()
+                if _WORD.fullmatch(word) and word != source:
+                    support.setdefault(word, []).append(name)
+        support = {word: sorted(set(names)) for word, names in support.items()}
+        options = sorted(support)
         if not options:
             record["skip_reason"] = "no_single_word_synonyms"
             return None
@@ -152,7 +163,7 @@ class ContextualSynonymAttack(BaseAttack):
         hi = whitespace[min(len(whitespace) - 1, word_index + self.context_words)].end()
         window, local_start, local_end = text[lo:hi], start - lo, end - lo
         encoded = self._encode(window)
-        record.update(context_start=lo, context_end=hi, context_token_count=len(encoded["input_ids"]), synset=synset.name())
+        record.update(context_start=lo, context_end=hi, context_token_count=len(encoded["input_ids"]), synset=record["source_senses"][0])
         if len(encoded["input_ids"]) > self.max_context_tokens:
             record["skip_reason"] = "context_too_long"
             return None
@@ -162,7 +173,8 @@ class ContextualSynonymAttack(BaseAttack):
             return None
         allowed = []
         for target in options:
-            measured = {"new": target, "target_pos": None, "target_log_probability": None, "skip_reason": None}
+            measured = {"new": target, "target_pos": None, "target_log_probability": None,
+                        "skip_reason": None, "synsets": support[target]}
             record["targets"].append(measured)
             substituted = words[:]
             substituted[index] = target
@@ -208,11 +220,12 @@ class ContextualSynonymAttack(BaseAttack):
             record["skip_reason"] = "no_probability_qualified_targets"
             return None
         chosen = min(qualified, key=lambda target: (-target["target_log_probability"], target["new"]))
-        record.update(skip_reason=None, status="qualified")
+        record.update(skip_reason=None, status="qualified", synset=chosen["synsets"][0])
         return {"start": start, "end": end, "old": source, "new": chosen["new"],
                 "source_pos": tags[index], "target_pos": chosen["target_pos"],
                 "source_log_probability": source_probability, "target_log_probability": chosen["target_log_probability"],
-                "margin": chosen["margin"], "synset": synset.name()}
+                "margin": chosen["margin"], "synset": chosen["synsets"][0],
+                "synsets": chosen["synsets"], "source_senses": record["source_senses"]}
 
     def transform(self, text):
         words_count = len(text.split())
@@ -226,6 +239,7 @@ class ContextualSynonymAttack(BaseAttack):
                           "tagger_path": self.tagger_path, "tagger_sha256": self.tagger_sha256,
                           "tagger_hash_format": "sorted expected three basenames as UTF-8 basename + NUL + raw file bytes"},
             "selection": {"max_fraction": self.max_fraction, "min_log_probability": self.min_log_probability,
+                          "require_unique_source_sense": self.require_unique_source_sense,
                           "max_log_probability_loss": self.max_log_probability_loss,
                           "context_words_each_side": self.context_words, "max_context_tokens": self.max_context_tokens,
                           "ranking": "margin descending, source character offset ascending, target lexicographic"},
@@ -245,7 +259,7 @@ class ContextualSynonymAttack(BaseAttack):
             proposals = []
             for index, (start, end) in enumerate(spans):
                 record = {"start": start, "end": end, "old": words[index], "source_pos": tags[index],
-                          "status": "skipped", "skip_reason": None, "targets": []}
+                          "status": "skipped", "skip_reason": None, "targets": [], "source_senses": []}
                 self.last_details["positions"].append(record)
                 proposal = self._proposal(text, spans, words, tags, index, whitespace, starts, record)
                 if proposal is not None:

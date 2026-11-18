@@ -1,0 +1,56 @@
+{
+  "dataset": {
+    "name": "hf-matched",
+    "params": {
+      "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    }
+  },
+  "detectors": [
+    {
+      "name": "heuristic",
+      "params": {}
+    },
+    {
+      "name": "perplexity",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+      }
+    },
+    {
+      "name": "fast_detect_gpt",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "name": "contextual_synonym",
+      "params": {
+        "tagger_path": ".cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+        "wordnet_path": ".cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "model_name": "distilbert/distilroberta-base",
+        "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+        "max_fraction": 0.1,
+        "min_log_probability": -8.0,
+        "max_log_probability_loss": 3.0,
+        "context_words": 64,
+        "max_context_tokens": 512,
+        "require_unique_source_sense": false
+      }
+    }
+  ],
+  "seed": 0,
+  "threshold": 0.5,
+  "with_ci": false,
+  "n_bootstrap": 1000,
+  "ci_seed": 0
+}

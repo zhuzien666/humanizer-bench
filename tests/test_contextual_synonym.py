@@ -280,3 +280,34 @@ def test_masked_model_sees_one_mask_and_all_other_clean_tokens(attack):
 def test_invalid_contextual_settings_fail_before_loading(params):
     with pytest.raises(ValueError):
         ContextualSynonymAttack(tagger_path="unused", tagger_sha256="a" * 64, **params)
+
+
+def test_multisense_variant_unions_exact_sources_and_retains_target_support(attack):
+    # Deliberately reverse the source ordering and include an inflection-only
+    # match: only exact source lemmas may contribute, with stable provenance.
+    synsets = [
+        Synset("sense.z", ["ambiguous", "quiet", "calm"]),
+        Synset("morphed.a.01", ["ambiguously", "quiet"]),
+        Synset("sense.a", ["ambiguous", "quiet"]),
+    ]
+    attack._wordnet = SimpleNamespace(synsets=lambda *args, **kwargs: synsets)
+    assert attack.require_unique_source_sense is True
+    assert attack("ambiguous") == "ambiguous"
+    assert attack.last_details["positions"][0]["source_senses"] == ["sense.a", "sense.z"]
+    attack.require_unique_source_sense = False
+    assert attack("ambiguous") == "quiet"
+    position = attack.last_details["positions"][0]
+    targets = {target["new"]: target for target in position["targets"]}
+    assert position["source_senses"] == ["sense.a", "sense.z"]
+    assert targets["quiet"]["synsets"] == ["sense.a", "sense.z"]
+    assert targets["calm"]["synsets"] == ["sense.z"]
+    chosen = attack.last_details["replacements"][0]
+    assert chosen["synsets"] == ["sense.a", "sense.z"]
+    assert chosen["synset"] == "sense.a"
+    assert attack.last_details["mlm_forward_calls"] == 1
+
+
+@pytest.mark.parametrize("value", [1, "False", None])
+def test_unique_source_sense_flag_requires_boolean(value):
+    with pytest.raises(ValueError, match="require_unique_source_sense"):
+        ContextualSynonymAttack(tagger_path="unused", tagger_sha256="a" * 64, require_unique_source_sense=value)
