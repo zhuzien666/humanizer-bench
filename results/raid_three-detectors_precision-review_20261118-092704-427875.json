@@ -1,0 +1,2187 @@
+{
+  "schema_version": 1,
+  "study": "RAID fixed-cutoff precision review after failed Gate",
+  "status": "completed_pending_adjudication",
+  "validation_passed": true,
+  "started_at_utc": "2026-11-18T09:27:04.427649Z",
+  "gate_acceptance": {
+    "original_gate_passed": false,
+    "review_is_gate_override": false,
+    "acceptance_status": "pending explicit adjudication"
+  },
+  "inputs": {
+    "analysis": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json",
+      "sha256": "e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d"
+    },
+    "failed_gate": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_transfer-gate_20261118-091939-412437.json",
+      "sha256": "d0e30ae3d381093e7b4553554359a65163ca1638e66775118b71b737ee63f40a"
+    },
+    "raw": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json",
+      "sha256": "13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea"
+    },
+    "registration": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_four-control-registration_20261118-0755.json",
+      "sha256": "5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb"
+    },
+    "corpus": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+      "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+    },
+    "score_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.scores.jsonl",
+      "sha256": "955e9492ed724810339ac0d37dc7f0c1d75511bfa9c743ec176a933e004a5119",
+      "rows": 15000
+    },
+    "rewrite_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl",
+      "sha256": "ab5ba9c4618a776e6d0afd7e865f97639bb319405032236746907abd083dae48",
+      "rows": 2000
+    },
+    "main_source": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json",
+      "sha256": "b5a114bdd894179aeba74431269c9ccb7765e535763fd29f1650fd163288e22c"
+    },
+    "p2_reference": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.json",
+      "sha256": "f690e9731974aeb883a174f089a935fcabb74c5df5d2e6ca7747416d42fb732b"
+    },
+    "clean_tokenizer_audit": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_tokenizers_none_20261118-0551.json",
+      "sha256": "bf14fdbd9130d0003077599eaad81ec552462e4d28a9b6751a34cadb8116754e"
+    }
+  },
+  "reviewer": {
+    "name": "Codex independent methods reviewer",
+    "type": "AI-assisted standard-library archive audit plus original paired-bootstrap cell-drop function",
+    "scope": "No model forward, regeneration, download, calibration, input/output modification, or original Gate flag change."
+  },
+  "method": {
+    "numeric_tolerance": 1e-12,
+    "primary_contrast_verification": "Exact integer per-source-pair correctness-loss numerators and canonical function-call argument equality; deterministic identity proof for every20k draw/CI, not a second primary bootstrap run.",
+    "cell_drop_verification": "Actually rerun original bootstrap_ci_diff(block_accuracy) for production and both frozen32 cutoffs, all4arms pooled/news/reviews;1000draw seed0, original strata and pair order.",
+    "absolute_metrics": "Reconstruct operational accuracy/FPR/abstention and average-rank AUROC; absolute-metric CIs are not redrawn or asserted invariant."
+  },
+  "original_failure": {
+    "type": "ValueError",
+    "message": "RAID precision audit is incomplete or requires review",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/validate_raid_gate.py\", line 174, in validate\n    audit._require(precision[\"complete\"] is True and precision[\"review_required\"] is False, \"RAID precision audit is incomplete or requires review\")\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/analyze_p1.py\", line 45, in _require\n    raise ValueError(message)\nValueError: RAID precision audit is incomplete or requires review\n"
+  },
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "raid-source-paired",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+        "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ]
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "requested_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "max_input_tokens": 512,
+      "torch_num_threads": 4
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "sampling_model_id": "distilbert/distilgpt2",
+      "sampling_model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "max_input_tokens": 512,
+      "minimum_english_words": 5,
+      "criterion_threshold": -0.3237347833091946,
+      "precision_audit": true,
+      "conditional_moments_dtype": "torch.float64",
+      "score_mapping": "uncalibrated sigmoid(raw_discrepancy - criterion_threshold); valid ties nudged away from reserved 0.5",
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    },
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 3,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 1024,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "source_provenance": {
+    "git_commit": "771adce1c53dacb242421210894217c130a67525",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json\n?? results/raid_source-paired_none_four-control-attempt_20261118-0755.json",
+    "runner_sha256": "f3ce11766b794a5d51144429abf951e192ceb12c04b9ed126ff9015f1572f80a",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "registered_analysis": {
+    "n_bootstrap": 1000,
+    "contrast_bootstrap": 20000,
+    "seed": 0,
+    "contrast_family_size": 12,
+    "family_correction": "Bonferroni familywise95% plus pointwise95%; all detector pairs within each of4conditions; separate family from main P3",
+    "strata": {
+      "field": "domain",
+      "pairs_by_domain": {
+        "news": 250,
+        "reviews": 250
+      },
+      "unit": "source_pair_id",
+      "domain_contrasts": "descriptive_only"
+    }
+  },
+  "corpus": {
+    "n": 1000,
+    "counts_by_label": {
+      "0": 500,
+      "1": 500
+    },
+    "counts_by_source": {
+      "liamdugan/raid:news:human": 250,
+      "liamdugan/raid:news:gpt3": 250,
+      "liamdugan/raid:reviews:human": 250,
+      "liamdugan/raid:reviews:gpt3": 250
+    },
+    "sha256": "54a31eda0a093b32fb37c8d9480e557bd48b23af765f8885460f76a83ea5187c",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+    "input_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+      "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+    }
+  },
+  "precision_reconstruction": [
+    {
+      "condition": "clean",
+      "attack_index": null,
+      "branches": {
+        "reference32_at_production_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.857,
+            "fpr": 0.26,
+            "auc": 0.9752,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -4.000000000004e-06,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        },
+        "reference32_at_own_development_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.857,
+            "fpr": 0.26,
+            "auc": 0.9752,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -4.000000000004e-06,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        }
+      }
+    },
+    {
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "branches": {
+        "reference32_at_production_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.817,
+            "fpr": 0.26,
+            "auc": 0.91394,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -2.4000000000024002e-05,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        },
+        "reference32_at_own_development_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.817,
+            "fpr": 0.26,
+            "auc": 0.91394,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -2.4000000000024002e-05,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        }
+      }
+    },
+    {
+      "condition": "noise",
+      "attack_index": 1,
+      "branches": {
+        "reference32_at_production_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.404,
+            "fpr": 0.26,
+            "auc": 0.171948,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -5.1999999999996493e-05,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        },
+        "reference32_at_own_development_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.404,
+            "fpr": 0.26,
+            "auc": 0.171948,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -5.1999999999996493e-05,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        }
+      }
+    },
+    {
+      "condition": "synonym",
+      "attack_index": 2,
+      "branches": {
+        "reference32_at_production_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.854,
+            "fpr": 0.26,
+            "auc": 0.972904,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -4.000000000004e-06,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        },
+        "reference32_at_own_development_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.854,
+            "fpr": 0.26,
+            "auc": 0.972904,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -4.000000000004e-06,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        }
+      }
+    },
+    {
+      "condition": "instruct_paraphrase",
+      "attack_index": 3,
+      "branches": {
+        "reference32_at_production_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.846,
+            "fpr": 0.26,
+            "auc": 0.946596,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -1.6000000000016e-05,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        },
+        "reference32_at_own_development_cutoff": {
+          "metrics": {
+            "n": 1000,
+            "accuracy": 0.846,
+            "fpr": 0.26,
+            "auc": 0.946596,
+            "auc_defined": true,
+            "abstention_rate": 0.001
+          },
+          "deltas": {
+            "accuracy": -0.0010000000000000009,
+            "fpr": 0.0020000000000000018,
+            "auc": -1.6000000000016e-05,
+            "abstention_rate": 0.0
+          },
+          "flip_ids": [
+            920
+          ],
+          "flag_required": true
+        }
+      }
+    }
+  ],
+  "raw_precision_error_summary": {
+    "n_condition_observations": 4995,
+    "unique_scope": "Human rows repeat across5conditions; these are not all independent texts.",
+    "absolute_z_error": {
+      "median": 0.0006400305659663985,
+      "p95": 0.0009401246292931598,
+      "max": 0.0011562269226947919
+    },
+    "max_final32_vs_python64_quotient_of_saved32_components_residual": 7.131124810655365e-07
+  },
+  "boundary_case": {
+    "metadata": {
+      "row_id": 920,
+      "label": 0,
+      "source": "liamdugan/raid:reviews:human",
+      "text": "First saw this in 2010 on a dvd which i own.\nRevisited it recently. As a fan of Woody Harrelson, I enjoyed this even more.\nThe film follows four fellas making their way through the zombie apocalypse on a road trip.\nWhile one fella has a set of rules to survive, another has a craving for Twinkies and stops to acquire some even with the threat of zombies roaming the countryside.\nThe list of rules, especially cardio, for surviving in the zombie-infested world, a clown-zombie n the drop tower ride, r all uniquely the highlight.",
+      "text_sha256": "c94e2048540b35e30389010c0cdfe3a6ec3a7b55703900838cfafca512d4a7f1",
+      "pair_id": "raid:reviews:97aa1a6d-5ad4-4b6c-b50d-a64f9c929a39",
+      "fold": 0,
+      "domain": "reviews",
+      "source_id": "97aa1a6d-5ad4-4b6c-b50d-a64f9c929a39",
+      "human_source_id": "97aa1a6d-5ad4-4b6c-b50d-a64f9c929a39",
+      "ai_generation_id": "70d7dc0e-0355-47f5-af2e-46b4f1e4ccab",
+      "raid_id": "97aa1a6d-5ad4-4b6c-b50d-a64f9c929a39",
+      "adv_source_id": "97aa1a6d-5ad4-4b6c-b50d-a64f9c929a39",
+      "model": "human",
+      "decoding": "",
+      "repetition_penalty": "",
+      "attack": "none",
+      "title": "Zombieland",
+      "prompt": "",
+      "selection_hash": "3bb764e8933e8c3936d042daa33dd632abdc1aeed7039c0fe07a3ac053b373db",
+      "retained_rank_within_domain": 210,
+      "word_count": 95,
+      "char_count": 529
+    },
+    "details": {
+      "raw_discrepancy": -0.3237931816695355,
+      "observed_log_likelihood": -535.7244288054569,
+      "conditional_mean": -525.7252432590439,
+      "conditional_variance": 953.6606343929822,
+      "centered_log_likelihood": -9.999185546413045,
+      "scored_tokens": 125,
+      "abstention_reason": null,
+      "criterion_threshold": -0.3237347833091946,
+      "reference_float32": {
+        "raw_discrepancy32": -0.3233765661716461,
+        "status": "valid",
+        "observed_log_likelihood32": -535.720947265625,
+        "conditional_mean32": -525.7348022460938,
+        "conditional_variance32": 953.627197265625,
+        "centered_log_likelihood32": -9.98614501953125,
+        "scored_tokens": 125
+      }
+    },
+    "tokenizer": {
+      "row_id": 920,
+      "pair_id": "raid:reviews:97aa1a6d-5ad4-4b6c-b50d-a64f9c929a39",
+      "domain": "reviews",
+      "label": 0,
+      "source": "liamdugan/raid:reviews:human",
+      "text_sha256": "c94e2048540b35e30389010c0cdfe3a6ec3a7b55703900838cfafca512d4a7f1",
+      "gpt2_clean_tokens": 126
+    },
+    "production_cutoff": -0.3237347833091946,
+    "development32_cutoff": -0.3235195726156235,
+    "z64_minus_c64": -5.8398360340938815e-05,
+    "z32_minus_c64": 0.0003582171375484666,
+    "z32_minus_c32": 0.00014300644397735596,
+    "z32_minus_z64": 0.00041661549788940544,
+    "decomposition": {
+      "definition": "N32/sqrt(V32)-N64/sqrt(V64)=(N32-N64)/sqrt(V64)+N32*(1/sqrt(V32)-1/sqrt(V64)); final32 arithmetic residual separately.",
+      "numerator_contribution": 0.0004222777615341162,
+      "variance_contribution": -5.669143743692308e-06,
+      "final32_arithmetic_residual": 6.8800989905248855e-09
+    },
+    "unique_flipped_human_rows": 1,
+    "condition_observations_of_same_flip_per_branch": 5,
+    "scope": "A valid near-threshold human review,126 input tokens/125scored; not an abstention or scoring truncation."
+  },
+  "pair_loss_artifact": {
+    "schema_version": 1,
+    "path": "raid_three-detectors_precision-review_20261118-092704-427875.pair-losses.jsonl",
+    "sha256": "bd4a3dde38df0d47f48217718227cf2ef5c6bcbd4e8c2b843f543bfa59b21dba",
+    "row_count": 6000,
+    "expected_rows": 6000,
+    "complete": true,
+    "scope": "All500sourcepairs×3detectors×4attacks; exact integer equality proved for both frozen32 branches."
+  },
+  "primary_contrast_invariance_proof": [
+    {
+      "attack": "sentence_merge",
+      "attack_index": 0,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "perplexity",
+      "detector_b_index": 1,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.018000000000000002,
+      "pointwise_ci_95": [
+        -0.042,
+        0.006999999999999996
+      ],
+      "familywise_ci_95": [
+        -0.054,
+        0.017
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "a32119c8bbe43bca8f54fd7e8b2aa5a6f43009e39db79ef783bb7e7de8ebb1b9",
+        "reference32_at_production_cutoff": "a32119c8bbe43bca8f54fd7e8b2aa5a6f43009e39db79ef783bb7e7de8ebb1b9",
+        "reference32_at_own_development_cutoff": "a32119c8bbe43bca8f54fd7e8b2aa5a6f43009e39db79ef783bb7e7de8ebb1b9"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "sentence_merge",
+      "attack_index": 0,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.026000000000000002,
+      "pointwise_ci_95": [
+        -0.05,
+        -0.001999999999999995
+      ],
+      "familywise_ci_95": [
+        -0.062,
+        0.008999999999999994
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "2aaae5a7b4eddf01bbb8909861b552be1ab65f941f87fe97a046bd1b413eed07",
+        "reference32_at_production_cutoff": "2aaae5a7b4eddf01bbb8909861b552be1ab65f941f87fe97a046bd1b413eed07",
+        "reference32_at_own_development_cutoff": "2aaae5a7b4eddf01bbb8909861b552be1ab65f941f87fe97a046bd1b413eed07"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "sentence_merge",
+      "attack_index": 0,
+      "detector_a": "perplexity",
+      "detector_a_index": 1,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.008,
+      "pointwise_ci_95": [
+        -0.023,
+        0.006999999999999999
+      ],
+      "familywise_ci_95": [
+        -0.030000000000000002,
+        0.014000000000000002
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "b84aee388f3fe4dd7aaa91b5749fd3186f693f06fb1d4da527de4cbb9a673dd7",
+        "reference32_at_production_cutoff": "b84aee388f3fe4dd7aaa91b5749fd3186f693f06fb1d4da527de4cbb9a673dd7",
+        "reference32_at_own_development_cutoff": "b84aee388f3fe4dd7aaa91b5749fd3186f693f06fb1d4da527de4cbb9a673dd7"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "noise",
+      "attack_index": 1,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "perplexity",
+      "detector_b_index": 1,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.493,
+      "pointwise_ci_95": [
+        -0.498,
+        -0.488
+      ],
+      "familywise_ci_95": [
+        -0.499,
+        -0.485
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "ad1cdab3176219d5b8097667a58ef7aa0bcb491f3398728fcb48056a9e15e8f3",
+        "reference32_at_production_cutoff": "ad1cdab3176219d5b8097667a58ef7aa0bcb491f3398728fcb48056a9e15e8f3",
+        "reference32_at_own_development_cutoff": "ad1cdab3176219d5b8097667a58ef7aa0bcb491f3398728fcb48056a9e15e8f3"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "noise",
+      "attack_index": 1,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.453,
+      "pointwise_ci_95": [
+        -0.465,
+        -0.44
+      ],
+      "familywise_ci_95": [
+        -0.471,
+        -0.433
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "d74923f006f1ed9c42e2102a4230fcee81861d003dcc9d162daf142d435184cd",
+        "reference32_at_production_cutoff": "d74923f006f1ed9c42e2102a4230fcee81861d003dcc9d162daf142d435184cd",
+        "reference32_at_own_development_cutoff": "d74923f006f1ed9c42e2102a4230fcee81861d003dcc9d162daf142d435184cd"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "noise",
+      "attack_index": 1,
+      "detector_a": "perplexity",
+      "detector_a_index": 1,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": 0.03999999999999998,
+      "pointwise_ci_95": [
+        0.02699999999999997,
+        0.05399999999999999
+      ],
+      "familywise_ci_95": [
+        0.02100000000000002,
+        0.06
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "a03e83a7841569f6ee2f1c1d9ee4804e29f9448d7b577ad23f47fea5513df827",
+        "reference32_at_production_cutoff": "a03e83a7841569f6ee2f1c1d9ee4804e29f9448d7b577ad23f47fea5513df827",
+        "reference32_at_own_development_cutoff": "a03e83a7841569f6ee2f1c1d9ee4804e29f9448d7b577ad23f47fea5513df827"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "synonym",
+      "attack_index": 2,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "perplexity",
+      "detector_b_index": 1,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.002,
+      "pointwise_ci_95": [
+        -0.005,
+        0.0
+      ],
+      "familywise_ci_95": [
+        -0.007,
+        0.0
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "042cf6a6d91276d54d1fd150e27d6eca159d621ef272303ba806c1a1186a7f2d",
+        "reference32_at_production_cutoff": "042cf6a6d91276d54d1fd150e27d6eca159d621ef272303ba806c1a1186a7f2d",
+        "reference32_at_own_development_cutoff": "042cf6a6d91276d54d1fd150e27d6eca159d621ef272303ba806c1a1186a7f2d"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "synonym",
+      "attack_index": 2,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.003,
+      "pointwise_ci_95": [
+        -0.007,
+        0.0
+      ],
+      "familywise_ci_95": [
+        -0.009,
+        0.0
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "8c9106708e453614cbee7ef507b5cecf4d85e94df64adfc1070654185efc548d",
+        "reference32_at_production_cutoff": "8c9106708e453614cbee7ef507b5cecf4d85e94df64adfc1070654185efc548d",
+        "reference32_at_own_development_cutoff": "8c9106708e453614cbee7ef507b5cecf4d85e94df64adfc1070654185efc548d"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "synonym",
+      "attack_index": 2,
+      "detector_a": "perplexity",
+      "detector_a_index": 1,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.001,
+      "pointwise_ci_95": [
+        -0.005,
+        0.003
+      ],
+      "familywise_ci_95": [
+        -0.008,
+        0.005
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "239e5d7f8e8eb1e92e78857df2622a57af14f7a5039d2d54a705116ed41849b9",
+        "reference32_at_production_cutoff": "239e5d7f8e8eb1e92e78857df2622a57af14f7a5039d2d54a705116ed41849b9",
+        "reference32_at_own_development_cutoff": "239e5d7f8e8eb1e92e78857df2622a57af14f7a5039d2d54a705116ed41849b9"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "attack_index": 3,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "perplexity",
+      "detector_b_index": 1,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.027000000000000003,
+      "pointwise_ci_95": [
+        -0.046,
+        -0.008
+      ],
+      "familywise_ci_95": [
+        -0.05500000000000001,
+        0.0
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "96fc7e748a1f63bfe69101dfd25a1efe18a9c5a3d73314ca4db610c95f579dc2",
+        "reference32_at_production_cutoff": "96fc7e748a1f63bfe69101dfd25a1efe18a9c5a3d73314ca4db610c95f579dc2",
+        "reference32_at_own_development_cutoff": "96fc7e748a1f63bfe69101dfd25a1efe18a9c5a3d73314ca4db610c95f579dc2"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "attack_index": 3,
+      "detector_a": "heuristic",
+      "detector_a_index": 0,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": -0.009,
+      "pointwise_ci_95": [
+        -0.026,
+        0.008
+      ],
+      "familywise_ci_95": [
+        -0.033,
+        0.016
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "d34eb69744a3d6430a38de1b9d443b1ce4017e9792f8998f1c771423c6aae939",
+        "reference32_at_production_cutoff": "d34eb69744a3d6430a38de1b9d443b1ce4017e9792f8998f1c771423c6aae939",
+        "reference32_at_own_development_cutoff": "d34eb69744a3d6430a38de1b9d443b1ce4017e9792f8998f1c771423c6aae939"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "attack_index": 3,
+      "detector_a": "perplexity",
+      "detector_a_index": 1,
+      "detector_b": "fast_detect_gpt",
+      "detector_b_index": 2,
+      "sign": "drop(detector_a) minus drop(detector_b); positive means a loses more accuracy",
+      "contrast": 0.018000000000000002,
+      "pointwise_ci_95": [
+        0.005999999999999998,
+        0.031
+      ],
+      "familywise_ci_95": [
+        0.0,
+        0.037
+      ],
+      "family_size": 12,
+      "per_contrast_family_confidence": 0.9958333333333333,
+      "canonical_original_function_arguments_sha256": {
+        "production64": "5f32a55f339c51df3f5b8b0c6b530d350aa01eef3100ff49b4934262c5e04a5b",
+        "reference32_at_production_cutoff": "5f32a55f339c51df3f5b8b0c6b530d350aa01eef3100ff49b4934262c5e04a5b",
+        "reference32_at_own_development_cutoff": "5f32a55f339c51df3f5b8b0c6b530d350aa01eef3100ff49b4934262c5e04a5b"
+      },
+      "all_inputs_bitwise_identical": true,
+      "proof": "Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here."
+    }
+  ],
+  "cell_drop_actual_bootstrap_review": {
+    "function_calls": 36,
+    "n_bootstrap_per_call": 1000,
+    "seed": 0,
+    "strata": "Original pair-domain order;within-domain replacement,original sizes",
+    "max_production_recomputed_vs_stored_endpoint_difference": 0.0,
+    "max_counterfactual_vs_recomputed_production_endpoint_difference": 0.0,
+    "cells": [
+      {
+        "domain": "pooled",
+        "attack_index": 0,
+        "attack": "sentence_merge",
+        "n_pairs": 500,
+        "n": 1000,
+        "stored_production_drop_CI95": [
+          0.029000000000000026,
+          0.051999999999999935
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.029000000000000026,
+            0.051999999999999935
+          ],
+          "reference32_at_production_cutoff": [
+            0.029000000000000026,
+            0.051999999999999935
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.029000000000000026,
+            0.051999999999999935
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "pooled",
+        "attack_index": 1,
+        "attack": "noise",
+        "n_pairs": 500,
+        "n": 1000,
+        "stored_production_drop_CI95": [
+          0.44099999999999995,
+          0.46599999999999997
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.44099999999999995,
+            0.46599999999999997
+          ],
+          "reference32_at_production_cutoff": [
+            0.44099999999999995,
+            0.46599999999999997
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.44099999999999995,
+            0.46599999999999997
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "pooled",
+        "attack_index": 2,
+        "attack": "synonym",
+        "n_pairs": 500,
+        "n": 1000,
+        "stored_production_drop_CI95": [
+          0.0,
+          0.007000000000000006
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.0,
+            0.007000000000000006
+          ],
+          "reference32_at_production_cutoff": [
+            0.0,
+            0.007000000000000006
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.0,
+            0.007000000000000006
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "pooled",
+        "attack_index": 3,
+        "attack": "instruct_paraphrase",
+        "n_pairs": 500,
+        "n": 1000,
+        "stored_production_drop_CI95": [
+          0.0020000000000000018,
+          0.020000000000000018
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.0020000000000000018,
+            0.020000000000000018
+          ],
+          "reference32_at_production_cutoff": [
+            0.0020000000000000018,
+            0.020000000000000018
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.0020000000000000018,
+            0.020000000000000018
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "news",
+        "attack_index": 0,
+        "attack": "sentence_merge",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.052000000000000046,
+          0.09399999999999997
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.052000000000000046,
+            0.09399999999999997
+          ],
+          "reference32_at_production_cutoff": [
+            0.052000000000000046,
+            0.09399999999999997
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.052000000000000046,
+            0.09399999999999997
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "news",
+        "attack_index": 1,
+        "attack": "noise",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.454,
+          0.48200000000000004
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.454,
+            0.48200000000000004
+          ],
+          "reference32_at_production_cutoff": [
+            0.454,
+            0.48200000000000004
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.454,
+            0.48200000000000004
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "news",
+        "attack_index": 2,
+        "attack": "synonym",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.0,
+          0.01200000000000001
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.0,
+            0.01200000000000001
+          ],
+          "reference32_at_production_cutoff": [
+            0.0,
+            0.01200000000000001
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.0,
+            0.01200000000000001
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "news",
+        "attack_index": 3,
+        "attack": "instruct_paraphrase",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.0040000000000000036,
+          0.03200000000000003
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.0040000000000000036,
+            0.03200000000000003
+          ],
+          "reference32_at_production_cutoff": [
+            0.0040000000000000036,
+            0.03200000000000003
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.0040000000000000036,
+            0.03200000000000003
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "reviews",
+        "attack_index": 0,
+        "attack": "sentence_merge",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.0020000000000000018,
+          0.017999999999999905
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.0020000000000000018,
+            0.017999999999999905
+          ],
+          "reference32_at_production_cutoff": [
+            0.0020000000000000018,
+            0.017999999999999905
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.0020000000000000018,
+            0.017999999999999905
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "reviews",
+        "attack_index": 1,
+        "attack": "noise",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.41600000000000004,
+          0.45799999999999996
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.41600000000000004,
+            0.45799999999999996
+          ],
+          "reference32_at_production_cutoff": [
+            0.41600000000000004,
+            0.45799999999999996
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.41600000000000004,
+            0.45799999999999996
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "reviews",
+        "attack_index": 2,
+        "attack": "synonym",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          0.0,
+          0.0
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            0.0,
+            0.0
+          ],
+          "reference32_at_production_cutoff": [
+            0.0,
+            0.0
+          ],
+          "reference32_at_own_development_cutoff": [
+            0.0,
+            0.0
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      },
+      {
+        "domain": "reviews",
+        "attack_index": 3,
+        "attack": "instruct_paraphrase",
+        "n_pairs": 250,
+        "n": 500,
+        "stored_production_drop_CI95": [
+          -0.006000000000000005,
+          0.014000000000000012
+        ],
+        "actual_recomputed_CI95": {
+          "production64": [
+            -0.006000000000000005,
+            0.014000000000000012
+          ],
+          "reference32_at_production_cutoff": [
+            -0.006000000000000005,
+            0.014000000000000012
+          ],
+          "reference32_at_own_development_cutoff": [
+            -0.006000000000000005,
+            0.014000000000000012
+          ]
+        },
+        "counterfactual_max_abs_endpoint_difference_from_recomputed_production": {
+          "reference32_at_production_cutoff": 0.0,
+          "reference32_at_own_development_cutoff": 0.0
+        }
+      }
+    ],
+    "scope": "Only accuracy-drop CIs rerun. Absolute acc/FPR/abstention CIs and AUROC intervals are not rerun or asserted invariant."
+  },
+  "absolute_metric_comparisons": [
+    {
+      "domain": "pooled",
+      "condition": "sentence_merge",
+      "variant": "production64",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.858,
+        "fpr": 0.258,
+        "auc": 0.975204,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.818,
+        "fpr": 0.258,
+        "auc": 0.913964,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.040000000000000036
+    },
+    {
+      "domain": "pooled",
+      "condition": "sentence_merge",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.817,
+        "fpr": 0.26,
+        "auc": 0.91394,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.040000000000000036
+    },
+    {
+      "domain": "pooled",
+      "condition": "sentence_merge",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.817,
+        "fpr": 0.26,
+        "auc": 0.91394,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.040000000000000036
+    },
+    {
+      "domain": "pooled",
+      "condition": "noise",
+      "variant": "production64",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.858,
+        "fpr": 0.258,
+        "auc": 0.975204,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.405,
+        "fpr": 0.258,
+        "auc": 0.172,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.45299999999999996
+    },
+    {
+      "domain": "pooled",
+      "condition": "noise",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.404,
+        "fpr": 0.26,
+        "auc": 0.171948,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.45299999999999996
+    },
+    {
+      "domain": "pooled",
+      "condition": "noise",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.404,
+        "fpr": 0.26,
+        "auc": 0.171948,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.45299999999999996
+    },
+    {
+      "domain": "pooled",
+      "condition": "synonym",
+      "variant": "production64",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.858,
+        "fpr": 0.258,
+        "auc": 0.975204,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.855,
+        "fpr": 0.258,
+        "auc": 0.972908,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.0030000000000000027
+    },
+    {
+      "domain": "pooled",
+      "condition": "synonym",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.854,
+        "fpr": 0.26,
+        "auc": 0.972904,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.0030000000000000027
+    },
+    {
+      "domain": "pooled",
+      "condition": "synonym",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.854,
+        "fpr": 0.26,
+        "auc": 0.972904,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.0030000000000000027
+    },
+    {
+      "domain": "pooled",
+      "condition": "instruct_paraphrase",
+      "variant": "production64",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.858,
+        "fpr": 0.258,
+        "auc": 0.975204,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.847,
+        "fpr": 0.258,
+        "auc": 0.946612,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.01100000000000001
+    },
+    {
+      "domain": "pooled",
+      "condition": "instruct_paraphrase",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.846,
+        "fpr": 0.26,
+        "auc": 0.946596,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.01100000000000001
+    },
+    {
+      "domain": "pooled",
+      "condition": "instruct_paraphrase",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 1000,
+        "accuracy": 0.857,
+        "fpr": 0.26,
+        "auc": 0.9752,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "attacked": {
+        "n": 1000,
+        "accuracy": 0.846,
+        "fpr": 0.26,
+        "auc": 0.946596,
+        "auc_defined": true,
+        "abstention_rate": 0.001
+      },
+      "accuracy_drop": 0.01100000000000001
+    },
+    {
+      "domain": "news",
+      "condition": "sentence_merge",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.818,
+        "fpr": 0.18,
+        "auc": 0.897104,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.07200000000000006
+    },
+    {
+      "domain": "news",
+      "condition": "sentence_merge",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.818,
+        "fpr": 0.18,
+        "auc": 0.897088,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.07200000000000006
+    },
+    {
+      "domain": "news",
+      "condition": "sentence_merge",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.818,
+        "fpr": 0.18,
+        "auc": 0.897088,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.07200000000000006
+    },
+    {
+      "domain": "news",
+      "condition": "noise",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.422,
+        "fpr": 0.18,
+        "auc": 0.07352,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.468
+    },
+    {
+      "domain": "news",
+      "condition": "noise",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.422,
+        "fpr": 0.18,
+        "auc": 0.073504,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.468
+    },
+    {
+      "domain": "news",
+      "condition": "noise",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.422,
+        "fpr": 0.18,
+        "auc": 0.073504,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.468
+    },
+    {
+      "domain": "news",
+      "condition": "synonym",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.884,
+        "fpr": 0.18,
+        "auc": 0.97272,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.006000000000000005
+    },
+    {
+      "domain": "news",
+      "condition": "synonym",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.884,
+        "fpr": 0.18,
+        "auc": 0.97272,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.006000000000000005
+    },
+    {
+      "domain": "news",
+      "condition": "synonym",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.884,
+        "fpr": 0.18,
+        "auc": 0.97272,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.006000000000000005
+    },
+    {
+      "domain": "news",
+      "condition": "instruct_paraphrase",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.872,
+        "fpr": 0.18,
+        "auc": 0.952368,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.018000000000000016
+    },
+    {
+      "domain": "news",
+      "condition": "instruct_paraphrase",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.872,
+        "fpr": 0.18,
+        "auc": 0.952352,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.018000000000000016
+    },
+    {
+      "domain": "news",
+      "condition": "instruct_paraphrase",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.89,
+        "fpr": 0.18,
+        "auc": 0.976256,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.872,
+        "fpr": 0.18,
+        "auc": 0.952352,
+        "auc_defined": true,
+        "abstention_rate": 0.002
+      },
+      "accuracy_drop": 0.018000000000000016
+    },
+    {
+      "domain": "reviews",
+      "condition": "sentence_merge",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.826,
+        "fpr": 0.336,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.818,
+        "fpr": 0.336,
+        "auc": 0.95312,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.008000000000000007
+    },
+    {
+      "domain": "reviews",
+      "condition": "sentence_merge",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.816,
+        "fpr": 0.34,
+        "auc": 0.95312,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.008000000000000007
+    },
+    {
+      "domain": "reviews",
+      "condition": "sentence_merge",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.816,
+        "fpr": 0.34,
+        "auc": 0.95312,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.008000000000000007
+    },
+    {
+      "domain": "reviews",
+      "condition": "noise",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.826,
+        "fpr": 0.336,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.388,
+        "fpr": 0.336,
+        "auc": 0.24632,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.43799999999999994
+    },
+    {
+      "domain": "reviews",
+      "condition": "noise",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.386,
+        "fpr": 0.34,
+        "auc": 0.246208,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.43799999999999994
+    },
+    {
+      "domain": "reviews",
+      "condition": "noise",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.386,
+        "fpr": 0.34,
+        "auc": 0.246208,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.43799999999999994
+    },
+    {
+      "domain": "reviews",
+      "condition": "synonym",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.826,
+        "fpr": 0.336,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.826,
+        "fpr": 0.336,
+        "auc": 0.981616,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.0
+    },
+    {
+      "domain": "reviews",
+      "condition": "synonym",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.981616,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.0
+    },
+    {
+      "domain": "reviews",
+      "condition": "synonym",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.981616,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.0
+    },
+    {
+      "domain": "reviews",
+      "condition": "instruct_paraphrase",
+      "variant": "production64",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.826,
+        "fpr": 0.336,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.822,
+        "fpr": 0.336,
+        "auc": 0.953104,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.0040000000000000036
+    },
+    {
+      "domain": "reviews",
+      "condition": "instruct_paraphrase",
+      "variant": "reference32_at_production_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.82,
+        "fpr": 0.34,
+        "auc": 0.953104,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.0040000000000000036
+    },
+    {
+      "domain": "reviews",
+      "condition": "instruct_paraphrase",
+      "variant": "reference32_at_own_development_cutoff",
+      "clean": {
+        "n": 500,
+        "accuracy": 0.824,
+        "fpr": 0.34,
+        "auc": 0.982608,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "attacked": {
+        "n": 500,
+        "accuracy": 0.82,
+        "fpr": 0.34,
+        "auc": 0.953104,
+        "auc_defined": true,
+        "abstention_rate": 0.0
+      },
+      "accuracy_drop": 0.0040000000000000036
+    }
+  ],
+  "independent_findings": {
+    "exact_integer_loss_vector_equality": true,
+    "pair_detector_attack_rows_verified": 6000,
+    "pooled_primary_contrasts_proven_deterministically_unchanged": 12,
+    "domain_loss_vectors_also_exactly_unchanged": true,
+    "unique_prediction_flip_row_ids": [
+      920
+    ],
+    "absolute_pooled_accuracy_change": -0.001,
+    "absolute_pooled_fpr_change": 0.002,
+    "absolute_reviews_accuracy_change": -0.002,
+    "absolute_reviews_fpr_change": 0.004,
+    "absolute_news_metric_change_from_prediction_flip": 0,
+    "absolute_metrics_and_AUROC_invariant": false,
+    "original_review_required_flag_is_correct": true
+  },
+  "adjudication_support": {
+    "supports": [
+      "Production64 implementation/core source is exactly the main-P3 version;all archived production z values are finite,positive-variance and consistent with saved N/sqrt(V). No archive evidence of a new formula/source regression.",
+      "The observed boundary crossing is a same-forward32/64 moment-arithmetic sensitivity on one unchanged human row repeated across5conditions,not5independent failures.",
+      "All500pairs×3detectors×4arms have exactly equal integer loss numerators under both counterfactuals;all12primary contrast distributions/CIs therefore have exactly identical deterministic inputs.",
+      "Actual Fast pooled/news/reviews drop-CI reruns quantify any floating-point endpoint difference;do not generalize this to absolute-metric intervals.",
+      "An explicit adjudication could preserve production64 estimates and the primary contrast conclusions with transparent numerical-sensitivity reporting,without new cutoff/model/selection."
+    ],
+    "does_not_support": [
+      "The original Gate passed;its failed JSON and review_required=true remain unchanged and still fail the original automatic rule.",
+      "Removing or relaxing the0.001criterion after seeing results,rounding scores to hide row920,or silently selecting32/64/cutoffs.",
+      "Calling absolute FPR/accuracy/AUROC or their CIs precision-invariant:one human flip is0.2percentage points pooled FPR and0.4points reviews FPR.",
+      "Treating the sensitivity as an invalid reference,abstention,512-token truncation,or no numerical difference.",
+      "A new independent same-logit formula-conformance test from these scalar archives alone;no full logits or model forward are produced here.",
+      "Automatic scientific acceptance by this diagnostic;the original threshold trigger requires explicit recorded judgment."
+    ],
+    "proposed_classification": "Evidence favors finite-precision near-boundary sensitivity with discrete small-sample rate granularity;not an identified formula or implementation regression. Original automatic Gate acceptance remains failed pending explicit adjudication."
+  },
+  "provenance": {
+    "script_path": "/private/tmp/humanizer_raid_precision_review.py",
+    "script_sha256": "ae59bc2ef8077c694e73a4d94480da65b6a5d0f089592292ff5d977bbfbef833",
+    "producer_source": "\"\"\"Independent completed-archive precision diagnosis; no model calls or source mutations.\"\"\"\nfrom collections import Counter,defaultdict\nfrom datetime import datetime,timezone\nimport hashlib,json,math,platform,subprocess,sys,time,traceback\nfrom pathlib import Path\n\nROOT=Path('/Users/zienzhu/Developer/humanizer-bench');sys.path.insert(0,str(ROOT))\nfrom humanizer_bench.metrics import bootstrap_ci_diff\nfrom scripts.analyze_p3 import block_accuracy\nANALYSIS=ROOT/'results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json'\nFAILED=ROOT/'results/raid_three-detectors_transfer-gate_20261118-091939-412437.json'\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nnow=lambda:datetime.now(timezone.utc).isoformat().replace('+00:00','Z')\ndef check(v,m):\n if not v:raise ValueError(m)\ndef close(a,b,m):check(math.isclose(a,b,abs_tol=1e-12,rel_tol=0),m+f':{a}!={b}')\ndef read(p):return json.loads(Path(p).read_text(),parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))\ndef jsonl(p):\n x=Path(p).read_bytes().split(b'\\n')\n if x[-1]==b'':x.pop()\n check(all(x),'empty physical JSONL line');return [json.loads(v) for v in x]\ndef digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()\ndef sigmoid(z,c):\n d=z-c\n if d>=0:v=1/(1+math.exp(-d))\n else:e=math.exp(d);v=e/(1+e)\n return math.nextafter(.5,1. if d>0 else 0.) if v==.5 else v\ndef auc(rows):\n x=sorted(rows,key=lambda r:r['score']);i=0;s=0.;n1=sum(r['label'] for r in x);n0=len(x)-n1\n while i<len(x):\n  j=i+1\n  while j<len(x) and x[j]['score']==x[i]['score']:j+=1\n  s+=(i+1+j)/2*sum(r['label'] for r in x[i:j]);i=j\n return (s-n1*(n1+1)/2)/(n0*n1)\ndef metrics(rows):\n h=[r for r in rows if r['label']==0]\n return {'n':len(rows),'accuracy':sum(r['prediction']==r['label'] for r in rows)/len(rows),'fpr':sum(r['prediction'] for r in h)/len(h),'auc':auc(rows),'auc_defined':True,'abstention_rate':sum(r['abstained'] for r in rows)/len(rows)}\ndef quantile(v,q):\n x=sorted(v);r=(len(x)-1)*q;i=int(r);return x[i]+(x[min(i+1,len(x)-1)]-x[i])*(r-i)\ndef subset(rows,pairs):return [rows[i] for p in pairs for i in p]\ndef interval(v,lo=-1,hi=1):check(len(v)==2 and all(math.isfinite(x) for x in v) and lo<=v[0]<=v[1]<=hi,'invalid interval')\n\nstarted=now();clock=time.perf_counter();stem='raid_three-detectors_precision-review_'+datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');output=ROOT/'results'/(stem+'.json');side=output.with_suffix('.pair-losses.jsonl')\nrecord={'schema_version':1,'study':'RAID fixed-cutoff precision review after failed Gate','status':'running','validation_passed':False,'started_at_utc':started,'gate_acceptance':{'original_gate_passed':False,'review_is_gate_override':False,'acceptance_status':'pending explicit adjudication'},'inputs':{},'reviewer':{'name':'Codex independent methods reviewer','type':'AI-assisted standard-library archive audit plus original paired-bootstrap cell-drop function','scope':'No model forward, regeneration, download, calibration, input/output modification, or original Gate flag change.'},'method':{'numeric_tolerance':1e-12,'primary_contrast_verification':'Exact integer per-source-pair correctness-loss numerators and canonical function-call argument equality; deterministic identity proof for every20k draw/CI, not a second primary bootstrap run.','cell_drop_verification':'Actually rerun original bootstrap_ci_diff(block_accuracy) for production and both frozen32 cutoffs, all4arms pooled/news/reviews;1000draw seed0, original strata and pair order.','absolute_metrics':'Reconstruct operational accuracy/FPR/abstention and average-rank AUROC; absolute-metric CIs are not redrawn or asserted invariant.'}}\ntry:\n for key,path,expected in [('analysis',ANALYSIS,'e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d'),('failed_gate',FAILED,'d0e30ae3d381093e7b4553554359a65163ca1638e66775118b71b737ee63f40a')]:\n  check(sha(path)==expected,key+' hash mismatch');record['inputs'][key]={'path':str(path),'sha256':expected}\n a,g=read(ANALYSIS),read(FAILED);check(a['status']=='completed' and g['status']=='failed' and g['gate']['gate_passed'] is False,'original status mismatch');check(g['error']['message']=='RAID precision audit is incomplete or requires review','unexpected Gate failure');record['original_failure']=g['error']\n rawpath=Path(a['source']['path']);check(sha(rawpath)==a['source']['sha256']==g['inputs']['experiment']['sha256'],'raw hash mismatch');raw=read(rawpath);check(raw['status']=='completed','raw incomplete');record['inputs']['raw']={'path':str(rawpath),'sha256':sha(rawpath)}\n regpath=Path(g['inputs']['registration']['path']);check(sha(regpath)==g['inputs']['registration']['sha256'],'registration hash mismatch');reg=read(regpath);record['inputs']['registration']=g['inputs']['registration'];check(a['config']==raw['config'],'config mismatch');record['config']=a['config'];record['models']=a['models'];record['source_provenance']=raw['provenance'];record['registered_analysis']=reg['analysis'];record['corpus']=a['corpus']\n corpuspath=Path(a['config']['dataset']['params']['path']);check(sha(corpuspath)==a['config']['dataset']['params']['sha256'],'corpus hash mismatch');metadata=jsonl(corpuspath);record['inputs']['corpus']={'path':str(corpuspath),'sha256':sha(corpuspath)};check(len(metadata)==1000,'wrong corpus size')\n pairsdict=defaultdict(list)\n for i,r in enumerate(metadata):check(i==r['row_id'],'corpus row order');pairsdict[r['pair_id']].append(i)\n pairids=list(pairsdict);check(pairids==a['pairing']['pair_id_order'],'pair order mismatch');pairs=[sorted(pairsdict[p],key=lambda i:metadata[i]['label']) for p in pairids];domains=[metadata[p[0]]['domain'] for p in pairs]\n check(len(pairs)==500 and Counter(domains)=={'news':250,'reviews':250},'source-pair/domain counts mismatch');check(all(len(p)==2 and [metadata[i]['label'] for i in p]==[0,1] and len({metadata[i]['source_id'] for i in p})==len({metadata[i]['domain'] for i in p})==len({metadata[i]['fold'] for i in p})==1 for p in pairs),'pair labels/metadata mismatch')\n for p in pairs:\n  h,m=(metadata[i] for i in p);check(h['source_id']==h['human_source_id']==h['raid_id']==m['source_id']==m['human_source_id'] and h['ai_generation_id']==m['ai_generation_id']==m['raid_id'],'source/generation identity mismatch')\n check(len({metadata[p[0]]['source_id'] for p in pairs})==500,'duplicate source IDs')\n data={}\n for name,count in [('score',15000),('rewrite',2000)]:\n  manifest=raw[name+'_artifact'];path=rawpath.parent/manifest['path'];check(sha(path)==manifest['sha256'] and manifest['complete'] is True and manifest['row_count']==manifest['expected_rows']==count,name+' artifact mismatch');data[name]=jsonl(path);check(len(data[name])==count,name+' row count');record['inputs'][name+'_artifact']={'path':str(path),'sha256':sha(path),'rows':count}\n groups=defaultdict(dict)\n for r in data['score']:\n  d,at,i=r['detector_index'],r['attack_index'],r['row_id'];check(d in range(3) and at in [None,*range(4)] and i in range(1000) and i not in groups[d,at],'score grid mismatch');check((r['label'],r['source'])==(metadata[i]['label'],metadata[i]['source']),'score source identity');check(r['text_sha256']==hashlib.sha256(r['text'].encode()).hexdigest(),'score text SHA');check(math.isfinite(r['score']) and 0<=r['score']<=1 and r['prediction']==int(r['score']>.5) and r['abstained']==(r['score']==.5),'score decision mismatch');groups[d,at][i]=r\n check(len(groups)==15,'missing score group')\n for key in groups:check(set(groups[key])==set(range(1000)),'missing score rows');groups[key]=[groups[key][i] for i in range(1000)]\n for (d,at),rows in groups.items():\n  for i,r in enumerate(rows):\n   if at is None:check(r['text']==metadata[i]['text'],'clean text differs')\n   check(r['text']==groups[0,at][i]['text'],'detectors have different text')\n   if r['label']==0:check(r['text']==groups[d,None][i]['text'] and r['score']==groups[d,None][i]['score'],'human text/score not invariant')\n rewritekeys=set()\n for r in data['rewrite']:\n  at,i=r['attack_index'],r['row_id'];check((at,i) not in rewritekeys and at in range(4) and metadata[i]['label']==1,'rewrite grid');rewritekeys.add((at,i));check((r['clean_text'],r['clean_sha256'],r['text'],r['text_sha256'])==(groups[0,None][i]['text'],groups[0,None][i]['text_sha256'],groups[0,at][i]['text'],groups[0,at][i]['text_sha256']),'rewrite identity differs')\n mainpath=ROOT/'results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json';main=read(mainpath);check(main['provenance']['core_sha256']==raw['provenance']['core_sha256'],'model/statistical implementation changed from P3');record['inputs']['main_source']={'path':str(mainpath),'sha256':sha(mainpath)}\n p2path=Path(a['precision_audit']['reference']['path']);check(sha(p2path)==a['precision_audit']['reference']['sha256'],'P2 reference hash');p2=read(p2path);record['inputs']['p2_reference']={'path':str(p2path),'sha256':sha(p2path)};c64=p2['calibration']['criterion_threshold'];c32=p2['calibration']['reference_float32']['criterion_threshold'];check(c64==a['config']['detectors'][2]['params']['criterion_threshold'],'production cutoff changed')\n variants={'production64':groups,'reference32_at_production_cutoff':dict(groups),'reference32_at_own_development_cutoff':dict(groups)};branch_names=[('reference32_at_production_cutoff','float32_at_production_cutoff',c64),('reference32_at_own_development_cutoff','float32_at_own_development_cutoff',c32)];precision=[];errors=[];residual32=[]\n for cond in a['precision_audit']['conditions']:\n  at=cond['attack_index'];rows=groups[2,at];entry={'condition':cond['condition'],'attack_index':at,'branches':{}}\n  for variant,savedname,cutoff in branch_names:\n   converted=[]\n   for r in rows:\n    de=r['details'];z=de['raw_discrepancy'];check((z is None)==r['abstained'],'raw/neutral mismatch');close(de['criterion_threshold'],c64,'row cutoff')\n    if z is None:v={**r,'score':.5,'prediction':0}\n    else:\n     close(r['score'],sigmoid(z,c64),'production score mapping');check(de['conditional_variance']>0,'invalid production variance');close(z,de['centered_log_likelihood']/math.sqrt(de['conditional_variance']),'production z component identity')\n     q=de['reference_float32'];check(q['status']=='valid' and all(math.isfinite(q[k]) for k in ['raw_discrepancy32','centered_log_likelihood32','conditional_variance32']) and q['conditional_variance32']>0,'invalid float32 reference');z32=q['raw_discrepancy32'];v={**r,'score':sigmoid(z32,cutoff),'prediction':int(z32>cutoff)}\n     if variant=='reference32_at_production_cutoff':errors.append(abs(z32-z));residual32.append(abs(z32-q['centered_log_likelihood32']/math.sqrt(q['conditional_variance32'])))\n    converted.append(v)\n   variants[variant][2,at]=converted;m=metrics(converted);base=metrics(rows);saved=cond['counterfactuals'][savedname];flips=[r['row_id'] for r,v in zip(rows,converted) if r['prediction']!=v['prediction']];check(flips==saved['prediction_flip_ids']==[920],'unexpected prediction flips')\n   for key,val in m.items():close(val,saved[key],key+' counterfactual mismatch')\n   deltas={key:m[key]-base[key] for key in ['accuracy','fpr','auc','abstention_rate']}\n   for key in ['accuracy','fpr','auc']:close(deltas[key],saved[key+'_difference'],'saved precision difference')\n   entry['branches'][variant]={'metrics':m,'deltas':deltas,'flip_ids':flips,'flag_required':any(abs(deltas[k])>=.001-1e-15 for k in ['accuracy','fpr','auc']) or len(flips)/1000>=.001}\n  check(cond['complete'] is True and cond['invalid_reference_rows']==[] and cond['review_required'] is True,'source review flag mismatch');precision.append(entry)\n check(a['precision_audit']['complete'] is True and a['precision_audit']['review_required'] is True,'aggregate flag mismatch');record['precision_reconstruction']=precision;record['raw_precision_error_summary']={'n_condition_observations':len(errors),'unique_scope':'Human rows repeat across5conditions; these are not all independent texts.','absolute_z_error':{'median':quantile(errors,.5),'p95':quantile(errors,.95),'max':max(errors)},'max_final32_vs_python64_quotient_of_saved32_components_residual':max(residual32)}\n original=metadata[920];de=groups[2,None][920]['details'];q=de['reference_float32'];n,v=de['centered_log_likelihood'],de['conditional_variance'];n32,v32=q['centered_log_likelihood32'],q['conditional_variance32']\n check(all(groups[2,at][920]['details']==de for at in [None,*range(4)]),'flipped human statistic changed by condition');tokenpath=ROOT/'results/raid_source-paired_tokenizers_none_20261118-0551.json';token=read(tokenpath);tr=next(r for r in token['rows'] if r['row_id']==920);record['inputs']['clean_tokenizer_audit']={'path':str(tokenpath),'sha256':sha(tokenpath)}\n record['boundary_case']={'metadata':original,'details':de,'tokenizer':tr,'production_cutoff':c64,'development32_cutoff':c32,'z64_minus_c64':de['raw_discrepancy']-c64,'z32_minus_c64':q['raw_discrepancy32']-c64,'z32_minus_c32':q['raw_discrepancy32']-c32,'z32_minus_z64':q['raw_discrepancy32']-de['raw_discrepancy'],'decomposition':{'definition':'N32/sqrt(V32)-N64/sqrt(V64)=(N32-N64)/sqrt(V64)+N32*(1/sqrt(V32)-1/sqrt(V64)); final32 arithmetic residual separately.','numerator_contribution':(n32-n)/math.sqrt(v),'variance_contribution':n32*(1/math.sqrt(v32)-1/math.sqrt(v)),'final32_arithmetic_residual':q['raw_discrepancy32']-n32/math.sqrt(v32)},'unique_flipped_human_rows':1,'condition_observations_of_same_flip_per_branch':5,'scope':'A valid near-threshold human review,126 input tokens/125scored; not an abstention or scoring truncation.'}\n losses={name:{} for name in variants};numerators={name:{} for name in variants};pairrows=[]\n for d in range(3):\n  for at in range(4):\n   for name,gg in variants.items():\n    nn=[sum(gg[d,None][i]['prediction']==gg[d,None][i]['label'] for i in p)-sum(gg[d,at][i]['prediction']==gg[d,at][i]['label'] for i in p) for p in pairs];numerators[name][d,at]=nn;losses[name][d,at]=[value/2 for value in nn]\n   for j,p in enumerate(pairs):\n    ns={name:numerators[name][d,at][j] for name in variants};check(len(set(ns.values()))==1,'per-pair integer loss differs across precision');pairrows.append({'pair_id':pairids[j],'domain':domains[j],'human_row_id':p[0],'ai_row_id':p[1],'detector_index':d,'detector':a['config']['detectors'][d]['name'],'attack_index':at,'attack':a['config']['attacks'][at]['name'],'loss_integer_numerator_clean_correct_minus_attacked_correct':ns,'loss_denominator':2})\n side.write_text(''.join(json.dumps(r,ensure_ascii=False,allow_nan=False)+'\\n' for r in pairrows));record['pair_loss_artifact']={'schema_version':1,'path':side.name,'sha256':sha(side),'row_count':len(pairrows),'expected_rows':6000,'complete':True,'scope':'All500sourcepairs×3detectors×4attacks; exact integer equality proved for both frozen32 branches.'}\n contrastproof=[]\n for r in a['contrasts']:\n  at,x,y=r['attack_index'],r['detector_a_index'],r['detector_b_index'];check(r['family_size']==12,'family mismatch');close(r['per_contrast_family_confidence'],1-.05/12,'family confidence');interval(r['pointwise_ci_95'],-2,2);interval(r['familywise_ci_95'],-2,2);check(r['familywise_ci_95'][0]<=r['pointwise_ci_95'][0]<=r['pointwise_ci_95'][1]<=r['familywise_ci_95'][1],'contrast nesting')\n  hashes={}\n  for name in variants:\n   left,right=losses[name][x,at],losses[name][y,at];close(r['contrast'],sum(left)/500-sum(right)/500,'primary contrast point')\n   hashes[name]=digest({'metric':'scripts.analyze_p3.mean_loss','truth':[0]*500,'preds_a':left,'preds_b':right,'strata':domains,'seed':0,'n_bootstrap':20000,'ci_values':[.95,1-.05/12]})\n  check(len(set(hashes.values()))==1,'primary function-call arguments not identical');contrastproof.append({**r,'canonical_original_function_arguments_sha256':hashes,'all_inputs_bitwise_identical':True,'proof':'Same exact half-integer vectors, labels, domain order, metric code, RNG seed,20000draws and confidence values imply identical metric arithmetic at every possible shared draw and identical percentile CI outputs. Stored primary CIs are retained,not redrawn here.'})\n check(len(contrastproof)==12,'wrong contrast count');record['primary_contrast_invariance_proof']=contrastproof\n cirows=[];absolute=[];largest=0.;sourcecheck=0.;functioncalls=0\n for domain in ['pooled','news','reviews']:\n  select=list(range(500)) if domain=='pooled' else [j for j,t in enumerate(domains) if t==domain];pp=[pairs[j] for j in select];tags=[domains[j] for j in select];truth=[tuple(metadata[i]['label'] for i in p) for p in pp];stored=a['matrix'] if domain=='pooled' else a['by_domain'][domain]['matrix']\n  for at in range(4):\n   cell=next(r for r in stored if r['detector_index']==2 and r['attack_index']==at);entry={'domain':domain,'attack_index':at,'attack':a['config']['attacks'][at]['name'],'n_pairs':len(pp),'n':len(pp)*2,'stored_production_drop_CI95':cell['ci_95']['drop'],'actual_recomputed_CI95':{},'counterfactual_max_abs_endpoint_difference_from_recomputed_production':{}}\n   for name,gg in variants.items():\n    clean,pred=[tuple(gg[2,None][i]['prediction'] for i in p) for p in pp],[tuple(gg[2,at][i]['prediction'] for i in p) for p in pp]\n    interval_actual=list(bootstrap_ci_diff(block_accuracy,truth,clean,pred,n_bootstrap=1000,seed=0,strata=tags));functioncalls+=1;entry['actual_recomputed_CI95'][name]=interval_actual\n    before,after=metrics(subset(gg[2,None],pp)),metrics(subset(gg[2,at],pp));absolute.append({'domain':domain,'condition':a['config']['attacks'][at]['name'],'variant':name,'clean':before,'attacked':after,'accuracy_drop':before['accuracy']-after['accuracy']})\n   base=entry['actual_recomputed_CI95']['production64'];delta=max(abs(x-y) for x,y in zip(base,cell['ci_95']['drop']));sourcecheck=max(sourcecheck,delta);check(delta<=1e-12,'production cell-drop CI mismatch with original analysis')\n   for name,_,_ in branch_names:\n    value=max(abs(x-y) for x,y in zip(base,entry['actual_recomputed_CI95'][name]));entry['counterfactual_max_abs_endpoint_difference_from_recomputed_production'][name]=value;largest=max(largest,value)\n   cirows.append(entry)\n   for d in range(3):\n    c=next(r for r in stored if r['detector_index']==d and r['attack_index']==at);before,after=metrics(subset(groups[d,None],pp)),metrics(subset(groups[d,at],pp))\n    for prefix,m in [('clean',before),('attacked',after)]:\n     for key,mkey in [('acc','accuracy'),('fpr','fpr'),('auc','auc'),('abstention','abstention_rate')]:close(c[key+'_'+prefix],m[mkey],'stored matrix point mismatch')\n    close(c['drop'],before['accuracy']-after['accuracy'],'matrix drop point mismatch')\n record['cell_drop_actual_bootstrap_review']={'function_calls':functioncalls,'n_bootstrap_per_call':1000,'seed':0,'strata':'Original pair-domain order;within-domain replacement,original sizes','max_production_recomputed_vs_stored_endpoint_difference':sourcecheck,'max_counterfactual_vs_recomputed_production_endpoint_difference':largest,'cells':cirows,'scope':'Only accuracy-drop CIs rerun. Absolute acc/FPR/abstention CIs and AUROC intervals are not rerun or asserted invariant.'};record['absolute_metric_comparisons']=absolute\n record['independent_findings']={'exact_integer_loss_vector_equality':True,'pair_detector_attack_rows_verified':6000,'pooled_primary_contrasts_proven_deterministically_unchanged':12,'domain_loss_vectors_also_exactly_unchanged':True,'unique_prediction_flip_row_ids':[920],'absolute_pooled_accuracy_change':-.001,'absolute_pooled_fpr_change':.002,'absolute_reviews_accuracy_change':-.002,'absolute_reviews_fpr_change':.004,'absolute_news_metric_change_from_prediction_flip':0,'absolute_metrics_and_AUROC_invariant':False,'original_review_required_flag_is_correct':True}\n record['adjudication_support']={'supports':['Production64 implementation/core source is exactly the main-P3 version;all archived production z values are finite,positive-variance and consistent with saved N/sqrt(V). No archive evidence of a new formula/source regression.','The observed boundary crossing is a same-forward32/64 moment-arithmetic sensitivity on one unchanged human row repeated across5conditions,not5independent failures.','All500pairs×3detectors×4arms have exactly equal integer loss numerators under both counterfactuals;all12primary contrast distributions/CIs therefore have exactly identical deterministic inputs.','Actual Fast pooled/news/reviews drop-CI reruns quantify any floating-point endpoint difference;do not generalize this to absolute-metric intervals.','An explicit adjudication could preserve production64 estimates and the primary contrast conclusions with transparent numerical-sensitivity reporting,without new cutoff/model/selection.'],\n 'does_not_support':['The original Gate passed;its failed JSON and review_required=true remain unchanged and still fail the original automatic rule.','Removing or relaxing the0.001criterion after seeing results,rounding scores to hide row920,or silently selecting32/64/cutoffs.','Calling absolute FPR/accuracy/AUROC or their CIs precision-invariant:one human flip is0.2percentage points pooled FPR and0.4points reviews FPR.','Treating the sensitivity as an invalid reference,abstention,512-token truncation,or no numerical difference.','A new independent same-logit formula-conformance test from these scalar archives alone;no full logits or model forward are produced here.','Automatic scientific acceptance by this diagnostic;the original threshold trigger requires explicit recorded judgment.'],\n 'proposed_classification':'Evidence favors finite-precision near-boundary sensitivity with discrete small-sample rate granularity;not an identified formula or implementation regression. Original automatic Gate acceptance remains failed pending explicit adjudication.'}\n record['provenance']={'script_path':str(Path(__file__).resolve()),'script_sha256':sha(__file__),'producer_source':Path(__file__).read_text(),'git_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),'python':platform.python_version(),'platform':platform.platform(),'versions':raw['provenance']['versions'],'core_sha256':raw['provenance']['core_sha256'],'bootstrap_core_source_sha256':sha(ROOT/'humanizer_bench/metrics/core.py'),'block_metric_source_sha256':sha(ROOT/'scripts/analyze_p3.py'),'formula_source_sha256':sha(ROOT/'humanizer_bench/detectors/fast_detect_gpt.py')};record['validation_passed']=True;record['status']='completed_pending_adjudication'\nexcept BaseException as exc:\n record['status']='failed';record['error']={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()};raise\nfinally:\n record['finished_at_utc']=now();record['wall_seconds']=time.perf_counter()-clock;record['wall_seconds_scope']='Complete independent hashing/archive reconstruction,36actual1000-draw bootstrap calls,proof/diagnosis and review-file construction;no inference or primary20k resampling.';output.write_text(json.dumps(record,ensure_ascii=False,indent=2,allow_nan=False)+'\\n');print(record['status'],output,flush=True)\n",
+    "git_commit": "4406336567aa2f64de2d15e5f86b4eb0e95ebd46",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    },
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "bootstrap_core_source_sha256": "bfa6107c316125b512cff0dacbbcef833573877b631c839b7b69cf170d6ccf43",
+    "block_metric_source_sha256": "cedf15ab4ef36663b80b5b5e62e9490b780862f3337e19435c84de2d226fb388",
+    "formula_source_sha256": "5c3fd13a002bb4faf88cdb6997b12496ee6b5a926061e974e604944e6588d93c"
+  },
+  "finished_at_utc": "2026-11-18T09:27:09.178732Z",
+  "wall_seconds": 4.7508159579883795,
+  "wall_seconds_scope": "Complete independent hashing/archive reconstruction,36actual1000-draw bootstrap calls,proof/diagnosis and review-file construction;no inference or primary20k resampling."
+}

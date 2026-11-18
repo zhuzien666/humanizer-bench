@@ -443,3 +443,22 @@ bind the new runner. Historical main provenance remains bound tofc74878, not
 silently rewritten to the adapter's source. Final RAID settings remain the
 prospective `docs/raid_final_protocol.md` and configa9bbea85...; only after a new
 committed registration may RAID inference start. No core refactor or retuning.
+
+
+## 24. Reassess the RAID precision trigger without changing its threshold
+
+The original RAID Gate091939 stops correctly at the pre-existing0.001 numerical
+review flag. One shared humanreviews row920 flips under both float32 diagnostics
+in every condition: pooledFPR+.002 and reviewsFPR+.004. The independent092704
+archive diagnosis proves all6,000 paired integer losses and all12 primary
+contrast call arguments identical, and actually remeasures36 cell-drop CIs with
+zero endpoint difference. Absolute rates/AUROC/intervals are not declared equal.
+
+Under the policy's explicit reassessment language and maintainer's authorization
+to judge consequences for the project objective, retain the pre-registered
+production64 estimates. Original flags, failedGate and0.001 remain unchanged.
+Permit a separately named post-review validation only after complete original
+checks plus independently reconstructed narrow-case evidence. It must never
+label the original automaticGate passed. Concrete judgment, evidence SHA and
+remaining validation conditions are in `docs/raid_precision_adjudication.md`.
+No model forward, cutoff, precision selection or sample change is introduced.
