@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from humanizer_bench.attacks import (  # noqa: E402
-    BackTranslationAttack, ContextualSynonymAttack, NoiseAttack, SentenceMergeAttack, WordNetSynonymAttack,
+    BackTranslationAttack, ContextualSynonymAttack, NoiseAttack, SentenceMergeAttack, Seq2SeqParaphraseAttack, WordNetSynonymAttack,
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
@@ -86,6 +86,7 @@ def _resolve_config(config):
             "back_translation": BackTranslationAttack,
             "synonym": WordNetSynonymAttack,
             "contextual_synonym": ContextualSynonymAttack,
+            "paraphrase": Seq2SeqParaphraseAttack,
         },
     }
     components = {}
@@ -329,6 +330,9 @@ def _model_info(components):
                 )
             models.append(entry)
     for index, attack in enumerate(components.get("attacks", [])):
+        if isinstance(attack, Seq2SeqParaphraseAttack):
+            models.append({"component": attack.name, "attack_index": index,
+                           "role": "dedicated local seq2seq paraphraser", **attack.model_metadata()})
         if isinstance(attack, ContextualSynonymAttack):
             entry = {
                 "component": attack.name, "attack_index": index,

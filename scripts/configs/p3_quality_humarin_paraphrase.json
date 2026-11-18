@@ -1,0 +1,50 @@
+{
+  "dataset": {
+    "name": "hf-matched",
+    "params": {
+      "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    }
+  },
+  "detectors": [
+    {
+      "name": "heuristic",
+      "params": {}
+    },
+    {
+      "name": "perplexity",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+      }
+    },
+    {
+      "name": "fast_detect_gpt",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "name": "paraphrase",
+      "params": {
+        "model_name": "humarin/chatgpt_paraphraser_on_T5_base",
+        "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+        "input_prefix": "paraphrase: ",
+        "max_input_tokens": 512,
+        "max_new_tokens": 512,
+        "num_beams": 5
+      }
+    }
+  ],
+  "seed": 0,
+  "threshold": 0.5,
+  "with_ci": false,
+  "n_bootstrap": 1000,
+  "ci_seed": 0
+}

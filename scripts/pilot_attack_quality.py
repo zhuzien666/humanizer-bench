@@ -60,6 +60,8 @@ def pilot(config_path, *, results_dir=ROOT / "results", seed=29,
         attacks = components["attacks"]
         import torch
         torch.set_num_threads(4)
+        random.seed(effective["seed"])
+        torch.manual_seed(effective["seed"])
         p2_path = ROOT / "results/hf-matched_fast_detect_gpt_clean_20261117-2155.json"
         p2 = json.loads(p2_path.read_text())
         assert p2["status"] == "completed" and p2["gate"]["gate_passed"]
@@ -91,7 +93,8 @@ def pilot(config_path, *, results_dir=ROOT / "results", seed=29,
                             "split": "independent P2 development AI class only", "seed": seed, "threshold": 0.5,
                             "selection": selection_description, "selection_artifact": selection_spec,
                             "selected_development_row_ids": selected,
-                            "torch_num_threads": 4, "detectors_evaluated": []}
+                            "torch_num_threads": 4, "generation_seed": effective["seed"],
+                            "detectors_evaluated": []}
         record["corpus"] = _corpus_info([examples[i] for i in selected])
         _write(output, record)
         with archive.open("x", encoding="utf-8", buffering=1) as handle:

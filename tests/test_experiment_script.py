@@ -530,3 +530,24 @@ def test_contextual_synonym_factory_paths_and_model_resources(config, tmp_path):
     assert metadata["resources"]["tagger_sha256"] == "a" * 64
     assert metadata["resources"]["wordnet_sha256"] == "b" * 64
     assert not metadata["loaded_in_current_run"]
+
+
+def test_paraphrase_factory_preserves_explicit_model_prefix_and_generation(config):
+    config["attacks"] = [{"name": "paraphrase", "params": {
+        "model_name": "fixture/dedicated-paraphraser", "revision": "frozen-trial-revision",
+        "input_prefix": "paraphrase: ", "num_beams": 5,
+    }}]
+    resolved, components = experiment._resolve_config(config)
+    params = resolved["attacks"][0]["params"]
+    assert params["num_beams"] == 5 and params["max_new_tokens"] == 512
+    assert params["input_prefix"] == "paraphrase: "
+    attack = components["attacks"][0]
+    assert attack.name == "paraphrase"
+    metadata = experiment._model_info(components)[0]
+    assert metadata["model_id"] == params["model_name"]
+    assert metadata["revision"] == params["revision"]
+    assert metadata["input_prefix"] == params["input_prefix"]
+    assert metadata["generation_overrides"]["num_beams"] == 5
+    assert metadata["generation_overrides"]["num_return_sequences"] == 1
+    assert metadata["requested_model_dtype"] == "float32"
+    assert not metadata["loaded_in_current_run"]
