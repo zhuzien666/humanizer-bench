@@ -150,3 +150,75 @@ def test_revision_arguments_are_applied_only_when_requested(monkeypatch, pinned)
     assert len(calls) == 4
     for _, name, options in calls:
         assert options == ({"revision": "fwd" if "en-fr" in name else "back"} if pinned else {})
+
+
+def test_explicit_model_names_and_revisions_reach_both_loaders(monkeypatch):
+    calls = []
+
+    def factory(kind):
+        def load(name, **kwargs):
+            calls.append((kind, name, kwargs))
+            return FakeTokenizer() if kind == "tokenizer" else FakeModel()
+        return SimpleNamespace(from_pretrained=load)
+
+    transformers = SimpleNamespace(MarianTokenizer=factory("tokenizer"), MarianMTModel=factory("model"))
+    monkeypatch.setattr("humanizer_bench.attacks.back_translation.require",
+                        lambda name: SimpleNamespace(no_grad=nullcontext) if name == "torch" else transformers)
+    result = BackTranslationAttack(
+        forward_model_name="publisher/forward-model", backward_model_name="publisher/backward-model",
+        forward_revision="forward-pin", backward_revision="backward-pin", num_beams=4,
+    )
+    result._load()
+    assert calls == [
+        ("tokenizer", "publisher/forward-model", {"revision": "forward-pin"}),
+        ("model", "publisher/forward-model", {"revision": "forward-pin"}),
+        ("tokenizer", "publisher/backward-model", {"revision": "backward-pin"}),
+        ("model", "publisher/backward-model", {"revision": "backward-pin"}),
+    ]
+    assert result._models()["forward"]["model_id"] == "publisher/forward-model"
+    assert result._models()["backward"]["model_id"] == "publisher/backward-model"
+
+
+def test_beam_search_setting_is_deterministic_and_audited(attack):
+    attack.num_beams = 4
+    attack.transform("This sentence contains several original words.")
+    assert attack.last_details["explicit_generation_options"]["num_beams"] == 4
+    for _, model in (attack._forward, attack._backward):
+        assert all(call["num_beams"] == 4 and call["do_sample"] is False for call in model.calls)
+
+
+@pytest.mark.parametrize("beams", [0, -1, True, 1.5])
+def test_invalid_num_beams_fails_without_loading(beams):
+    with pytest.raises(ValueError, match="num_beams"):
+        BackTranslationAttack(num_beams=beams)
+
+
+@pytest.mark.parametrize("model_dtype", [None, "float32"])
+def test_explicit_model_dtype_does_not_reach_tokenizer(monkeypatch, model_dtype):
+    calls = []
+
+    def factory(kind):
+        def load(name, **kwargs):
+            calls.append((kind, name, kwargs))
+            return FakeTokenizer() if kind == "tokenizer" else FakeModel()
+        return SimpleNamespace(from_pretrained=load)
+
+    transformers = SimpleNamespace(MarianTokenizer=factory("tokenizer"), MarianMTModel=factory("model"))
+    monkeypatch.setattr("humanizer_bench.attacks.back_translation.require",
+                        lambda name: SimpleNamespace(no_grad=nullcontext) if name == "torch" else transformers)
+    result = BackTranslationAttack(forward_revision="fwd", backward_revision="back", model_dtype=model_dtype)
+    result.transform("This sentence contains several original words.")
+    assert len(calls) == 4
+    for kind, name, options in calls:
+        expected = {"revision": "fwd" if "en-fr" in name else "back"}
+        if kind == "model" and model_dtype is not None:
+            expected["dtype"] = "float32"
+        assert options == expected
+    assert result.last_details["requested_model_dtype"] == model_dtype
+    assert all(value["requested_model_dtype"] == model_dtype for value in result.last_details["models"].values())
+
+
+@pytest.mark.parametrize("model_dtype", ["float16", "auto"])
+def test_unimplemented_model_dtype_fails_early(model_dtype):
+    with pytest.raises(ValueError, match="model_dtype"):
+        BackTranslationAttack(model_dtype=model_dtype)

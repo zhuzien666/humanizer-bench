@@ -1,0 +1,185 @@
+{
+  "status": "frozen_before_upgrade_outputs",
+  "started_at_utc": "2026-11-18T01:56:00.808225+00:00",
+  "provenance": {
+    "git_commit": "06a2c653313719c3bbb36400ea02f9c9590aa6d6",
+    "git_branch": "sprint",
+    "git_status": "M humanizer_bench/attacks/back_translation.py\n M scripts/pilot_attack_quality.py\n M scripts/run_experiment.py\n M tests/test_back_translation_audit.py\n M tests/test_experiment_script.py\n?? docs/p3_attack_upgrade_protocol.md\n?? references/mt-upgrade/\n?? tests/test_quality_pilot.py",
+    "runner_sha256": "7cc6f5925de4d6294de4b257ad54ca8e411f5357fc21fcfc5d902d607328d8a1",
+    "core_sha256": "3e931e014ab96a843b9684ec8b61e34d239b506fa9d51776f5e186237abf6373",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "models": [],
+  "config": {
+    "detectors_evaluated": [],
+    "attacks_evaluated": [],
+    "threshold": null,
+    "dataset": "tatsu-lab/alpaca AI rows of the existing P2 development archive",
+    "split": "P2 development; confirmation held out only from attack selection",
+    "seeds": {
+      "exploration": 29,
+      "confirmation": 73
+    }
+  },
+  "quality_dataset": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+    "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+  },
+  "inputs": {
+    "original_pilot": {
+      "path": "hf-matched_none_quality-pilot_20261117-2333.json",
+      "sha256": "b0f96398d1670d5b025863933e0230d056c66a26258dffdb512e898dbd75ae42"
+    },
+    "protocol": {
+      "path": "docs/p3_attack_upgrade_protocol.md",
+      "sha256": "bc6ba0ce1f8deaa621e02e9bb54e489e5d3970d5866b31c33fe73a7d38bea52d"
+    },
+    "selector_sha256": "4faf50396df542cc1677266d2386c746f23c24648ce994d3d4e472da0530cf97"
+  },
+  "groups": {
+    "exploration": {
+      "seed": 29,
+      "row_ids": [
+        7,
+        31,
+        95,
+        101,
+        147,
+        193,
+        249,
+        295,
+        343,
+        355,
+        361,
+        397,
+        401,
+        423,
+        479,
+        487,
+        509,
+        573,
+        601,
+        637,
+        661,
+        683,
+        695,
+        705,
+        713,
+        715,
+        727,
+        739,
+        753,
+        781,
+        797,
+        799
+      ],
+      "n": 32,
+      "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+      "corpus": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      }
+    },
+    "confirmation": {
+      "seed": 73,
+      "row_ids": [
+        11,
+        17,
+        19,
+        55,
+        57,
+        105,
+        107,
+        125,
+        155,
+        167,
+        171,
+        221,
+        225,
+        229,
+        253,
+        261,
+        279,
+        289,
+        293,
+        297,
+        301,
+        307,
+        313,
+        319,
+        331,
+        341,
+        363,
+        367,
+        375,
+        377,
+        393,
+        403,
+        413,
+        415,
+        419,
+        421,
+        425,
+        429,
+        431,
+        453,
+        457,
+        465,
+        483,
+        499,
+        505,
+        537,
+        541,
+        579,
+        597,
+        607,
+        613,
+        633,
+        645,
+        659,
+        663,
+        665,
+        669,
+        687,
+        693,
+        717,
+        735,
+        761,
+        777,
+        791
+      ],
+      "n": 64,
+      "selection": "16 AI rows from each original full-development sorted word-length quartile; seed 73; exclude original 32 only for confirmation; return original row order",
+      "corpus": {
+        "n": 64,
+        "counts_by_label": {
+          "1": 64
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 64
+        },
+        "sha256": "c3d407b722ae167f9f3bf0bf099e0d9c2918673e6155876c1c5d73eb67b6138e",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      }
+    }
+  },
+  "finished_at_utc": "2026-11-18T01:56:00.946830+00:00",
+  "wall_seconds": 0.13822420799988322,
+  "metadata_clarification": "Dataset display name and protocol hash clarified before any upgraded output; frozen groups, IDs and seeds unchanged."
+}

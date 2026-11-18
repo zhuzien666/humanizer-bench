@@ -325,18 +325,19 @@ def _model_info(components):
             models.append(entry)
     for index, attack in enumerate(components.get("attacks", [])):
         if isinstance(attack, BackTranslationAttack):
-            for lang, requested, loaded in (
-                (f"en-{attack.pivot}", attack.forward_revision, attack._forward),
-                (f"{attack.pivot}-en", attack.backward_revision, attack._backward),
+            for model_name, requested, loaded in (
+                (attack.forward_model_name, attack.forward_revision, attack._forward),
+                (attack.backward_model_name, attack.backward_revision, attack._backward),
             ):
                 resolved = getattr(getattr(loaded[1], "config", None), "_commit_hash", None) if loaded else None
-                overrides = {"max_length": attack.max_length, "num_beams": 1, "do_sample": False}
+                overrides = {"max_length": attack.max_length, "num_beams": attack.num_beams, "do_sample": False}
                 generation = getattr(loaded[1], "generation_config", None) if loaded else None
                 inherited = generation.to_dict() if hasattr(generation, "to_dict") else {}
                 entry = {
-                    "component": attack.name, "model_id": f"Helsinki-NLP/opus-mt-{lang}",
+                    "component": attack.name, "model_id": model_name,
                     "attack_index": index, "revision": resolved or requested,
                     "requested_revision": requested, "resolved_revision": resolved,
+                    "requested_model_dtype": attack.model_dtype,
                     "loaded_in_current_run": loaded is not None, "strict_limits": attack.strict_limits,
                     "max_input_tokens": attack.max_length, "generation_overrides": overrides,
                     "effective_generation_config": inherited | overrides if loaded else None,

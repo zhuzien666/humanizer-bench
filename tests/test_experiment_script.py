@@ -492,3 +492,23 @@ def test_perplexity_metadata_retains_requested_revision_without_config_hash():
     metadata = experiment._model_info({"detectors": [detector]})[0]
     assert metadata["revision"] == metadata["requested_revision"] == "a" * 40
     assert metadata["resolved_revision"] is None
+
+
+def test_translation_metadata_uses_explicit_model_ids_and_beams():
+    attack = experiment.BackTranslationAttack(
+        forward_model_name="publisher/forward-model", backward_model_name="publisher/backward-model",
+        forward_revision="forward-pin", backward_revision="backward-pin", num_beams=4,
+    )
+    model = SimpleNamespace(
+        config=SimpleNamespace(_commit_hash=None), device="cpu", dtype="torch.float32",
+        generation_config=SimpleNamespace(to_dict=lambda: {"num_beams": 8, "max_length": 512}),
+    )
+    attack._forward = attack._backward = (None, model)
+    rows = experiment._model_info({"attacks": [attack]})
+    assert [r["model_id"] for r in rows] == ["publisher/forward-model", "publisher/backward-model"]
+    assert [r["revision"] for r in rows] == ["forward-pin", "backward-pin"]
+    for row in rows:
+        assert row["generation_overrides"]["num_beams"] == 4
+        assert row["effective_generation_config"]["num_beams"] == 4
+        assert row["effective_generation_config"]["do_sample"] is False
+        assert row["requested_model_dtype"] is None

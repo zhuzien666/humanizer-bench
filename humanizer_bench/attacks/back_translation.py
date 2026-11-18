@@ -33,12 +33,17 @@ class BackTranslationAttack(BaseAttack):
     """Paraphrase text with an EN -> pivot -> EN MarianMT round-trip.
 
     Args:
-        pivot: Pivot language code, e.g. ``"fr"``. Helsinki-NLP must publish
-            ``opus-mt-en-{pivot}`` and ``opus-mt-{pivot}-en`` models.
+        pivot: Pivot language code, e.g. ``"fr"``. Determines the default
+            ``Helsinki-NLP/opus-mt-en-{pivot}`` and reverse model names.
         max_length: Maximum token length for translation inputs and outputs.
             Longer inputs are truncated.
         forward_revision: Optional immutable EN -> pivot model/tokenizer revision.
         backward_revision: Optional immutable pivot -> EN model/tokenizer revision.
+        forward_model_name: Explicit EN -> pivot Marian model/tokenizer ID.
+        backward_model_name: Explicit pivot -> EN Marian model/tokenizer ID.
+        num_beams: Number of deterministic search beams; one retains greedy decoding.
+        model_dtype: Optional ``"float32"`` model precision. None preserves
+            the original loading arguments; tokenizer loading is unaffected.
         strict_limits: Fail on input truncation, any output length-limit hit
             (including forced EOS), or blank output for nonblank input.
             False retains the legacy behavior.
@@ -50,12 +55,26 @@ class BackTranslationAttack(BaseAttack):
         self, pivot: str = "fr", max_length: int = 256, *,
         forward_revision: str | None = None, backward_revision: str | None = None,
         strict_limits: bool = False,
+        forward_model_name: str | None = None, backward_model_name: str | None = None,
+        num_beams: int = 1,
+        model_dtype: str | None = None,
     ) -> None:
+        if type(num_beams) is not int or num_beams < 1:
+            raise ValueError("num_beams must be a positive integer")
+        for name in (forward_model_name, backward_model_name):
+            if name is not None and (not isinstance(name, str) or not name.strip()):
+                raise ValueError("Explicit model names must be nonblank strings")
+        if model_dtype not in (None, "float32"):
+            raise ValueError("model_dtype must be None or 'float32'")
         self.pivot = pivot
         self.max_length = max_length
         self.forward_revision = forward_revision
         self.backward_revision = backward_revision
         self.strict_limits = strict_limits
+        self.forward_model_name = forward_model_name if forward_model_name is not None else f"Helsinki-NLP/opus-mt-en-{pivot}"
+        self.backward_model_name = backward_model_name if backward_model_name is not None else f"Helsinki-NLP/opus-mt-{pivot}-en"
+        self.num_beams = num_beams
+        self.model_dtype = model_dtype
         self.last_details = None
         self._torch = None
         #: (tokenizer, model) for EN -> pivot; loaded lazily by :meth:`_load`.
@@ -74,20 +93,21 @@ class BackTranslationAttack(BaseAttack):
         self._torch = torch
         forward_options = {"revision": self.forward_revision} if self.forward_revision is not None else {}
         backward_options = {"revision": self.backward_revision} if self.backward_revision is not None else {}
+        model_options = {"dtype": self.model_dtype} if self.model_dtype is not None else {}
         self._forward = (
             transformers.MarianTokenizer.from_pretrained(
-                f"Helsinki-NLP/opus-mt-en-{self.pivot}", **forward_options
+                self.forward_model_name, **forward_options
             ),
             transformers.MarianMTModel.from_pretrained(
-                f"Helsinki-NLP/opus-mt-en-{self.pivot}", **forward_options
+                self.forward_model_name, **forward_options, **model_options
             ),
         )
         self._backward = (
             transformers.MarianTokenizer.from_pretrained(
-                f"Helsinki-NLP/opus-mt-{self.pivot}-en", **backward_options
+                self.backward_model_name, **backward_options
             ),
             transformers.MarianMTModel.from_pretrained(
-                f"Helsinki-NLP/opus-mt-{self.pivot}-en", **backward_options
+                self.backward_model_name, **backward_options, **model_options
             ),
         )
         self._forward[1].eval()
@@ -95,18 +115,19 @@ class BackTranslationAttack(BaseAttack):
 
     def _models(self):
         models = {}
-        for leg, language, revision, loaded in (
-            ("forward", f"en-{self.pivot}", self.forward_revision, self._forward),
-            ("backward", f"{self.pivot}-en", self.backward_revision, self._backward),
+        for leg, model_name, revision, loaded in (
+            ("forward", self.forward_model_name, self.forward_revision, self._forward),
+            ("backward", self.backward_model_name, self.backward_revision, self._backward),
         ):
             models[leg] = {
-                "model_id": f"Helsinki-NLP/opus-mt-{language}", "requested_revision": revision,
+                "model_id": model_name, "requested_revision": revision,
+                "requested_model_dtype": self.model_dtype,
                 "resolved_revision": getattr(getattr(loaded[1], "config", None), "_commit_hash", None) if loaded else None,
             }
         return models
 
     def _translate(self, text: str, tokenizer, model, *, audit=None) -> str:
-        """Translate ``text`` with one MarianMT model (greedy = deterministic)."""
+        """Translate with deterministic Marian beam search; one beam is greedy."""
         audit = audit if audit is not None else {}
         audit.update(input_text=text, input_tokens_before=None, input_tokens_used=None,
                      input_truncated=None, generated_tokens=None, eos_hit=None,
@@ -124,7 +145,7 @@ class BackTranslationAttack(BaseAttack):
             generated = model.generate(
                 **inputs,
                 max_length=self.max_length,
-                num_beams=1,  # greedy decoding: deterministic for a fixed model
+                num_beams=self.num_beams,
                 do_sample=False,
             )
         sequence = generated[0]
@@ -175,7 +196,8 @@ class BackTranslationAttack(BaseAttack):
         self.last_details = {
             "status": "running", "input_text": text, "partial_output_text": "",
             "pivot": self.pivot, "max_length": self.max_length, "strict_limits": self.strict_limits,
-            "explicit_generation_options": {"max_length": self.max_length, "num_beams": 1, "do_sample": False},
+            "requested_model_dtype": self.model_dtype,
+            "explicit_generation_options": {"max_length": self.max_length, "num_beams": self.num_beams, "do_sample": False},
             "generation_length_convention": "generated_tokens counts the complete returned decoder sequence, including its start and EOS tokens",
             "models": self._models(), "n_source_sentences": len(sentences),
             "n_output_sentences": 0, "sentences": [],

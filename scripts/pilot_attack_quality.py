@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
 import sys
 import time
 import traceback
@@ -19,9 +20,29 @@ from humanizer_bench.datasets import SavedCorpusDataset  # noqa: E402
 from scripts.run_experiment import _corpus_info, _model_info, _provenance, _resolve_config, _write  # noqa: E402
 
 
-def pilot(config_path, *, results_dir=ROOT / "results", seed=29):
+def _select_quality_rows(examples, *, per_quartile, seed, exclude=()):
+    """Sample AI rows within fixed full-development length strata."""
+    if type(per_quartile) is not int or per_quartile <= 0:
+        raise ValueError("per_quartile must be a positive integer")
+    candidates = sorted((i for i, e in enumerate(examples) if e.label == 1),
+                        key=lambda i: (len(examples[i].text.split()), i))
+    excluded, rng, selected = set(exclude), random.Random(seed), []
+    for q in range(4):
+        pool = [i for i in candidates[len(candidates)*q//4:len(candidates)*(q+1)//4]
+                if i not in excluded]
+        if len(pool) < per_quartile:
+            raise ValueError(f"Quality quartile {q} has only {len(pool)} eligible rows")
+        selected.extend(rng.sample(pool, per_quartile))
+    return sorted(selected)
+
+
+def pilot(config_path, *, results_dir=ROOT / "results", seed=29,
+          selection_spec=None, run_label=None):
     started, clock = datetime.now(timezone.utc), time.perf_counter()
-    output = Path(results_dir) / started.strftime("hf-matched_none_quality-pilot_%Y%m%d-%H%M.json")
+    if run_label is not None and not re.fullmatch(r"[a-z0-9-]+", run_label):
+        raise ValueError("Invalid pilot run label")
+    stem = "quality-pilot" + (f"-{run_label}" if run_label else "")
+    output = Path(results_dir) / started.strftime(f"hf-matched_none_{stem}_%Y%m%d-%H%M.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x"):
         pass
@@ -47,15 +68,29 @@ def pilot(config_path, *, results_dir=ROOT / "results", seed=29):
         dev = json.loads(dev_manifest_path.read_text())
         corpus_path = dev_manifest_path.parent / dev["corpus_artifact"]["path"]
         examples = list(SavedCorpusDataset(str(corpus_path), dev["corpus_artifact"]["sha256"]))
-        candidates = sorted((i for i, e in enumerate(examples) if e.label == 1), key=lambda i: (len(examples[i].text.split()), i))
-        if len(candidates) < 32:
-            raise ValueError("Quality pilot requires at least 32 development AI texts")
-        rng = random.Random(seed)
-        selected = sorted(i for q in range(4) for i in rng.sample(candidates[len(candidates)*q//4:len(candidates)*(q+1)//4], 8))
+        selection_description = "eight AI rows per sorted whitespace-length quartile, then original row order"
+        if selection_spec is None:
+            selected = _select_quality_rows(examples, per_quartile=8, seed=seed)
+        else:
+            manifest_path = ROOT / selection_spec["path"]
+            raw = manifest_path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != selection_spec["sha256"]:
+                raise ValueError("Quality selection manifest hash mismatch")
+            selection = json.loads(raw)
+            if selection["quality_dataset"]["sha256"] != dev["corpus_artifact"]["sha256"]:
+                raise ValueError("Quality selection dataset differs from development source")
+            group = selection["groups"][selection_spec["group"]]
+            selected, seed = group["row_ids"], group["seed"]
+            if (not selected or selected != sorted(set(selected))
+                    or any(type(i) is not int or i < 0 or i >= len(examples)
+                           or examples[i].label != 1 for i in selected)):
+                raise ValueError("Invalid quality selection row IDs")
+            selection_description = group["selection"]
         record["config"] = {"evaluation_config": effective, "evaluation_config_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                             "quality_dataset": {"path": str(corpus_path), "sha256": dev["corpus_artifact"]["sha256"]},
                             "split": "independent P2 development AI class only", "seed": seed, "threshold": 0.5,
-                            "selection": "eight AI rows per sorted whitespace-length quartile, then original row order", "selected_development_row_ids": selected,
+                            "selection": selection_description, "selection_artifact": selection_spec,
+                            "selected_development_row_ids": selected,
                             "torch_num_threads": 4, "detectors_evaluated": []}
         record["corpus"] = _corpus_info([examples[i] for i in selected])
         _write(output, record)
