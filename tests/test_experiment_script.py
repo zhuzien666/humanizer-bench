@@ -311,6 +311,56 @@ def test_runner_uses_saved_corpus_without_hub_and_records_input(
     assert [r["text"] for r in clean] == [example.text for example in examples]
 
 
+def test_raid_alias_preserves_scientific_name_source_pairs_and_replay(tmp_path, monkeypatch):
+    from uuid import UUID
+    from scripts import analyze_raid
+
+    metadata = []
+    for pair in range(500):
+        domain = "news" if pair < 250 else "reviews"
+        human_id, ai_id = str(UUID(int=2 * pair + 1)), str(UUID(int=2 * pair + 2))
+        for label in (0, 1):
+            text = f"Human source passage {pair}." if label == 0 else f"Machine generated source passage {pair}."
+            raid_id = human_id if label == 0 else ai_id
+            metadata.append({"row_id": len(metadata), "label": label, "text": text,
+                             "text_sha256": hashlib.sha256(text.encode()).hexdigest(),
+                             "pair_id": f"raid:{domain}:{human_id}", "domain": domain,
+                             "source": f"liamdugan/raid:{domain}:{'human' if label == 0 else 'gpt3'}",
+                             "source_id": human_id, "human_source_id": human_id, "ai_generation_id": ai_id,
+                             "raid_id": raid_id, "adv_source_id": raid_id, "title": f"Source {pair}",
+                             "model": "human" if label == 0 else "gpt3", "attack": "none", "fold": pair % 5,
+                             "decoding": "" if label == 0 else "sampling", "repetition_penalty": "" if label == 0 else "no"})
+    corpus = tmp_path / "raid-source.corpus.jsonl"
+    corpus.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in metadata))
+    digest = hashlib.sha256(corpus.read_bytes()).hexdigest()
+    (tmp_path / "raid-source.json").write_text(json.dumps({"status": "completed", "config": {"pairs_per_domain": 250},
+                                                         "corpus_artifact": {"sha256": digest}}))
+    config = {
+        "dataset": {"name": "raid-source-paired", "params": {"path": os.path.relpath(corpus, experiment.ROOT), "sha256": digest}},
+        "detectors": [{"name": name, "params": {}} for name in ("heuristic", "perplexity", "fast_detect_gpt")],
+        "attacks": [{"name": "noise", "params": {"rate": 0}} for _ in range(4)],
+        "with_ci": False,
+    }
+    monkeypatch.setattr(experiment, "load_hf_dataset", lambda **kwargs: pytest.fail("saved RAID attempted Hub loading"))
+    # The adapter integration uses the real archival pipeline; model scoring is
+    # a finite neutral stub so this property test never loads a model.
+    monkeypatch.setattr(experiment.PerplexityDetector, "score", lambda self, text: .5)
+    monkeypatch.setattr(experiment.FastDetectGPTDetector, "score", lambda self, text: .5)
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+    output = experiment.run_experiment(config, results_dir=tmp_path / "results")
+    record, groups, pairs, rewrites, pairing = analyze_raid.validate_archives(output)
+    assert output.name.startswith("raid-source-paired_")
+    assert record["config"]["dataset"] == {"name": "raid-source-paired", "params": {"path": str(corpus.resolve()), "sha256": digest}}
+    assert record["corpus"]["input_artifact"] == record["config"]["dataset"]["params"]
+    assert "source-paired" in record["protocol"]["sampling"] and "saved row_id order" in record["protocol"]["sampling"]
+    assert "P1" not in record["protocol"]["scope"] and "without length matching or semantic equivalence" in record["protocol"]["scope"]
+    assert pairing["n_pairs"] == len(pairs) == 500 and pairing["pairs_by_domain"] == {"news": 250, "reviews": 250}
+    assert len(groups) == 3 * 5 and len(rewrites) == 500 * 4
+    assert [(r["text"], r["source"]) for r in groups[0, None]] == [(r["text"], r["source"]) for r in metadata]
+
+
 def test_detector_details_are_archived_immediately_per_score(
     tmp_path, monkeypatch, config, examples
 ):

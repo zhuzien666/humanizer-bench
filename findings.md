@@ -277,3 +277,41 @@ Diagnosis is archive-only, with no retry or cap relaxation:
 The potential revised four-condition route is a pending direction choice,
 not a successful Gate or removal of an unfavorable measured detector effect.
 See `docs/p3_mt_failure_report.md`.
+
+
+## Accepted four-control main stress matrix
+
+The maintainer explicitly authorized dropping MT after its pre-score technical
+failure, retaining the failure without repair. The replacement0609 registration
+was committed before inference (fc74878). The completed main archive has4000
+rows,2000length blocks,8000rewrites and60000scores. Its accepted analysis is
+`results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json`;
+Gate `results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json`
+passes after reconstructing all points/transitions/precision and checking frozen
+paired-CI provenance/shape. CIs were not independently redrawn by the Gate.
+
+**C1 verdict: partial; narrow to quality-limited algorithm-by-intervention
+contrasts on the archived population.** Merge drops are0.0725/0.03725/0.0255 for
+heuristic/perplexity/Fast, so the original exclusive structural-effect wording
+is unsupported. Noise drops are-0.00025/0.3615/0.4235 but it is an unrealistic
+humanizer control. Qwen drops-0.00525/0.0865/0.061; PPL-minus-Fast contrast0.0255
+has familywise95%CI[0.0085,0.0425]. Eleven of twelve familywise intervals exclude
+zero; PPL-minus-Fast under synonym spans zero, which is uncertainty rather than
+equivalence. Synonym changes only133/2000texts. No outcome rescinds the failed
+fidelity qualifications or establishes a causal linguistic signal.
+
+Main heuristic×merge newly loses537correct decisions (401neutral,136active),
+gains247, and net loses290; total neutral increases497, including96already wrong
+AI rows. PPL×merge loses150active decisions and gains1, with identical abstention
+IDs; Fast loses107and gains5, also with identical abstention IDs. These support
+mixed versus judged-error transition accounting, not pure causal explanations.
+Full matrices, all12contrasts, transition counts, coverage and numerical caveats
+are in `docs/p3_matrix_report.md`, quoting the accepted result only.
+
+The independent main token audit finds no>512input in20000row/condition
+observations; reading-window truncation cannot explain these main changes.
+Fast float32 at production cutoff flips one noise prediction; its accuracy
+difference0.00025 is below the frozen0.001materiality threshold. Its fixed
+float32 development cutoff flips none. No numerical review flag remains.
+RAID keeps all previously fixed systems,cohort and analysis; no threshold or
+attack choice is made from the main effects. Its detector results remain pending.

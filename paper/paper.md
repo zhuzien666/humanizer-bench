@@ -1,7 +1,7 @@
 # A Local Audit of AI-Text Detector Evaluation: Length, Abstention, and Transformation Quality
 
-*Working manuscript. The registered four-control stress experiment is running;
-its measured table and the subsequent RAID detector results are not yet available.*
+*Working manuscript. The registered four-control stress experiment has passed
+its archive/point-metric Gate; RAID detector results are not yet available.*
 
 ## Abstract
 
@@ -14,6 +14,11 @@ score interpretation and uncertainty estimates. Length differences can separate
 collections, edits can change content as well as style, and threshold conventions
 can turn neutral scores into accusations. An accuracy figure alone cannot
 establish the authorship capability a reader might infer.
+
+False accusations can penalize human writers, while missed machine text defeats
+the intended screening policy. Evaluating both errors requires relevant human
+and machine populations, explicit decision rules and transformations whose
+quality is measured separately from their detector scores.
 
 We audit these choices in a small, fully local benchmark containing a
 sentence-length-variation heuristic, a perplexity score and an analytical
@@ -61,6 +66,14 @@ SHA256-bound JSONL sidecars retain complete clean/attacked texts, labels, source
 identities, scores, decisions, neutral flags and diagnostics; failed runs retain
 valid partial records. These support later analysis without repeating inference.
 The evidence index lists artifact identifiers and JSON locations.
+
+Four small interfaces separate repeatable example iteration, seeded text
+transformation, detector scoring and metric calculation. The research runner
+constructs configured components through the Python API. It applies each
+transformation once to the machine class, shares the resulting strings across
+detectors, and saves clean scores once per detector. This arrangement makes
+comparisons use identical inputs and permits new analyses of the saved scores
+without regenerating text.
 
 ### 2.2 Length control and the evaluation population
 
@@ -226,8 +239,69 @@ with no fabricated MT accuracy or interval. Source: MTF.
 
 ### 3.3 Four-control stress matrix
 
-<!-- Insert the measured analyzed JSON, Gate decision, full matrix and direct
-contrast interpretation after the running registered experiment completes. -->
+The registered four-control run completes with 60,000 scores and 8,000
+rewrites, and passes its independent archive/point-metric Gate. The original
+five-condition attempt and fidelity qualification remain failed. Tables 1--2
+report all 12 cells; human-input invariance fixes each detector's attacked FPR
+to its clean value. All cell intervals retain complete length pairs.
+
+| Detector | Clean accuracy [95% CI] | FPR [95% CI] | Abstention [95% CI] | AUROC |
+| --- | --- | --- | --- | --- |
+| Heuristic | 0.62475 [0.61225, 0.63750] | 0.17550 [0.16000, 0.19250] | 0.38000 [0.36300, 0.39700] | 0.60785 |
+| Perplexity | 0.82850 [0.81750, 0.83975] | 0.08800 [0.07600, 0.09950] | 0.00050 [0.00000, 0.00125] | 0.91990 |
+| Fast | 0.87150 [0.86075, 0.88125] | 0.14800 [0.13200, 0.16450] | 0.00050 [0.00000, 0.00125] | 0.94292 |
+
+| Detector | Control | Attacked accuracy [95% CI] | Drop [paired 95% CI] | Attacked abstention [95% CI] | AUROC |
+| --- | --- | --- | --- | --- | --- |
+| Heuristic | Merge | 0.55225 [0.54050, 0.56500] | 0.07250 [0.05950, 0.08575] | 0.50425 [0.48750, 0.52150] | 0.61169 |
+| Heuristic | Noise | 0.62500 [0.61250, 0.63775] | -0.00025 [-0.00075, 0.00000] | 0.38000 [0.36300, 0.39700] | 0.60819 |
+| Heuristic | Synonym | 0.62475 [0.61225, 0.63750] | 0.00000 [0.00000, 0.00000] | 0.38000 [0.36300, 0.39700] | 0.60785 |
+| Heuristic | Qwen | 0.63000 [0.61750, 0.64250] | -0.00525 [-0.01050, 0.00025] | 0.37975 [0.36275, 0.39650] | 0.61561 |
+| Perplexity | Merge | 0.79125 [0.77900, 0.80325] | 0.03725 [0.03150, 0.04350] | 0.00050 [0.00000, 0.00125] | 0.89850 |
+| Perplexity | Noise | 0.46700 [0.46025, 0.47425] | 0.36150 [0.35225, 0.37075] | 0.00050 [0.00000, 0.00125] | 0.16061 |
+| Perplexity | Synonym | 0.82500 [0.81375, 0.83575] | 0.00350 [0.00175, 0.00550] | 0.00050 [0.00000, 0.00125] | 0.91748 |
+| Perplexity | Qwen | 0.74200 [0.72950, 0.75400] | 0.08650 [0.07725, 0.09650] | 0.00050 [0.00000, 0.00125] | 0.87024 |
+| Fast | Merge | 0.84600 [0.83425, 0.85675] | 0.02550 [0.02075, 0.03075] | 0.00050 [0.00000, 0.00125] | 0.92401 |
+| Fast | Noise | 0.44800 [0.43925, 0.45650] | 0.42350 [0.41525, 0.43100] | 0.00050 [0.00000, 0.00125] | 0.27776 |
+| Fast | Synonym | 0.86850 [0.85750, 0.87875] | 0.00300 [0.00125, 0.00500] | 0.00050 [0.00000, 0.00125] | 0.94075 |
+| Fast | Qwen | 0.81050 [0.79875, 0.82250] | 0.06100 [0.05250, 0.06925] | 0.00050 [0.00000, 0.00125] | 0.89440 |
+
+
+*Tables 1--2. Fractions, with 1,000-draw paired-block 95% intervals; AUROC is
+descriptive. Source:
+`results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json`,
+`matrix`. Main Gate:
+`results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json`.*
+
+Merging costs the heuristic 7.25 percentage points, versus 3.725 for perplexity
+and 2.55 for Fast. The heuristic-minus-perplexity drop contrast is 3.525 points
+(familywise interval [1.45, 5.65]); the heuristic-minus-Fast contrast is 4.7
+[2.7, 6.75]. Structural editing therefore also harms both likelihood methods.
+Noise barely changes the heuristic but costs perplexity 36.15 points and Fast
+42.35. This destructive control does not establish readable-humanizer evasion.
+
+Qwen costs perplexity 8.65 points and Fast 6.10; their difference is 2.55
+[0.85, 4.25]. The heuristic's 0.525-point improvement has a cell interval
+including zero. Original synonym substitution changes only 133/2,000 texts;
+its small drops cannot establish resistance to effective rewriting. String-change
+coverage is 1,378/2,000 for merging, 1,995 for noise and 1,959 for Qwen. These
+counts do not certify effective semantic paraphrases. Source: the same analyzed
+file, `contrasts` and `rewrite_diagnostics`.
+
+The heuristic's merge losses are mixed: 537 newly missed AI texts comprise
+401 new abstentions and 136 active human predictions; 247 newly correct texts
+offset them, leaving 290 net losses. Another 96 previously incorrect texts enter
+neutral, producing 497 additional abstentions. Perplexity instead loses 150
+active decisions and gains one; Fast loses 107 and gains five. Their abstaining
+ID sets are unchanged. This supports an operational distinction, not a causal
+signal-removal/contamination explanation. Source: `matrix[].transitions`.
+
+A separate tokenizer audit finds no input above 512 tokens in any of the 20,000
+main row/condition observations, ruling out scoring-window truncation here.
+The complete Fast numerical audit requires no review: at the production cutoff,
+float32 changes one noise prediction (1/4,000); the fixed development32 cutoff
+changes none. The production64 estimates remain primary. Sources: ST and
+`precision_audit` in the analyzed main file.
 
 ### 3.4 Source-linked transfer and residual length differences
 
@@ -311,8 +385,8 @@ humanizers.
 
 The project evidence index, `paper/evidence.md`, supplies full filenames, JSON
 keys and scope limits. The following aliases identify the measured sources used
-above; future main/transfer result identifiers will be added only after they
-exist and pass their separate validation.
+above; transfer result identifiers will be added only after the separate
+validation completes.
 
 | Alias | Source |
 | --- | --- |
@@ -322,10 +396,12 @@ exist and pass their separate validation.
 | Q64 | `results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.decision.json` |
 | MTF | `results/hf-matched_none_mt-limit-diagnosis_20261118-0601.json` and its linked failed raw attempt |
 | REG4 | `results/hf-matched_none_four-control-registration_20261118-0609.json` |
+| P3 | `results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json` |
 | RP | `results/raid_source-paired_none_20261118-0549.json` |
 | RL | `results/raid_source-paired_length_none_20261118-0603.json` |
 | RT | `results/raid_source-paired_tokenizers_none_20261118-0551.json` |
 | C3 | `results/jfleg_heuristic_tiebreak-audit_20261117-2343.json` |
+| ST | `results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.json` |
 
 ## References
 

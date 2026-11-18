@@ -282,3 +282,55 @@ noise2000、MT14；Qwen未执行。诊断没有重跑模型，也没有试更大
 也不概括所有Marian配置。长度匹配不能保证每条输入适合面向普通句子的变换。
 若以后另行登记四控制条件，须同时引用这次五条件尝试的失败；不能把未完成MT藏掉，
 或宣称原五条件Gate通过。说明见`docs/p3_mt_failure_report.md`。
+
+## 12. 0609 四控制主运行：检测器阅读窗口审计
+
+本节只引用已完成的 tokenizer-only 审计，不表示 0609 主评分或 Gate 已完成，
+也未读取该运行的 score 档或检测效果。源文件为
+`results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.json`，
+SHA256 `12eb45c82ff7f7e27bc1b1fcfdef836e66d49f6bcc0ca7dd574e63da3784356f`。
+逐条长度与 token-ID 哈希在同名前缀 `.tokens.jsonl`，20,000 行，SHA256
+`4ec1f523aae5c2525ddac5f423c57c866944653f9097d0b123ec4304446bf277`。
+这是 4,000 个冻结原例在 clean 和四控制条件下的重复观察，不是 20,000 个独立文本来源。
+
+输入为 MATCH 的 4,000 行原始语料（物理 SHA256
+`fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f`）和完整
+0609 rewrite 档的 8,000 行（SHA256
+`5a1efc4ebb5ffd752ac048decfad68935d86460396c60028241864a66b0ef8c8`）。
+完整 AI 条件/ID 网格、clean/source/label/text 哈希及人类文本不变均先验证；
+物理 LF 解析保留文本中的 U+0085、U+2028、U+2029。
+
+两种模型检测器使用相同 GPT2 tokenizer：`distilbert/distilgpt2`，revision
+`2290a62682d06624634c1f46a6ad5be0f47f38aa`，检测输入上限为 512。
+以下均为完整、未截断的 token 数；定位为源 JSON
+`by_condition_and_label[condition]["0"/"1"].full_input_tokens`。
+
+| 条件 | 每类 n | 人类 Q1 / median / Q3 / max | AI Q1 / median / Q3 / max |
+| --- | ---: | --- | --- |
+| clean | 2000 | 35 / 53 / 72 / 193 | 36 / 51 / 67 / 205 |
+| sentence_merge | 2000 | 35 / 53 / 72 / 193 | 35 / 50 / 66 / 205 |
+| noise | 2000 | 35 / 53 / 72 / 193 | 44 / 63 / 83 / 214 |
+| synonym | 2000 | 35 / 53 / 72 / 193 | 36 / 51 / 67 / 205 |
+| instruct_paraphrase | 2000 | 35 / 53 / 72 / 193 | 36 / 51 / 67 / 201 |
+
+全部十个条件/标签分组的 `over_512_count`、`exactly_512_count` 和
+`truncated_count` 均为 0；`at_potential_scoring_cap_fraction` 均为 0，
+`retained_scored_position_fraction_position_weighted` 均为 1。
+完整输入恰为 512 只表示达到阅读帽；大于 512 才会截断。单凭存档中的
+`scored_tokens=511` 不能区分二者，本审计直接重新编码完整文本来判定。
+潜在预测位置为 `max(min(full_tokens,512)-1,0)`，不是实际判断覆盖率或弃权率；
+最少英文词数门槛及 Fast 统计量的有效性仍可使检测器不评分。
+
+隔离实现先保留了一次辅助审计失败：
+`results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-073702-330144.json`。
+AutoTokenizer 已完成全部编码，但 Transformers 5.20.2 经
+`generation/logits_process.py` 间接导入 torch，违反框架未导入断言；不是模型前向失败。
+诊断为 `results/local_none_tokenizer-import-diagnosis_20261118-073813-414902.json`。
+修正采用同 pin 的 Rust tokenizer backend，保留严格框架断言，并逐条核对全部
+20,000 行身份、完整与截断 token-ID SHA256 与原 AutoTokenizer 编码完全相等
+（`auto_tokenizer_equivalence.rows_compared=20000`、`all_rows_passed=true`）。
+成功进程未导入 torch/MLX，未加载权重或执行前向。
+
+可写的边界：这份 P3 主语料在这四种控制后均没有受到 512-token 检测器阅读窗口
+截断。它不排除窗口内 BPE 长度依赖、题材或内容漂移，不说明 Qwen 生成输入/输出
+是否触帽，不改变改写质量资格，也不能推定较长的 RAID 文本不会截断。

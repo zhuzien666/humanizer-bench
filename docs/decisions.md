@@ -422,3 +422,24 @@ lookup and raised KeyError before inference. Its failed JSON is preserved.
 Selecting components by name corrects only that verifier; corrected0607 passes
 all8,011 identity/configuration/tokenizer checks. No model/data/threshold setting
 was changed by this correction. Full tests most recently measured318 passed in30.12s.
+
+
+## 23. Accept the four-control main archive before a dataset-name adapter
+
+The0609 four-control run passes the independent main Gate at
+`results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json`.
+This completes only the authorized quality-limited stress matrix. The original
+five-control technical attempt and readable-attack fidelity qualifications remain
+failed. The measured table is the0746 analyzed JSON named in
+`docs/p3_matrix_report.md`; interpretation includes contrary/null results.
+
+Only after that acceptance, add the script-level `raid-source-paired` alias to
+SavedCorpusDataset. Preserve P1 scope text and all core/model behavior; normalize
+the alias's saved path and record source-pair rather than length-matching scope.
+A new end-to-end property test first fails on the missing alias and then passes.
+Core SHA remainsbbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced;
+runner SHA changes froma973c5c3... tof3ce1176... and the next registration must
+bind the new runner. Historical main provenance remains bound tofc74878, not
+silently rewritten to the adapter's source. Final RAID settings remain the
+prospective `docs/raid_final_protocol.md` and configa9bbea85...; only after a new
+committed registration may RAID inference start. No core refactor or retuning.

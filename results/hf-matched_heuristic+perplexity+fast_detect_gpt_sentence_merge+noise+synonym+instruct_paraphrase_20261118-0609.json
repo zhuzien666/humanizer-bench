@@ -1,0 +1,468 @@
+{
+  "schema_version": 2,
+  "status": "completed",
+  "started_at_utc": "2026-11-18T06:09:55.128485Z",
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "hf-matched",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "git_commit": "fc748783113f06de0e986b72d49194450ef61451",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_four-control-attempt_20261118-0609.json",
+    "runner_sha256": "a973c5c3d875387e59a9f56d516a022a4d23ca752dd9317ef2c636862cc0250f",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "protocol": {
+    "sampling": "all rows of the hash-verified local matched archive, in saved row_id order; no shuffle",
+    "labels": {
+      "0": "human",
+      "1": "AI"
+    },
+    "decision_rule": "score > threshold",
+    "abstention": "score == 0.5; stays in metric denominators",
+    "attack_scope": "AI rows only; each attack starts from clean text and is shared across detectors",
+    "confidence_intervals": "95% percentile bootstrap; paired bootstrap for clean-minus-attacked drop",
+    "scope": "fixed corpus prepared in P1; matching method and remaining confounds are recorded in the corpus preparation manifest",
+    "score_rows": "one row per detector, condition, and example; zero-based row_id indexes the clean corpus; indices disambiguate duplicate names",
+    "rewrite_rows": "one row per AI example and attack, saved immediately after transformation; complete archives survive later scoring failure"
+  },
+  "corpus": {
+    "n": 4000,
+    "counts_by_label": {
+      "0": 2000,
+      "1": 2000
+    },
+    "counts_by_source": {
+      "fancyzhx/ag_news": 2000,
+      "tatsu-lab/alpaca": 2000
+    },
+    "sha256": "08a820ad991b3f9ace4f147b356b8a39d0ab946b234bd7cff04de38f8429820e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+    "input_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    }
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "requested_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "max_input_tokens": 512,
+      "torch_num_threads": 4
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "sampling_model_id": "distilbert/distilgpt2",
+      "sampling_model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "max_input_tokens": 512,
+      "minimum_english_words": 5,
+      "criterion_threshold": -0.3237347833091946,
+      "precision_audit": true,
+      "conditional_moments_dtype": "torch.float64",
+      "score_mapping": "uncalibrated sigmoid(raw_discrepancy - criterion_threshold); valid ties nudged away from reserved 0.5",
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    },
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 3,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 1024,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "results": [
+    {
+      "detector": "heuristic",
+      "attack": "sentence_merge",
+      "n": 4000,
+      "acc_clean": 0.62475,
+      "acc_attacked": 0.55225,
+      "drop": 0.07250000000000001,
+      "fpr_clean": 0.1755,
+      "auc_clean": 0.607850125,
+      "abstention_clean": 0.38,
+      "ci_95": null,
+      "detector_index": 0,
+      "attack_index": 0,
+      "abstention_attacked": 0.50425,
+      "fpr_attacked": 0.1755
+    },
+    {
+      "detector": "heuristic",
+      "attack": "noise",
+      "n": 4000,
+      "acc_clean": 0.62475,
+      "acc_attacked": 0.625,
+      "drop": -0.00024999999999997247,
+      "fpr_clean": 0.1755,
+      "auc_clean": 0.607850125,
+      "abstention_clean": 0.38,
+      "ci_95": null,
+      "detector_index": 0,
+      "attack_index": 1,
+      "abstention_attacked": 0.38,
+      "fpr_attacked": 0.1755
+    },
+    {
+      "detector": "heuristic",
+      "attack": "synonym",
+      "n": 4000,
+      "acc_clean": 0.62475,
+      "acc_attacked": 0.62475,
+      "drop": 0.0,
+      "fpr_clean": 0.1755,
+      "auc_clean": 0.607850125,
+      "abstention_clean": 0.38,
+      "ci_95": null,
+      "detector_index": 0,
+      "attack_index": 2,
+      "abstention_attacked": 0.38,
+      "fpr_attacked": 0.1755
+    },
+    {
+      "detector": "heuristic",
+      "attack": "instruct_paraphrase",
+      "n": 4000,
+      "acc_clean": 0.62475,
+      "acc_attacked": 0.63,
+      "drop": -0.005249999999999977,
+      "fpr_clean": 0.1755,
+      "auc_clean": 0.607850125,
+      "abstention_clean": 0.38,
+      "ci_95": null,
+      "detector_index": 0,
+      "attack_index": 3,
+      "abstention_attacked": 0.37975,
+      "fpr_attacked": 0.1755
+    },
+    {
+      "detector": "perplexity",
+      "attack": "sentence_merge",
+      "n": 4000,
+      "acc_clean": 0.8285,
+      "acc_attacked": 0.79125,
+      "drop": 0.037250000000000005,
+      "fpr_clean": 0.088,
+      "auc_clean": 0.9199005,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 1,
+      "attack_index": 0,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.088
+    },
+    {
+      "detector": "perplexity",
+      "attack": "noise",
+      "n": 4000,
+      "acc_clean": 0.8285,
+      "acc_attacked": 0.467,
+      "drop": 0.3615,
+      "fpr_clean": 0.088,
+      "auc_clean": 0.9199005,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 1,
+      "attack_index": 1,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.088
+    },
+    {
+      "detector": "perplexity",
+      "attack": "synonym",
+      "n": 4000,
+      "acc_clean": 0.8285,
+      "acc_attacked": 0.825,
+      "drop": 0.0035000000000000586,
+      "fpr_clean": 0.088,
+      "auc_clean": 0.9199005,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 1,
+      "attack_index": 2,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.088
+    },
+    {
+      "detector": "perplexity",
+      "attack": "instruct_paraphrase",
+      "n": 4000,
+      "acc_clean": 0.8285,
+      "acc_attacked": 0.742,
+      "drop": 0.08650000000000002,
+      "fpr_clean": 0.088,
+      "auc_clean": 0.9199005,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 1,
+      "attack_index": 3,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.088
+    },
+    {
+      "detector": "fast_detect_gpt",
+      "attack": "sentence_merge",
+      "n": 4000,
+      "acc_clean": 0.8715,
+      "acc_attacked": 0.846,
+      "drop": 0.025500000000000078,
+      "fpr_clean": 0.148,
+      "auc_clean": 0.94292375,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 2,
+      "attack_index": 0,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.148
+    },
+    {
+      "detector": "fast_detect_gpt",
+      "attack": "noise",
+      "n": 4000,
+      "acc_clean": 0.8715,
+      "acc_attacked": 0.448,
+      "drop": 0.42350000000000004,
+      "fpr_clean": 0.148,
+      "auc_clean": 0.94292375,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 2,
+      "attack_index": 1,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.148
+    },
+    {
+      "detector": "fast_detect_gpt",
+      "attack": "synonym",
+      "n": 4000,
+      "acc_clean": 0.8715,
+      "acc_attacked": 0.8685,
+      "drop": 0.0030000000000000027,
+      "fpr_clean": 0.148,
+      "auc_clean": 0.94292375,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 2,
+      "attack_index": 2,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.148
+    },
+    {
+      "detector": "fast_detect_gpt",
+      "attack": "instruct_paraphrase",
+      "n": 4000,
+      "acc_clean": 0.8715,
+      "acc_attacked": 0.8105,
+      "drop": 0.061000000000000054,
+      "fpr_clean": 0.148,
+      "auc_clean": 0.94292375,
+      "abstention_clean": 0.0005,
+      "ci_95": null,
+      "detector_index": 2,
+      "attack_index": 3,
+      "abstention_attacked": 0.0005,
+      "fpr_attacked": 0.148
+    }
+  ],
+  "score_artifact": {
+    "schema_version": 1,
+    "path": "hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl",
+    "row_count": 60000,
+    "expected_rows": 60000,
+    "complete": true,
+    "sha256": "91ec1850df8f78d58f36270faf581485713156752cada507fcd92b9e320342a4"
+  },
+  "rewrite_artifact": {
+    "schema_version": 1,
+    "path": "hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl",
+    "row_count": 8000,
+    "expected_rows": 8000,
+    "complete": true,
+    "sha256": "5a1efc4ebb5ffd752ac048decfad68935d86460396c60028241864a66b0ef8c8"
+  },
+  "finished_at_utc": "2026-11-18T07:46:44.027406Z",
+  "wall_seconds": 5808.836195459007
+}

@@ -46,7 +46,7 @@ def _resolve_spec(spec, factories, seed=None):
     params = dict(spec.get("params", {}))
     if spec["name"] == "hf-mixed":
         params.setdefault("human_dataset", "fancyzhx/ag_news")
-    if spec["name"] == "hf-matched" and "path" in params:
+    if factory is SavedCorpusDataset and "path" in params:
         params["path"] = str((ROOT / Path(params["path"])).resolve())
     if spec["name"] == "synonym" and "wordnet_path" in params:
         params["wordnet_path"] = str((ROOT / Path(params["wordnet_path"])).resolve())
@@ -79,7 +79,8 @@ def _resolve_config(config):
     if effective["with_ci"] and effective["n_bootstrap"] <= 0:
         raise ValueError("n_bootstrap must be positive")
     factories = {
-        "dataset": {"hf-mixed": load_hf_dataset, "nonnative": NonNativeDataset, "hf-matched": SavedCorpusDataset},
+        "dataset": {"hf-mixed": load_hf_dataset, "nonnative": NonNativeDataset, "hf-matched": SavedCorpusDataset,
+                    "raid-source-paired": SavedCorpusDataset},
         "detectors": {"heuristic": HeuristicDetector, "perplexity": PerplexityDetector, "fast_detect_gpt": FastDetectGPTDetector},
         "attacks": {
             "sentence_merge": SentenceMergeAttack,
@@ -430,14 +431,19 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         record["rewrite_artifact"] = rewrite_artifact.manifest()
         effective, components = _resolve_config(config)
         record["config"] = effective
-        if effective["dataset"]["name"] == "hf-matched":
-            record["protocol"]["sampling"] = "all rows of the hash-verified local matched archive, in saved row_id order; no shuffle"
-            record["protocol"]["scope"] = "fixed corpus prepared in P1; matching method and remaining confounds are recorded in the corpus preparation manifest"
+        saved_dataset = isinstance(components["dataset"][0], SavedCorpusDataset)
+        if saved_dataset:
+            if effective["dataset"]["name"] == "hf-matched":
+                record["protocol"]["sampling"] = "all rows of the hash-verified local matched archive, in saved row_id order; no shuffle"
+                record["protocol"]["scope"] = "fixed corpus prepared in P1; matching method and remaining confounds are recorded in the corpus preparation manifest"
+            else:
+                record["protocol"]["sampling"] = "all rows of the hash-verified local RAID source-paired archive, in saved row_id order; no shuffle"
+                record["protocol"]["scope"] = "fixed RAID source-paired corpus; pairs share source title/domain context without length matching or semantic equivalence; source identities are recorded in the corpus preparation manifest"
         random.seed(effective["seed"])
         print("Loading corpus", flush=True)
         examples = list(components["dataset"][0])
         record["corpus"] = _corpus_info(examples)
-        if effective["dataset"]["name"] == "hf-matched":
+        if saved_dataset:
             record["corpus"]["input_artifact"] = dict(effective["dataset"]["params"])
         if not examples:
             raise ValueError("Corpus is empty")

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "scope": "Import-path diagnosis only: one pinned local tokenizer and one fixed five-word probe; no model class instantiation, weights load or forward",
+  "started_at_utc": "2026-11-18T07:38:13.414902+00:00",
+  "finished_at_utc": "2026-11-18T07:38:15.900542+00:00",
+  "provenance": {
+    "git_commit": "d0dd5a7831582d09b6bcf0c1d9abacdcc8926bf0",
+    "git_branch": "sprint",
+    "git_status": "M paper/paper.md\n?? docs/current_run.md\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrite-audit.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl\n?? results/hf-matched_none_four-control-attempt_20261118-0609.json\n?? results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-073702-330144.json\n?? results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-073702-330144.tokens.jsonl\n?? scripts/audit_scoring_tokens.py\n?? tests/test_scoring_tokens.py",
+    "script_sha256": "145e91f354571b99f105e7a8e395c21fd0b3332670168d1461582f6779094e6f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    }
+  },
+  "model_id": "distilbert/distilgpt2",
+  "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+  "frameworks_imported": [
+    "torch"
+  ],
+  "events": [
+    {
+      "framework": "torch",
+      "import_requested": "torch",
+      "stack": [
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py",
+          "line": 62,
+          "function": "<module>",
+          "source": "from .logits_process import SynthIDTextWatermarkLogitsProcessor, WatermarkLogitsProcessor"
+        },
+        {
+          "file": "<stdin>",
+          "line": 14,
+          "function": "tracking",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1360,
+          "function": "_find_and_load",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 1331,
+          "function": "_find_and_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 935,
+          "function": "_load_unlocked",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap_external>",
+          "line": 999,
+          "function": "exec_module",
+          "source": ""
+        },
+        {
+          "file": "<frozen importlib._bootstrap>",
+          "line": 488,
+          "function": "_call_with_frames_removed",
+          "source": ""
+        },
+        {
+          "file": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/generation/logits_process.py",
+          "line": 21,
+          "function": "<module>",
+          "source": "import torch"
+        }
+      ]
+    }
+  ],
+  "probe": {
+    "text": "one two three four five",
+    "token_ids": [
+      505,
+      734,
+      1115,
+      1440,
+      1936
+    ]
+  },
+  "legacy_environment_flags": {
+    "USE_TORCH": "0",
+    "USE_TF": "0",
+    "USE_FLAX": "0"
+  },
+  "import_utils_observation": "transformers 5.20.2 is_torch_available checks installed package/version without consulting USE_TORCH; that legacy flag does not disable torch in this release"
+}

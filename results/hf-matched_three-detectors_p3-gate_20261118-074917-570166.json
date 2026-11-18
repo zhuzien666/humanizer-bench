@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "study": "P3",
+  "status": "completed",
+  "started_at_utc": "2026-11-18T07:49:17.570166Z",
+  "gate": {
+    "gate_passed": true,
+    "n": 4000,
+    "n_pairs": 2000,
+    "n_detectors": 3,
+    "n_attacks": 4,
+    "score_rows": 60000,
+    "rewrite_rows": 8000,
+    "contrasts": 12
+  },
+  "inputs": {
+    "registration": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_none_four-control-registration_20261118-0609.json",
+      "sha256": "e904aa34ca2d35d3dee5866e22dee028d6edd4a93dbb122766e7ea2889482a77"
+    },
+    "experiment": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json",
+      "sha256": "b5a114bdd894179aeba74431269c9ccb7765e535763fd29f1650fd163288e22c"
+    },
+    "analysis": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json",
+      "sha256": "4ad459beb4996f02dead23947fce5b15e1ee959a28a9180ac5cdd85c6497a13f"
+    }
+  },
+  "provenance": {
+    "script_sha256": "01c0dd7aea6ef991f2174545d666b9126821633902500985f040212248c52e52",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "interval_verification": "Archive-derived points/transitions and registered paired CI structure/provenance checked; bootstrap draws are not rerun.",
+  "authorization": {
+    "route": "quality_limited_controls",
+    "maintainer_selected": "完成其余四臂（推荐）：回译作为未能完成的失败条件写入论文，不再修补它",
+    "local_date": "2026-11-17",
+    "evidence": [
+      {
+        "path": "results/hf-matched_none_quality-pilot_20261117-2333.independent-review.json",
+        "sha256": "74ba431b817d372505d0a72471f93ab6f18f7146c0fd6e5e3c87ef51974e25a1"
+      },
+      {
+        "path": "results/hf-matched_none_upgrade-decision_20261118-0242.json",
+        "sha256": "fa99de7d095edd74a209924b5d5ee1aa53f08b69e69bd82a7d192d23fb9b1a93"
+      },
+      {
+        "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.decision.json",
+        "sha256": "b1d818ddb9fdf44f44a1f8ca299323bd87776fe822dc747390df6a6fbf8a758f"
+      },
+      {
+        "path": "docs/p3_limited_protocol.md",
+        "sha256": "adae7e2ba2ab4b7246eb12a2d7dcda07fa3842cae270a85b370fd53af63bd229"
+      },
+      {
+        "path": "docs/p3_four_control_protocol.md",
+        "sha256": "9c8d2cd1299eba028a9e5e51c6e02ab7e1d55eef05f715a60cd9fe983b92ee8d"
+      },
+      {
+        "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.json",
+        "sha256": "7aa267532c6ae4af5773656f99f4014bb970e2443c6ce4097c1a0a129758042c"
+      },
+      {
+        "path": "results/hf-matched_none_mt-limit-diagnosis_20261118-0601.json",
+        "sha256": "1fe5bc1a46ad03dae89092ce14beae90bf50e049f2da1a51426d84b647cd0aa5"
+      }
+    ],
+    "claim_scope": "Measured detector-algorithm by text-intervention differences on this frozen population, including intervention-specific content drift and coverage; not strict-equivalence humanizer robustness or a causal style mechanism.",
+    "limitations": [
+      "Noise is a destructive unrealistic humanizer control.",
+      "Original conservative synonym had zero pilot coverage; unchanged scores cannot establish robustness to effective rewriting.",
+      "Qwen revised64 joint45/64 and one shared severe error failed supplementation; retained only by explicit control authorization.",
+      "P1 matches word/character lengths across Alpaca and news, not genre/topic/prompt.",
+      "PPL and Fast statistics share one distilgpt2 base family.",
+      "Quality reviews are AI-assisted, not blinded human annotation or population guarantees.",
+      "MT technical failure on a69-token Markdown table remains reported; the five-condition attempt produced no scores and is not a completed matrix. Four remaining arms were selected before any detector outcome."
+    ],
+    "readable_attack_qualification_passed": false,
+    "stress_matrix_completion_is_separate": true
+  },
+  "registration_commit": {
+    "checked": true,
+    "registration_in_run_commit": "fc748783113f06de0e986b72d49194450ef61451",
+    "registered_source_ancestor": "1c9a282026e7352a6e52bd80ca97b4c10749498f"
+  },
+  "source_provenance": {
+    "git_commit": "fc748783113f06de0e986b72d49194450ef61451",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_four-control-attempt_20261118-0609.json",
+    "runner_sha256": "a973c5c3d875387e59a9f56d516a022a4d23ca752dd9317ef2c636862cc0250f",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "analysis_provenance": {
+    "git_commit": "d0dd5a7831582d09b6bcf0c1d9abacdcc8926bf0",
+    "git_branch": "sprint",
+    "git_status": "M paper/evidence.md\n M paper/methods_notes.md\n M paper/paper.md\n?? docs/current_run.md\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrite-audit.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl\n?? results/hf-matched_none_four-control-attempt_20261118-0609.json\n?? results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-073702-330144.json\n?? results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-073702-330144.tokens.jsonl\n?? results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.json\n?? results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.tokens.jsonl\n?? results/local_none_tokenizer-import-diagnosis_20261118-073813-414902.json\n?? scripts/audit_scoring_tokens.py\n?? tests/test_scoring_tokens.py",
+    "script_sha256": "cedf15ab4ef36663b80b5b5e62e9490b780862f3337e19435c84de2d226fb388",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    }
+  },
+  "registered_analysis": {
+    "n_bootstrap": 1000,
+    "contrast_bootstrap": 20000,
+    "seed": 0,
+    "contrast_family_size": 12,
+    "family_correction": "Bonferroni familywise95% plus pointwise95%; all detector pairs within each of4conditions",
+    "bootstrap_unit": "saved matched pair_id, human+AI and all conditions retained"
+  },
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "hf-matched",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Noise is a destructive unrealistic humanizer control.",
+    "Original conservative synonym had zero pilot coverage; unchanged scores cannot establish robustness to effective rewriting.",
+    "Qwen revised64 joint45/64 and one shared severe error failed supplementation; retained only by explicit control authorization.",
+    "P1 matches word/character lengths across Alpaca and news, not genre/topic/prompt.",
+    "PPL and Fast statistics share one distilgpt2 base family.",
+    "Quality reviews are AI-assisted, not blinded human annotation or population guarantees.",
+    "MT technical failure on a69-token Markdown table remains reported; the five-condition attempt produced no scores and is not a completed matrix. Four remaining arms were selected before any detector outcome."
+  ],
+  "finished_at_utc": "2026-11-18T07:49:18.566893Z",
+  "wall_seconds": 0.9967252500064205
+}

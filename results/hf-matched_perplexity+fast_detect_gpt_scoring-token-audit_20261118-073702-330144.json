@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "started_at_utc": "2026-11-18T07:37:02.330144+00:00",
+  "scope": "Detector input visibility only, not generation-input/output truncation; no score archive/effect metric read, no model forward or attack regeneration",
+  "config": {
+    "dataset": {
+      "name": "hf-matched",
+      "params": {
+        "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": ".cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ],
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0
+  },
+  "sources": {
+    "config": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/configs/p3_four_controls.json",
+      "sha256": "0001bdfd61a68867f6a1a046fefd01c6c389465b7aa9b8cb65db1bb32583fc78",
+      "bytes": 2272
+    },
+    "corpus": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f",
+      "bytes": 1999484
+    },
+    "registration": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_none_four-control-registration_20261118-0609.json",
+      "sha256": "e904aa34ca2d35d3dee5866e22dee028d6edd4a93dbb122766e7ea2889482a77",
+      "bytes": 15741
+    },
+    "rewrites": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl",
+      "sha256": "5a1efc4ebb5ffd752ac048decfad68935d86460396c60028241864a66b0ef8c8",
+      "bytes": 22031054,
+      "complete": true,
+      "row_count": 8000
+    }
+  },
+  "provenance": {
+    "git_commit": "d0dd5a7831582d09b6bcf0c1d9abacdcc8926bf0",
+    "git_branch": "sprint",
+    "git_status": "M paper/paper.md\n?? docs/current_run.md\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrite-audit.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.scores.jsonl\n?? results/hf-matched_none_four-control-attempt_20261118-0609.json\n?? scripts/audit_scoring_tokens.py\n?? tests/test_scoring_tokens.py",
+    "script_sha256": "294f9307db1d9d91a657d0e2568439d37f2e8431309d9594e3a5bf8c825c9cb8",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    },
+    "sources": [
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/_jsonl.py",
+        "sha256": "197f5d684c0ce8e6418d1e4f3f64a6ea8787319749db44bba9118e5c95987c23",
+        "bytes": 661
+      },
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/datasets/saved.py",
+        "sha256": "a6756482e28fbca91b2e5e5497e5e91c53992cc65c80f6c316e8eb3bfb5fd328",
+        "bytes": 2509
+      },
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/detectors/perplexity.py",
+        "sha256": "a0aa4c3780afe4be0a95cf837a7c0b54e83796dd9a18e3410b5a83e7b3507f46",
+        "bytes": 3796
+      },
+      {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/detectors/fast_detect_gpt.py",
+        "sha256": "5c3fd13a002bb4faf88cdb6997b12496ee6b5a926061e974e604944e6588d93c",
+        "bytes": 9028
+      }
+    ]
+  },
+  "method": {
+    "input_tokens": "Complete AutoTokenizer encoding with truncation=False and default add_special_tokens=True, compared with actual capped encoding",
+    "context": "Both model detectors use at most512 input tokens, hence at most511 next-token positions; heuristic uses full text and has no GPT2 context cap",
+    "cap_distinction": "full==512 reaches cap without truncation; full>512 actually loses input. A saved scored_tokens=511 alone cannot distinguish them",
+    "retained_fraction": "min(max(full_tokens-1,0),511)/max(full_tokens-1,0); undefined for fewer than2 tokens; both row distribution and pooled-position weighting reported",
+    "short_text_guard": "Both detectors require >=5 regex [A-Za-z']+ spans before model loading. Lengths reported for all texts regardless; potential positions do not assert actual scoring/abstention",
+    "text_policy": "No normalization, trimming, filtering, selection or mutation; physical-LF JSONL parsing preserves embedded Unicode separators",
+    "bootstrap": "none",
+    "seed": 0,
+    "threshold": 0.5
+  },
+  "corpus": {
+    "n": 4000,
+    "counts_by_label": {
+      "0": 2000,
+      "1": 2000
+    },
+    "counts_by_source": {
+      "fancyzhx/ag_news": 2000,
+      "tatsu-lab/alpaca": 2000
+    }
+  },
+  "tokenizer": {
+    "model_id": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "local_files_only": true,
+    "class": "GPT2Tokenizer",
+    "is_fast": true,
+    "truncation_side": "right",
+    "model_max_length": 1024,
+    "input_cap": 512,
+    "files": [
+      {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/fed02aafb76b46aa5da200966f9e42262e758023",
+        "sha256": "4ec5947c1d59fee6212cdf3b0ec1a53eac02092554c5ff0a733488cbd2c64f3a",
+        "bytes": 762
+      },
+      {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/be4d21d94f3b4687e5a54d84bf6ab46ed0f8defd",
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+        "bytes": 26
+      },
+      {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/4b988bccc9dc5adacd403c00b4704976196548f8",
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "bytes": 1355256
+      },
+      {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/1f1d9aaca301414e7f6c9396df506798ff4eb9a6",
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+        "bytes": 1042301
+      },
+      {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "bytes": 456318
+      }
+    ],
+    "add_special_tokens": true,
+    "backend_sha256": "11e818f948f43497f364722def50c13f419158554961ee4bb095fbd3350895c3"
+  },
+  "by_condition_and_label": {
+    "clean": {
+      "0": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 2000,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      },
+      "1": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 36.0,
+          "median": 51.0,
+          "q3": 67.0,
+          "max": 205,
+          "mean": 53.6815
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 36.0,
+          "median": 51.0,
+          "q3": 67.0,
+          "max": 205,
+          "mean": 53.6815
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 1998,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      }
+    },
+    "sentence_merge": {
+      "0": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 2000,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      },
+      "1": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 50.0,
+          "q3": 66.0,
+          "max": 205,
+          "mean": 53.1295
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 50.0,
+          "q3": 66.0,
+          "max": 205,
+          "mean": 53.1295
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 1998,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      }
+    },
+    "noise": {
+      "0": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 2000,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      },
+      "1": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 18,
+          "q1": 44.0,
+          "median": 63.0,
+          "q3": 83.0,
+          "max": 214,
+          "mean": 65.8635
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 18,
+          "q1": 44.0,
+          "median": 63.0,
+          "q3": 83.0,
+          "max": 214,
+          "mean": 65.8635
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 1998,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      }
+    },
+    "synonym": {
+      "0": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 2000,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      },
+      "1": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 36.0,
+          "median": 51.0,
+          "q3": 67.0,
+          "max": 205,
+          "mean": 53.7365
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 36.0,
+          "median": 51.0,
+          "q3": 67.0,
+          "max": 205,
+          "mean": 53.7365
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 1998,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      }
+    },
+    "instruct_paraphrase": {
+      "0": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 16,
+          "q1": 35.0,
+          "median": 53.0,
+          "q3": 72.0,
+          "max": 193,
+          "mean": 55.647
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 2000,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      },
+      "1": {
+        "n": 2000,
+        "input_cap": 512,
+        "full_input_tokens": {
+          "n": 2000,
+          "min": 13,
+          "q1": 36.0,
+          "median": 51.0,
+          "q3": 67.0,
+          "max": 201,
+          "mean": 54.3115
+        },
+        "used_input_tokens": {
+          "n": 2000,
+          "min": 13,
+          "q1": 36.0,
+          "median": 51.0,
+          "q3": 67.0,
+          "max": 201,
+          "mean": 54.3115
+        },
+        "over_512_count": 0,
+        "exactly_512_count": 0,
+        "truncated_count": 0,
+        "truncated_fraction": 0.0,
+        "at_potential_scoring_cap_count": 0,
+        "at_potential_scoring_cap_fraction": 0.0,
+        "shared_word_guard_pass_count": 1998,
+        "lost_input_tokens_total": 0,
+        "retained_input_token_fraction_token_weighted": 1.0,
+        "retained_scored_position_fraction_position_weighted": 1.0,
+        "retained_scored_position_fraction_per_row": {
+          "n": 2000,
+          "min": 1.0,
+          "q1": 1.0,
+          "median": 1.0,
+          "q3": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        }
+      }
+    }
+  },
+  "token_lengths_artifact": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-073702-330144.tokens.jsonl",
+    "sha256": "4ec1f523aae5c2525ddac5f423c57c866944653f9097d0b123ec4304446bf277",
+    "bytes": 16479447,
+    "complete": false
+  },
+  "validation_passed": false,
+  "error": {
+    "type": "ValueError",
+    "message": "Model framework was unexpectedly imported",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/audit_scoring_tokens.py\", line 206, in audit\n    require(not any(name in sys.modules for name in (\"torch\", \"mlx\", \"mlx.core\", \"mlx_lm\")), \"Model framework was unexpectedly imported\")\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/audit_scoring_tokens.py\", line 33, in require\n    raise ValueError(message)\nValueError: Model framework was unexpectedly imported\n"
+  },
+  "finished_at_utc": "2026-11-18T07:37:06.396919+00:00",
+  "wall_seconds": 4.066689917002805
+}
