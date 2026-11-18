@@ -216,3 +216,24 @@ criteria are in `docs/p2_numerical_policy.md`.
 precisions. Raising its scalar tolerance would not identify which difference mattered.
 Same-input, same-precision validation checks the implementation directly; paired
 comparisons of saved development/test statistics quantify consequences for the paper.
+
+## 14. Readable attacks need score-blind quality qualification
+
+**Authorized by the maintainer on 2026-11-17 (local date):** upgrade attack quality
+before the main P3 study. Preserve the original failed pilot and every subsequent
+candidate. Use the original 32 development AI rows for exploration and freeze 64
+disjoint rows for attack confirmation, before generating upgraded outputs. These
+are held out from attack selection, not from the earlier P2 calibration study.
+
+Select on actual rewriting coverage, relative meaning and readability; never on
+detector effects. Technical truncation/cap checks and local language-model
+probabilities do not certify semantics. Record uncertain labels, unchanged
+outputs and each review's scope; AI-assisted judgments are not human annotation.
+Do not silently relax the quality screen or tune on confirmation outputs.
+
+**Evidence:** `results/hf-matched_none_upgrade-decision_20261118-0242.json` gathers
+five exploration configurations and their complete source/review hashes. Bigger
+MT and wider contextual lexical candidates still introduce severe meaning
+changes; a very narrow lexical candidate has inadequate coverage. No upgraded
+candidate is currently qualified. Further attack direction is being discussed.
+P1 population/P2 threshold remain fixed and the main P3 matrix remains unrun.

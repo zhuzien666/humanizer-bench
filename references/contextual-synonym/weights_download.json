@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-18T02:06:48.121836+00:00",
+  "model_id": "distilbert/distilroberta-base",
+  "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+  "purpose": "Local masked-language context filtering only, no detector feedback.",
+  "files": [
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilroberta-base/snapshots/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/config.json",
+      "bytes": 480,
+      "sha256": "c89c71e1352d0d95f0cc3da0b4d1d22b64c2be0bbdaa36cd9be451d6c781b4fa"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilroberta-base/snapshots/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/model.safetensors",
+      "bytes": 331055963,
+      "sha256": "2b11ca9cf3d2cbb44cc1a93ad96aedc2894231ae6e33e2d2268c3d7b1ff97663"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilroberta-base/snapshots/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/tokenizer.json",
+      "bytes": 1355863,
+      "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilroberta-base/snapshots/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/tokenizer_config.json",
+      "bytes": 25,
+      "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilroberta-base/snapshots/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/vocab.json",
+      "bytes": 898823,
+      "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilroberta-base/snapshots/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/merges.txt",
+      "bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    }
+  ],
+  "finished_at_utc": "2026-11-18T02:06:56.723319+00:00",
+  "wall_seconds": 8.60149862500839
+}

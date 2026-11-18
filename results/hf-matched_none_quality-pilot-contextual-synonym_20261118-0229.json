@@ -1,0 +1,181 @@
+{
+  "status": "completed_pending_quality_review",
+  "started_at_utc": "2026-11-18T02:29:50.648624Z",
+  "provenance": {
+    "git_commit": "daddec61f67565059238caf5e2d14eceff53977b",
+    "git_branch": "sprint",
+    "git_status": "?? references/contextual-synonym/\n?? references/mt-upgrade/\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.independent-review.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.independent-review.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.independent-review.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl\n?? results/hf-matched_none_upgrade-source-validation_20261118-0229.json",
+    "runner_sha256": "dee8f47110d16a1eb8503814d8e86f3d87a10b77c2a3c277f2c784d1f30d23c1",
+    "core_sha256": "747ce8c19f749edcffa0b894181b0e765b870672fdbcee339866ee1c0206c837",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    },
+    "script_sha256": "4faf50396df542cc1677266d2386c746f23c24648ce994d3d4e472da0530cf97"
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "contextual_synonym",
+          "params": {
+            "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+            "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+            "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+            "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+            "model_name": "distilbert/distilroberta-base",
+            "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+            "max_fraction": 0.1,
+            "min_log_probability": -6.0,
+            "max_log_probability_loss": 1.0,
+            "context_words": 64,
+            "max_context_tokens": 512
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "c0624a8e43439fa3a9e558fad5d429569bf37ab5219ed2204cc939a30af8d403",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": 0.5,
+    "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "torch_num_threads": 4,
+    "detectors_evaluated": []
+  },
+  "results": [
+    {
+      "attack": "contextual_synonym",
+      "n": 32,
+      "changed": 1,
+      "changed_fraction": 0.03125
+    }
+  ],
+  "scope": "Attack quality only: no detector is scored and no detector outcome selects attack settings.",
+  "corpus": {
+    "n": 32,
+    "counts_by_label": {
+      "1": 32
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 32
+    },
+    "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "rewrite_artifact": {
+    "path": "hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.rewrites.jsonl",
+    "row_count": 32,
+    "sha256": "54fa28721e04603a4159c66fc2ae6296e3a05361cf4bac71ace5ced3e69ce4b8",
+    "complete": true
+  },
+  "models": [
+    {
+      "component": "contextual_synonym",
+      "attack_index": 0,
+      "role": "independent masked-LM lexical candidate scorer",
+      "model_id": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "loaded_in_current_run": true,
+      "requested_model_dtype": "float32",
+      "max_context_tokens": 512,
+      "context_words_each_side": 64,
+      "resources": {
+        "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1"
+      },
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    }
+  ],
+  "finished_at_utc": "2026-11-18T02:29:55.682648Z",
+  "wall_seconds": 5.033966417016927
+}

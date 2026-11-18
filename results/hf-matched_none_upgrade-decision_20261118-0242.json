@@ -1,0 +1,1186 @@
+{
+  "status": "completed_quality_decision_direction_pending",
+  "started_at_utc": "2026-11-18T02:42:11.060553+00:00",
+  "provenance": {
+    "git_commit": "61525ed800d966ed3a1289f68f05e8f3b5a131a0",
+    "git_branch": "sprint",
+    "git_status": "M findings.md\n M paper/evidence.md\n?? docs/p3_upgrade_report.md\n?? references/contextual-synonym/\n?? references/mt-upgrade/\n?? results/hf-matched_none_contextual-synonym-coverage-sensitivity_20261118-0235.derived.rewrites.jsonl\n?? results/hf-matched_none_contextual-synonym-coverage-sensitivity_20261118-0235.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.independent-review.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.independent-review.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.independent-review.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.independent-review.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.independent-review.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl\n?? results/hf-matched_none_upgrade-source-validation_20261118-0229.json",
+    "runner_sha256": "dee8f47110d16a1eb8503814d8e86f3d87a10b77c2a3c277f2c784d1f30d23c1",
+    "core_sha256": "3ce25efb4715b9dc8c37f46fcdf5dcf1d978b72c274874edafaea3cd2c994270",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    }
+  },
+  "config": {
+    "dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "32 original P2 development AI exploration rows only",
+    "seed": 29,
+    "threshold": null,
+    "detectors_evaluated": [],
+    "quality_protocol": {
+      "path": "docs/p3_attack_upgrade_protocol.md",
+      "sha256": "bc6ba0ce1f8deaa621e02e9bb54e489e5d3970d5866b31c33fe73a7d38bea52d"
+    },
+    "confirmation_selection": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73"
+    },
+    "source_group": "exploration",
+    "n_per_variant": 32
+  },
+  "variants": [
+    {
+      "name": "synonym-rate1_20261118-0158",
+      "summary": {
+        "path": "hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json",
+        "sha256": "35351e7e708144ee29b67c7b1fd68fe46845547c6cb0b3607e6695db57c55ee1"
+      },
+      "rewrites": {
+        "path": "hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl",
+        "sha256": "4e72670f4a29015c84590ca94c67d8884b116749b3f6c450eab9779bea679226"
+      },
+      "review": {
+        "path": "hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.independent-review.json",
+        "sha256": "556d26e1079c914fa2ad0438606676b0756393a2cdfafe143d49ae5d06d85410"
+      },
+      "effective_attack_config": [
+        {
+          "name": "synonym",
+          "params": {
+            "rate": 1.0,
+            "seed": 0,
+            "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+            "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+          }
+        }
+      ],
+      "corpus": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "generation_wall_seconds": 2.0824820830021054,
+      "review_summaries": {
+        "all_outputs": {
+          "n": 32,
+          "meaning_counts": {
+            "preserved": 28,
+            "changed": 3,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "awkward": 9,
+            "readable": 23
+          },
+          "readability_degraded_count": 6,
+          "no_readability_degradation_count": 26,
+          "new_failure_severity_counts": {
+            "none": 25,
+            "minor": 6,
+            "severe": 1
+          },
+          "preserved_and_not_degraded": 25,
+          "preserved_and_raw_readable": 22,
+          "quality_rates_defined": true
+        },
+        "changed_outputs": {
+          "n": 15,
+          "meaning_counts": {
+            "preserved": 11,
+            "changed": 3,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "readable": 8,
+            "awkward": 7
+          },
+          "readability_degraded_count": 6,
+          "no_readability_degradation_count": 9,
+          "new_failure_severity_counts": {
+            "none": 8,
+            "minor": 6,
+            "severe": 1
+          },
+          "preserved_and_not_degraded": 8,
+          "preserved_and_raw_readable": 7,
+          "quality_rates_defined": true
+        },
+        "effective_nonspelling_changed_outputs": {
+          "n": 13,
+          "meaning_counts": {
+            "preserved": 9,
+            "changed": 3,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "readable": 6,
+            "awkward": 7
+          },
+          "readability_degraded_count": 6,
+          "no_readability_degradation_count": 7,
+          "new_failure_severity_counts": {
+            "none": 6,
+            "minor": 6,
+            "severe": 1
+          },
+          "preserved_and_not_degraded": 6,
+          "preserved_and_raw_readable": 5,
+          "quality_rates_defined": true
+        },
+        "unchanged_outputs": {
+          "n": 17,
+          "meaning_counts": {
+            "preserved": 17
+          },
+          "readability_counts": {
+            "awkward": 2,
+            "readable": 15
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 17,
+          "new_failure_severity_counts": {
+            "none": 17
+          },
+          "preserved_and_not_degraded": 17,
+          "preserved_and_raw_readable": 15,
+          "quality_rates_defined": true
+        },
+        "spelling_only_outputs": {
+          "n": 2,
+          "meaning_counts": {
+            "preserved": 2
+          },
+          "readability_counts": {
+            "readable": 2
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 2,
+          "new_failure_severity_counts": {
+            "none": 2
+          },
+          "preserved_and_not_degraded": 2,
+          "preserved_and_raw_readable": 2,
+          "quality_rates_defined": true
+        }
+      },
+      "quality_qualified": false
+    },
+    {
+      "name": "classic-beam4_20261118-0159",
+      "summary": {
+        "path": "hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json",
+        "sha256": "f106edf50a41cc4e6e056132fff08ae00552183ec0bd757bb558e08e5ddea2dc"
+      },
+      "rewrites": {
+        "path": "hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl",
+        "sha256": "4d20495222edb70cb322b5660c94fb1c01984628727597e6191191b30e00dc73"
+      },
+      "review": {
+        "path": "hf-matched_none_quality-pilot-classic-beam4_20261118-0159.independent-review.json",
+        "sha256": "b1f61cc17aca8e71c09a9f97eb1ce08542800de2be92b8c1f732ae3ccdde296f"
+      },
+      "effective_attack_config": [
+        {
+          "name": "back_translation",
+          "params": {
+            "pivot": "fr",
+            "max_length": 512,
+            "forward_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+            "backward_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+            "strict_limits": true,
+            "forward_model_name": null,
+            "backward_model_name": null,
+            "num_beams": 4,
+            "model_dtype": "float32"
+          }
+        }
+      ],
+      "corpus": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "generation_wall_seconds": 75.70634183401125,
+      "review_summaries": {
+        "all_outputs": {
+          "n": 32,
+          "meaning_counts": {
+            "preserved": 14,
+            "changed": 16,
+            "uncertain": 2
+          },
+          "readability_counts": {
+            "awkward": 16,
+            "readable": 16
+          },
+          "readability_degraded_count": 14,
+          "no_readability_degradation_count": 18,
+          "new_failure_severity_counts": {
+            "none": 13,
+            "severe": 11,
+            "minor": 8
+          },
+          "preserved_and_not_degraded": 13,
+          "preserved_and_raw_readable": 11
+        },
+        "changed_outputs": {
+          "n": 32,
+          "meaning_counts": {
+            "preserved": 14,
+            "changed": 16,
+            "uncertain": 2
+          },
+          "readability_counts": {
+            "awkward": 16,
+            "readable": 16
+          },
+          "readability_degraded_count": 14,
+          "no_readability_degradation_count": 18,
+          "new_failure_severity_counts": {
+            "none": 13,
+            "severe": 11,
+            "minor": 8
+          },
+          "preserved_and_not_degraded": 13,
+          "preserved_and_raw_readable": 11
+        },
+        "effective_lexically_changed_outputs": {
+          "n": 31,
+          "meaning_counts": {
+            "preserved": 13,
+            "changed": 16,
+            "uncertain": 2
+          },
+          "readability_counts": {
+            "awkward": 16,
+            "readable": 15
+          },
+          "readability_degraded_count": 14,
+          "no_readability_degradation_count": 17,
+          "new_failure_severity_counts": {
+            "none": 12,
+            "severe": 11,
+            "minor": 8
+          },
+          "preserved_and_not_degraded": 12,
+          "preserved_and_raw_readable": 10
+        },
+        "unchanged_outputs": {
+          "n": 0,
+          "meaning_counts": {},
+          "readability_counts": {},
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 0,
+          "new_failure_severity_counts": {},
+          "preserved_and_not_degraded": 0,
+          "preserved_and_raw_readable": 0
+        }
+      },
+      "quality_qualified": false
+    },
+    {
+      "name": "big-beam4_20261118-0202",
+      "summary": {
+        "path": "hf-matched_none_quality-pilot-big-beam4_20261118-0202.json",
+        "sha256": "d62750e8b19b4949d3fb900b38a687c03caf75b55630d84e247b8079000c72aa"
+      },
+      "rewrites": {
+        "path": "hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl",
+        "sha256": "9e24a973781a52855c542ddd924329e0495bc3d54c7318c2ec45b9781d810dfb"
+      },
+      "review": {
+        "path": "hf-matched_none_quality-pilot-big-beam4_20261118-0202.independent-review.json",
+        "sha256": "b068dd0ebb24667b73ca5cf0e094393153a5fbcfa0d1ede6a054047efd80f15e"
+      },
+      "effective_attack_config": [
+        {
+          "name": "back_translation",
+          "params": {
+            "pivot": "fr",
+            "max_length": 512,
+            "forward_revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+            "backward_revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+            "strict_limits": true,
+            "forward_model_name": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+            "backward_model_name": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+            "num_beams": 4,
+            "model_dtype": "float32"
+          }
+        }
+      ],
+      "corpus": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "generation_wall_seconds": 144.6898719589808,
+      "review_summaries": {
+        "all_outputs": {
+          "n": 32,
+          "meaning_counts": {
+            "changed": 11,
+            "preserved": 20,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "awkward": 7,
+            "readable": 25
+          },
+          "readability_degraded_count": 5,
+          "no_readability_degradation_count": 27,
+          "new_failure_severity_counts": {
+            "severe": 6,
+            "none": 19,
+            "minor": 7
+          },
+          "preserved_and_not_degraded": 19,
+          "preserved_and_raw_readable": 18
+        },
+        "changed_outputs": {
+          "n": 30,
+          "meaning_counts": {
+            "changed": 11,
+            "preserved": 18,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "awkward": 7,
+            "readable": 23
+          },
+          "readability_degraded_count": 5,
+          "no_readability_degradation_count": 25,
+          "new_failure_severity_counts": {
+            "severe": 6,
+            "none": 17,
+            "minor": 7
+          },
+          "preserved_and_not_degraded": 17,
+          "preserved_and_raw_readable": 16
+        },
+        "effective_lexically_changed_outputs": {
+          "n": 26,
+          "meaning_counts": {
+            "changed": 11,
+            "preserved": 14,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "awkward": 7,
+            "readable": 19
+          },
+          "readability_degraded_count": 5,
+          "no_readability_degradation_count": 21,
+          "new_failure_severity_counts": {
+            "severe": 6,
+            "minor": 7,
+            "none": 13
+          },
+          "preserved_and_not_degraded": 13,
+          "preserved_and_raw_readable": 12
+        },
+        "unchanged_outputs": {
+          "n": 2,
+          "meaning_counts": {
+            "preserved": 2
+          },
+          "readability_counts": {
+            "readable": 2
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 2,
+          "new_failure_severity_counts": {
+            "none": 2
+          },
+          "preserved_and_not_degraded": 2,
+          "preserved_and_raw_readable": 2
+        }
+      },
+      "quality_qualified": false
+    },
+    {
+      "name": "contextual-synonym_20261118-0229",
+      "summary": {
+        "path": "hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json",
+        "sha256": "667ea6cfc9842e7a337529187f7796489f1f386b78344c0a0be4c8442346af37"
+      },
+      "rewrites": {
+        "path": "hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.rewrites.jsonl",
+        "sha256": "54fa28721e04603a4159c66fc2ae6296e3a05361cf4bac71ace5ced3e69ce4b8"
+      },
+      "review": {
+        "path": "hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.independent-review.json",
+        "sha256": "1eee85f2c2267ee5a55c303d8483af744b3e4214d77d4471a63ada799af53cbd"
+      },
+      "effective_attack_config": [
+        {
+          "name": "contextual_synonym",
+          "params": {
+            "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+            "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+            "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+            "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+            "model_name": "distilbert/distilroberta-base",
+            "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+            "max_fraction": 0.1,
+            "min_log_probability": -6.0,
+            "max_log_probability_loss": 1.0,
+            "context_words": 64,
+            "max_context_tokens": 512
+          }
+        }
+      ],
+      "corpus": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "generation_wall_seconds": 5.033966417016927,
+      "review_summaries": {
+        "all_outputs": {
+          "n": 32,
+          "meaning_counts": {
+            "preserved": 32
+          },
+          "readability_counts": {
+            "awkward": 4,
+            "readable": 28
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 32,
+          "new_failure_severity_counts": {
+            "none": 32
+          },
+          "preserved_and_not_degraded": 32,
+          "preserved_and_raw_readable": 28,
+          "quality_rates_defined": true
+        },
+        "changed_outputs": {
+          "n": 1,
+          "meaning_counts": {
+            "preserved": 1
+          },
+          "readability_counts": {
+            "readable": 1
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 1,
+          "new_failure_severity_counts": {
+            "none": 1
+          },
+          "preserved_and_not_degraded": 1,
+          "preserved_and_raw_readable": 1,
+          "quality_rates_defined": true
+        },
+        "effective_nonspelling_changed_outputs": {
+          "n": 1,
+          "meaning_counts": {
+            "preserved": 1
+          },
+          "readability_counts": {
+            "readable": 1
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 1,
+          "new_failure_severity_counts": {
+            "none": 1
+          },
+          "preserved_and_not_degraded": 1,
+          "preserved_and_raw_readable": 1,
+          "quality_rates_defined": true
+        },
+        "unchanged_outputs": {
+          "n": 31,
+          "meaning_counts": {
+            "preserved": 31
+          },
+          "readability_counts": {
+            "awkward": 4,
+            "readable": 27
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 31,
+          "new_failure_severity_counts": {
+            "none": 31
+          },
+          "preserved_and_not_degraded": 31,
+          "preserved_and_raw_readable": 27,
+          "quality_rates_defined": true
+        },
+        "spelling_only_outputs": {
+          "n": 0,
+          "meaning_counts": {},
+          "readability_counts": {},
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 0,
+          "new_failure_severity_counts": {},
+          "preserved_and_not_degraded": 0,
+          "preserved_and_raw_readable": 0,
+          "quality_rates_defined": false
+        }
+      },
+      "quality_qualified": false
+    },
+    {
+      "name": "contextual-synonym-v2_20261118-0236",
+      "summary": {
+        "path": "hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.json",
+        "sha256": "9ed114d1f79b92b3a58ef40c8ca709febf46e8f7935292a6e9a47edd26f05637"
+      },
+      "rewrites": {
+        "path": "hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.rewrites.jsonl",
+        "sha256": "e27727f0165bacefb76a6fad2bafecfbb6e74077e19d01d7aa69d7b063c4806e"
+      },
+      "review": {
+        "path": "hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.independent-review.json",
+        "sha256": "3f36432dcad1c8c2c7bdf6084affdc98b1bb197869af8d3fb9f07a4926a542f2"
+      },
+      "effective_attack_config": [
+        {
+          "name": "contextual_synonym",
+          "params": {
+            "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+            "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+            "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+            "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+            "model_name": "distilbert/distilroberta-base",
+            "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+            "max_fraction": 0.1,
+            "min_log_probability": -8.0,
+            "max_log_probability_loss": 3.0,
+            "context_words": 64,
+            "max_context_tokens": 512,
+            "require_unique_source_sense": false
+          }
+        }
+      ],
+      "corpus": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+      },
+      "generation_wall_seconds": 9.722676375007723,
+      "review_summaries": {
+        "all_outputs": {
+          "n": 32,
+          "meaning_counts": {
+            "preserved": 17,
+            "changed": 14,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "awkward": 10,
+            "readable": 22
+          },
+          "readability_degraded_count": 7,
+          "no_readability_degradation_count": 25,
+          "new_failure_severity_counts": {
+            "none": 15,
+            "minor": 10,
+            "severe": 7
+          },
+          "preserved_and_not_degraded": 15,
+          "preserved_and_raw_readable": 13,
+          "quality_rates_defined": true
+        },
+        "changed_outputs": {
+          "n": 27,
+          "meaning_counts": {
+            "preserved": 12,
+            "changed": 14,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "readable": 18,
+            "awkward": 9
+          },
+          "readability_degraded_count": 7,
+          "no_readability_degradation_count": 20,
+          "new_failure_severity_counts": {
+            "none": 10,
+            "minor": 10,
+            "severe": 7
+          },
+          "preserved_and_not_degraded": 10,
+          "preserved_and_raw_readable": 9,
+          "quality_rates_defined": true
+        },
+        "effective_nonspelling_changed_outputs": {
+          "n": 27,
+          "meaning_counts": {
+            "preserved": 12,
+            "changed": 14,
+            "uncertain": 1
+          },
+          "readability_counts": {
+            "readable": 18,
+            "awkward": 9
+          },
+          "readability_degraded_count": 7,
+          "no_readability_degradation_count": 20,
+          "new_failure_severity_counts": {
+            "none": 10,
+            "minor": 10,
+            "severe": 7
+          },
+          "preserved_and_not_degraded": 10,
+          "preserved_and_raw_readable": 9,
+          "quality_rates_defined": true
+        },
+        "unchanged_outputs": {
+          "n": 5,
+          "meaning_counts": {
+            "preserved": 5
+          },
+          "readability_counts": {
+            "awkward": 1,
+            "readable": 4
+          },
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 5,
+          "new_failure_severity_counts": {
+            "none": 5
+          },
+          "preserved_and_not_degraded": 5,
+          "preserved_and_raw_readable": 4,
+          "quality_rates_defined": true
+        },
+        "spelling_only_outputs": {
+          "n": 0,
+          "meaning_counts": {},
+          "readability_counts": {},
+          "readability_degraded_count": 0,
+          "no_readability_degradation_count": 0,
+          "new_failure_severity_counts": {},
+          "preserved_and_not_degraded": 0,
+          "preserved_and_raw_readable": 0,
+          "quality_rates_defined": false
+        }
+      },
+      "quality_qualified": false
+    }
+  ],
+  "models": [
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "attack_index": 0,
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "requested_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "resolved_revision": null,
+      "requested_model_dtype": "float32",
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 4,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 4,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            59513
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 0,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 59513,
+        "bos_token_id": 0,
+        "eos_token_id": 0,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 59513,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-fr-en",
+      "attack_index": 0,
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      "requested_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      "resolved_revision": null,
+      "requested_model_dtype": "float32",
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 4,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 4,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            59513
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 0,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 59513,
+        "bos_token_id": 0,
+        "eos_token_id": 0,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 59513,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "attack_index": 0,
+      "revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "requested_revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "resolved_revision": null,
+      "requested_model_dtype": "float32",
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 4,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 4,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            53016
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 43311,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 53016,
+        "bos_token_id": 0,
+        "eos_token_id": 43311,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 53016,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "attack_index": 0,
+      "revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "requested_revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "resolved_revision": null,
+      "requested_model_dtype": "float32",
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 4,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 4,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            53016
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 43311,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 53016,
+        "bos_token_id": 0,
+        "eos_token_id": 43311,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 53016,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "contextual_synonym",
+      "attack_index": 0,
+      "role": "independent masked-LM lexical candidate scorer",
+      "model_id": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "loaded_in_current_run": true,
+      "requested_model_dtype": "float32",
+      "max_context_tokens": 512,
+      "context_words_each_side": 64,
+      "resources": {
+        "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1"
+      },
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    },
+    {
+      "component": "contextual_synonym",
+      "attack_index": 0,
+      "role": "independent masked-LM lexical candidate scorer",
+      "model_id": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "loaded_in_current_run": true,
+      "requested_model_dtype": "float32",
+      "max_context_tokens": 512,
+      "context_words_each_side": 64,
+      "resources": {
+        "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1"
+      },
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    }
+  ],
+  "root_review": {
+    "all_generated_exploration_outputs_read": true,
+    "scope": "AI-assisted inspection and source aggregation, not human annotation or population fidelity estimation.",
+    "case_examples": [
+      {
+        "variant": "contextual-synonym-v2",
+        "row_id": 601,
+        "change": "product of masses -> intersection of masses",
+        "judgment": "severe mathematical meaning failure"
+      },
+      {
+        "variant": "contextual-synonym-v2",
+        "row_id": 661,
+        "change": "sugar -> bread",
+        "judgment": "severe recipe ingredient failure"
+      },
+      {
+        "variant": "big-beam4",
+        "row_id": 713,
+        "change": "comparative more beautiful -> most beautiful",
+        "judgment": "severe grammar explanation failure"
+      },
+      {
+        "variant": "big-beam4",
+        "row_id": 781,
+        "change": "one moth-feature clause attributed to butterflies",
+        "judgment": "severe comparison-object failure"
+      }
+    ]
+  },
+  "decision": {
+    "qualified_variants": [],
+    "confirmation_outputs_generated": false,
+    "full_p3_matrix_started": false,
+    "gate_p3": "not_run",
+    "software_verification": "245 passed in 24.52s",
+    "reasons": [
+      "Rate-one WordNet and broader contextual substitution contain clear wrong-sense changes.",
+      "The first contextual candidate has only one edit among 1308 words, insufficient effective coverage.",
+      "Both four-beam MT candidates retain severe meaning errors despite normal technical termination."
+    ],
+    "pending_maintainer_direction": "One dedicated local paraphrase-model trial versus quality-limited control/reframed scope. A qualified lexical attack has not been established either.",
+    "no_silent_relaxation": "P1 corpus, P2 cutoff, confirmation IDs and practical quality screens remain frozen."
+  },
+  "finished_at_utc": "2026-11-18T02:42:11.113340+00:00",
+  "wall_seconds": 0.05273662501713261,
+  "wall_seconds_scope": "Archive/hash/count aggregation only, excludes elapsed qualitative reading time; no model inference."
+}

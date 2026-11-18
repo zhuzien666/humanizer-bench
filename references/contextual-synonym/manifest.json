@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "downloaded_at_utc": "2026-11-18T02:04:04.016604Z",
+  "scope": "MLM metadata and licensed POS tagger resource only; no MLM weights or inference.",
+  "files": [
+    {
+      "path": "references/contextual-synonym/model_info.json",
+      "source_url": "https://huggingface.co/api/models/distilbert/distilroberta-base",
+      "resolved_url": "https://huggingface.co/api/models/distilbert/distilroberta-base",
+      "bytes": 5086,
+      "sha256": "d4f7dee66ac47e2bd454fc3ec1f383a88a568e5de337035ba7ae6a514ee11f85",
+      "retrieved_at_utc": "2026-11-18T02:04:04.269191Z"
+    },
+    {
+      "path": "references/contextual-synonym/averaged_perceptron_tagger_eng.xml",
+      "source_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger_eng.xml",
+      "resolved_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger_eng.xml",
+      "bytes": 250,
+      "sha256": "9a847e79421639109d6408c8ea8d14658ba2724094e702418ff458ff9af32bbb",
+      "retrieved_at_utc": "2026-11-18T02:04:04.570722Z"
+    },
+    {
+      "path": ".cache/corpora/averaged_perceptron_tagger_eng.zip",
+      "source_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger_eng.zip",
+      "resolved_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger_eng.zip",
+      "bytes": 1539115,
+      "sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+      "retrieved_at_utc": "2026-11-18T02:04:04.572270Z"
+    },
+    {
+      "path": "references/contextual-synonym/README.md",
+      "source_url": "https://huggingface.co/distilbert/distilroberta-base/resolve/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/distilbert/distilroberta-base/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/README.md?%2Fdistilbert%2Fdistilroberta-base%2Fresolve%2Ffb53ab8802853c8e4fbdbcd0529f21fc6f459b2b%2FREADME.md=&etag=%22f61beaf6802fe8b83e89f298c44f8fa70c80fcdf%22",
+      "bytes": 7498,
+      "sha256": "a4a8b2530f6a4db8c76049c25a2104b90782395085aea17ea86b31348de8ca94",
+      "retrieved_at_utc": "2026-11-18T02:04:04.868435Z"
+    },
+    {
+      "path": "references/contextual-synonym/config.json",
+      "source_url": "https://huggingface.co/distilbert/distilroberta-base/resolve/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/distilbert/distilroberta-base/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/config.json?%2Fdistilbert%2Fdistilroberta-base%2Fresolve%2Ffb53ab8802853c8e4fbdbcd0529f21fc6f459b2b%2Fconfig.json=&etag=%2254a642f6233f36fbad8fe9bec08a3de265a88874%22",
+      "bytes": 480,
+      "sha256": "c89c71e1352d0d95f0cc3da0b4d1d22b64c2be0bbdaa36cd9be451d6c781b4fa",
+      "retrieved_at_utc": "2026-11-18T02:04:04.868642Z"
+    },
+    {
+      "path": "references/contextual-synonym/tokenizer_config.json",
+      "source_url": "https://huggingface.co/distilbert/distilroberta-base/resolve/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/distilbert/distilroberta-base/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/tokenizer_config.json?%2Fdistilbert%2Fdistilroberta-base%2Fresolve%2Ffb53ab8802853c8e4fbdbcd0529f21fc6f459b2b%2Ftokenizer_config.json=&etag=%2234ddbd64a4cd3f2d9d8a9120d3662d0bf91baead%22",
+      "bytes": 25,
+      "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "retrieved_at_utc": "2026-11-18T02:04:04.868807Z"
+    },
+    {
+      "path": "references/contextual-synonym/MODEL_LICENSE_APACHE_2_0.txt",
+      "source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "resolved_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "retrieved_at_utc": "2026-11-18T02:05:11.743162Z"
+    },
+    {
+      "path": "references/contextual-synonym/tagger_author_repository.json",
+      "source_url": "https://api.github.com/repos/sloria/textblob-aptagger",
+      "resolved_url": "https://api.github.com/repos/sloria/textblob-aptagger",
+      "bytes": 5465,
+      "sha256": "71317f1d82defeecdfd81305196703207e9df8fd2ed0f0e69b66038400b42369",
+      "retrieved_at_utc": "2026-11-18T02:05:11.743672Z"
+    },
+    {
+      "path": "references/contextual-synonym/tagger_author_commit.json",
+      "source_url": "https://api.github.com/repos/sloria/textblob-aptagger/commits/dev",
+      "resolved_url": "https://api.github.com/repos/sloria/textblob-aptagger/commits/dev",
+      "bytes": 4144,
+      "sha256": "5df86d59632afad06e04bbe386862fa907db8a0b88ecdc5099d45fe3b6e33cb9",
+      "retrieved_at_utc": "2026-11-18T02:05:12.024084Z"
+    },
+    {
+      "path": "references/contextual-synonym/TAGGER_LICENSE_MIT.txt",
+      "source_url": "https://raw.githubusercontent.com/sloria/textblob-aptagger/fb98bbd16a83650cab4819c4b89f0973e60fb3fe/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/sloria/textblob-aptagger/fb98bbd16a83650cab4819c4b89f0973e60fb3fe/LICENSE",
+      "bytes": 1055,
+      "sha256": "784e293a0fe04840da43704af3c9d8b117f11945613c7e798bfad705adcf1e2e",
+      "retrieved_at_utc": "2026-11-18T02:05:12.207966Z"
+    }
+  ],
+  "failures": [],
+  "tagger_archive_members": [
+    {
+      "path": "averaged_perceptron_tagger_eng/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "path": "averaged_perceptron_tagger_eng/averaged_perceptron_tagger_eng.weights.json",
+      "bytes": 5677744,
+      "crc32": "018877f5"
+    },
+    {
+      "path": "averaged_perceptron_tagger_eng/averaged_perceptron_tagger_eng.classes.json",
+      "bytes": 285,
+      "crc32": "c1d344a1"
+    },
+    {
+      "path": "averaged_perceptron_tagger_eng/averaged_perceptron_tagger_eng.tagdict.json",
+      "bytes": 25788,
+      "crc32": "6d868c7d"
+    }
+  ],
+  "mlm": {
+    "model_id": "distilbert/distilroberta-base",
+    "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+    "license": "apache-2.0",
+    "safetensors": {
+      "parameters": {
+        "F32": 82760793
+      },
+      "total": 82760793
+    },
+    "available_files": [
+      ".gitattributes",
+      "README.md",
+      "config.json",
+      "dict.txt",
+      "flax_model.msgpack",
+      "merges.txt",
+      "model.safetensors",
+      "pytorch_model.bin",
+      "rust_model.ot",
+      "tf_model.h5",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ],
+    "required_huggingface_files": [
+      "config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt"
+    ],
+    "file_list_note": "One safetensors weight file plus tokenizer/config files; vocab/merges retain slow/fallback compatibility. README retained as model/license attribution; do not download duplicate bin/flax/tf/rust weights.",
+    "model_license_text": {
+      "path": "references/contextual-synonym/MODEL_LICENSE_APACHE_2_0.txt",
+      "source": "official Apache2.0 text; the model card declares apache-2.0 and the model repository has no standalone LICENSE file."
+    }
+  },
+  "tagger": {
+    "resource": "averaged_perceptron_tagger_eng",
+    "nltk_data_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+    "local_archive_path": ".cache/corpora/averaged_perceptron_tagger_eng.zip",
+    "inference_performed": false,
+    "author_repository": "https://github.com/sloria/textblob-aptagger",
+    "author_repository_commit": "fb98bbd16a83650cab4819c4b89f0973e60fb3fe",
+    "license": {
+      "identifier": "MIT",
+      "metadata_source": "averaged_perceptron_tagger_eng.xml",
+      "text_path": "references/contextual-synonym/TAGGER_LICENSE_MIT.txt",
+      "text_sha256": "784e293a0fe04840da43704af3c9d8b117f11945613c7e798bfad705adcf1e2e"
+    },
+    "extraction_layout": "NLTK data root must contain taggers/averaged_perceptron_tagger_eng/{averaged_perceptron_tagger_eng.weights.json,averaged_perceptron_tagger_eng.classes.json,averaged_perceptron_tagger_eng.tagdict.json}; archive currently only downloaded/inspected, not installed.",
+    "archive_sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+    "archive_bytes": 1539115
+  },
+  "wordnet_reuse": {
+    "manifest_path": "references/wordnet/manifest.json",
+    "manifest_sha256": "035c1cbb19e5357ccac713f6d83dfd4950bcdb0997113220cf9f700a2e0475e3",
+    "archive_path": ".cache/corpora/wordnet.zip",
+    "archive_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "version": "3.0",
+    "nltk_data_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+    "license_path": "references/wordnet/LICENSE",
+    "license_sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f",
+    "license_matches_original_archive_member": true,
+    "note": "Reuse the same WordNet3.0 archive/license. The previous manifest lookup_policy describes the old conservative attack; contextual selection policy must be recorded separately."
+  },
+  "mlm_weights_downloaded": false,
+  "inference_performed": false,
+  "paths_relative_to": "repository root"
+}

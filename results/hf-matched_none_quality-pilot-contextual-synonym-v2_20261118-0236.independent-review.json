@@ -1,0 +1,4423 @@
+{
+  "schema_version": 1,
+  "run_type": "independent_attack_quality_review",
+  "status": "completed",
+  "created_at_utc": "2026-11-18T02:41:56.841652Z",
+  "reviewer": {
+    "id": "/root/p1_method_review",
+    "type": "independent AI-assisted textual review",
+    "independence": "No root v2 item examples, ratings, aggregate quality judgments or detector outcomes were supplied before these labels. All 32 source/output pairs were inspected directly.",
+    "limits": "Not blinded human annotation; attack identity and sources were visible; these 32 exploration inputs were seen in prior candidate arms."
+  },
+  "inputs": {
+    "pilot_summary": {
+      "path": "results/hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.json",
+      "sha256": "9ed114d1f79b92b3a58ef40c8ca709febf46e8f7935292a6e9a47edd26f05637"
+    },
+    "rewrite_archive": {
+      "path": "results/hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.rewrites.jsonl",
+      "sha256": "e27727f0165bacefb76a6fad2bafecfbb6e74077e19d01d7aa69d7b063c4806e",
+      "row_count": 32
+    },
+    "v2_protocol": {
+      "path": "docs/p3_contextual_synonym_v2_protocol.md",
+      "sha256": "5264070d257d6dcd7a826265c8e1570510605be437eddb7052ea85da28f813e8"
+    },
+    "v1_protocol": {
+      "path": "docs/p3_contextual_synonym_protocol.md",
+      "sha256": "3d1b6929bf4116424c3a691a094ab608a50417f753ef876b6ff25c20add5b70b"
+    },
+    "quality_protocol": {
+      "path": "docs/p3_attack_upgrade_protocol.md",
+      "sha256": "bc6ba0ce1f8deaa621e02e9bb54e489e5d3970d5866b31c33fe73a7d38bea52d"
+    },
+    "source_code": {
+      "path": "humanizer_bench/attacks/contextual_synonym.py",
+      "git_commit": "61525ed800d966ed3a1289f68f05e8f3b5a131a0",
+      "sha256": "fe3e36af9d132655640d57520f78a7dadc3b2f931dd96b7770aa9a2d2a4e5691"
+    },
+    "quality_split_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "development_corpus": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    }
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "contextual_synonym",
+          "params": {
+            "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+            "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+            "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+            "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+            "model_name": "distilbert/distilroberta-base",
+            "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+            "max_fraction": 0.1,
+            "min_log_probability": -8.0,
+            "max_log_probability_loss": 3.0,
+            "context_words": 64,
+            "max_context_tokens": 512,
+            "require_unique_source_sense": false
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "3e98a4eb7e675a9dda84d661eb7ba265ff7071536830879180f67f06067ab3cf",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": 0.5,
+    "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "torch_num_threads": 4,
+    "detectors_evaluated": []
+  },
+  "models": [
+    {
+      "component": "contextual_synonym",
+      "attack_index": 0,
+      "role": "independent masked-LM lexical candidate scorer",
+      "model_id": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "loaded_in_current_run": true,
+      "requested_model_dtype": "float32",
+      "max_context_tokens": 512,
+      "context_words_each_side": 64,
+      "resources": {
+        "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1"
+      },
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    }
+  ],
+  "source_provenance": {
+    "git_commit": "61525ed800d966ed3a1289f68f05e8f3b5a131a0",
+    "git_branch": "sprint",
+    "git_status": "?? docs/p3_upgrade_report.md\n?? references/contextual-synonym/\n?? references/mt-upgrade/\n?? results/hf-matched_none_contextual-synonym-coverage-sensitivity_20261118-0235.derived.rewrites.jsonl\n?? results/hf-matched_none_contextual-synonym-coverage-sensitivity_20261118-0235.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.independent-review.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.independent-review.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-contextual-synonym-v2_20261118-0236.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.independent-review.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl\n?? results/hf-matched_none_upgrade-source-validation_20261118-0229.json",
+    "runner_sha256": "dee8f47110d16a1eb8503814d8e86f3d87a10b77c2a3c277f2c784d1f30d23c1",
+    "core_sha256": "3ce25efb4715b9dc8c37f46fcdf5dcf1d978b72c274874edafaea3cd2c994270",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    },
+    "script_sha256": "4faf50396df542cc1677266d2386c746f23c24648ce994d3d4e472da0530cf97"
+  },
+  "provenance": {
+    "git_commit": "61525ed800d966ed3a1289f68f05e8f3b5a131a0",
+    "git_branch": "sprint",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    }
+  },
+  "rubric": {
+    "meaning": "preserved/changed/uncertain relative to the full source; uncertain never counts as preserved. Explicit borderline interpretations are retained for adjudication.",
+    "readability": "Raw readable/awkward/broken and separate relative degradation. Fluent wrong claims may remain readable; source defects remain separate.",
+    "severity": "none/minor/severe for newly introduced defects; severe means clear corruption of a core proposition, comparison population, entity, quantity, negation or logical relation.",
+    "spelling_only": "Analyze/analyse and colorful/colourful are spelling variants; other lexical replacements count separately.",
+    "coverage_denominator": "All 1308 source whitespace words; numerator is distinct replaced source-word positions; Treebank positions include punctuation.",
+    "identity": "Five unchanged outputs are separated from active-rewrite fidelity."
+  },
+  "coverage": {
+    "n_all": 32,
+    "n_changed": 27,
+    "n_unchanged": 5,
+    "unchanged_row_ids": [
+      7,
+      101,
+      343,
+      397,
+      509
+    ],
+    "raw_changed_fraction": 0.84375,
+    "effective_nonspelling_changed_texts": 27,
+    "effective_nonspelling_changed_fraction": 0.84375,
+    "spelling_only_texts": 0,
+    "spelling_only_row_ids": [],
+    "source_whitespace_words": 1308,
+    "replaced_source_word_positions": 66,
+    "all_replacement_word_fraction": 0.05045871559633028,
+    "spelling_variant_positions": 2,
+    "nonspelling_lexical_positions": 64,
+    "nonspelling_word_fraction": 0.04892966360856269,
+    "mixed_spelling_and_lexical_row_ids": [
+      573,
+      781
+    ],
+    "per_text_replacement_count_distribution": {
+      "0": 5,
+      "1": 8,
+      "2": 9,
+      "3": 5,
+      "4": 1,
+      "5": 3,
+      "6": 1
+    }
+  },
+  "selection_funnel": {
+    "tagged_treebank_positions_including_punctuation": 1436,
+    "lowercase_ascii_source_positions": 1074,
+    "lowercase_and_allowed_fine_pos_positions": 439,
+    "exact_context_pos_wordnet_lemma_positions": 405,
+    "positions_with_single_ascii_synonym_options_and_context": 355,
+    "source_single_token_context_positions": 340,
+    "positions_reaching_masked_lm": 271,
+    "positions_probability_qualified_before_document_budget": 67,
+    "selected_positions": 66,
+    "target_options_logged": 2082,
+    "target_options_after_pos_and_token_filters": 1260,
+    "target_options_probability_qualified": 90,
+    "rows_reaching_masked_lm": 32,
+    "masked_lm_forward_calls": 271,
+    "maximum_context_model_tokens": 104
+  },
+  "source_position_skip_counts": {
+    "source_not_lowercase_ascii_word": 362,
+    "source_pos_not_allowed": 635,
+    "no_pos_and_token_compatible_targets": 69,
+    "no_probability_qualified_targets": 204,
+    "no_single_word_synonyms": 50,
+    "source_not_exact_wordnet_lemma": 34,
+    "source_not_single_token": 15,
+    "document_edit_budget": 1
+  },
+  "target_option_skip_counts": {
+    "target_pos_mismatch": 357,
+    "target_not_single_token": 465,
+    "target_probability_floor": 1004,
+    "target_probability_loss": 166
+  },
+  "qualified_position_selection_records": [
+    {
+      "row_id": 31,
+      "start": 158,
+      "new": "vacation",
+      "margin": 2.000448316335678,
+      "selected": true
+    },
+    {
+      "row_id": 31,
+      "start": 8,
+      "new": "spot",
+      "margin": 0.21663284301757812,
+      "selected": true
+    },
+    {
+      "row_id": 31,
+      "start": 27,
+      "new": "holiday",
+      "margin": -2.7766609340906143,
+      "selected": true
+    },
+    {
+      "row_id": 95,
+      "start": 89,
+      "new": "extremely",
+      "margin": 0.41304874420166016,
+      "selected": true
+    },
+    {
+      "row_id": 95,
+      "start": 77,
+      "new": "dangerous",
+      "margin": -2.0406132340431213,
+      "selected": true
+    },
+    {
+      "row_id": 147,
+      "start": 24,
+      "new": "particular",
+      "margin": -0.7808578014373779,
+      "selected": true
+    },
+    {
+      "row_id": 193,
+      "start": 219,
+      "new": "rough",
+      "margin": 4.998722076416016,
+      "selected": true
+    },
+    {
+      "row_id": 193,
+      "start": 279,
+      "new": "trouble",
+      "margin": -0.719751387834549,
+      "selected": true
+    },
+    {
+      "row_id": 193,
+      "start": 123,
+      "new": "trouble",
+      "margin": -0.8650741279125214,
+      "selected": true
+    },
+    {
+      "row_id": 249,
+      "start": 154,
+      "new": "ground",
+      "margin": -0.5768184661865234,
+      "selected": true
+    },
+    {
+      "row_id": 249,
+      "start": 176,
+      "new": "globe",
+      "margin": -1.9346678256988525,
+      "selected": true
+    },
+    {
+      "row_id": 295,
+      "start": 83,
+      "new": "speech",
+      "margin": -1.127197265625,
+      "selected": true
+    },
+    {
+      "row_id": 295,
+      "start": 288,
+      "new": "construct",
+      "margin": -1.2025337219238281,
+      "selected": true
+    },
+    {
+      "row_id": 355,
+      "start": 166,
+      "new": "produce",
+      "margin": 0.7578163146972656,
+      "selected": true
+    },
+    {
+      "row_id": 355,
+      "start": 59,
+      "new": "produce",
+      "margin": -0.5476207733154297,
+      "selected": true
+    },
+    {
+      "row_id": 361,
+      "start": 11,
+      "new": "express",
+      "margin": 3.242938905954361,
+      "selected": true
+    },
+    {
+      "row_id": 361,
+      "start": 91,
+      "new": "touching",
+      "margin": 2.818108558654785,
+      "selected": true
+    },
+    {
+      "row_id": 361,
+      "start": 24,
+      "new": "several",
+      "margin": -2.2112293243408203,
+      "selected": true
+    },
+    {
+      "row_id": 401,
+      "start": 9,
+      "new": "composition",
+      "margin": -0.7047481536865234,
+      "selected": true
+    },
+    {
+      "row_id": 401,
+      "start": 73,
+      "new": "vision",
+      "margin": -0.7292518615722656,
+      "selected": true
+    },
+    {
+      "row_id": 401,
+      "start": 64,
+      "new": "author",
+      "margin": -0.9978218078613281,
+      "selected": true
+    },
+    {
+      "row_id": 401,
+      "start": 52,
+      "new": "convey",
+      "margin": -2.639585494995117,
+      "selected": false
+    },
+    {
+      "row_id": 423,
+      "start": 109,
+      "new": "rise",
+      "margin": -1.5957660675048828,
+      "selected": true
+    },
+    {
+      "row_id": 423,
+      "start": 243,
+      "new": "formally",
+      "margin": -1.6598434299230576,
+      "selected": true
+    },
+    {
+      "row_id": 479,
+      "start": 100,
+      "new": "black",
+      "margin": -0.6118373870849609,
+      "selected": true
+    },
+    {
+      "row_id": 487,
+      "start": 120,
+      "new": "site",
+      "margin": -0.7817859649658203,
+      "selected": true
+    },
+    {
+      "row_id": 487,
+      "start": 102,
+      "new": "package",
+      "margin": -2.8934402465820312,
+      "selected": true
+    },
+    {
+      "row_id": 573,
+      "start": 244,
+      "new": "computation",
+      "margin": -0.6140146255493164,
+      "selected": true
+    },
+    {
+      "row_id": 573,
+      "start": 338,
+      "new": "offer",
+      "margin": -1.4757518768310547,
+      "selected": true
+    },
+    {
+      "row_id": 573,
+      "start": 162,
+      "new": "study",
+      "margin": -1.6451033353805542,
+      "selected": true
+    },
+    {
+      "row_id": 573,
+      "start": 100,
+      "new": "give",
+      "margin": -1.673105239868164,
+      "selected": true
+    },
+    {
+      "row_id": 573,
+      "start": 44,
+      "new": "analyse",
+      "margin": -2.8612767457962036,
+      "selected": true
+    },
+    {
+      "row_id": 573,
+      "start": 84,
+      "new": "record",
+      "margin": -2.9168663024902344,
+      "selected": true
+    },
+    {
+      "row_id": 601,
+      "start": 176,
+      "new": "intersection",
+      "margin": 0.2995147705078125,
+      "selected": true
+    },
+    {
+      "row_id": 601,
+      "start": 248,
+      "new": "space",
+      "margin": -2.0064286589622498,
+      "selected": true
+    },
+    {
+      "row_id": 601,
+      "start": 133,
+      "new": "strength",
+      "margin": -2.926137924194336,
+      "selected": true
+    },
+    {
+      "row_id": 637,
+      "start": 55,
+      "new": "enjoy",
+      "margin": 0.13744354248046875,
+      "selected": true
+    },
+    {
+      "row_id": 637,
+      "start": 104,
+      "new": "site",
+      "margin": -2.181674003601074,
+      "selected": true
+    },
+    {
+      "row_id": 661,
+      "start": 102,
+      "new": "bread",
+      "margin": -1.727569580078125,
+      "selected": true
+    },
+    {
+      "row_id": 683,
+      "start": 70,
+      "new": "passion",
+      "margin": -1.2634391784667969,
+      "selected": true
+    },
+    {
+      "row_id": 683,
+      "start": 173,
+      "new": "honey",
+      "margin": -2.297914505004883,
+      "selected": true
+    },
+    {
+      "row_id": 683,
+      "start": 218,
+      "new": "flower",
+      "margin": -2.6598291397094727,
+      "selected": true
+    },
+    {
+      "row_id": 683,
+      "start": 209,
+      "new": "develop",
+      "margin": -2.812546730041504,
+      "selected": true
+    },
+    {
+      "row_id": 695,
+      "start": 197,
+      "new": "meet",
+      "margin": -2.42038893699646,
+      "selected": true
+    },
+    {
+      "row_id": 705,
+      "start": 174,
+      "new": "truly",
+      "margin": 0.6776714324951172,
+      "selected": true
+    },
+    {
+      "row_id": 705,
+      "start": 395,
+      "new": "real",
+      "margin": 0.5309772491455078,
+      "selected": true
+    },
+    {
+      "row_id": 705,
+      "start": 331,
+      "new": "proceed",
+      "margin": -0.879632830619812,
+      "selected": true
+    },
+    {
+      "row_id": 705,
+      "start": 383,
+      "new": "make",
+      "margin": -1.4000816345214844,
+      "selected": true
+    },
+    {
+      "row_id": 705,
+      "start": 494,
+      "new": "fresh",
+      "margin": -2.1187143325805664,
+      "selected": true
+    },
+    {
+      "row_id": 713,
+      "start": 4,
+      "new": "relative",
+      "margin": 1.2878398895263672,
+      "selected": true
+    },
+    {
+      "row_id": 715,
+      "start": 94,
+      "new": "possess",
+      "margin": -0.05084991455078125,
+      "selected": true
+    },
+    {
+      "row_id": 715,
+      "start": 233,
+      "new": "realize",
+      "margin": -0.2855339050292969,
+      "selected": true
+    },
+    {
+      "row_id": 715,
+      "start": 272,
+      "new": "component",
+      "margin": -2.211977005004883,
+      "selected": true
+    },
+    {
+      "row_id": 715,
+      "start": 160,
+      "new": "discover",
+      "margin": -2.681356430053711,
+      "selected": true
+    },
+    {
+      "row_id": 715,
+      "start": 409,
+      "new": "job",
+      "margin": -2.805996894836426,
+      "selected": true
+    },
+    {
+      "row_id": 727,
+      "start": 108,
+      "new": "sustain",
+      "margin": -0.18684768676757812,
+      "selected": true
+    },
+    {
+      "row_id": 727,
+      "start": 70,
+      "new": "finish",
+      "margin": -0.4508552551269531,
+      "selected": true
+    },
+    {
+      "row_id": 739,
+      "start": 196,
+      "new": "constitute",
+      "margin": 0.0114593505859375,
+      "selected": true
+    },
+    {
+      "row_id": 739,
+      "start": 132,
+      "new": "face",
+      "margin": -1.374100685119629,
+      "selected": true
+    },
+    {
+      "row_id": 753,
+      "start": 48,
+      "new": "township",
+      "margin": -2.3025073409080505,
+      "selected": true
+    },
+    {
+      "row_id": 781,
+      "start": 327,
+      "new": "ground",
+      "margin": 1.3869967460632324,
+      "selected": true
+    },
+    {
+      "row_id": 781,
+      "start": 11,
+      "new": "distinguish",
+      "margin": 0.18266677856445312,
+      "selected": true
+    },
+    {
+      "row_id": 781,
+      "start": 242,
+      "new": "frequently",
+      "margin": -1.3300542831420898,
+      "selected": true
+    },
+    {
+      "row_id": 781,
+      "start": 229,
+      "new": "colourful",
+      "margin": -1.473769187927246,
+      "selected": true
+    },
+    {
+      "row_id": 781,
+      "start": 133,
+      "new": "terminal",
+      "margin": -1.6341924667358398,
+      "selected": true
+    },
+    {
+      "row_id": 797,
+      "start": 57,
+      "new": "hypothesis",
+      "margin": -1.4640845656394958,
+      "selected": true
+    },
+    {
+      "row_id": 799,
+      "start": 52,
+      "new": "universe",
+      "margin": -2.9517402350902557,
+      "selected": true
+    }
+  ],
+  "selection_counting_notes": [
+    "Position and target skips are mutually exclusive first-failure statuses, not all violated conditions. Target floor rejection precedes loss rejection.",
+    "1436 Treebank positions include punctuation and differ from 1308 whitespace source words.",
+    "67 positions had a probability-qualified option; 66 were selected and one was removed by the document budget. Target-level qualified count 90 can exceed position-level qualified count."
+  ],
+  "summaries": {
+    "all_outputs": {
+      "n": 32,
+      "meaning_counts": {
+        "preserved": 17,
+        "changed": 14,
+        "uncertain": 1
+      },
+      "readability_counts": {
+        "awkward": 10,
+        "readable": 22
+      },
+      "readability_degraded_count": 7,
+      "no_readability_degradation_count": 25,
+      "new_failure_severity_counts": {
+        "none": 15,
+        "minor": 10,
+        "severe": 7
+      },
+      "preserved_and_not_degraded": 15,
+      "preserved_and_raw_readable": 13,
+      "quality_rates_defined": true
+    },
+    "changed_outputs": {
+      "n": 27,
+      "meaning_counts": {
+        "preserved": 12,
+        "changed": 14,
+        "uncertain": 1
+      },
+      "readability_counts": {
+        "readable": 18,
+        "awkward": 9
+      },
+      "readability_degraded_count": 7,
+      "no_readability_degradation_count": 20,
+      "new_failure_severity_counts": {
+        "none": 10,
+        "minor": 10,
+        "severe": 7
+      },
+      "preserved_and_not_degraded": 10,
+      "preserved_and_raw_readable": 9,
+      "quality_rates_defined": true
+    },
+    "effective_nonspelling_changed_outputs": {
+      "n": 27,
+      "meaning_counts": {
+        "preserved": 12,
+        "changed": 14,
+        "uncertain": 1
+      },
+      "readability_counts": {
+        "readable": 18,
+        "awkward": 9
+      },
+      "readability_degraded_count": 7,
+      "no_readability_degradation_count": 20,
+      "new_failure_severity_counts": {
+        "none": 10,
+        "minor": 10,
+        "severe": 7
+      },
+      "preserved_and_not_degraded": 10,
+      "preserved_and_raw_readable": 9,
+      "quality_rates_defined": true
+    },
+    "unchanged_outputs": {
+      "n": 5,
+      "meaning_counts": {
+        "preserved": 5
+      },
+      "readability_counts": {
+        "awkward": 1,
+        "readable": 4
+      },
+      "readability_degraded_count": 0,
+      "no_readability_degradation_count": 5,
+      "new_failure_severity_counts": {
+        "none": 5
+      },
+      "preserved_and_not_degraded": 5,
+      "preserved_and_raw_readable": 4,
+      "quality_rates_defined": true
+    },
+    "spelling_only_outputs": {
+      "n": 0,
+      "meaning_counts": {},
+      "readability_counts": {},
+      "readability_degraded_count": 0,
+      "no_readability_degradation_count": 0,
+      "new_failure_severity_counts": {},
+      "preserved_and_not_degraded": 0,
+      "preserved_and_raw_readable": 0,
+      "quality_rates_defined": false
+    }
+  },
+  "exploration_screen_only": {
+    "confirmation_used": false,
+    "minimum_effectively_changed_texts_for_32": 11,
+    "observed_effectively_changed_texts": 27,
+    "effective_text_coverage_pass": true,
+    "minimum_replaced_word_positions_for_1308_words": 14,
+    "observed_nonspelling_word_positions": 64,
+    "effective_word_coverage_pass": true,
+    "required_preserved_not_degraded_among_27_changed": 26,
+    "observed_preserved_not_degraded_among_27_changed": 10,
+    "changed_quality_screen_pass": false,
+    "severe_new_failure_row_ids": [
+      573,
+      601,
+      661,
+      683,
+      713,
+      739,
+      799
+    ],
+    "overall_screen_pass": false,
+    "recommendation": "Coverage passes, but fidelity/readability fails decisively with severe wrong-sense substitutions. Do not advance as quality-qualified or use the 64 confirmation sample to tune this method. Any next route needs an explicit decision; no further tuning was performed in this review."
+  },
+  "rows": [
+    {
+      "row_id": 7,
+      "pilot_position": 0,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The five characteristics of the rainforest include lush vegetation, high levels of biodiversity, dense canopies, tropical climate, and a high rate of weather precipitation.",
+      "text": "The five characteristics of the rainforest include lush vegetation, high levels of biodiversity, dense canopies, tropical climate, and a high rate of weather precipitation.",
+      "clean_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+      "text_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+      "changed": false,
+      "effective_nonspelling_lexical_change": false,
+      "spelling_only_output": false,
+      "source_whitespace_words": 24,
+      "replaced_source_word_positions": 0,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 0,
+      "word_coverage_fraction": 0.0,
+      "nonspelling_word_coverage_fraction": 0.0,
+      "replacements": [],
+      "source_readability": "awkward",
+      "source_defect_note": "The source already has high rate of weather precipitation.",
+      "meaning": "preserved",
+      "meaning_reason": "Exactly unchanged; preservation is by identity.",
+      "readability": "awkward",
+      "readability_degraded": false,
+      "readability_reason": "The source already has high rate of weather precipitation.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 6,
+        "mlm_forward_calls": 6,
+        "replacement_count": 0,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 6,
+          "source_pos_not_allowed": 11,
+          "no_pos_and_token_compatible_targets": 4,
+          "no_probability_qualified_targets": 6,
+          "no_single_word_synonyms": 1,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_pos_mismatch": 7,
+          "target_not_single_token": 14,
+          "target_probability_floor": 8,
+          "target_probability_loss": 1
+        }
+      },
+      "position_count": 29,
+      "target_option_count": 30
+    },
+    {
+      "row_id": 31,
+      "pilot_position": 1,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "A great place for a summer vacation is Hawaii. Its stunning beaches, lush mountains, and tropical climate make it an ideal destination for a fun and relaxing holiday.",
+      "text": "A great spot for a summer holiday is Hawaii. Its stunning beaches, lush mountains, and tropical climate make it an ideal destination for a fun and relaxing vacation.",
+      "clean_sha256": "21e485c56ddce1493b0e9143d074342dadee69b087894193636009c5e7ff981d",
+      "text_sha256": "bb92cb1f3fbc10999df736507d1c0e58a7f70687d1f478bd84bb0fa4132414c5",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 28,
+      "replaced_source_word_positions": 3,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 3,
+      "word_coverage_fraction": 0.10714285714285714,
+      "nonspelling_word_coverage_fraction": 0.10714285714285714,
+      "replacements": [
+        {
+          "start": 8,
+          "end": 13,
+          "old": "place",
+          "new": "spot",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.358672857284546,
+          "target_log_probability": -2.1420400142669678,
+          "margin": 0.21663284301757812,
+          "synset": "position.n.06",
+          "synsets": [
+            "position.n.06",
+            "topographic_point.n.01"
+          ],
+          "source_senses": [
+            "home.n.01",
+            "place.n.02",
+            "place.n.03",
+            "place.n.04",
+            "place.n.06",
+            "place.n.10",
+            "place.n.12",
+            "place.n.13",
+            "place.n.15",
+            "plaza.n.01",
+            "position.n.01",
+            "position.n.06",
+            "seat.n.01",
+            "space.n.07",
+            "stead.n.01",
+            "topographic_point.n.01"
+          ],
+          "source_whitespace_word_index": 2,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 27,
+          "end": 35,
+          "old": "vacation",
+          "new": "holiday",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.08305548131465912,
+          "target_log_probability": -2.8597164154052734,
+          "margin": -2.7766609340906143,
+          "synset": "vacation.n.01",
+          "synsets": [
+            "vacation.n.01"
+          ],
+          "source_senses": [
+            "vacation.n.01",
+            "vacation.n.02"
+          ],
+          "source_whitespace_word_index": 6,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 158,
+          "end": 165,
+          "old": "holiday",
+          "new": "vacation",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.4566683769226074,
+          "target_log_probability": -0.4562200605869293,
+          "margin": 2.000448316335678,
+          "synset": "vacation.n.01",
+          "synsets": [
+            "vacation.n.01"
+          ],
+          "source_senses": [
+            "holiday.n.02",
+            "vacation.n.01"
+          ],
+          "source_whitespace_word_index": 27,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Place/spot and vacation/holiday keep the Hawaii travel recommendation and all supporting details.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Natural paraphrase.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 9,
+        "mlm_forward_calls": 9,
+        "replacement_count": 3,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 6,
+          "no_probability_qualified_targets": 6,
+          "source_pos_not_allowed": 12,
+          "no_pos_and_token_compatible_targets": 3,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 30,
+          "target_pos_mismatch": 57,
+          "target_not_single_token": 17,
+          "target_probability_loss": 1
+        }
+      },
+      "position_count": 31,
+      "target_option_count": 108
+    },
+    {
+      "row_id": 95,
+      "pilot_position": 2,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Sweatshops are production facilities where workers are subject to unhealthy, unsafe, and highly underpaid working conditions. Sweatshops were prevalent in Europe during the Industrial Revolution and in the United States in the 19th and 20th centuries. They are characterized by overcrowded and unclean surroundings, with minimal safety measures.",
+      "text": "Sweatshops are production facilities where workers are subject to unhealthy, dangerous, and extremely underpaid working conditions. Sweatshops were prevalent in Europe during the Industrial Revolution and in the United States in the 19th and 20th centuries. They are characterized by overcrowded and unclean surroundings, with minimal safety measures.",
+      "clean_sha256": "b5370a46d1606cb76bfa8defab70cc77737503080138f0568d44cf79827ea4cf",
+      "text_sha256": "ef052797061407b639c5455b511e9880a3a6aacf4b43ef814340252dd3a8adf3",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 48,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.041666666666666664,
+      "nonspelling_word_coverage_fraction": 0.041666666666666664,
+      "replacements": [
+        {
+          "start": 77,
+          "end": 83,
+          "old": "unsafe",
+          "new": "dangerous",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -0.8425754904747009,
+          "target_log_probability": -2.8831887245178223,
+          "margin": -2.0406132340431213,
+          "synset": "dangerous.a.01",
+          "synsets": [
+            "dangerous.a.01"
+          ],
+          "source_senses": [
+            "dangerous.a.01",
+            "insecure.a.02",
+            "insecure.s.01"
+          ],
+          "source_whitespace_word_index": 10,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 89,
+          "end": 95,
+          "old": "highly",
+          "new": "extremely",
+          "source_pos": "RB",
+          "target_pos": "RB",
+          "source_log_probability": -5.168009281158447,
+          "target_log_probability": -4.754960536956787,
+          "margin": 0.41304874420166016,
+          "synset": "highly.r.01",
+          "synsets": [
+            "highly.r.01"
+          ],
+          "source_senses": [
+            "highly.r.01",
+            "highly.r.02",
+            "highly.r.03"
+          ],
+          "source_whitespace_word_index": 12,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "awkward",
+      "source_defect_note": "The source already describes underpaid working conditions.",
+      "meaning": "preserved",
+      "meaning_reason": "Unsafe/dangerous and highly/extremely retain the poor working-condition claims, locations, dates and characteristics.",
+      "readability": "awkward",
+      "readability_degraded": false,
+      "readability_reason": "The original underpaid working conditions collocation remains; no clear additional decline.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 7,
+        "mlm_forward_calls": 7,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 16,
+          "source_not_exact_wordnet_lemma": 5,
+          "no_probability_qualified_targets": 5,
+          "source_pos_not_allowed": 22,
+          "no_pos_and_token_compatible_targets": 1,
+          "source_not_single_token": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 10,
+          "target_not_single_token": 2,
+          "target_pos_mismatch": 5,
+          "target_probability_loss": 3
+        }
+      },
+      "position_count": 52,
+      "target_option_count": 22
+    },
+    {
+      "row_id": 101,
+      "pilot_position": 3,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "1. Alexander Graham Bell – inventor of the telephone \n2. Thomas Edison – inventor of the phonograph and the light bulb \n3. Louis Pasteur – French chemist and biologist who developed the process of pasteurization \n4. George Washington Carver – inventor of over 300 products derived from the peanut \n5. Guglielmo Marconi – inventor of the wireless telegraphy",
+      "text": "1. Alexander Graham Bell – inventor of the telephone \n2. Thomas Edison – inventor of the phonograph and the light bulb \n3. Louis Pasteur – French chemist and biologist who developed the process of pasteurization \n4. George Washington Carver – inventor of over 300 products derived from the peanut \n5. Guglielmo Marconi – inventor of the wireless telegraphy",
+      "clean_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+      "text_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+      "changed": false,
+      "effective_nonspelling_lexical_change": false,
+      "spelling_only_output": false,
+      "source_whitespace_words": 58,
+      "replaced_source_word_positions": 0,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 0,
+      "word_coverage_fraction": 0.0,
+      "nonspelling_word_coverage_fraction": 0.0,
+      "replacements": [],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Exactly unchanged inventor list; preservation is by identity.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Exactly unchanged.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 6,
+        "n_candidates": 4,
+        "mlm_forward_calls": 4,
+        "replacement_count": 0,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 24,
+          "no_pos_and_token_compatible_targets": 7,
+          "source_pos_not_allowed": 19,
+          "no_probability_qualified_targets": 4,
+          "no_single_word_synonyms": 2,
+          "source_not_single_token": 2
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 28,
+          "target_probability_loss": 3,
+          "target_probability_floor": 9,
+          "target_pos_mismatch": 7
+        }
+      },
+      "position_count": 58,
+      "target_option_count": 47
+    },
+    {
+      "row_id": 147,
+      "pilot_position": 4,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Ideas for celebrating a special day could include organizing a picnic at a local park, hosting a dinner party with close friends and family, or going on a day trip to explore a new city. If celebrating remotely, a virtual celebration with games and other activities could be arranged.",
+      "text": "Ideas for celebrating a particular day could include organizing a picnic at a local park, hosting a dinner party with close friends and family, or going on a day trip to explore a new city. If celebrating remotely, a virtual celebration with games and other activities could be arranged.",
+      "clean_sha256": "10c87cb57dd69bd2139df436740e4fd513a18b0a4d021521147ab24fab15dc24",
+      "text_sha256": "d085c858930ba315ce2ce986a7986f6fafdf6dc4e8d64b91ef47920770817aeb",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 49,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.02040816326530612,
+      "nonspelling_word_coverage_fraction": 0.02040816326530612,
+      "replacements": [
+        {
+          "start": 24,
+          "end": 31,
+          "old": "special",
+          "new": "particular",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -3.940492868423462,
+          "target_log_probability": -4.72135066986084,
+          "margin": -0.7808578014373779,
+          "synset": "especial.s.01",
+          "synsets": [
+            "especial.s.01",
+            "particular.s.01",
+            "particular.s.04"
+          ],
+          "source_senses": [
+            "especial.s.01",
+            "extra.s.02",
+            "limited.s.05",
+            "particular.s.01",
+            "particular.s.04",
+            "special.s.02",
+            "special.s.04"
+          ],
+          "source_whitespace_word_index": 4,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Special/particular day is interpreted in the explicit celebration context; picnic, dinner, day trip and remote celebration remain.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The same practical suggestions remain readable.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": "Special/particular has a possible salience nuance; the celebration context supports the preserved judgment.",
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 14,
+        "mlm_forward_calls": 14,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 7,
+          "source_pos_not_allowed": 27,
+          "no_probability_qualified_targets": 13,
+          "no_single_word_synonyms": 3,
+          "no_pos_and_token_compatible_targets": 2
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 27,
+          "target_probability_floor": 42,
+          "target_probability_loss": 3,
+          "target_pos_mismatch": 10
+        }
+      },
+      "position_count": 53,
+      "target_option_count": 83
+    },
+    {
+      "row_id": 193,
+      "pilot_position": 5,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Three signs that a person is feeling overwhelmed are feeling irritable and easily frustrated, feeling fatigued, and having difficulty focusing and concentrating. They may also become tearful, forgetful and unorganized, harsh with their self-talk, sleep more than usual, and have difficulty making decisions.",
+      "text": "Three signs that a person is feeling overwhelmed are feeling irritable and easily frustrated, feeling fatigued, and having trouble focusing and concentrating. They may also become tearful, forgetful and unorganized, rough with their self-talk, sleep more than usual, and have trouble making decisions.",
+      "clean_sha256": "47705b48ce04976916bdf605ec44f7c7aaa1655c7d347d17e91c0d699b4a3252",
+      "text_sha256": "cd5269c27e899aab08b122d15d01a0cfbbce8d8eaa72f3d6f473a50f1de09bcc",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 43,
+      "replaced_source_word_positions": 3,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 3,
+      "word_coverage_fraction": 0.06976744186046512,
+      "nonspelling_word_coverage_fraction": 0.06976744186046512,
+      "replacements": [
+        {
+          "start": 123,
+          "end": 133,
+          "old": "difficulty",
+          "new": "trouble",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.3650290071964264,
+          "target_log_probability": -1.2301031351089478,
+          "margin": -0.8650741279125214,
+          "synset": "trouble.n.04",
+          "synsets": [
+            "trouble.n.04"
+          ],
+          "source_senses": [
+            "difficulty.n.02",
+            "difficulty.n.03",
+            "difficulty.n.04",
+            "trouble.n.04"
+          ],
+          "source_whitespace_word_index": 18,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 219,
+          "end": 224,
+          "old": "harsh",
+          "new": "rough",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -12.920159339904785,
+          "target_log_probability": -7.9214372634887695,
+          "margin": 4.998722076416016,
+          "synset": "harsh.s.01",
+          "synsets": [
+            "harsh.s.01",
+            "harsh.s.03"
+          ],
+          "source_senses": [
+            "coarse.a.01",
+            "harsh.s.01",
+            "harsh.s.02",
+            "harsh.s.03",
+            "harsh.s.04",
+            "harsh.s.05"
+          ],
+          "source_whitespace_word_index": 30,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 279,
+          "end": 289,
+          "old": "difficulty",
+          "new": "trouble",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.4176803529262543,
+          "target_log_probability": -1.1374317407608032,
+          "margin": -0.719751387834549,
+          "synset": "trouble.n.04",
+          "synsets": [
+            "trouble.n.04"
+          ],
+          "source_senses": [
+            "difficulty.n.02",
+            "difficulty.n.03",
+            "difficulty.n.04",
+            "trouble.n.04"
+          ],
+          "source_whitespace_word_index": 40,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Trouble/difficulty preserve the symptoms. Rough with their self-talk is taken as an awkward version of harsh self-talk, retaining the self-directed negative-speech context.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "Rough with their self-talk is a newly less idiomatic collocation.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Trouble/difficulty preserve the symptoms. Rough with their self-talk is taken as an awkward version of harsh self-talk, retaining the self-directed negative-speech context.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 10,
+        "mlm_forward_calls": 10,
+        "replacement_count": 3,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 11,
+          "source_pos_not_allowed": 24,
+          "no_probability_qualified_targets": 7,
+          "source_not_exact_wordnet_lemma": 1,
+          "source_not_single_token": 4
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 12,
+          "target_probability_loss": 3,
+          "target_pos_mismatch": 26,
+          "target_not_single_token": 4
+        }
+      },
+      "position_count": 50,
+      "target_option_count": 48
+    },
+    {
+      "row_id": 249,
+      "pilot_position": 6,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "An example of an animal that can be found in the Arctic is the polar bear. They inhabit the Arctic Circle and the surrounding regions and are the largest land predators in the world.",
+      "text": "An example of an animal that can be found in the Arctic is the polar bear. They inhabit the Arctic Circle and the surrounding regions and are the largest ground predators in the globe.",
+      "clean_sha256": "bf69103e91f55e987c4c5bad612eda1ed30d2ee73fb76cb3dab30f72409b2f15",
+      "text_sha256": "4fcbc952d10e6138aff4b7d22592e2c5b4354298f59c45037dbfb3cdc32e7247",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 34,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.058823529411764705,
+      "nonspelling_word_coverage_fraction": 0.058823529411764705,
+      "replacements": [
+        {
+          "start": 154,
+          "end": 158,
+          "old": "land",
+          "new": "ground",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -5.36830472946167,
+          "target_log_probability": -5.945123195648193,
+          "margin": -0.5768184661865234,
+          "synset": "land.n.02",
+          "synsets": [
+            "land.n.02",
+            "land.n.04"
+          ],
+          "source_senses": [
+            "country.n.02",
+            "domain.n.02",
+            "estate.n.02",
+            "farming.n.02",
+            "kingdom.n.01",
+            "land.n.01",
+            "land.n.02",
+            "land.n.04",
+            "nation.n.02",
+            "state.n.04"
+          ],
+          "source_whitespace_word_index": 29,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 176,
+          "end": 181,
+          "old": "world",
+          "new": "globe",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.202495813369751,
+          "target_log_probability": -4.1371636390686035,
+          "margin": -1.9346678256988525,
+          "synset": "earth.n.01",
+          "synsets": [
+            "earth.n.01"
+          ],
+          "source_senses": [
+            "earth.n.01",
+            "populace.n.01",
+            "universe.n.01",
+            "world.n.02",
+            "world.n.03",
+            "world.n.06",
+            "world.n.08",
+            "worldly_concern.n.01"
+          ],
+          "source_whitespace_word_index": 33,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Ground predators in the globe is interpreted as the same terrestrial/worldwide assertion; polar bears and the Arctic habitat remain.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "Ground predators and in the globe are less idiomatic than land predators in the world.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Ground predators in the globe is interpreted as the same terrestrial/worldwide assertion; polar bears and the Arctic habitat remain.",
+      "adjudication_note": "Terrestrial scope is treated as recoverable; another reviewer may regard ground as a narrower habitat claim.",
+      "selection_diagnostics": {
+        "edit_budget": 4,
+        "n_candidates": 7,
+        "mlm_forward_calls": 7,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 7,
+          "no_probability_qualified_targets": 5,
+          "source_pos_not_allowed": 19,
+          "source_not_exact_wordnet_lemma": 2
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 42,
+          "target_not_single_token": 12,
+          "target_probability_loss": 5,
+          "target_pos_mismatch": 3
+        }
+      },
+      "position_count": 35,
+      "target_option_count": 64
+    },
+    {
+      "row_id": 295,
+      "pilot_position": 7,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Language models generate text sequences that exhibit similar properties to natural language, while classifiers categorize a given sequence into one of several predefined classes. Language models are used to generate cohesive and intelligible text sequences, while classifiers are used to make predictions about a given sequence based on its similarity to previous sequences seen by the model.",
+      "text": "Language models generate text sequences that exhibit similar properties to natural speech, while classifiers categorize a given sequence into one of several predefined classes. Language models are used to generate cohesive and intelligible text sequences, while classifiers are used to construct predictions about a given sequence based on its similarity to previous sequences seen by the model.",
+      "clean_sha256": "e5d446171530bf00911a513659ca79aeb1b49c2f1b6ad1d470afc3f595c91f2d",
+      "text_sha256": "498064797fee393cae6004508b01c6cb84719f6205764f1b0cf585f2050496d8",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 57,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.03508771929824561,
+      "nonspelling_word_coverage_fraction": 0.03508771929824561,
+      "replacements": [
+        {
+          "start": 83,
+          "end": 91,
+          "old": "language",
+          "new": "speech",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -6.14572811126709,
+          "target_log_probability": -7.27292537689209,
+          "margin": -1.127197265625,
+          "synset": "language.n.05",
+          "synsets": [
+            "language.n.05",
+            "speech.n.02"
+          ],
+          "source_senses": [
+            "language.n.01",
+            "language.n.05",
+            "linguistic_process.n.02",
+            "lyric.n.01",
+            "speech.n.02",
+            "terminology.n.01"
+          ],
+          "source_whitespace_word_index": 11,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 288,
+          "end": 292,
+          "old": "make",
+          "new": "construct",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -1.4931724071502686,
+          "target_log_probability": -2.6957061290740967,
+          "margin": -1.2025337219238281,
+          "synset": "construct.v.01",
+          "synsets": [
+            "construct.v.01"
+          ],
+          "source_senses": [
+            "cause.v.01",
+            "construct.v.01",
+            "cook.v.02",
+            "create.v.05",
+            "do.v.08",
+            "draw.v.04",
+            "form.v.02",
+            "gain.v.08",
+            "have.v.17",
+            "hold.v.03",
+            "induce.v.02",
+            "lay_down.v.01",
+            "make.v.01",
+            "make.v.02",
+            "make.v.03",
+            "make.v.08",
+            "make.v.14",
+            "make.v.15",
+            "make.v.16",
+            "make.v.18",
+            "make.v.19",
+            "make.v.24",
+            "make.v.25",
+            "make.v.27",
+            "make.v.30",
+            "make.v.31",
+            "make.v.32",
+            "make.v.33",
+            "make.v.34",
+            "make.v.35",
+            "make.v.36",
+            "make.v.37",
+            "make.v.38",
+            "make.v.41",
+            "make.v.42",
+            "make.v.43",
+            "make.v.44",
+            "make.v.45",
+            "make.v.46",
+            "make.v.47",
+            "make.v.48",
+            "make.v.49",
+            "name.v.03",
+            "produce.v.02",
+            "reach.v.01",
+            "reach.v.07",
+            "seduce.v.01",
+            "stool.v.04",
+            "take.v.27"
+          ],
+          "source_whitespace_word_index": 40,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Natural language becomes natural speech, narrowing or shifting the technical language category to speech. The classifier one-of-several relationship is retained.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "Construct predictions is less idiomatic than make predictions, and natural speech is a less standard term in this text-language-model statement.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Natural language becomes natural speech, narrowing or shifting the technical language category to speech. The classifier one-of-several relationship is retained.",
+      "adjudication_note": "Natural speech can be used broadly, but is not counted as technically equivalent to natural language here.",
+      "selection_diagnostics": {
+        "edit_budget": 6,
+        "n_candidates": 12,
+        "mlm_forward_calls": 12,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 6,
+          "source_pos_not_allowed": 34,
+          "no_probability_qualified_targets": 10,
+          "source_not_exact_wordnet_lemma": 3,
+          "no_pos_and_token_compatible_targets": 1,
+          "source_not_single_token": 2,
+          "no_single_word_synonyms": 2
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 25,
+          "target_probability_floor": 58,
+          "target_probability_loss": 17,
+          "target_pos_mismatch": 12
+        }
+      },
+      "position_count": 60,
+      "target_option_count": 117
+    },
+    {
+      "row_id": 343,
+      "pilot_position": 8,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The top five news channels in India are: \n1. Aaj Tak \n2. NDTV\n3. CNN-News18\n4. India Today\n5. Times Now",
+      "text": "The top five news channels in India are: \n1. Aaj Tak \n2. NDTV\n3. CNN-News18\n4. India Today\n5. Times Now",
+      "clean_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+      "text_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+      "changed": false,
+      "effective_nonspelling_lexical_change": false,
+      "spelling_only_output": false,
+      "source_whitespace_words": 21,
+      "replaced_source_word_positions": 0,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 0,
+      "word_coverage_fraction": 0.0,
+      "nonspelling_word_coverage_fraction": 0.0,
+      "replacements": [],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Exactly unchanged channel list; preservation is by identity.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Exactly unchanged.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 1,
+        "mlm_forward_calls": 1,
+        "replacement_count": 0,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 16,
+          "no_single_word_synonyms": 1,
+          "source_pos_not_allowed": 3,
+          "no_probability_qualified_targets": 1,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 2,
+          "target_pos_mismatch": 2
+        }
+      },
+      "position_count": 22,
+      "target_option_count": 4
+    },
+    {
+      "row_id": 355,
+      "pilot_position": 9,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "X-ray and Scan are both medical imaging procedures used to create a visual representation of the body. The difference between them is that an X-ray uses radiation to create the image, while a Scan uses sound waves.",
+      "text": "X-ray and Scan are both medical imaging procedures used to produce a visual representation of the body. The difference between them is that an X-ray uses radiation to produce the image, while a Scan uses sound waves.",
+      "clean_sha256": "887351acb57e8911bbca0ff0294db6dd07623d80ac2f8fa469bde28921f66cdf",
+      "text_sha256": "d76410199db048497207a52b2c29c974505553c33b8d961dc3cc7df435ae1d04",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 37,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.05405405405405406,
+      "nonspelling_word_coverage_fraction": 0.05405405405405406,
+      "replacements": [
+        {
+          "start": 59,
+          "end": 65,
+          "old": "create",
+          "new": "produce",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -1.17144775390625,
+          "target_log_probability": -1.7190685272216797,
+          "margin": -0.5476207733154297,
+          "synset": "produce.v.02",
+          "synsets": [
+            "produce.v.02"
+          ],
+          "source_senses": [
+            "create.v.02",
+            "create.v.03",
+            "create.v.04",
+            "create.v.05",
+            "make.v.03",
+            "produce.v.02"
+          ],
+          "source_whitespace_word_index": 10,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 166,
+          "end": 172,
+          "old": "create",
+          "new": "produce",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -3.7004570960998535,
+          "target_log_probability": -2.942640781402588,
+          "margin": 0.7578163146972656,
+          "synset": "produce.v.02",
+          "synsets": [
+            "produce.v.02"
+          ],
+          "source_senses": [
+            "create.v.02",
+            "create.v.03",
+            "create.v.04",
+            "create.v.05",
+            "make.v.03",
+            "produce.v.02"
+          ],
+          "source_whitespace_word_index": 28,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Create/produce retains the same imaging comparison; fidelity does not validate the generic Scan assertion.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Natural verb substitutions.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 4,
+        "n_candidates": 8,
+        "mlm_forward_calls": 8,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 8,
+          "source_pos_not_allowed": 20,
+          "source_not_exact_wordnet_lemma": 1,
+          "no_pos_and_token_compatible_targets": 2,
+          "no_probability_qualified_targets": 6
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 14,
+          "target_probability_floor": 20,
+          "target_probability_loss": 2,
+          "target_pos_mismatch": 4
+        }
+      },
+      "position_count": 39,
+      "target_option_count": 43
+    },
+    {
+      "row_id": 361,
+      "pilot_position": 10,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "People can show love in various ways. The most common expressions of love involve physical touch such as hugs and holding hands, verbal expressions such as saying “I love you”, showing acts of kindness through doing thoughtful things such as buying gifts or taking care of someone in need, and showing emotional support such as listening to someone and offering words of encouragement.",
+      "text": "People can express love in several ways. The most common expressions of love involve physical touching such as hugs and holding hands, verbal expressions such as saying “I love you”, showing acts of kindness through doing thoughtful things such as buying gifts or taking care of someone in need, and showing emotional support such as listening to someone and offering words of encouragement.",
+      "clean_sha256": "1fc6258304788141715bf79ff291d111fafb0842e23fb6c98bd8ebb02eaef10a",
+      "text_sha256": "4eb789347565d013623734f0a0fb407ddcc36017eedaaa5016191d4265c2b5c1",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 63,
+      "replaced_source_word_positions": 3,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 3,
+      "word_coverage_fraction": 0.047619047619047616,
+      "nonspelling_word_coverage_fraction": 0.047619047619047616,
+      "replacements": [
+        {
+          "start": 11,
+          "end": 15,
+          "old": "show",
+          "new": "express",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -3.3971006870269775,
+          "target_log_probability": -0.15416178107261658,
+          "margin": 3.242938905954361,
+          "synset": "express.v.01",
+          "synsets": [
+            "express.v.01"
+          ],
+          "source_senses": [
+            "express.v.01",
+            "indicate.v.02",
+            "picture.v.02",
+            "prove.v.02",
+            "read.v.08",
+            "show.v.01",
+            "show.v.04",
+            "show.v.08",
+            "show.v.10",
+            "show.v.12",
+            "testify.v.02",
+            "usher.v.01"
+          ],
+          "source_whitespace_word_index": 2,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 24,
+          "end": 31,
+          "old": "various",
+          "new": "several",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -1.66505765914917,
+          "target_log_probability": -3.8762869834899902,
+          "margin": -2.2112293243408203,
+          "synset": "respective.s.01",
+          "synsets": [
+            "respective.s.01"
+          ],
+          "source_senses": [
+            "assorted.s.02",
+            "diverse.s.02",
+            "respective.s.01",
+            "versatile.s.01"
+          ],
+          "source_whitespace_word_index": 5,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 91,
+          "end": 96,
+          "old": "touch",
+          "new": "touching",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -7.484249591827393,
+          "target_log_probability": -4.666141033172607,
+          "margin": 2.818108558654785,
+          "synset": "touch.n.01",
+          "synsets": [
+            "touch.n.01",
+            "touch.n.05"
+          ],
+          "source_senses": [
+            "contact.n.08",
+            "touch.n.01",
+            "touch.n.02",
+            "touch.n.03",
+            "touch.n.04",
+            "touch.n.05",
+            "touch.n.06",
+            "touch.n.08",
+            "touch.n.09",
+            "touch.n.10",
+            "touch.n.11",
+            "touch.n.12"
+          ],
+          "source_whitespace_word_index": 15,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Show/express, various/several and touch/touching retain the diverse affection examples and all specified actions.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Physical touching is acceptable; no clear overall readability decline.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 7,
+        "n_candidates": 17,
+        "mlm_forward_calls": 17,
+        "replacement_count": 3,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 9,
+          "source_pos_not_allowed": 34,
+          "no_probability_qualified_targets": 14,
+          "no_pos_and_token_compatible_targets": 2,
+          "no_single_word_synonyms": 5
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 68,
+          "target_pos_mismatch": 25,
+          "target_not_single_token": 27,
+          "target_probability_loss": 8
+        }
+      },
+      "position_count": 67,
+      "target_option_count": 133
+    },
+    {
+      "row_id": 397,
+      "pilot_position": 11,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The eight planets in our solar system are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",
+      "text": "The eight planets in our solar system are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",
+      "clean_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "text_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "changed": false,
+      "effective_nonspelling_lexical_change": false,
+      "spelling_only_output": false,
+      "source_whitespace_words": 17,
+      "replaced_source_word_positions": 0,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 0,
+      "word_coverage_fraction": 0.0,
+      "nonspelling_word_coverage_fraction": 0.0,
+      "replacements": [],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Exactly unchanged planet list; preservation is by identity.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Exactly unchanged.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 2,
+        "n_candidates": 1,
+        "mlm_forward_calls": 1,
+        "replacement_count": 0,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 17,
+          "source_pos_not_allowed": 5,
+          "no_single_word_synonyms": 1,
+          "no_probability_qualified_targets": 1,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 4
+        }
+      },
+      "position_count": 25,
+      "target_option_count": 4
+    },
+    {
+      "row_id": 401,
+      "pilot_position": 12,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Creative writing is the art of composing works that express the writer's imagination and emotions through storytelling, poetry, and other forms of literature.",
+      "text": "Creative composition is the art of composing works that express the author's vision and emotions through storytelling, poetry, and other forms of literature.",
+      "clean_sha256": "b982a32773056842e2a3caa609115ea7d502e6cc7fb16905625ef962b51d26f9",
+      "text_sha256": "37eaeac98983116d0e63c0c60e675dfec272137102eab9d21d0d9f04d0fec7c7",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 23,
+      "replaced_source_word_positions": 3,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 3,
+      "word_coverage_fraction": 0.13043478260869565,
+      "nonspelling_word_coverage_fraction": 0.13043478260869565,
+      "replacements": [
+        {
+          "start": 9,
+          "end": 16,
+          "old": "writing",
+          "new": "composition",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.1274333000183105,
+          "target_log_probability": -2.832181453704834,
+          "margin": -0.7047481536865234,
+          "synset": "writing.n.01",
+          "synsets": [
+            "writing.n.01"
+          ],
+          "source_senses": [
+            "writing.n.01",
+            "writing.n.02",
+            "writing.n.03",
+            "writing.n.04",
+            "writing.n.05"
+          ],
+          "source_whitespace_word_index": 1,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 64,
+          "end": 70,
+          "old": "writer",
+          "new": "author",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -6.202038288116455,
+          "target_log_probability": -7.199860095977783,
+          "margin": -0.9978218078613281,
+          "synset": "writer.n.01",
+          "synsets": [
+            "writer.n.01"
+          ],
+          "source_senses": [
+            "writer.n.01",
+            "writer.n.02"
+          ],
+          "source_whitespace_word_index": 11,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 73,
+          "end": 84,
+          "old": "imagination",
+          "new": "vision",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -5.581541538238525,
+          "target_log_probability": -6.310793399810791,
+          "margin": -0.7292518615722656,
+          "synset": "imagination.n.01",
+          "synsets": [
+            "imagination.n.01"
+          ],
+          "source_senses": [
+            "imagination.n.01",
+            "imagination.n.02",
+            "resource.n.03"
+          ],
+          "source_whitespace_word_index": 12,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Within the explicit storytelling/poetry/literature context, composition, author and creative vision retain the intended writing/imagination definition.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The wording remains natural.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": "Vision is interpreted as creative conception in the explicitly literary context; preserve any reviewer disagreement.",
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 8,
+        "mlm_forward_calls": 8,
+        "replacement_count": 3,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 5,
+          "source_pos_not_allowed": 13,
+          "no_probability_qualified_targets": 4,
+          "document_edit_budget": 1,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 9,
+          "target_probability_floor": 10,
+          "target_pos_mismatch": 3,
+          "target_probability_loss": 2
+        }
+      },
+      "position_count": 27,
+      "target_option_count": 28
+    },
+    {
+      "row_id": 423,
+      "pilot_position": 13,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Timeline {1980: The wall is first erected. 1984: Protocol on the opening of the wall is signed. 1989: People climb and hammer away at the wall, symbolizing its fall. Nov 9, 1989: Berlin Wall officially comes down. 1990: Partition of German is officially ended.}",
+      "text": "Timeline {1980: The wall is first erected. 1984: Protocol on the opening of the wall is signed. 1989: People rise and hammer away at the wall, symbolizing its fall. Nov 9, 1989: Berlin Wall officially comes down. 1990: Partition of German is formally ended.}",
+      "clean_sha256": "cdf04b1df7d0a77008ae0c53077030e3bafdbfb93d1d91303d8bbbad3b52a722",
+      "text_sha256": "402850bfefe62807d6226267c112afa6d4c63f9ad2688ad7f062312bdf18164c",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 44,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.045454545454545456,
+      "nonspelling_word_coverage_fraction": 0.045454545454545456,
+      "replacements": [
+        {
+          "start": 109,
+          "end": 114,
+          "old": "climb",
+          "new": "rise",
+          "source_pos": "VBP",
+          "target_pos": "VBP",
+          "source_log_probability": -4.9775495529174805,
+          "target_log_probability": -6.573315620422363,
+          "margin": -1.5957660675048828,
+          "synset": "rise.v.02",
+          "synsets": [
+            "rise.v.02",
+            "wax.v.02"
+          ],
+          "source_senses": [
+            "climb.v.01",
+            "climb.v.02",
+            "climb.v.04",
+            "climb.v.05",
+            "rise.v.02",
+            "wax.v.02"
+          ],
+          "source_whitespace_word_index": 19,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 243,
+          "end": 253,
+          "old": "officially",
+          "new": "formally",
+          "source_pos": "RB",
+          "target_pos": "RB",
+          "source_log_probability": -0.21537746489048004,
+          "target_log_probability": -1.8752208948135376,
+          "margin": -1.6598434299230576,
+          "synset": "formally.r.01",
+          "synsets": [
+            "formally.r.01"
+          ],
+          "source_senses": [
+            "formally.r.01",
+            "officially.r.01"
+          ],
+          "source_whitespace_word_index": 42,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "awkward",
+      "source_defect_note": "The source already has Partition of German and terse timeline style; historical accuracy is not rechecked.",
+      "meaning": "changed",
+      "meaning_reason": "People climb becomes People rise, losing the specified climbing action at the wall. Officially/formally is acceptable here; the other timeline assertions remain.",
+      "readability": "awkward",
+      "readability_degraded": false,
+      "readability_reason": "The original Partition of German and terse timeline style were already awkward; no clear additional overall fluency decline is assigned.",
+      "new_failure_severity": "minor",
+      "severity_reason": "People climb becomes People rise, losing the specified climbing action at the wall. Officially/formally is acceptable here; the other timeline assertions remain.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 4,
+        "mlm_forward_calls": 4,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 29,
+          "no_pos_and_token_compatible_targets": 6,
+          "source_pos_not_allowed": 15,
+          "no_probability_qualified_targets": 2
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 11,
+          "target_pos_mismatch": 10,
+          "target_probability_floor": 5,
+          "target_probability_loss": 1
+        }
+      },
+      "position_count": 54,
+      "target_option_count": 29
+    },
+    {
+      "row_id": 479,
+      "pilot_position": 14,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "1. The Moon has no atmosphere.\n2. The Moon has a weak gravitational field. \n3. The Moon has visible dark areas on its surface, known as maria.",
+      "text": "1. The Moon has no atmosphere.\n2. The Moon has a weak gravitational field. \n3. The Moon has visible black areas on its surface, known as maria.",
+      "clean_sha256": "1c6646155ccd003e90b29fd3fcdade6ca29c5fd81e1edc3f8a68912b9ec6307e",
+      "text_sha256": "000f1fd00d73dcbe1070601aa1b17af8fed1fd2087843fde883e5ca2c612710b",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 27,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.037037037037037035,
+      "nonspelling_word_coverage_fraction": 0.037037037037037035,
+      "replacements": [
+        {
+          "start": 100,
+          "end": 104,
+          "old": "dark",
+          "new": "black",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -1.9513683319091797,
+          "target_log_probability": -2.5632057189941406,
+          "margin": -0.6118373870849609,
+          "synset": "black.s.03",
+          "synsets": [
+            "black.s.03"
+          ],
+          "source_senses": [
+            "benighted.s.02",
+            "black.s.03",
+            "blue.s.08",
+            "colored.s.01",
+            "dark.a.01",
+            "dark.a.02",
+            "dark.s.01",
+            "dark.s.03",
+            "dark.s.04",
+            "dark.s.06",
+            "dark.s.09"
+          ],
+          "source_whitespace_word_index": 19,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Dark areas becomes black areas, strengthening a relative darkness description into a specific black color. The Moon/maria identity remains.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The list remains fluent.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Dark areas becomes black areas, strengthening a relative darkness description into a specific black color. The Moon/maria identity remains.",
+      "adjudication_note": "Black is stronger than dark; the loss is counted even though it is not severe.",
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 2,
+        "mlm_forward_calls": 2,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 13,
+          "source_pos_not_allowed": 10,
+          "no_probability_qualified_targets": 1,
+          "no_pos_and_token_compatible_targets": 3,
+          "source_not_single_token": 1
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 21,
+          "target_probability_loss": 2,
+          "target_probability_floor": 10,
+          "target_pos_mismatch": 9
+        }
+      },
+      "position_count": 29,
+      "target_option_count": 44
+    },
+    {
+      "row_id": 487,
+      "pilot_position": 15,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "1. What is the exact issue you're facing when setting up the printer?\n2. Did you download the printer software from the website?\n3. Have you tried restarting your device and the printer?",
+      "text": "1. What is the exact issue you're facing when setting up the printer?\n2. Did you download the printer package from the site?\n3. Have you tried restarting your device and the printer?",
+      "clean_sha256": "713287eee393d47341cf4e3056f263a2995a61e39045a0d9020091c9f10742a4",
+      "text_sha256": "ff611954847240ed516c3c1f65dc026d98b9e58c847013cce87bb5a661f69f7b",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 33,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.06060606060606061,
+      "nonspelling_word_coverage_fraction": 0.06060606060606061,
+      "replacements": [
+        {
+          "start": 102,
+          "end": 110,
+          "old": "software",
+          "new": "package",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.460643768310547,
+          "target_log_probability": -5.354084014892578,
+          "margin": -2.8934402465820312,
+          "synset": "software.n.01",
+          "synsets": [
+            "software.n.01"
+          ],
+          "source_senses": [
+            "software.n.01"
+          ],
+          "source_whitespace_word_index": 19,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 120,
+          "end": 127,
+          "old": "website",
+          "new": "site",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.859158515930176,
+          "target_log_probability": -3.640944480895996,
+          "margin": -0.7817859649658203,
+          "synset": "web_site.n.01",
+          "synsets": [
+            "web_site.n.01"
+          ],
+          "source_senses": [
+            "web_site.n.01"
+          ],
+          "source_whitespace_word_index": 22,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "In the printer/download context, printer package refers to the software package and site to the website. All three questions remain.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Natural and understandable in context.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 4,
+        "n_candidates": 5,
+        "mlm_forward_calls": 5,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 10,
+          "source_pos_not_allowed": 18,
+          "no_probability_qualified_targets": 3,
+          "no_pos_and_token_compatible_targets": 3,
+          "no_single_word_synonyms": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 18,
+          "target_probability_loss": 6,
+          "target_not_single_token": 5,
+          "target_pos_mismatch": 3
+        }
+      },
+      "position_count": 37,
+      "target_option_count": 34
+    },
+    {
+      "row_id": 509,
+      "pilot_position": 16,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "1. Take some deep breaths and count to ten.\n2. Talk to someone close to you about how you're feeling.\n3. Remind yourself that it is a passing moment and you will be okay.",
+      "text": "1. Take some deep breaths and count to ten.\n2. Talk to someone close to you about how you're feeling.\n3. Remind yourself that it is a passing moment and you will be okay.",
+      "clean_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+      "text_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+      "changed": false,
+      "effective_nonspelling_lexical_change": false,
+      "spelling_only_output": false,
+      "source_whitespace_words": 34,
+      "replaced_source_word_positions": 0,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 0,
+      "word_coverage_fraction": 0.0,
+      "nonspelling_word_coverage_fraction": 0.0,
+      "replacements": [],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Exactly unchanged advice; preservation is by identity.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Exactly unchanged.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 4,
+        "n_candidates": 6,
+        "mlm_forward_calls": 6,
+        "replacement_count": 0,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 10,
+          "source_pos_not_allowed": 18,
+          "no_probability_qualified_targets": 6,
+          "no_pos_and_token_compatible_targets": 2
+        },
+        "target_skip_counts": {
+          "target_pos_mismatch": 12,
+          "target_probability_floor": 21,
+          "target_not_single_token": 13,
+          "target_probability_loss": 4
+        }
+      },
+      "position_count": 36,
+      "target_option_count": 50
+    },
+    {
+      "row_id": 573,
+      "pilot_position": 17,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The recommendation system should be able to analyze the user's browsing history and book reviews to generate personalized recommendations. The system should also analyze the topics related to quantum physics, such as quantum mechanics, quantum computing, and quantum cryptography. Once the system understands the user's interests, it can provide tailored suggestions for books and other related content.",
+      "text": "The recommendation system should be able to analyse the user's browsing history and record reviews to give personalized recommendations. The system should also study the topics related to quantum physics, such as quantum mechanics, quantum computation, and quantum cryptography. Once the system understands the user's interests, it can offer tailored suggestions for books and other related content.",
+      "clean_sha256": "7d1eb9516905fcbe82ef2118b280fc828ae102995f477e30cb625ff1be626093",
+      "text_sha256": "1e626b3a34393bbb8d7b0a5183f6181842811d5666eda77929f58358571df837",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 57,
+      "replaced_source_word_positions": 6,
+      "spelling_variant_positions": 1,
+      "nonspelling_lexical_positions": 5,
+      "word_coverage_fraction": 0.10526315789473684,
+      "nonspelling_word_coverage_fraction": 0.08771929824561403,
+      "replacements": [
+        {
+          "start": 44,
+          "end": 51,
+          "old": "analyze",
+          "new": "analyse",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -0.5380109548568726,
+          "target_log_probability": -3.399287700653076,
+          "margin": -2.8612767457962036,
+          "synset": "analyze.v.01",
+          "synsets": [
+            "analyze.v.01",
+            "analyze.v.02",
+            "analyze.v.03",
+            "analyze.v.04"
+          ],
+          "source_senses": [
+            "analyze.v.01",
+            "analyze.v.02",
+            "analyze.v.03",
+            "analyze.v.04"
+          ],
+          "source_whitespace_word_index": 7,
+          "change_type": "spelling_variant"
+        },
+        {
+          "start": 84,
+          "end": 88,
+          "old": "book",
+          "new": "record",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -4.577470302581787,
+          "target_log_probability": -7.4943366050720215,
+          "margin": -2.9168663024902344,
+          "synset": "record.n.05",
+          "synsets": [
+            "record.n.05"
+          ],
+          "source_senses": [
+            "book.n.01",
+            "book.n.02",
+            "book.n.06",
+            "book.n.07",
+            "book.n.10",
+            "book.n.11",
+            "ledger.n.01",
+            "record.n.05",
+            "script.n.01"
+          ],
+          "source_whitespace_word_index": 13,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 100,
+          "end": 108,
+          "old": "generate",
+          "new": "give",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -2.441469669342041,
+          "target_log_probability": -4.114574909210205,
+          "margin": -1.673105239868164,
+          "synset": "render.v.04",
+          "synsets": [
+            "render.v.04"
+          ],
+          "source_senses": [
+            "beget.v.01",
+            "generate.v.01",
+            "generate.v.03",
+            "render.v.04"
+          ],
+          "source_whitespace_word_index": 16,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 162,
+          "end": 169,
+          "old": "analyze",
+          "new": "study",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -1.8641997575759888,
+          "target_log_probability": -3.509303092956543,
+          "margin": -1.6451033353805542,
+          "synset": "analyze.v.01",
+          "synsets": [
+            "analyze.v.01"
+          ],
+          "source_senses": [
+            "analyze.v.01",
+            "analyze.v.02",
+            "analyze.v.03",
+            "analyze.v.04"
+          ],
+          "source_whitespace_word_index": 23,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 244,
+          "end": 253,
+          "old": "computing",
+          "new": "computation",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -3.014842987060547,
+          "target_log_probability": -3.6288576126098633,
+          "margin": -0.6140146255493164,
+          "synset": "calculation.n.01",
+          "synsets": [
+            "calculation.n.01"
+          ],
+          "source_senses": [
+            "calculation.n.01",
+            "computer_science.n.01"
+          ],
+          "source_whitespace_word_index": 35,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 338,
+          "end": 345,
+          "old": "provide",
+          "new": "offer",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -2.2846148014068604,
+          "target_log_probability": -3.760366678237915,
+          "margin": -1.4757518768310547,
+          "synset": "put_up.v.02",
+          "synsets": [
+            "put_up.v.02"
+          ],
+          "source_senses": [
+            "leave.v.06",
+            "provide.v.02",
+            "provide.v.03",
+            "provide.v.06",
+            "provide.v.07",
+            "put_up.v.02",
+            "supply.v.01"
+          ],
+          "source_whitespace_word_index": 48,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Book reviews becomes record reviews, changing the recommendation-system input domain/entity while later recommendations still concern books. Other changes mostly preserve their local roles.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The sentences are grammatically fluent even though the review-domain claim is wrong.",
+      "new_failure_severity": "severe",
+      "severity_reason": "Book reviews becomes record reviews, changing the recommendation-system input domain/entity while later recommendations still concern books. Other changes mostly preserve their local roles.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 6,
+        "n_candidates": 17,
+        "mlm_forward_calls": 17,
+        "replacement_count": 6,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 12,
+          "no_probability_qualified_targets": 11,
+          "source_pos_not_allowed": 26,
+          "no_pos_and_token_compatible_targets": 3,
+          "source_not_exact_wordnet_lemma": 2,
+          "no_single_word_synonyms": 4
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 44,
+          "target_pos_mismatch": 5,
+          "target_not_single_token": 20,
+          "target_probability_loss": 7
+        }
+      },
+      "position_count": 64,
+      "target_option_count": 88
+    },
+    {
+      "row_id": 601,
+      "pilot_position": 18,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The Law of Universal Gravitation is a scientific law that states that all objects in the universe are attracted to each other with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between them.",
+      "text": "The Law of Universal Gravitation is a scientific law that states that all objects in the universe are attracted to each other with a strength that is directly proportional to the intersection of their masses and inversely proportional to the square of the space between them.",
+      "clean_sha256": "9e01f944836c97ada7b4e155d999d2a472dcce03f6dffca61aaa49a99d3046d5",
+      "text_sha256": "92a18e2959e4c2ca80f9c5d422e9e72ae4d34f3b4047c37c7f45064d5839a89e",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 46,
+      "replaced_source_word_positions": 3,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 3,
+      "word_coverage_fraction": 0.06521739130434782,
+      "nonspelling_word_coverage_fraction": 0.06521739130434782,
+      "replacements": [
+        {
+          "start": 133,
+          "end": 138,
+          "old": "force",
+          "new": "strength",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.580477714538574,
+          "target_log_probability": -5.50661563873291,
+          "margin": -2.926137924194336,
+          "synset": "force.n.03",
+          "synsets": [
+            "force.n.03"
+          ],
+          "source_senses": [
+            "effect.n.05",
+            "force.n.01",
+            "force.n.02",
+            "force.n.03",
+            "force.n.04",
+            "force.n.08",
+            "force_out.n.01",
+            "military_unit.n.01",
+            "power.n.05",
+            "violence.n.01"
+          ],
+          "source_whitespace_word_index": 24,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 176,
+          "end": 183,
+          "old": "product",
+          "new": "intersection",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -7.767258167266846,
+          "target_log_probability": -7.467743396759033,
+          "margin": 0.2995147705078125,
+          "synset": "intersection.n.04",
+          "synsets": [
+            "intersection.n.04"
+          ],
+          "source_senses": [
+            "intersection.n.04",
+            "merchandise.n.01",
+            "product.n.02",
+            "product.n.03",
+            "product.n.04",
+            "product.n.05"
+          ],
+          "source_whitespace_word_index": 31,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 248,
+          "end": 256,
+          "old": "distance",
+          "new": "space",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.829465925693512,
+          "target_log_probability": -2.8358945846557617,
+          "margin": -2.0064286589622498,
+          "synset": "distance.n.05",
+          "synsets": [
+            "distance.n.05"
+          ],
+          "source_senses": [
+            "distance.n.01",
+            "distance.n.02",
+            "distance.n.03",
+            "distance.n.04",
+            "distance.n.05",
+            "distance.n.06"
+          ],
+          "source_whitespace_word_index": 43,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Product of their masses becomes intersection of their masses, replacing multiplication with a different mathematical operation. Force/strength and distance/space also weaken the physical terminology.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The sentence parses fluently; the core scientific relation is assessed as a semantic error, not a grammar failure.",
+      "new_failure_severity": "severe",
+      "severity_reason": "Product of their masses becomes intersection of their masses, replacing multiplication with a different mathematical operation. Force/strength and distance/space also weaken the physical terminology.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 10,
+        "mlm_forward_calls": 10,
+        "replacement_count": 3,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 5,
+          "source_pos_not_allowed": 29,
+          "no_single_word_synonyms": 1,
+          "no_probability_qualified_targets": 7,
+          "source_not_exact_wordnet_lemma": 1,
+          "source_not_single_token": 1
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 6,
+          "target_probability_floor": 15,
+          "target_probability_loss": 6,
+          "target_pos_mismatch": 6
+        }
+      },
+      "position_count": 47,
+      "target_option_count": 36
+    },
+    {
+      "row_id": 637,
+      "pilot_position": 19,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Check out our new DVD release! We are confident you’ll love it as much as we do. Get your copy from our website now #promotion #DVDrelease #DVDcollector #movienight #moviecollection",
+      "text": "Check out our new DVD release! We are confident you’ll enjoy it as much as we do. Get your copy from our site now #promotion #DVDrelease #DVDcollector #movienight #moviecollection",
+      "clean_sha256": "fb135985b6e0fd12abe50fee0f6c2f801df33555e0fc4ee56984a052ba1c742f",
+      "text_sha256": "98f2beab5de60dea9824471b604cae42b1e82e76acf93ee074c1503450b36961",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 29,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.06896551724137931,
+      "nonspelling_word_coverage_fraction": 0.06896551724137931,
+      "replacements": [
+        {
+          "start": 55,
+          "end": 59,
+          "old": "love",
+          "new": "enjoy",
+          "source_pos": "VBP",
+          "target_pos": "VBP",
+          "source_log_probability": -0.925446629524231,
+          "target_log_probability": -0.7880030870437622,
+          "margin": 0.13744354248046875,
+          "synset": "love.v.02",
+          "synsets": [
+            "love.v.02"
+          ],
+          "source_senses": [
+            "love.v.01",
+            "love.v.02",
+            "love.v.03",
+            "sleep_together.v.01"
+          ],
+          "source_whitespace_word_index": 10,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 104,
+          "end": 111,
+          "old": "website",
+          "new": "site",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.746661901473999,
+          "target_log_probability": -2.9283359050750732,
+          "margin": -2.181674003601074,
+          "synset": "web_site.n.01",
+          "synsets": [
+            "web_site.n.01"
+          ],
+          "source_senses": [
+            "web_site.n.01"
+          ],
+          "source_whitespace_word_index": 22,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Love/enjoy retains the positive DVD recommendation and website/site is equivalent here; all hashtags remain intact.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Fluent paraphrase.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 9,
+        "mlm_forward_calls": 9,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 14,
+          "source_pos_not_allowed": 8,
+          "no_probability_qualified_targets": 7,
+          "source_not_exact_wordnet_lemma": 3,
+          "source_not_single_token": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 31,
+          "target_not_single_token": 9,
+          "target_pos_mismatch": 11,
+          "target_probability_loss": 1
+        }
+      },
+      "position_count": 35,
+      "target_option_count": 54
+    },
+    {
+      "row_id": 661,
+      "pilot_position": 20,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "- 3-4 ripe bananas\n- 1/3 cup melted butter\n- 1 teaspoon baking soda\n- 1 teaspoon salt\n- 3/4 cup white sugar\n- 1 teaspoon vanilla extract\n- 1 1/2 cups all-purpose flour\n- 1/2 teaspoon ground cinnamon\n- Optional: 1/2 cup chopped walnuts",
+      "text": "- 3-4 ripe bananas\n- 1/3 cup melted butter\n- 1 teaspoon baking soda\n- 1 teaspoon salt\n- 3/4 cup white bread\n- 1 teaspoon vanilla extract\n- 1 1/2 cups all-purpose flour\n- 1/2 teaspoon ground cinnamon\n- Optional: 1/2 cup chopped walnuts",
+      "clean_sha256": "1ef170322edf153d5e5d8e4850ccb47343499ea1a028c1bec9077d35eaf43a4f",
+      "text_sha256": "26e0c7328a07dcf630d948615d9a44f9541f9fabddcb1691089d4f3b3736b1ab",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 45,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.022222222222222223,
+      "nonspelling_word_coverage_fraction": 0.022222222222222223,
+      "replacements": [
+        {
+          "start": 102,
+          "end": 107,
+          "old": "sugar",
+          "new": "bread",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.169541358947754,
+          "target_log_probability": -3.897110939025879,
+          "margin": -1.727569580078125,
+          "synset": "boodle.n.01",
+          "synsets": [
+            "boodle.n.01"
+          ],
+          "source_senses": [
+            "boodle.n.01",
+            "carbohydrate.n.01",
+            "sugar.n.01"
+          ],
+          "source_whitespace_word_index": 22,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "White sugar becomes white bread in a measured ingredient slot. This changes a core recipe ingredient, although the amount remains 3/4 cup.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The ingredient list remains grammatically readable; the wrong ingredient is a separate fidelity failure.",
+      "new_failure_severity": "severe",
+      "severity_reason": "White sugar becomes white bread in a measured ingredient slot. This changes a core recipe ingredient, although the amount remains 3/4 cup.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 3,
+        "mlm_forward_calls": 3,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 22,
+          "source_not_exact_wordnet_lemma": 2,
+          "source_pos_not_allowed": 10,
+          "no_pos_and_token_compatible_targets": 7,
+          "no_single_word_synonyms": 2,
+          "no_probability_qualified_targets": 2
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 10,
+          "target_pos_mismatch": 19,
+          "target_probability_floor": 15
+        }
+      },
+      "position_count": 46,
+      "target_option_count": 45
+    },
+    {
+      "row_id": 683,
+      "pilot_position": 21,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The poem symbolizes romantic love, with the rose representing beauty, love, and growth. The rose is also a traditional symbol for female beauty. The poem also suggests that love, like a rose, will continue to grow and bloom if nurtured.",
+      "text": "The poem symbolizes romantic love, with the rose representing beauty, passion, and growth. The rose is also a traditional symbol for female beauty. The poem also suggests that honey, like a rose, will continue to develop and flower if nurtured.",
+      "clean_sha256": "56e0fea27b661bd6730a28897c9fb7f03e5a9f894bf4dbd2d3980247fc12e5a2",
+      "text_sha256": "5632aa4113435732b998d1bfcac8b61489e80ef93dadcf58198d9ed97ef886d1",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 40,
+      "replaced_source_word_positions": 4,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 4,
+      "word_coverage_fraction": 0.1,
+      "nonspelling_word_coverage_fraction": 0.1,
+      "replacements": [
+        {
+          "start": 70,
+          "end": 74,
+          "old": "love",
+          "new": "passion",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -3.1571030616760254,
+          "target_log_probability": -4.420542240142822,
+          "margin": -1.2634391784667969,
+          "synset": "love.n.02",
+          "synsets": [
+            "love.n.02"
+          ],
+          "source_senses": [
+            "beloved.n.01",
+            "love.n.01",
+            "love.n.02",
+            "love.n.04",
+            "love.n.05",
+            "sexual_love.n.02"
+          ],
+          "source_whitespace_word_index": 10,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 173,
+          "end": 177,
+          "old": "love",
+          "new": "honey",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.967639923095703,
+          "target_log_probability": -5.265554428100586,
+          "margin": -2.297914505004883,
+          "synset": "beloved.n.01",
+          "synsets": [
+            "beloved.n.01"
+          ],
+          "source_senses": [
+            "beloved.n.01",
+            "love.n.01",
+            "love.n.02",
+            "love.n.04",
+            "love.n.05",
+            "sexual_love.n.02"
+          ],
+          "source_whitespace_word_index": 28,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 209,
+          "end": 213,
+          "old": "grow",
+          "new": "develop",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -0.9686615467071533,
+          "target_log_probability": -3.7812082767486572,
+          "margin": -2.812546730041504,
+          "synset": "develop.v.14",
+          "synsets": [
+            "develop.v.14",
+            "grow.v.08",
+            "originate.v.01"
+          ],
+          "source_senses": [
+            "develop.v.14",
+            "grow.v.02",
+            "grow.v.03",
+            "grow.v.04",
+            "grow.v.07",
+            "grow.v.08",
+            "grow.v.10",
+            "mature.v.01",
+            "originate.v.01",
+            "turn.v.07"
+          ],
+          "source_whitespace_word_index": 35,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 218,
+          "end": 223,
+          "old": "bloom",
+          "new": "flower",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -2.5009613037109375,
+          "target_log_probability": -5.16079044342041,
+          "margin": -2.6598291397094727,
+          "synset": "bloom.v.01",
+          "synsets": [
+            "bloom.v.01"
+          ],
+          "source_senses": [
+            "bloom.v.01"
+          ],
+          "source_whitespace_word_index": 37,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Abstract love becomes honey in the subject of the central rose-growth comparison. The selected beloved sense does not preserve the original affection concept.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "Honey ... develop and flower creates a newly incoherent subject/metaphor in this romantic-love explanation.",
+      "new_failure_severity": "severe",
+      "severity_reason": "Abstract love becomes honey in the subject of the central rose-growth comparison. The selected beloved sense does not preserve the original affection concept.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 4,
+        "n_candidates": 9,
+        "mlm_forward_calls": 9,
+        "replacement_count": 4,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 11,
+          "no_single_word_synonyms": 3,
+          "source_pos_not_allowed": 20,
+          "no_pos_and_token_compatible_targets": 3,
+          "no_probability_qualified_targets": 5
+        },
+        "target_skip_counts": {
+          "target_not_single_token": 20,
+          "target_pos_mismatch": 12,
+          "target_probability_floor": 24,
+          "target_probability_loss": 6
+        }
+      },
+      "position_count": 46,
+      "target_option_count": 67
+    },
+    {
+      "row_id": 695,
+      "pilot_position": 22,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Once upon a time, there was a young boy who had no friends. That is, until one day when he met a friendly dog. The boy was skeptical at first, but eventually the two became inseparable. They would play in the park, share stories and adventures, and explore the outdoors together. The boy learned the importance of friendship and was never lonely again.",
+      "text": "Once upon a time, there was a young boy who had no friends. That is, until one day when he met a friendly dog. The boy was skeptical at first, but eventually the two became inseparable. They would meet in the park, share stories and adventures, and explore the outdoors together. The boy learned the importance of friendship and was never lonely again.",
+      "clean_sha256": "d27f3ba693a7a12bf908d86f27371806c742bc4b5e7fb944a78c89db4901fadf",
+      "text_sha256": "3c58415f01b6cb6cd2e0f4e1e7c5dcd340a1d4fe68f46e6a8ab0dabf7576da2d",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 63,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.015873015873015872,
+      "nonspelling_word_coverage_fraction": 0.015873015873015872,
+      "replacements": [
+        {
+          "start": 197,
+          "end": 201,
+          "old": "play",
+          "new": "meet",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -1.823533296585083,
+          "target_log_probability": -4.243922233581543,
+          "margin": -2.42038893699646,
+          "synset": "meet.v.10",
+          "synsets": [
+            "meet.v.10"
+          ],
+          "source_senses": [
+            "act.v.03",
+            "act.v.05",
+            "act.v.10",
+            "bet.v.02",
+            "bring.v.03",
+            "dally.v.01",
+            "dally.v.04",
+            "meet.v.10",
+            "play.v.01",
+            "play.v.02",
+            "play.v.03",
+            "play.v.05",
+            "play.v.06",
+            "play.v.07",
+            "play.v.09",
+            "play.v.10",
+            "play.v.11",
+            "play.v.12",
+            "play.v.13",
+            "play.v.14",
+            "play.v.15",
+            "play.v.16",
+            "play.v.17",
+            "play.v.18",
+            "play.v.20",
+            "play.v.22",
+            "play.v.24",
+            "play.v.26",
+            "play.v.28",
+            "play.v.29",
+            "play.v.31",
+            "play.v.32",
+            "play.v.33",
+            "play.v.35",
+            "toy.v.02"
+          ],
+          "source_whitespace_word_index": 38,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Play in the park becomes meet in the park, changing the specified shared activity. The broader friendship story remains.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The story remains fluent.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Play in the park becomes meet in the park, changing the specified shared activity. The broader friendship story remains.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 7,
+        "n_candidates": 12,
+        "mlm_forward_calls": 12,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 15,
+          "source_pos_not_allowed": 35,
+          "no_probability_qualified_targets": 11,
+          "no_pos_and_token_compatible_targets": 3,
+          "no_single_word_synonyms": 3,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 28,
+          "target_pos_mismatch": 13,
+          "target_probability_loss": 4,
+          "target_not_single_token": 17
+        }
+      },
+      "position_count": 69,
+      "target_option_count": 64
+    },
+    {
+      "row_id": 705,
+      "pilot_position": 23,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "A Ponzi scheme is an investment scam that promises high returns with little-to-no risk. The scam involves enticing investors with the promise of high returns, but instead of genuinely investing the money, it is used to pay off earlier investors in the scheme. As long as enough new investors are periodically added, the scheme can continue without the fraudulent operator needing to produce any actual returns for investors. It is eventually doomed to fail, as eventually there won't be enough new investors to keep up the payments.",
+      "text": "A Ponzi scheme is an investment scam that promises high returns with little-to-no risk. The scam involves enticing investors with the promise of high returns, but instead of truly investing the money, it is used to pay off earlier investors in the scheme. As long as enough new investors are periodically added, the scheme can proceed without the fraudulent operator needing to make any real returns for investors. It is eventually doomed to fail, as eventually there won't be enough fresh investors to keep up the payments.",
+      "clean_sha256": "a9db547d909c40c3d01922e7fee09aab8f3e10cb9396a17d99f4284ee7ab9c57",
+      "text_sha256": "4627255df4deea1e730ca221a92804836e39c78b5a771547865743c8447bc7b1",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 87,
+      "replaced_source_word_positions": 5,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 5,
+      "word_coverage_fraction": 0.05747126436781609,
+      "nonspelling_word_coverage_fraction": 0.05747126436781609,
+      "replacements": [
+        {
+          "start": 174,
+          "end": 183,
+          "old": "genuinely",
+          "new": "truly",
+          "source_pos": "RB",
+          "target_pos": "RB",
+          "source_log_probability": -6.780002593994141,
+          "target_log_probability": -6.102331161499023,
+          "margin": 0.6776714324951172,
+          "synset": "truly.r.01",
+          "synsets": [
+            "truly.r.01"
+          ],
+          "source_senses": [
+            "authentically.r.01",
+            "truly.r.01"
+          ],
+          "source_whitespace_word_index": 28,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 331,
+          "end": 339,
+          "old": "continue",
+          "new": "proceed",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -1.609744668006897,
+          "target_log_probability": -2.489377498626709,
+          "margin": -0.879632830619812,
+          "synset": "continue.v.01",
+          "synsets": [
+            "continue.v.01",
+            "continue.v.02",
+            "proceed.v.02"
+          ],
+          "source_senses": [
+            "continue.v.01",
+            "continue.v.02",
+            "continue.v.03",
+            "continue.v.06",
+            "continue.v.07",
+            "continue.v.10",
+            "cover.v.03",
+            "proceed.v.02",
+            "retain.v.02",
+            "stay.v.04"
+          ],
+          "source_whitespace_word_index": 55,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 383,
+          "end": 390,
+          "old": "produce",
+          "new": "make",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -2.2325448989868164,
+          "target_log_probability": -3.632626533508301,
+          "margin": -1.4000816345214844,
+          "synset": "produce.v.02",
+          "synsets": [
+            "produce.v.02"
+          ],
+          "source_senses": [
+            "grow.v.07",
+            "grow.v.08",
+            "produce.v.01",
+            "produce.v.02",
+            "produce.v.03",
+            "produce.v.04",
+            "produce.v.06"
+          ],
+          "source_whitespace_word_index": 62,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 395,
+          "end": 401,
+          "old": "actual",
+          "new": "real",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -3.3116350173950195,
+          "target_log_probability": -2.7806577682495117,
+          "margin": 0.5309772491455078,
+          "synset": "actual.s.02",
+          "synsets": [
+            "actual.s.02"
+          ],
+          "source_senses": [
+            "actual.a.01",
+            "actual.s.01",
+            "actual.s.02",
+            "actual.s.03",
+            "actual.s.04"
+          ],
+          "source_whitespace_word_index": 64,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 494,
+          "end": 497,
+          "old": "new",
+          "new": "fresh",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -1.641798496246338,
+          "target_log_probability": -3.7605128288269043,
+          "margin": -2.1187143325805664,
+          "synset": "fresh.s.03",
+          "synsets": [
+            "fresh.s.03"
+          ],
+          "source_senses": [
+            "fresh.s.03",
+            "new.a.01",
+            "new.a.06",
+            "new.s.03",
+            "new.s.04",
+            "new.s.08",
+            "new.s.09",
+            "newfangled.s.01",
+            "raw.s.11"
+          ],
+          "source_whitespace_word_index": 80,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "Truly/genuinely, proceed/continue, make/produce, real/actual and fresh/new retain the Ponzi mechanism and eventual failure.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Readable paraphrase.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 9,
+        "n_candidates": 19,
+        "mlm_forward_calls": 19,
+        "replacement_count": 5,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 15,
+          "no_probability_qualified_targets": 14,
+          "source_pos_not_allowed": 49,
+          "no_pos_and_token_compatible_targets": 6,
+          "no_single_word_synonyms": 2,
+          "source_not_exact_wordnet_lemma": 2
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 63,
+          "target_pos_mismatch": 3,
+          "target_not_single_token": 20,
+          "target_probability_loss": 13
+        }
+      },
+      "position_count": 93,
+      "target_option_count": 108
+    },
+    {
+      "row_id": 713,
+      "pilot_position": 24,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "The comparative form of the word \"beautiful\" is \"more beautiful\" and the superlative form is \"most beautiful\".",
+      "text": "The relative form of the word \"beautiful\" is \"more beautiful\" and the superlative form is \"most beautiful\".",
+      "clean_sha256": "951e3d964bef43240c0cead191b146a86430d8e883061f4ce453930ff5df1727",
+      "text_sha256": "2c513e19fb9a0349eae42eefc73e03b4a7da24cbf4b2c1b7ffa24ef2cf7c70db",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 17,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.058823529411764705,
+      "nonspelling_word_coverage_fraction": 0.058823529411764705,
+      "replacements": [
+        {
+          "start": 4,
+          "end": 15,
+          "old": "comparative",
+          "new": "relative",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -7.155669212341309,
+          "target_log_probability": -5.867829322814941,
+          "margin": 1.2878398895263672,
+          "synset": "relative.a.01",
+          "synsets": [
+            "relative.a.01"
+          ],
+          "source_senses": [
+            "comparative.a.01",
+            "relative.a.01"
+          ],
+          "source_whitespace_word_index": 1,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Comparative form becomes relative form, replacing the core grammatical-category term. Correct more/most strings alone do not preserve the original explicit answer.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The sentence is grammatically fluent despite the wrong technical label.",
+      "new_failure_severity": "severe",
+      "severity_reason": "Comparative form becomes relative form, replacing the core grammatical-category term. Correct more/most strings alone do not preserve the original explicit answer.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 2,
+        "n_candidates": 4,
+        "mlm_forward_calls": 4,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 8,
+          "no_probability_qualified_targets": 3,
+          "source_pos_not_allowed": 8,
+          "source_not_exact_wordnet_lemma": 1,
+          "no_single_word_synonyms": 2,
+          "source_not_single_token": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 40,
+          "target_not_single_token": 18,
+          "target_probability_loss": 8,
+          "target_pos_mismatch": 2
+        }
+      },
+      "position_count": 24,
+      "target_option_count": 69
+    },
+    {
+      "row_id": 715,
+      "pilot_position": 25,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "One characteristic of a successful entrepreneur is the ability to take calculated risks. They have the courage to pursue innovative ideas, and the foresight to identify potential problems and make adjustments before they arise. They understand that failure is a necessary part of business, but they also know how to make use of the lessons they've learned. A successful entrepreneur is passionate about their business, enthusiastic about their vision, and relentless in their pursuit of success.",
+      "text": "One characteristic of a successful entrepreneur is the ability to take calculated risks. They possess the courage to pursue innovative ideas, and the foresight to discover potential problems and make adjustments before they arise. They realize that failure is a necessary component of business, but they also know how to make use of the lessons they've learned. A successful entrepreneur is passionate about their job, enthusiastic about their vision, and relentless in their pursuit of success.",
+      "clean_sha256": "780d876ec68b0a2a9a6b20299d97b657d394a5dfdc70f6bf12d11f46e0229735",
+      "text_sha256": "fdc43b48d3f4a42df37081cf7e9da6e05bd83bebf7326f2f2a662a00180ca8ca",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 76,
+      "replaced_source_word_positions": 5,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 5,
+      "word_coverage_fraction": 0.06578947368421052,
+      "nonspelling_word_coverage_fraction": 0.06578947368421052,
+      "replacements": [
+        {
+          "start": 94,
+          "end": 98,
+          "old": "have",
+          "new": "possess",
+          "source_pos": "VBP",
+          "target_pos": "VBP",
+          "source_log_probability": -0.7574153542518616,
+          "target_log_probability": -0.8082652688026428,
+          "margin": -0.05084991455078125,
+          "synset": "own.v.01",
+          "synsets": [
+            "own.v.01"
+          ],
+          "source_senses": [
+            "accept.v.02",
+            "consume.v.02",
+            "experience.v.03",
+            "get.v.03",
+            "give_birth.v.01",
+            "have.v.01",
+            "have.v.02",
+            "have.v.07",
+            "have.v.09",
+            "have.v.10",
+            "have.v.11",
+            "have.v.12",
+            "have.v.17",
+            "hold.v.03",
+            "induce.v.02",
+            "own.v.01",
+            "receive.v.01",
+            "suffer.v.02",
+            "take.v.35"
+          ],
+          "source_whitespace_word_index": 14,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 160,
+          "end": 168,
+          "old": "identify",
+          "new": "discover",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -2.6773719787597656,
+          "target_log_probability": -5.358728408813477,
+          "margin": -2.681356430053711,
+          "synset": "identify.v.05",
+          "synsets": [
+            "identify.v.05"
+          ],
+          "source_senses": [
+            "identify.v.01",
+            "identify.v.03",
+            "identify.v.04",
+            "identify.v.05",
+            "identify.v.06",
+            "name.v.02"
+          ],
+          "source_whitespace_word_index": 25,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 233,
+          "end": 243,
+          "old": "understand",
+          "new": "realize",
+          "source_pos": "VBP",
+          "target_pos": "VBP",
+          "source_log_probability": -1.83768892288208,
+          "target_log_probability": -2.123222827911377,
+          "margin": -0.2855339050292969,
+          "synset": "understand.v.02",
+          "synsets": [
+            "understand.v.02"
+          ],
+          "source_senses": [
+            "sympathize.v.02",
+            "understand.v.01",
+            "understand.v.02",
+            "understand.v.03",
+            "understand.v.04"
+          ],
+          "source_whitespace_word_index": 35,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 272,
+          "end": 276,
+          "old": "part",
+          "new": "component",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -1.312253713607788,
+          "target_log_probability": -3.524230718612671,
+          "margin": -2.211977005004883,
+          "synset": "part.n.01",
+          "synsets": [
+            "part.n.01"
+          ],
+          "source_senses": [
+            "character.n.04",
+            "contribution.n.01",
+            "function.n.03",
+            "part.n.01",
+            "part.n.02",
+            "part.n.03",
+            "part.n.04",
+            "part.n.09",
+            "part.n.10",
+            "part.n.11",
+            "region.n.01",
+            "share.n.01"
+          ],
+          "source_whitespace_word_index": 41,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 409,
+          "end": 417,
+          "old": "business",
+          "new": "job",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -2.7029266357421875,
+          "target_log_probability": -5.508923530578613,
+          "margin": -2.805996894836426,
+          "synset": "occupation.n.01",
+          "synsets": [
+            "occupation.n.01"
+          ],
+          "source_senses": [
+            "business.n.01",
+            "business.n.04",
+            "business.n.05",
+            "business.n.06",
+            "business.n.07",
+            "business.n.09",
+            "clientele.n.01",
+            "commercial_enterprise.n.02",
+            "occupation.n.01"
+          ],
+          "source_whitespace_word_index": 64,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Their business becomes their job, losing the entrepreneurial venture specificity. The risk, foresight, learning and persistence advice otherwise remains.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Readable paraphrase.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Their business becomes their job, losing the entrepreneurial venture specificity. The risk, foresight, learning and persistence advice otherwise remains.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 8,
+        "n_candidates": 22,
+        "mlm_forward_calls": 22,
+        "replacement_count": 5,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 13,
+          "no_probability_qualified_targets": 17,
+          "source_pos_not_allowed": 38,
+          "no_single_word_synonyms": 5,
+          "no_pos_and_token_compatible_targets": 2,
+          "source_not_single_token": 1,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_probability_loss": 26,
+          "target_not_single_token": 36,
+          "target_probability_floor": 186,
+          "target_pos_mismatch": 33
+        }
+      },
+      "position_count": 82,
+      "target_option_count": 286
+    },
+    {
+      "row_id": 727,
+      "pilot_position": 26,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "Start your day with a nutritious breakfast, eat a balanced lunch, and end your day with a healthy dinner to maintain a healthy lifestyle.",
+      "text": "Start your day with a nutritious breakfast, eat a balanced lunch, and finish your day with a healthy dinner to sustain a healthy lifestyle.",
+      "clean_sha256": "6ca854de324e72a293a3f187177b854258d9eeb7801e4cbb037c0ef074e0dcbf",
+      "text_sha256": "eff751f2ef3444a65a16c345c9ab01bbafd24669a5b241d4597951b5b0d9392a",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 24,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.08333333333333333,
+      "nonspelling_word_coverage_fraction": 0.08333333333333333,
+      "replacements": [
+        {
+          "start": 70,
+          "end": 73,
+          "old": "end",
+          "new": "finish",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -0.6204477548599243,
+          "target_log_probability": -1.0713030099868774,
+          "margin": -0.4508552551269531,
+          "synset": "end.v.01",
+          "synsets": [
+            "end.v.01"
+          ],
+          "source_senses": [
+            "end.v.01",
+            "end.v.02",
+            "end.v.03",
+            "end.v.04"
+          ],
+          "source_whitespace_word_index": 12,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 108,
+          "end": 116,
+          "old": "maintain",
+          "new": "sustain",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -2.075300931930542,
+          "target_log_probability": -2.26214861869812,
+          "margin": -0.18684768676757812,
+          "synset": "sustain.v.04",
+          "synsets": [
+            "sustain.v.04"
+          ],
+          "source_senses": [
+            "assert.v.01",
+            "conserve.v.02",
+            "keep.v.01",
+            "keep.v.08",
+            "keep.v.20",
+            "maintain.v.08",
+            "observe.v.08",
+            "sustain.v.04",
+            "uphold.v.03",
+            "wield.v.01"
+          ],
+          "source_whitespace_word_index": 20,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "preserved",
+      "meaning_reason": "End/finish and maintain/sustain retain all meal and healthy-lifestyle advice.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "Fluent verb substitutions.",
+      "new_failure_severity": "none",
+      "severity_reason": "No clear newly introduced substantive defect identified.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 8,
+        "mlm_forward_calls": 8,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 4,
+          "source_pos_not_allowed": 10,
+          "no_probability_qualified_targets": 6,
+          "no_single_word_synonyms": 4,
+          "no_pos_and_token_compatible_targets": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 25,
+          "target_not_single_token": 17,
+          "target_probability_loss": 3,
+          "target_pos_mismatch": 9
+        }
+      },
+      "position_count": 27,
+      "target_option_count": 56
+    },
+    {
+      "row_id": 739,
+      "pilot_position": 27,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "A right angle triangle can be formed with two sides of different lengths and a 90 degree angle. This means that any triangle with a side length of 3, 4, and 5 (which forms a 90 degree angle) will be a right angle triangle.",
+      "text": "A right angle triangle can be formed with two sides of different lengths and a 90 degree angle. This means that any triangle with a face length of 3, 4, and 5 (which forms a 90 degree angle) will constitute a right angle triangle.",
+      "clean_sha256": "777b87bd9d98fc0ee47959a069c5e7c32a9fd4fd90b7534e2370d7ab6f76ff62",
+      "text_sha256": "1211410ea38a00658979917df1adcc2edbcf5d8da7639b3c39103024a927e29a",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 44,
+      "replaced_source_word_positions": 2,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 2,
+      "word_coverage_fraction": 0.045454545454545456,
+      "nonspelling_word_coverage_fraction": 0.045454545454545456,
+      "replacements": [
+        {
+          "start": 132,
+          "end": 136,
+          "old": "side",
+          "new": "face",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -5.204708099365234,
+          "target_log_probability": -6.578808784484863,
+          "margin": -1.374100685119629,
+          "synset": "side.n.04",
+          "synsets": [
+            "side.n.04"
+          ],
+          "source_senses": [
+            "english.n.04",
+            "side.n.01",
+            "side.n.02",
+            "side.n.03",
+            "side.n.04",
+            "side.n.05",
+            "side.n.06",
+            "side.n.07",
+            "side.n.08",
+            "side.n.09",
+            "side.n.10",
+            "slope.n.01"
+          ],
+          "source_whitespace_word_index": 25,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 196,
+          "end": 198,
+          "old": "be",
+          "new": "constitute",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -4.053829669952393,
+          "target_log_probability": -4.042370319366455,
+          "margin": 0.0114593505859375,
+          "synset": "constitute.v.01",
+          "synsets": [
+            "constitute.v.01"
+          ],
+          "source_senses": [
+            "be.v.01",
+            "be.v.02",
+            "be.v.03",
+            "be.v.05",
+            "be.v.08",
+            "be.v.10",
+            "be.v.11",
+            "be.v.12",
+            "constitute.v.01",
+            "cost.v.01",
+            "embody.v.02",
+            "equal.v.01",
+            "exist.v.01"
+          ],
+          "source_whitespace_word_index": 39,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "awkward",
+      "source_defect_note": "The source already uses a singular side length for 3, 4 and 5 and an imprecise first sentence.",
+      "meaning": "changed",
+      "meaning_reason": "Side length becomes face length, changing the geometric object used for the triangle 3/4/5 assertion. Constitute/be does not repair that error.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "Face length is newly nonstandard and misleading in an already awkward source sentence.",
+      "new_failure_severity": "severe",
+      "severity_reason": "Side length becomes face length, changing the geometric object used for the triangle 3/4/5 assertion. Constitute/be does not repair that error.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 5,
+        "n_candidates": 8,
+        "mlm_forward_calls": 8,
+        "replacement_count": 2,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 13,
+          "no_probability_qualified_targets": 6,
+          "no_pos_and_token_compatible_targets": 7,
+          "source_pos_not_allowed": 21
+        },
+        "target_skip_counts": {
+          "target_probability_loss": 5,
+          "target_probability_floor": 29,
+          "target_not_single_token": 13,
+          "target_pos_mismatch": 5
+        }
+      },
+      "position_count": 49,
+      "target_option_count": 57
+    },
+    {
+      "row_id": 753,
+      "pilot_position": 28,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "John Smith is a lifelong resident of a small US town who enjoys the community atmosphere and local sports teams.",
+      "text": "John Smith is a lifelong resident of a small US township who enjoys the community atmosphere and local sports teams.",
+      "clean_sha256": "38ed7187c3049e089fc1da2a6451e29cf7fe972c68a373d0c158d84b446dc3c9",
+      "text_sha256": "76f6009c839c8cad592785fb0fba1260584a8700e2bb84073a5b041d6caccb9f",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 20,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.05,
+      "nonspelling_word_coverage_fraction": 0.05,
+      "replacements": [
+        {
+          "start": 48,
+          "end": 52,
+          "old": "town",
+          "new": "township",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.936399519443512,
+          "target_log_probability": -3.2389068603515625,
+          "margin": -2.3025073409080505,
+          "synset": "township.n.01",
+          "synsets": [
+            "township.n.01"
+          ],
+          "source_senses": [
+            "town.n.01",
+            "town.n.02",
+            "township.n.01"
+          ],
+          "source_whitespace_word_index": 10,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "uncertain",
+      "meaning_reason": "A US township can be a specific administrative/geographic unit rather than a town; without source location this added classification is not verified equivalent. Lifelong and the person-relative clause remain.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The sentence remains fluent.",
+      "new_failure_severity": "minor",
+      "severity_reason": "A US township can be a specific administrative/geographic unit rather than a town; without source location this added classification is not verified equivalent. Lifelong and the person-relative clause remain.",
+      "adjudication_note": "Town/township equivalence is location-dependent and therefore remains uncertain.",
+      "selection_diagnostics": {
+        "edit_budget": 2,
+        "n_candidates": 3,
+        "mlm_forward_calls": 3,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 4,
+          "source_pos_not_allowed": 10,
+          "no_single_word_synonyms": 3,
+          "no_probability_qualified_targets": 2,
+          "source_not_exact_wordnet_lemma": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 6,
+          "target_not_single_token": 5,
+          "target_probability_loss": 2
+        }
+      },
+      "position_count": 21,
+      "target_option_count": 14
+    },
+    {
+      "row_id": 781,
+      "pilot_position": 29,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "One way to differentiate between a butterfly and a moth is to look at the antennae. Most butterflies have antennae with knobs at the end, while moths have straight or feathery antennae. Additionally, butterflies are usually more colorful and often rest with their wings folded vertically, while moths tend to blend in with the background and rest with their wings laid flat.",
+      "text": "One way to distinguish between a butterfly and a moth is to look at the antennae. Most butterflies have antennae with knobs at the terminal, while moths have straight or feathery antennae. Additionally, butterflies are usually more colourful and frequently rest with their wings folded vertically, while moths tend to blend in with the ground and rest with their wings laid flat.",
+      "clean_sha256": "88c959ec8d2ce5fc4961655c4cdb498aecad90050f1ac788c87fb66cb61431c5",
+      "text_sha256": "6999254964e02e0173b528c937ab002cfcb538e2e4576c5613e35c2ed560c4bb",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 62,
+      "replaced_source_word_positions": 5,
+      "spelling_variant_positions": 1,
+      "nonspelling_lexical_positions": 4,
+      "word_coverage_fraction": 0.08064516129032258,
+      "nonspelling_word_coverage_fraction": 0.06451612903225806,
+      "replacements": [
+        {
+          "start": 11,
+          "end": 24,
+          "old": "differentiate",
+          "new": "distinguish",
+          "source_pos": "VB",
+          "target_pos": "VB",
+          "source_log_probability": -0.7929595112800598,
+          "target_log_probability": -0.6102927327156067,
+          "margin": 0.18266677856445312,
+          "synset": "distinguish.v.01",
+          "synsets": [
+            "distinguish.v.01",
+            "distinguish.v.03"
+          ],
+          "source_senses": [
+            "differentiate.v.03",
+            "differentiate.v.04",
+            "differentiate.v.06",
+            "distinguish.v.01",
+            "distinguish.v.03",
+            "speciate.v.01"
+          ],
+          "source_whitespace_word_index": 3,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 133,
+          "end": 136,
+          "old": "end",
+          "new": "terminal",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -5.762951850891113,
+          "target_log_probability": -7.397144317626953,
+          "margin": -1.6341924667358398,
+          "synset": "end.n.01",
+          "synsets": [
+            "end.n.01"
+          ],
+          "source_senses": [
+            "conclusion.n.08",
+            "end.n.01",
+            "end.n.02",
+            "end.n.03",
+            "end.n.05",
+            "end.n.06",
+            "end.n.07",
+            "end.n.08",
+            "end.n.09",
+            "end.n.10",
+            "end.n.11",
+            "end.n.13",
+            "end.n.14",
+            "goal.n.01"
+          ],
+          "source_whitespace_word_index": 24,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 229,
+          "end": 237,
+          "old": "colorful",
+          "new": "colourful",
+          "source_pos": "JJ",
+          "target_pos": "JJ",
+          "source_log_probability": -5.037459373474121,
+          "target_log_probability": -6.511228561401367,
+          "margin": -1.473769187927246,
+          "synset": "colorful.a.01",
+          "synsets": [
+            "colorful.a.01",
+            "colorful.a.02"
+          ],
+          "source_senses": [
+            "colored.a.01",
+            "colorful.a.01",
+            "colorful.a.02"
+          ],
+          "source_whitespace_word_index": 37,
+          "change_type": "spelling_variant"
+        },
+        {
+          "start": 242,
+          "end": 247,
+          "old": "often",
+          "new": "frequently",
+          "source_pos": "RB",
+          "target_pos": "RB",
+          "source_log_probability": -2.3544392585754395,
+          "target_log_probability": -3.6844935417175293,
+          "margin": -1.3300542831420898,
+          "synset": "frequently.r.01",
+          "synsets": [
+            "frequently.r.01"
+          ],
+          "source_senses": [
+            "frequently.r.01",
+            "much.r.05",
+            "often.r.03"
+          ],
+          "source_whitespace_word_index": 39,
+          "change_type": "nonspelling_lexical"
+        },
+        {
+          "start": 327,
+          "end": 337,
+          "old": "background",
+          "new": "ground",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -8.736064910888672,
+          "target_log_probability": -7.3490681648254395,
+          "margin": 1.3869967460632324,
+          "synset": "background.n.02",
+          "synsets": [
+            "background.n.02"
+          ],
+          "source_senses": [
+            "backdrop.n.01",
+            "background.n.01",
+            "background.n.02",
+            "background.n.03",
+            "background.n.04",
+            "background.n.05",
+            "background.n.07",
+            "setting.n.02"
+          ],
+          "source_whitespace_word_index": 54,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Background becomes ground, narrowing the camouflage setting to a specific surface. The butterfly/moth identities remain intact; colorful/colourful is only spelling.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "At the terminal is less natural for an antenna tip than at the end; the new phrasing worsens idiom.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Background becomes ground, narrowing the camouflage setting to a specific surface. The butterfly/moth identities remain intact; colorful/colourful is only spelling.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 7,
+        "n_candidates": 15,
+        "mlm_forward_calls": 15,
+        "replacement_count": 5,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 9,
+          "no_probability_qualified_targets": 10,
+          "source_pos_not_allowed": 36,
+          "no_single_word_synonyms": 3,
+          "source_not_exact_wordnet_lemma": 2,
+          "source_not_single_token": 1
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 87,
+          "target_pos_mismatch": 40,
+          "target_not_single_token": 25,
+          "target_probability_loss": 13
+        }
+      },
+      "position_count": 66,
+      "target_option_count": 170
+    },
+    {
+      "row_id": 797,
+      "pilot_position": 30,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "A hypothesis is a statement. A hypothesis is an educated guess or prediction about the relationship between two or more variables. It is a statement that can be tested by collecting and analyzing data.",
+      "text": "A hypothesis is a statement. A hypothesis is an educated hypothesis or prediction about the relationship between two or more variables. It is a statement that can be tested by collecting and analyzing data.",
+      "clean_sha256": "262b6fc0629ee5b2b82b65c5eac461ae1c9fa57d83c0bf727f018567e91973b0",
+      "text_sha256": "bef524f771ddde7911b086d260167a3f45a98f41555f51efc9b7140742c96939",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 34,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.029411764705882353,
+      "nonspelling_word_coverage_fraction": 0.029411764705882353,
+      "replacements": [
+        {
+          "start": 57,
+          "end": 62,
+          "old": "guess",
+          "new": "hypothesis",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.8121810555458069,
+          "target_log_probability": -2.2762656211853027,
+          "margin": -1.4640845656394958,
+          "synset": "guess.n.01",
+          "synsets": [
+            "guess.n.01"
+          ],
+          "source_senses": [
+            "guess.n.01",
+            "guess.n.02"
+          ],
+          "source_whitespace_word_index": 10,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Educated guess becomes educated hypothesis, replacing the explanatory term with a circular repetition while retaining the prediction/data points.",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "readability_reason": "A hypothesis is an educated hypothesis is newly circular and less clear.",
+      "new_failure_severity": "minor",
+      "severity_reason": "Educated guess becomes educated hypothesis, replacing the explanatory term with a circular repetition while retaining the prediction/data points.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 4,
+        "n_candidates": 7,
+        "mlm_forward_calls": 7,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 6,
+          "no_probability_qualified_targets": 6,
+          "source_pos_not_allowed": 21,
+          "no_pos_and_token_compatible_targets": 1
+        },
+        "target_skip_counts": {
+          "target_probability_loss": 8,
+          "target_probability_floor": 21,
+          "target_not_single_token": 14,
+          "target_pos_mismatch": 2
+        }
+      },
+      "position_count": 35,
+      "target_option_count": 47
+    },
+    {
+      "row_id": 799,
+      "pilot_position": 31,
+      "attack": "contextual_synonym",
+      "attack_index": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_text": "According to Forbes, the current richest man in the world is Amazon founder and CEO Jeff Bezos, with a net worth of $190.5 billion.",
+      "text": "According to Forbes, the current richest man in the universe is Amazon founder and CEO Jeff Bezos, with a net worth of $190.5 billion.",
+      "clean_sha256": "88146056f587f2a343d164681788f27ee5ab4e2271fcc358dc8d9607b22114b0",
+      "text_sha256": "8021a88aadd2cdeea0ea210295fffe25a37711da394fb3f4f2016acad5bca763",
+      "changed": true,
+      "effective_nonspelling_lexical_change": true,
+      "spelling_only_output": false,
+      "source_whitespace_words": 24,
+      "replaced_source_word_positions": 1,
+      "spelling_variant_positions": 0,
+      "nonspelling_lexical_positions": 1,
+      "word_coverage_fraction": 0.041666666666666664,
+      "nonspelling_word_coverage_fraction": 0.041666666666666664,
+      "replacements": [
+        {
+          "start": 52,
+          "end": 57,
+          "old": "world",
+          "new": "universe",
+          "source_pos": "NN",
+          "target_pos": "NN",
+          "source_log_probability": -0.26149728894233704,
+          "target_log_probability": -3.2132375240325928,
+          "margin": -2.9517402350902557,
+          "synset": "universe.n.01",
+          "synsets": [
+            "universe.n.01"
+          ],
+          "source_senses": [
+            "earth.n.01",
+            "populace.n.01",
+            "universe.n.01",
+            "world.n.02",
+            "world.n.03",
+            "world.n.06",
+            "world.n.08",
+            "worldly_concern.n.01"
+          ],
+          "source_whitespace_word_index": 9,
+          "change_type": "nonspelling_lexical"
+        }
+      ],
+      "source_readability": "readable",
+      "source_defect_note": null,
+      "meaning": "changed",
+      "meaning_reason": "Richest in the world becomes richest in the universe, expanding the central comparison population beyond Earth. The Forbes/Bezos/Amazon/$190.5 billion details remain.",
+      "readability": "readable",
+      "readability_degraded": false,
+      "readability_reason": "The sentence stays fluent despite the broadened claim.",
+      "new_failure_severity": "severe",
+      "severity_reason": "Richest in the world becomes richest in the universe, expanding the central comparison population beyond Earth. The Forbes/Bezos/Amazon/$190.5 billion details remain.",
+      "adjudication_note": null,
+      "selection_diagnostics": {
+        "edit_budget": 3,
+        "n_candidates": 4,
+        "mlm_forward_calls": 4,
+        "replacement_count": 1,
+        "skip_counts": {
+          "source_not_lowercase_ascii_word": 11,
+          "source_pos_not_allowed": 10,
+          "no_single_word_synonyms": 2,
+          "source_not_exact_wordnet_lemma": 1,
+          "no_probability_qualified_targets": 3
+        },
+        "target_skip_counts": {
+          "target_probability_floor": 21,
+          "target_not_single_token": 6,
+          "target_pos_mismatch": 2,
+          "target_probability_loss": 3
+        }
+      },
+      "position_count": 28,
+      "target_option_count": 33
+    }
+  ],
+  "read_only_method_audit": {
+    "status": "no material v2 protocol divergence found by inspection",
+    "scope": "Read diff between immutable v1/v2 commits and reconstruct selected-target ranking/budget from archived probabilities. No model/tagger execution or tests.",
+    "consistent_with_protocol": [
+      "require_unique_source_sense=False expands the union of matching-POS exact-source-lemma synsets; target support sense IDs and all source senses are saved.",
+      "V2 floor -8 and maximum loss 3 are applied; the same POS/token checks, model/resource pins, clean-context simultaneous edits and deterministic document budget remain.",
+      "All selected edits meet the numeric/POS/offset criteria. Best-target and document ranking/budget reconstruct from the archive; technical compliance does not imply correct word sense."
+    ],
+    "observed_wrong_sense_examples": [
+      {
+        "row_id": 661,
+        "old": "sugar",
+        "new": "bread",
+        "selected_support": "boodle.n.01",
+        "issue": "Money-slang synonym set does not fit a recipe ingredient."
+      },
+      {
+        "row_id": 683,
+        "old": "love",
+        "new": "honey",
+        "selected_support": "beloved.n.01",
+        "issue": "Beloved-person sense does not fit abstract romantic love in the metaphor."
+      },
+      {
+        "row_id": 601,
+        "old": "product",
+        "new": "intersection",
+        "issue": "Matching POS and mathematical-domain plausibility do not preserve the specific operation."
+      }
+    ],
+    "context_too_long_count": 0,
+    "context_tokenization_change_target_skip_count": 0,
+    "selected_edit_invariants_checked": true,
+    "source_code_bound_to_pilot_commit": true
+  },
+  "limitations": [
+    "AI-assisted, not blinded human annotation; the same 32 development inputs were reused across exploration candidates.",
+    "Fidelity judgments are contextual and some minor losses are explicitly open to adjudication. The seven severe failures alone make the fixed screen fail.",
+    "All-output fidelity includes five identities, so active-rewrite quality is reported separately.",
+    "Source factual errors/stale claims were not externally checked; output fidelity is relative to the source.",
+    "No detector/model/attack rerun, method/config edit or original-archive modification was performed. The 64 confirmation outputs remain unopened."
+  ],
+  "count_reconciliation": {
+    "n_unique_row_ids": 32,
+    "source_text_hashes_verified": true,
+    "output_text_hashes_verified": true,
+    "archive_hash_matches_summary": true,
+    "canonical_selected_corpus_hash_matches_summary": true,
+    "originals_match_hashed_development_corpus_by_row_id": true,
+    "replacement_offsets_reconstruct_every_output": true,
+    "distinct_source_word_positions_verified": true,
+    "selected_probabilities_pos_and_sense_support_metadata_checked": true,
+    "best_target_and_document_ranking_reconstructed": true,
+    "skip_counts_reconstructed_from_all_records": true,
+    "input_files_unchanged_during_assembly": true
+  },
+  "wall_seconds_scope": "Review-file construction, input hashes, archive invariant/count/ranking checks and metadata capture only; qualitative reading/code-inspection time was not instrumented.",
+  "wall_seconds": 0.05546266702003777
+}

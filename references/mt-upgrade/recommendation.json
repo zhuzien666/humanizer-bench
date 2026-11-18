@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "metadata_audited",
+  "audited_at_utc": "2026-11-18T01:55:16.955577Z",
+  "scope": "Primary model-card/config review only; no weights downloaded and no local inference or quality experiment performed.",
+  "recommendation": {
+    "pivot": "fr",
+    "forward_model": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+    "forward_revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+    "backward_model": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+    "backward_revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+    "parameters_per_model_from_safetensors_metadata": 230699801,
+    "license": "cc-by-4.0",
+    "proposed_explicit_generation": {
+      "num_beams": 4,
+      "do_sample": false,
+      "max_length": 512,
+      "renormalize_logits": true
+    },
+    "proposed_inference_device": "cpu",
+    "proposed_inference_dtype": "torch.float32",
+    "strict_limits": true,
+    "round_trip": "existing sentence-wise EN->FR->EN; no semantic guarantee"
+  },
+  "compatibility": {
+    "architectures": [
+      "MarianMTModel"
+    ],
+    "model_type": "marian",
+    "tokenizer_class": "MarianTokenizer",
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "d_model": 1024,
+    "encoder_ffn_dim": 4096,
+    "decoder_ffn_dim": 4096,
+    "attention_heads_per_stack": 16,
+    "vocab_size": 53017,
+    "max_position_embeddings": 1024,
+    "tokenizer_model_max_length": 512,
+    "checkpoint_declared_torch_dtype": "float16",
+    "checkpoint_safetensors_dtype": "F16",
+    "generation_config_num_beams": 4,
+    "generation_config_max_length": 512,
+    "generation_config_eos_token_id": 43311,
+    "generation_config_forced_eos_token_id": 43311
+  },
+  "basis": [
+    "Both exact French big-model IDs are publicly accessible; cards explicitly demonstrate MarianTokenizer/MarianMTModel direct loading.",
+    "Both checkpoints are transformer-big models trained using the named opusTCv20210807+bt release and declare shared OPUS-MT/Tatoeba benchmarks.",
+    "Their immutable generation configs use beam search with four beams. The current project explicitly overrides the old checkpoints to greedy one-beam decoding.",
+    "Same-named newstest2013 card entries report BLEU33.2(old EN->FR) versus34.6(big EN->FR), and33.9(old FR->EN) versus34.8(big FR->EN). These are publisher-reported one-way benchmark figures, not measured round-trip improvements; evaluation pipelines may differ.",
+    "Keeping the French pivot limits changes in language, tokenization family and pipeline; it does not establish superior quality on the project texts."
+  ],
+  "german_big_check": {
+    "requested_model_ids": [
+      "Helsinki-NLP/opus-mt-tc-big-en-de",
+      "Helsinki-NLP/opus-mt-tc-big-de-en"
+    ],
+    "exact_model_api_status": 401,
+    "interpretation": "Neither requested exact ID could be verified as publicly retrievable. HTTP401 is not proof that a repository does not exist. Author-scoped searches returned no exact matching ID in the inspected results.",
+    "conclusion": "No verified German-big pair or evidence supporting greater round-trip stability; do not silently substitute a different multilingual/Bible model."
+  },
+  "resource_expectation": {
+    "float32_two_model_weight_bytes_from_metadata": 1845598408,
+    "scope": "Parameter storage only, excluding activations, caches, buffers and other detectors. CPU throughput and peak memory have not been measured."
+  },
+  "next_validation": "Qualify this single pinned candidate using a score-blind development-only quality pilot before any P3 test scoring; retain the previous quality failures and stop if the new attack still fails meaning/readability checks.",
+  "non_claims": [
+    "Metadata compatibility is not a runtime compatibility test.",
+    "Larger size or beam search does not guarantee semantic preservation.",
+    "Published scores in different language directions do not rank French versus German stability.",
+    "No detector-effect-driven parameter choice is justified by this scout."
+  ]
+}

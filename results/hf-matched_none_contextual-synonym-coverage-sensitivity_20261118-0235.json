@@ -1,0 +1,1860 @@
+{
+  "schema_version": 1,
+  "run_type": "archive_only_contextual_lexical_coverage_sensitivity",
+  "status": "completed",
+  "started_at_utc": "2026-11-18T02:35:16.363726Z",
+  "provenance": {
+    "git_commit": "daddec61f67565059238caf5e2d14eceff53977b",
+    "git_branch": "sprint",
+    "git_status": "M humanizer_bench/attacks/contextual_synonym.py\n M tests/test_contextual_synonym.py\n?? docs/p3_contextual_synonym_v2_protocol.md\n?? docs/p3_upgrade_report.md\n?? references/contextual-synonym/\n?? references/mt-upgrade/\n?? results/hf-matched_none_contextual-synonym-coverage-sensitivity_20261118-0235.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.independent-review.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.independent-review.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json\n?? results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.independent-review.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl\n?? results/hf-matched_none_upgrade-source-validation_20261118-0229.json",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "installed_library_versions_not_imported": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    },
+    "analysis_script_sha256": "e113740a7ca37d7692040c4ff5c18db20821f57c1061e6c5e5914056fe5805e9",
+    "analysis_script_source": "\"\"\"Archive-only replay of contextual lexical thresholds; no inference imports.\"\"\"\n\nfrom collections import Counter\nfrom datetime import datetime, timezone\nimport hashlib\nfrom importlib.metadata import PackageNotFoundError, version\nimport itertools\nimport json\nimport math\nfrom pathlib import Path\nimport platform\nimport subprocess\nimport time\nimport traceback\n\nROOT = Path('/Users/zienzhu/Developer/humanizer-bench')\nINPUT = ROOT / 'results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json'\nLOSSES, FLOORS = (1, 2, 3, 4, 6, 8), (-6, -8, -10)\nREASSESSABLE = {None, 'target_probability_floor', 'target_probability_loss'}\n\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\n\ndef require(condition, message):\n    if not condition:\n        raise ValueError(message)\n\n\ndef quantiles(values):\n    values = sorted(values)\n    if not values:\n        return {'n': 0, 'min': None, 'q1': None, 'median': None, 'q3': None, 'max': None}\n    def q(probability):\n        index = (len(values) - 1) * probability\n        lo = int(index)\n        return values[lo] + (values[min(lo + 1, len(values) - 1)] - values[lo]) * (index - lo)\n    return {'n': len(values), 'min': values[0], 'q1': q(.25), 'median': q(.5), 'q3': q(.75), 'max': values[-1]}\n\n\ndef replay(row, loss, floor):\n    text, details = row['clean_text'], row['details']\n    words = len(text.split())\n    budget = max(1, math.ceil(.1 * words)) if words else 0\n    proposals, compatible_targets, compatible_positions, qualified_targets = [], 0, 0, 0\n    excluded = Counter()\n    for position in details['positions']:\n        source_lp = position.get('source_log_probability')\n        candidates = []\n        for target in position['targets']:\n            reason = target.get('skip_reason')\n            if reason not in REASSESSABLE:\n                excluded[reason] += 1\n                continue\n            target_lp = target.get('target_log_probability')\n            if source_lp is None or target_lp is None:\n                excluded['no_archived_probability'] += 1\n                continue\n            require(math.isfinite(source_lp) and math.isfinite(target_lp), 'Nonfinite archived log probability')\n            require(target.get('target_pos') == position['source_pos'], 'Probability-scored target POS mismatch')\n            require(type(target.get('token_id')) is int and target['token_id'] >= 0, 'Missing compatible single-token ID')\n            require(target['new'] != position['old'], 'Archived candidate is unchanged source word')\n            compatible_targets += 1\n            candidates.append(target)\n        if not candidates:\n            continue\n        compatible_positions += 1\n        require(text[position['start']:position['end']] == position['old'], 'Source character-span mismatch')\n        qualified = [target for target in candidates\n                     if target['target_log_probability'] >= floor\n                     and target['target_log_probability'] >= source_lp - loss]\n        qualified_targets += len(qualified)\n        if not qualified:\n            continue\n        chosen = min(qualified, key=lambda target: (-target['target_log_probability'], target['new']))\n        margin = chosen['target_log_probability'] - source_lp\n        require(margin == chosen['margin'], 'Archived target margin mismatch')\n        proposals.append({\n            'start': position['start'], 'end': position['end'], 'old': position['old'], 'new': chosen['new'],\n            'source_pos': position['source_pos'], 'target_pos': chosen['target_pos'],\n            'source_log_probability': source_lp, 'target_log_probability': chosen['target_log_probability'],\n            'margin': margin, 'synset': position['synset'],\n        })\n    ranked = sorted(proposals, key=lambda item: (-item['margin'], item['start'], item['new']))\n    selected = sorted(ranked[:budget], key=lambda item: item['start'])\n    pieces, end = [], 0\n    for replacement in selected:\n        require(replacement['start'] >= end, 'Overlapping replacement spans')\n        pieces.extend((text[end:replacement['start']], replacement['new']))\n        end = replacement['end']\n    pieces.append(text[end:])\n    output = ''.join(pieces)\n    return {\n        'row_id': row['row_id'], 'pilot_position': row['pilot_position'], 'attack_index': row['attack_index'],\n        'attack': row['attack'], 'label': row['label'], 'source': row['source'],\n        'clean_text': text, 'text': output, 'clean_sha256': row['clean_sha256'],\n        'text_sha256': sha(output.encode()), 'original_rewrite_sha256': row['text_sha256'],\n        'word_count': words, 'edit_budget': budget,\n        'compatible_position_count': compatible_positions, 'compatible_target_count': compatible_targets,\n        'qualified_position_count': len(ranked), 'qualified_target_count': qualified_targets,\n        'budget_excluded_position_count': max(0, len(ranked) - budget),\n        'ranked_proposals': ranked, 'selected_replacements': selected,\n        'replacement_count': len(selected), 'changed_text': output != text,\n        'replacement_fraction': len(selected) / words if words else 0,\n        'fixed_guard_excluded_target_counts': dict(excluded),\n    }\n\n\nstarted, clock = datetime.now(timezone.utc), time.perf_counter()\noutput = ROOT / 'results' / started.strftime('hf-matched_none_contextual-synonym-coverage-sensitivity_%Y%m%d-%H%M.json')\nwith output.open('x'):\n    pass\nrecord = {\n    'schema_version': 1, 'run_type': 'archive_only_contextual_lexical_coverage_sensitivity',\n    'status': 'running', 'started_at_utc': started.isoformat().replace('+00:00', 'Z'),\n    'provenance': {}, 'inputs': [], 'baseline_reconstruction': None, 'cells': [],\n    'scope': 'Derived thresholds and rewrites from archived independent masked-LM probabilities only. No new MLM, tagger, tokenizer, WordNet or detector inference; no quality review; no parameter recommendation.',\n    'confirmation_set_accessed': False,\n}\ntry:\n    git = lambda *args: subprocess.check_output(['git', '-C', str(ROOT), *args], text=True).strip()\n    versions = {}\n    for package in ('torch', 'transformers', 'datasets', 'tokenizers', 'nltk'):\n        try:\n            versions[package] = version(package)\n        except PackageNotFoundError:\n            versions[package] = None\n    script = Path(__file__).read_text()\n    record['provenance'] = {\n        'git_commit': git('rev-parse', 'HEAD'), 'git_branch': git('branch', '--show-current'),\n        'git_status': git('status', '--porcelain'), 'python': platform.python_version(),\n        'platform': platform.platform(), 'installed_library_versions_not_imported': versions,\n        'analysis_script_sha256': sha(script.encode()), 'analysis_script_source': script,\n        'upstream_attack_source_path': 'humanizer_bench/attacks/contextual_synonym.py',\n        'upstream_attack_source_sha256': sha((ROOT / 'humanizer_bench/attacks/contextual_synonym.py').read_bytes()),\n    }\n    raw = INPUT.read_bytes()\n    summary = json.loads(raw)\n    record['inputs'].append({'path': str(INPUT.relative_to(ROOT)), 'sha256': sha(raw), 'bytes': len(raw)})\n    require(summary['status'] == 'completed_pending_quality_review', 'Unexpected source pilot status')\n    artifact = summary['rewrite_artifact']\n    require(artifact['complete'] and artifact['row_count'] == 32, 'Source rewrite archive is incomplete')\n    archive = INPUT.parent / artifact['path']\n    raw = archive.read_bytes()\n    require(sha(raw) == artifact['sha256'], 'Source rewrite archive hash mismatch')\n    record['inputs'].append({'path': str(archive.relative_to(ROOT)), 'sha256': sha(raw), 'bytes': len(raw)})\n    rows = [json.loads(line) for line in raw.decode().splitlines()]\n    expected_ids = summary['config']['selected_development_row_ids']\n    require(len(rows) == 32 and [r['row_id'] for r in rows] == expected_ids, 'Source row identities/order differ')\n    params = summary['config']['evaluation_config']['attacks'][0]['params']\n    require(params['max_fraction'] == .1 and params['max_log_probability_loss'] == 1 and params['min_log_probability'] == -6,\n            'Original pilot parameters differ from required baseline')\n    record['config'] = {\n        'dataset': 'hf-matched independent P2 development exploration AI rows', 'split': summary['config']['split'],\n        'seed': summary['config']['seed'], 'threshold': None, 'detectors_evaluated': [],\n        'upstream_attack': summary['config']['evaluation_config']['attacks'][0], 'n': len(rows),\n        'selected_development_row_ids': expected_ids, 'grid': {'max_log_probability_loss': list(LOSSES), 'min_log_probability': list(FLOORS)},\n        'fixed_max_fraction': .1, 'budget': 'max(1, ceil(0.1 * len(clean_text.split()))) for nonempty documents',\n        'source_and_target_guards': 'Frozen archived POS, exact WordNet/source, context length and single-BPE compatibility; only original probability-floor/loss/None target skip reasons may be reconsidered.',\n        'per_position_choice': 'Highest target log probability, then lexical target tie-break',\n        'proposal_ranking': 'margin descending, clean source character start ascending, target lexicographic',\n        'edits': 'Apply the top-budget proposals simultaneously in ascending clean-text character offset',\n        'quantiles': 'Hyndman-Fan type7 linear interpolation at (n-1)*p',\n        'probability_units': 'natural-log probabilities from the original independent MLM archive',\n        'grid_order': 'max_log_probability_loss outer loop ascending; min_log_probability inner loop [-6,-8,-10]',\n    }\n    record['upstream_models_not_loaded'] = summary['models']\n    baseline = []\n    for index, row in enumerate(rows):\n        require(row['pilot_position'] == index and row['label'] == 1 and row['attack'] == 'contextual_synonym' and row['attack_index'] == 0,\n                'Unexpected source row/attack metadata')\n        require(sha(row['clean_text'].encode()) == row['clean_sha256'] and sha(row['text'].encode()) == row['text_sha256'], 'Source text hash mismatch')\n        require(row['details']['input_text'] == row['clean_text'] and row['details']['output_text'] == row['text'] and row['details']['status'] == 'completed',\n                'Original per-row details are inconsistent')\n        derived = replay(row, 1, -6)\n        require(derived['text_sha256'] == row['text_sha256'] and derived['text'] == row['text'], f'Baseline output mismatch for row {row[\"row_id\"]}')\n        require(derived['selected_replacements'] == row['details']['replacements'], f'Baseline replacements mismatch for row {row[\"row_id\"]}')\n        require(derived['edit_budget'] == row['details']['edit_budget'] and derived['word_count'] == row['details']['word_count'], 'Baseline budget mismatch')\n        require(derived['compatible_position_count'] == row['details']['n_candidates'], 'Baseline compatible-position count mismatch')\n        baseline.append({'row_id': row['row_id'], 'pilot_position': index, 'text_sha256': derived['text_sha256'], 'matches': True})\n    record['baseline_reconstruction'] = {\n        'parameters': {'max_log_probability_loss': 1, 'min_log_probability': -6},\n        'all_outputs_and_selected_replacements_identical': True, 'row_count': 32,\n        'changed_count': sum(r['text'] != r['clean_text'] for r in rows), 'row_checks': baseline,\n    }\n    derived_path = output.with_suffix('.derived.rewrites.jsonl')\n    count = 0\n    with derived_path.open('x') as handle:\n        for loss, floor in itertools.product(LOSSES, FLOORS):\n            cell_id = f'loss{loss}_floor{floor}'\n            derived_rows = [replay(row, loss, floor) for row in rows]\n            all_edits = [edit for row in derived_rows for edit in row['selected_replacements']]\n            total_words = sum(r['word_count'] for r in derived_rows)\n            total_budget = sum(r['edit_budget'] for r in derived_rows)\n            cell = {\n                'cell_id': cell_id, 'max_log_probability_loss': loss, 'min_log_probability': floor,\n                'n': len(rows), 'changed_count': sum(r['changed_text'] for r in derived_rows),\n                'changed_fraction': sum(r['changed_text'] for r in derived_rows) / len(rows),\n                'unchanged_count': sum(not r['changed_text'] for r in derived_rows),\n                'compatible_position_count': sum(r['compatible_position_count'] for r in derived_rows),\n                'compatible_target_count': sum(r['compatible_target_count'] for r in derived_rows),\n                'qualified_position_count': sum(r['qualified_position_count'] for r in derived_rows),\n                'qualified_target_count': sum(r['qualified_target_count'] for r in derived_rows),\n                'replacement_count': len(all_edits), 'word_count': total_words, 'edit_budget': total_budget,\n                'replacement_fraction_all_words': len(all_edits) / total_words,\n                'budget_utilization': len(all_edits) / total_budget,\n                'per_document_quantiles': {key: quantiles([r[key] for r in derived_rows]) for key in\n                    ('qualified_position_count', 'qualified_target_count', 'replacement_count', 'replacement_fraction')},\n                'selected_target_log_probability_quantiles': quantiles([r['target_log_probability'] for r in all_edits]),\n                'selected_margin_quantiles': quantiles([r['margin'] for r in all_edits]),\n                'selected_probability_loss_quantiles': quantiles([r['source_log_probability'] - r['target_log_probability'] for r in all_edits]),\n                'changed_row_ids': [r['row_id'] for r in derived_rows if r['changed_text']],\n            }\n            record['cells'].append(cell)\n            for row in derived_rows:\n                handle.write(json.dumps({'cell_id': cell_id, 'parameters': {'max_log_probability_loss': loss, 'min_log_probability': floor},\n                    **row, 'derivation': 'archived independent MLM probabilities; no new inference or detector score'}, ensure_ascii=False, allow_nan=False) + '\\n')\n                count += 1\n    by_params = {(c['max_log_probability_loss'], c['min_log_probability']): c for c in record['cells']}\n    for first, second in itertools.permutations(by_params, 2):\n        if first[0] <= second[0] and first[1] >= second[1]:\n            for metric in ('qualified_position_count', 'qualified_target_count', 'changed_count', 'replacement_count'):\n                require(by_params[first][metric] <= by_params[second][metric], 'Coverage monotonicity failure')\n    record['derived_rewrite_artifact'] = {'path': derived_path.name, 'sha256': sha(derived_path.read_bytes()), 'row_count': count,\n        'expected_rows': len(rows) * len(LOSSES) * len(FLOORS), 'complete': count == len(rows) * len(LOSSES) * len(FLOORS)}\n    record['monotonicity_checks_passed'] = True\n    record['parameter_recommendation'] = None\n    record['interpretation_limits'] = [\n        'Coverage is an edit-frequency diagnostic, not semantic/readability validation or detector performance.',\n        'Looser probability thresholds do not create new candidates or reverse frozen POS/tokenization exclusions.',\n        'All probabilities are for original clean contexts; simultaneous-edit interactions are not rescored.',\n        'The 32 development exploration texts do not estimate coverage on the unopened confirmation set or P1 test corpus.',\n        'No cell is selected as optimal by this analysis.',\n    ]\n    record['status'] = 'completed'\nexcept BaseException as error:\n    record.update(status='failed', error={'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()})\n    raise\nfinally:\n    record['finished_at_utc'] = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')\n    record['wall_seconds'] = time.perf_counter() - clock\n    output.write_text(json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False) + '\\n')\n    print(record['status'], output)\n    for cell in record['cells']:\n        print(cell['max_log_probability_loss'], cell['min_log_probability'], cell['changed_count'], cell['replacement_count'])\n",
+    "upstream_attack_source_path": "humanizer_bench/attacks/contextual_synonym.py",
+    "upstream_attack_source_sha256": "fe3e36af9d132655640d57520f78a7dadc3b2f931dd96b7770aa9a2d2a4e5691"
+  },
+  "inputs": [
+    {
+      "path": "results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.json",
+      "sha256": "667ea6cfc9842e7a337529187f7796489f1f386b78344c0a0be4c8442346af37",
+      "bytes": 6872
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-contextual-synonym_20261118-0229.rewrites.jsonl",
+      "sha256": "54fa28721e04603a4159c66fc2ae6296e3a05361cf4bac71ace5ced3e69ce4b8",
+      "bytes": 314060
+    }
+  ],
+  "baseline_reconstruction": {
+    "parameters": {
+      "max_log_probability_loss": 1,
+      "min_log_probability": -6
+    },
+    "all_outputs_and_selected_replacements_identical": true,
+    "row_count": 32,
+    "changed_count": 1,
+    "row_checks": [
+      {
+        "row_id": 7,
+        "pilot_position": 0,
+        "text_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+        "matches": true
+      },
+      {
+        "row_id": 31,
+        "pilot_position": 1,
+        "text_sha256": "21e485c56ddce1493b0e9143d074342dadee69b087894193636009c5e7ff981d",
+        "matches": true
+      },
+      {
+        "row_id": 95,
+        "pilot_position": 2,
+        "text_sha256": "b5370a46d1606cb76bfa8defab70cc77737503080138f0568d44cf79827ea4cf",
+        "matches": true
+      },
+      {
+        "row_id": 101,
+        "pilot_position": 3,
+        "text_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+        "matches": true
+      },
+      {
+        "row_id": 147,
+        "pilot_position": 4,
+        "text_sha256": "10c87cb57dd69bd2139df436740e4fd513a18b0a4d021521147ab24fab15dc24",
+        "matches": true
+      },
+      {
+        "row_id": 193,
+        "pilot_position": 5,
+        "text_sha256": "47705b48ce04976916bdf605ec44f7c7aaa1655c7d347d17e91c0d699b4a3252",
+        "matches": true
+      },
+      {
+        "row_id": 249,
+        "pilot_position": 6,
+        "text_sha256": "bf69103e91f55e987c4c5bad612eda1ed30d2ee73fb76cb3dab30f72409b2f15",
+        "matches": true
+      },
+      {
+        "row_id": 295,
+        "pilot_position": 7,
+        "text_sha256": "e5d446171530bf00911a513659ca79aeb1b49c2f1b6ad1d470afc3f595c91f2d",
+        "matches": true
+      },
+      {
+        "row_id": 343,
+        "pilot_position": 8,
+        "text_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+        "matches": true
+      },
+      {
+        "row_id": 355,
+        "pilot_position": 9,
+        "text_sha256": "887351acb57e8911bbca0ff0294db6dd07623d80ac2f8fa469bde28921f66cdf",
+        "matches": true
+      },
+      {
+        "row_id": 361,
+        "pilot_position": 10,
+        "text_sha256": "1fc6258304788141715bf79ff291d111fafb0842e23fb6c98bd8ebb02eaef10a",
+        "matches": true
+      },
+      {
+        "row_id": 397,
+        "pilot_position": 11,
+        "text_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+        "matches": true
+      },
+      {
+        "row_id": 401,
+        "pilot_position": 12,
+        "text_sha256": "b982a32773056842e2a3caa609115ea7d502e6cc7fb16905625ef962b51d26f9",
+        "matches": true
+      },
+      {
+        "row_id": 423,
+        "pilot_position": 13,
+        "text_sha256": "cdf04b1df7d0a77008ae0c53077030e3bafdbfb93d1d91303d8bbbad3b52a722",
+        "matches": true
+      },
+      {
+        "row_id": 479,
+        "pilot_position": 14,
+        "text_sha256": "1c6646155ccd003e90b29fd3fcdade6ca29c5fd81e1edc3f8a68912b9ec6307e",
+        "matches": true
+      },
+      {
+        "row_id": 487,
+        "pilot_position": 15,
+        "text_sha256": "17021ddcced7744a1d62a791b3ed23a801603b0e5fff4825d2124b5630425d16",
+        "matches": true
+      },
+      {
+        "row_id": 509,
+        "pilot_position": 16,
+        "text_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+        "matches": true
+      },
+      {
+        "row_id": 573,
+        "pilot_position": 17,
+        "text_sha256": "7d1eb9516905fcbe82ef2118b280fc828ae102995f477e30cb625ff1be626093",
+        "matches": true
+      },
+      {
+        "row_id": 601,
+        "pilot_position": 18,
+        "text_sha256": "9e01f944836c97ada7b4e155d999d2a472dcce03f6dffca61aaa49a99d3046d5",
+        "matches": true
+      },
+      {
+        "row_id": 637,
+        "pilot_position": 19,
+        "text_sha256": "fb135985b6e0fd12abe50fee0f6c2f801df33555e0fc4ee56984a052ba1c742f",
+        "matches": true
+      },
+      {
+        "row_id": 661,
+        "pilot_position": 20,
+        "text_sha256": "1ef170322edf153d5e5d8e4850ccb47343499ea1a028c1bec9077d35eaf43a4f",
+        "matches": true
+      },
+      {
+        "row_id": 683,
+        "pilot_position": 21,
+        "text_sha256": "56e0fea27b661bd6730a28897c9fb7f03e5a9f894bf4dbd2d3980247fc12e5a2",
+        "matches": true
+      },
+      {
+        "row_id": 695,
+        "pilot_position": 22,
+        "text_sha256": "d27f3ba693a7a12bf908d86f27371806c742bc4b5e7fb944a78c89db4901fadf",
+        "matches": true
+      },
+      {
+        "row_id": 705,
+        "pilot_position": 23,
+        "text_sha256": "a9db547d909c40c3d01922e7fee09aab8f3e10cb9396a17d99f4284ee7ab9c57",
+        "matches": true
+      },
+      {
+        "row_id": 713,
+        "pilot_position": 24,
+        "text_sha256": "951e3d964bef43240c0cead191b146a86430d8e883061f4ce453930ff5df1727",
+        "matches": true
+      },
+      {
+        "row_id": 715,
+        "pilot_position": 25,
+        "text_sha256": "780d876ec68b0a2a9a6b20299d97b657d394a5dfdc70f6bf12d11f46e0229735",
+        "matches": true
+      },
+      {
+        "row_id": 727,
+        "pilot_position": 26,
+        "text_sha256": "6ca854de324e72a293a3f187177b854258d9eeb7801e4cbb037c0ef074e0dcbf",
+        "matches": true
+      },
+      {
+        "row_id": 739,
+        "pilot_position": 27,
+        "text_sha256": "777b87bd9d98fc0ee47959a069c5e7c32a9fd4fd90b7534e2370d7ab6f76ff62",
+        "matches": true
+      },
+      {
+        "row_id": 753,
+        "pilot_position": 28,
+        "text_sha256": "38ed7187c3049e089fc1da2a6451e29cf7fe972c68a373d0c158d84b446dc3c9",
+        "matches": true
+      },
+      {
+        "row_id": 781,
+        "pilot_position": 29,
+        "text_sha256": "88c959ec8d2ce5fc4961655c4cdb498aecad90050f1ac788c87fb66cb61431c5",
+        "matches": true
+      },
+      {
+        "row_id": 797,
+        "pilot_position": 30,
+        "text_sha256": "262b6fc0629ee5b2b82b65c5eac461ae1c9fa57d83c0bf727f018567e91973b0",
+        "matches": true
+      },
+      {
+        "row_id": 799,
+        "pilot_position": 31,
+        "text_sha256": "88146056f587f2a343d164681788f27ee5ab4e2271fcc358dc8d9607b22114b0",
+        "matches": true
+      }
+    ]
+  },
+  "cells": [
+    {
+      "cell_id": "loss1_floor-6",
+      "max_log_probability_loss": 1,
+      "min_log_probability": -6,
+      "n": 32,
+      "changed_count": 1,
+      "changed_fraction": 0.03125,
+      "unchanged_count": 31,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 1,
+      "qualified_target_count": 1,
+      "replacement_count": 1,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0007645259938837921,
+      "budget_utilization": 0.006896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.030303030303030304
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 1,
+        "min": -3.640944480895996,
+        "q1": -3.640944480895996,
+        "median": -3.640944480895996,
+        "q3": -3.640944480895996,
+        "max": -3.640944480895996
+      },
+      "selected_margin_quantiles": {
+        "n": 1,
+        "min": -0.7817859649658203,
+        "q1": -0.7817859649658203,
+        "median": -0.7817859649658203,
+        "q3": -0.7817859649658203,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 1,
+        "min": 0.7817859649658203,
+        "q1": 0.7817859649658203,
+        "median": 0.7817859649658203,
+        "q3": 0.7817859649658203,
+        "max": 0.7817859649658203
+      },
+      "changed_row_ids": [
+        487
+      ]
+    },
+    {
+      "cell_id": "loss1_floor-8",
+      "max_log_probability_loss": 1,
+      "min_log_probability": -8,
+      "n": 32,
+      "changed_count": 1,
+      "changed_fraction": 0.03125,
+      "unchanged_count": 31,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 1,
+      "qualified_target_count": 1,
+      "replacement_count": 1,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0007645259938837921,
+      "budget_utilization": 0.006896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.030303030303030304
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 1,
+        "min": -3.640944480895996,
+        "q1": -3.640944480895996,
+        "median": -3.640944480895996,
+        "q3": -3.640944480895996,
+        "max": -3.640944480895996
+      },
+      "selected_margin_quantiles": {
+        "n": 1,
+        "min": -0.7817859649658203,
+        "q1": -0.7817859649658203,
+        "median": -0.7817859649658203,
+        "q3": -0.7817859649658203,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 1,
+        "min": 0.7817859649658203,
+        "q1": 0.7817859649658203,
+        "median": 0.7817859649658203,
+        "q3": 0.7817859649658203,
+        "max": 0.7817859649658203
+      },
+      "changed_row_ids": [
+        487
+      ]
+    },
+    {
+      "cell_id": "loss1_floor-10",
+      "max_log_probability_loss": 1,
+      "min_log_probability": -10,
+      "n": 32,
+      "changed_count": 1,
+      "changed_fraction": 0.03125,
+      "unchanged_count": 31,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 1,
+      "qualified_target_count": 1,
+      "replacement_count": 1,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0007645259938837921,
+      "budget_utilization": 0.006896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.030303030303030304
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 1,
+        "min": -3.640944480895996,
+        "q1": -3.640944480895996,
+        "median": -3.640944480895996,
+        "q3": -3.640944480895996,
+        "max": -3.640944480895996
+      },
+      "selected_margin_quantiles": {
+        "n": 1,
+        "min": -0.7817859649658203,
+        "q1": -0.7817859649658203,
+        "median": -0.7817859649658203,
+        "q3": -0.7817859649658203,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 1,
+        "min": 0.7817859649658203,
+        "q1": 0.7817859649658203,
+        "median": 0.7817859649658203,
+        "q3": 0.7817859649658203,
+        "max": 0.7817859649658203
+      },
+      "changed_row_ids": [
+        487
+      ]
+    },
+    {
+      "cell_id": "loss2_floor-6",
+      "max_log_probability_loss": 2,
+      "min_log_probability": -6,
+      "n": 32,
+      "changed_count": 1,
+      "changed_fraction": 0.03125,
+      "unchanged_count": 31,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 1,
+      "qualified_target_count": 1,
+      "replacement_count": 1,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0007645259938837921,
+      "budget_utilization": 0.006896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.030303030303030304
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 1,
+        "min": -3.640944480895996,
+        "q1": -3.640944480895996,
+        "median": -3.640944480895996,
+        "q3": -3.640944480895996,
+        "max": -3.640944480895996
+      },
+      "selected_margin_quantiles": {
+        "n": 1,
+        "min": -0.7817859649658203,
+        "q1": -0.7817859649658203,
+        "median": -0.7817859649658203,
+        "q3": -0.7817859649658203,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 1,
+        "min": 0.7817859649658203,
+        "q1": 0.7817859649658203,
+        "median": 0.7817859649658203,
+        "q3": 0.7817859649658203,
+        "max": 0.7817859649658203
+      },
+      "changed_row_ids": [
+        487
+      ]
+    },
+    {
+      "cell_id": "loss2_floor-8",
+      "max_log_probability_loss": 2,
+      "min_log_probability": -8,
+      "n": 32,
+      "changed_count": 1,
+      "changed_fraction": 0.03125,
+      "unchanged_count": 31,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 1,
+      "qualified_target_count": 1,
+      "replacement_count": 1,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0007645259938837921,
+      "budget_utilization": 0.006896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.030303030303030304
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 1,
+        "min": -3.640944480895996,
+        "q1": -3.640944480895996,
+        "median": -3.640944480895996,
+        "q3": -3.640944480895996,
+        "max": -3.640944480895996
+      },
+      "selected_margin_quantiles": {
+        "n": 1,
+        "min": -0.7817859649658203,
+        "q1": -0.7817859649658203,
+        "median": -0.7817859649658203,
+        "q3": -0.7817859649658203,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 1,
+        "min": 0.7817859649658203,
+        "q1": 0.7817859649658203,
+        "median": 0.7817859649658203,
+        "q3": 0.7817859649658203,
+        "max": 0.7817859649658203
+      },
+      "changed_row_ids": [
+        487
+      ]
+    },
+    {
+      "cell_id": "loss2_floor-10",
+      "max_log_probability_loss": 2,
+      "min_log_probability": -10,
+      "n": 32,
+      "changed_count": 1,
+      "changed_fraction": 0.03125,
+      "unchanged_count": 31,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 1,
+      "qualified_target_count": 1,
+      "replacement_count": 1,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0007645259938837921,
+      "budget_utilization": 0.006896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 1
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.030303030303030304
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 1,
+        "min": -3.640944480895996,
+        "q1": -3.640944480895996,
+        "median": -3.640944480895996,
+        "q3": -3.640944480895996,
+        "max": -3.640944480895996
+      },
+      "selected_margin_quantiles": {
+        "n": 1,
+        "min": -0.7817859649658203,
+        "q1": -0.7817859649658203,
+        "median": -0.7817859649658203,
+        "q3": -0.7817859649658203,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 1,
+        "min": 0.7817859649658203,
+        "q1": 0.7817859649658203,
+        "median": 0.7817859649658203,
+        "q3": 0.7817859649658203,
+        "max": 0.7817859649658203
+      },
+      "changed_row_ids": [
+        487
+      ]
+    },
+    {
+      "cell_id": "loss3_floor-6",
+      "max_log_probability_loss": 3,
+      "min_log_probability": -6,
+      "n": 32,
+      "changed_count": 3,
+      "changed_fraction": 0.09375,
+      "unchanged_count": 29,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 4,
+      "qualified_target_count": 4,
+      "replacement_count": 4,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0030581039755351682,
+      "budget_utilization": 0.027586206896551724,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 4,
+        "min": -5.354084014892578,
+        "q1": -5.209113836288452,
+        "median": -4.400867462158203,
+        "q3": -3.4627923369407654,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 4,
+        "min": -2.8934402465820312,
+        "q1": -2.7182319164276123,
+        "median": -2.4207515716552734,
+        "q3": -1.8317019939422607,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 4,
+        "min": 0.7817859649658203,
+        "q1": 1.8317019939422607,
+        "median": 2.4207515716552734,
+        "q3": 2.7182319164276123,
+        "max": 2.8934402465820312
+      },
+      "changed_row_ids": [
+        487,
+        637,
+        683
+      ]
+    },
+    {
+      "cell_id": "loss3_floor-8",
+      "max_log_probability_loss": 3,
+      "min_log_probability": -8,
+      "n": 32,
+      "changed_count": 3,
+      "changed_fraction": 0.09375,
+      "unchanged_count": 29,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 4,
+      "qualified_target_count": 4,
+      "replacement_count": 4,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0030581039755351682,
+      "budget_utilization": 0.027586206896551724,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 4,
+        "min": -5.354084014892578,
+        "q1": -5.209113836288452,
+        "median": -4.400867462158203,
+        "q3": -3.4627923369407654,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 4,
+        "min": -2.8934402465820312,
+        "q1": -2.7182319164276123,
+        "median": -2.4207515716552734,
+        "q3": -1.8317019939422607,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 4,
+        "min": 0.7817859649658203,
+        "q1": 1.8317019939422607,
+        "median": 2.4207515716552734,
+        "q3": 2.7182319164276123,
+        "max": 2.8934402465820312
+      },
+      "changed_row_ids": [
+        487,
+        637,
+        683
+      ]
+    },
+    {
+      "cell_id": "loss3_floor-10",
+      "max_log_probability_loss": 3,
+      "min_log_probability": -10,
+      "n": 32,
+      "changed_count": 3,
+      "changed_fraction": 0.09375,
+      "unchanged_count": 29,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 4,
+      "qualified_target_count": 4,
+      "replacement_count": 4,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.0030581039755351682,
+      "budget_utilization": 0.027586206896551724,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 4,
+        "min": -5.354084014892578,
+        "q1": -5.209113836288452,
+        "median": -4.400867462158203,
+        "q3": -3.4627923369407654,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 4,
+        "min": -2.8934402465820312,
+        "q1": -2.7182319164276123,
+        "median": -2.4207515716552734,
+        "q3": -1.8317019939422607,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 4,
+        "min": 0.7817859649658203,
+        "q1": 1.8317019939422607,
+        "median": 2.4207515716552734,
+        "q3": 2.7182319164276123,
+        "max": 2.8934402465820312
+      },
+      "changed_row_ids": [
+        487,
+        637,
+        683
+      ]
+    },
+    {
+      "cell_id": "loss4_floor-6",
+      "max_log_probability_loss": 4,
+      "min_log_probability": -6,
+      "n": 32,
+      "changed_count": 7,
+      "changed_fraction": 0.21875,
+      "unchanged_count": 25,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 9,
+      "qualified_target_count": 9,
+      "replacement_count": 9,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.006880733944954129,
+      "budget_utilization": 0.06206896551724138,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 9,
+        "min": -5.637925624847412,
+        "q1": -5.365174770355225,
+        "median": -5.24502420425415,
+        "q3": -4.631196022033691,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 9,
+        "min": -3.982721447944641,
+        "q1": -3.592040777206421,
+        "median": -3.0115175247192383,
+        "q3": -2.6598291397094727,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 9,
+        "min": 0.7817859649658203,
+        "q1": 2.6598291397094727,
+        "median": 3.0115175247192383,
+        "q3": 3.592040777206421,
+        "max": 3.982721447944641
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        637,
+        683,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss4_floor-8",
+      "max_log_probability_loss": 4,
+      "min_log_probability": -8,
+      "n": 32,
+      "changed_count": 7,
+      "changed_fraction": 0.21875,
+      "unchanged_count": 25,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 10,
+      "qualified_target_count": 11,
+      "replacement_count": 10,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.00764525993883792,
+      "budget_utilization": 0.06896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 10,
+        "min": -7.290485858917236,
+        "q1": -5.556801438331604,
+        "median": -5.299554109573364,
+        "q3": -4.763594627380371,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 10,
+        "min": -3.982721447944641,
+        "q1": -3.6616596579551697,
+        "median": -3.229123592376709,
+        "q3": -2.7182319164276123,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 10,
+        "min": 0.7817859649658203,
+        "q1": 2.7182319164276123,
+        "median": 3.229123592376709,
+        "q3": 3.6616596579551697,
+        "max": 3.982721447944641
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        637,
+        683,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss4_floor-10",
+      "max_log_probability_loss": 4,
+      "min_log_probability": -10,
+      "n": 32,
+      "changed_count": 7,
+      "changed_fraction": 0.21875,
+      "unchanged_count": 25,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 10,
+      "qualified_target_count": 11,
+      "replacement_count": 10,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.00764525993883792,
+      "budget_utilization": 0.06896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 10,
+        "min": -7.290485858917236,
+        "q1": -5.556801438331604,
+        "median": -5.299554109573364,
+        "q3": -4.763594627380371,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 10,
+        "min": -3.982721447944641,
+        "q1": -3.6616596579551697,
+        "median": -3.229123592376709,
+        "q3": -2.7182319164276123,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 10,
+        "min": 0.7817859649658203,
+        "q1": 2.7182319164276123,
+        "median": 3.229123592376709,
+        "q3": 3.6616596579551697,
+        "max": 3.982721447944641
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        637,
+        683,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss6_floor-6",
+      "max_log_probability_loss": 6,
+      "min_log_probability": -6,
+      "n": 32,
+      "changed_count": 8,
+      "changed_fraction": 0.25,
+      "unchanged_count": 24,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 10,
+      "qualified_target_count": 10,
+      "replacement_count": 10,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.00764525993883792,
+      "budget_utilization": 0.06896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.25,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.25,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.25,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.003289473684210526,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 10,
+        "min": -5.637925624847412,
+        "q1": -5.362402081489563,
+        "median": -5.20290732383728,
+        "q3": -4.210997581481934,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 10,
+        "min": -4.035417463630438,
+        "q1": -3.6616596579551697,
+        "median": -3.229123592376709,
+        "q3": -2.7182319164276123,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 10,
+        "min": 0.7817859649658203,
+        "q1": 2.7182319164276123,
+        "median": 3.229123592376709,
+        "q3": 3.6616596579551697,
+        "max": 4.035417463630438
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        509,
+        637,
+        683,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss6_floor-8",
+      "max_log_probability_loss": 6,
+      "min_log_probability": -8,
+      "n": 32,
+      "changed_count": 9,
+      "changed_fraction": 0.28125,
+      "unchanged_count": 23,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 13,
+      "qualified_target_count": 14,
+      "replacement_count": 13,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.009938837920489297,
+      "budget_utilization": 0.0896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.01191016333938294,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 13,
+        "min": -7.438351631164551,
+        "q1": -5.637925624847412,
+        "median": -5.354084014892578,
+        "q3": -4.631196022033691,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 13,
+        "min": -5.465072393417358,
+        "q1": -3.982721447944641,
+        "median": -3.592040777206421,
+        "q3": -2.8934402465820312,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 13,
+        "min": 0.7817859649658203,
+        "q1": 2.8934402465820312,
+        "median": 3.592040777206421,
+        "q3": 3.982721447944641,
+        "max": 5.465072393417358
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        509,
+        637,
+        683,
+        705,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss6_floor-10",
+      "max_log_probability_loss": 6,
+      "min_log_probability": -10,
+      "n": 32,
+      "changed_count": 9,
+      "changed_fraction": 0.28125,
+      "unchanged_count": 23,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 15,
+      "qualified_target_count": 18,
+      "replacement_count": 15,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.011467889908256881,
+      "budget_utilization": 0.10344827586206896,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.013900679117147707,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 15,
+        "min": -8.877881050109863,
+        "q1": -6.785605192184448,
+        "median": -5.365174770355225,
+        "q3": -4.895993232727051,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 15,
+        "min": -5.890259742736816,
+        "q1": -4.109800530597568,
+        "median": -3.684865951538086,
+        "q3": -2.9524788856506348,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 15,
+        "min": 0.7817859649658203,
+        "q1": 2.9524788856506348,
+        "median": 3.684865951538086,
+        "q3": 4.109800530597568,
+        "max": 5.890259742736816
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        509,
+        637,
+        683,
+        705,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss8_floor-6",
+      "max_log_probability_loss": 8,
+      "min_log_probability": -6,
+      "n": 32,
+      "changed_count": 8,
+      "changed_fraction": 0.25,
+      "unchanged_count": 24,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 10,
+      "qualified_target_count": 10,
+      "replacement_count": 10,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.00764525993883792,
+      "budget_utilization": 0.06896551724137931,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.25,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.25,
+          "max": 2
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.25,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.003289473684210526,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 10,
+        "min": -5.637925624847412,
+        "q1": -5.362402081489563,
+        "median": -5.20290732383728,
+        "q3": -4.210997581481934,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 10,
+        "min": -4.035417463630438,
+        "q1": -3.6616596579551697,
+        "median": -3.229123592376709,
+        "q3": -2.7182319164276123,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 10,
+        "min": 0.7817859649658203,
+        "q1": 2.7182319164276123,
+        "median": 3.229123592376709,
+        "q3": 3.6616596579551697,
+        "max": 4.035417463630438
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        509,
+        637,
+        683,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss8_floor-8",
+      "max_log_probability_loss": 8,
+      "min_log_probability": -8,
+      "n": 32,
+      "changed_count": 9,
+      "changed_fraction": 0.28125,
+      "unchanged_count": 23,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 14,
+      "qualified_target_count": 16,
+      "replacement_count": 14,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.010703363914373088,
+      "budget_utilization": 0.09655172413793103,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 2
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 2
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.012652947719688543,
+          "max": 0.06060606060606061
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 14,
+        "min": -7.438351631164551,
+        "q1": -6.120024800300598,
+        "median": -5.359629392623901,
+        "q3": -4.763594627380371,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 14,
+        "min": -6.8973691537976265,
+        "q1": -4.022243459708989,
+        "median": -3.6384533643722534,
+        "q3": -2.922959566116333,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 14,
+        "min": 0.7817859649658203,
+        "q1": 2.922959566116333,
+        "median": 3.6384533643722534,
+        "q3": 4.022243459708989,
+        "max": 6.8973691537976265
+      },
+      "changed_row_ids": [
+        95,
+        361,
+        487,
+        509,
+        637,
+        683,
+        705,
+        715,
+        781
+      ]
+    },
+    {
+      "cell_id": "loss8_floor-10",
+      "max_log_probability_loss": 8,
+      "min_log_probability": -10,
+      "n": 32,
+      "changed_count": 11,
+      "changed_fraction": 0.34375,
+      "unchanged_count": 21,
+      "compatible_position_count": 24,
+      "compatible_target_count": 38,
+      "qualified_position_count": 19,
+      "qualified_target_count": 25,
+      "replacement_count": 19,
+      "word_count": 1308,
+      "edit_budget": 145,
+      "replacement_fraction_all_words": 0.01452599388379205,
+      "budget_utilization": 0.1310344827586207,
+      "per_document_quantiles": {
+        "qualified_position_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "qualified_target_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 4
+        },
+        "replacement_count": {
+          "n": 32,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 1.0,
+          "max": 3
+        },
+        "replacement_fraction": {
+          "n": 32,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.02402080783353733,
+          "max": 0.075
+        }
+      },
+      "selected_target_log_probability_quantiles": {
+        "n": 19,
+        "min": -8.877881050109863,
+        "q1": -7.872655868530273,
+        "median": -5.637925624847412,
+        "q3": -5.20290732383728,
+        "max": -2.9283359050750732
+      },
+      "selected_margin_quantiles": {
+        "n": 19,
+        "min": -7.78840708732605,
+        "q1": -5.677666068077087,
+        "median": -3.982721447944641,
+        "q3": -3.229123592376709,
+        "max": -0.7817859649658203
+      },
+      "selected_probability_loss_quantiles": {
+        "n": 19,
+        "min": 0.7817859649658203,
+        "q1": 3.229123592376709,
+        "median": 3.982721447944641,
+        "q3": 5.677666068077087,
+        "max": 7.78840708732605
+      },
+      "changed_row_ids": [
+        95,
+        193,
+        361,
+        487,
+        509,
+        637,
+        683,
+        695,
+        705,
+        715,
+        781
+      ]
+    }
+  ],
+  "scope": "Derived thresholds and rewrites from archived independent masked-LM probabilities only. No new MLM, tagger, tokenizer, WordNet or detector inference; no quality review; no parameter recommendation.",
+  "confirmation_set_accessed": false,
+  "config": {
+    "dataset": "hf-matched independent P2 development exploration AI rows",
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": null,
+    "detectors_evaluated": [],
+    "upstream_attack": {
+      "name": "contextual_synonym",
+      "params": {
+        "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+        "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "model_name": "distilbert/distilroberta-base",
+        "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+        "max_fraction": 0.1,
+        "min_log_probability": -6.0,
+        "max_log_probability_loss": 1.0,
+        "context_words": 64,
+        "max_context_tokens": 512
+      }
+    },
+    "n": 32,
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "grid": {
+      "max_log_probability_loss": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "min_log_probability": [
+        -6,
+        -8,
+        -10
+      ]
+    },
+    "fixed_max_fraction": 0.1,
+    "budget": "max(1, ceil(0.1 * len(clean_text.split()))) for nonempty documents",
+    "source_and_target_guards": "Frozen archived POS, exact WordNet/source, context length and single-BPE compatibility; only original probability-floor/loss/None target skip reasons may be reconsidered.",
+    "per_position_choice": "Highest target log probability, then lexical target tie-break",
+    "proposal_ranking": "margin descending, clean source character start ascending, target lexicographic",
+    "edits": "Apply the top-budget proposals simultaneously in ascending clean-text character offset",
+    "quantiles": "Hyndman-Fan type7 linear interpolation at (n-1)*p",
+    "probability_units": "natural-log probabilities from the original independent MLM archive",
+    "grid_order": "max_log_probability_loss outer loop ascending; min_log_probability inner loop [-6,-8,-10]"
+  },
+  "upstream_models_not_loaded": [
+    {
+      "component": "contextual_synonym",
+      "attack_index": 0,
+      "role": "independent masked-LM lexical candidate scorer",
+      "model_id": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "loaded_in_current_run": true,
+      "requested_model_dtype": "float32",
+      "max_context_tokens": 512,
+      "context_words_each_side": 64,
+      "resources": {
+        "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+        "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "tagger_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+        "tagger_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1"
+      },
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    }
+  ],
+  "derived_rewrite_artifact": {
+    "path": "hf-matched_none_contextual-synonym-coverage-sensitivity_20261118-0235.derived.rewrites.jsonl",
+    "sha256": "9844e0254b748fb0302124d17669907db723beeb22f5471fb09976cf5fc5e8ec",
+    "row_count": 576,
+    "expected_rows": 576,
+    "complete": true
+  },
+  "monotonicity_checks_passed": true,
+  "parameter_recommendation": null,
+  "interpretation_limits": [
+    "Coverage is an edit-frequency diagnostic, not semantic/readability validation or detector performance.",
+    "Looser probability thresholds do not create new candidates or reverse frozen POS/tokenization exclusions.",
+    "All probabilities are for original clean contexts; simultaneous-edit interactions are not rescored.",
+    "The 32 development exploration texts do not estimate coverage on the unopened confirmation set or P1 test corpus.",
+    "No cell is selected as optimal by this analysis."
+  ],
+  "finished_at_utc": "2026-11-18T02:35:16.423757Z",
+  "wall_seconds": 0.05979720898903906
+}

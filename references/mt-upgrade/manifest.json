@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-18T01:52:54.620042Z",
+  "scope": "Primary model cards, configs and model-file metadata only; no weights or inference.",
+  "models": [
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "license": "cc-by-4.0",
+      "safetensors": {
+        "parameters": {
+          "F16": 230699801
+        },
+        "total": 230699801
+      },
+      "available_files": [
+        ".gitattributes",
+        "README.md",
+        "benchmark_results.txt",
+        "benchmark_translations.zip",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "pytorch_model.bin",
+        "source.spm",
+        "special_tokens_map.json",
+        "target.spm",
+        "tf_model.h5",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "license": "cc-by-4.0",
+      "safetensors": {
+        "parameters": {
+          "F16": 230699801
+        },
+        "total": 230699801
+      },
+      "available_files": [
+        ".gitattributes",
+        "README.md",
+        "benchmark_results.txt",
+        "benchmark_translations.zip",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "pytorch_model.bin",
+        "source.spm",
+        "special_tokens_map.json",
+        "target.spm",
+        "tf_model.h5",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "license": "apache-2.0",
+      "safetensors": null,
+      "available_files": [
+        ".gitattributes",
+        "README.md",
+        "config.json",
+        "flax_model.msgpack",
+        "generation_config.json",
+        "pytorch_model.bin",
+        "source.spm",
+        "target.spm",
+        "tf_model.h5",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-fr-en",
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      "license": "apache-2.0",
+      "safetensors": {
+        "parameters": {
+          "F32": 75193466
+        },
+        "total": 75193466
+      },
+      "available_files": [
+        ".gitattributes",
+        "README.md",
+        "config.json",
+        "flax_model.msgpack",
+        "generation_config.json",
+        "model.safetensors",
+        "pytorch_model.bin",
+        "source.spm",
+        "target.spm",
+        "tf_model.h5",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "opus-mt-tc-big-en-fr/model_info.json",
+      "source_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "resolved_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "sha256": "3082b6f70b06fdb7462fad82a51a24efb1e2700d63a243708975e28f62004b76",
+      "bytes": 9337,
+      "retrieved_at_utc": "2026-11-18T01:52:54.830196Z"
+    },
+    {
+      "path": "opus-mt-tc-big-en-fr/README.md",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-fr/resolve/6e062862ced6f5622a589ab2aadc2a1d4978db78/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-en-fr/6e062862ced6f5622a589ab2aadc2a1d4978db78/README.md?%2FHelsinki-NLP%2Fopus-mt-tc-big-en-fr%2Fresolve%2F6e062862ced6f5622a589ab2aadc2a1d4978db78%2FREADME.md=&etag=%22273649c22a527c4faa3b371387e09a72e2bbccc5%22",
+      "sha256": "6c0d6e0cc97d03683a0cd177554c7173a0b173b4857973d4e4dedf01c2c108cc",
+      "bytes": 10312,
+      "retrieved_at_utc": "2026-11-18T01:52:55.229973Z"
+    },
+    {
+      "path": "opus-mt-tc-big-en-fr/config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-fr/resolve/6e062862ced6f5622a589ab2aadc2a1d4978db78/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-en-fr/6e062862ced6f5622a589ab2aadc2a1d4978db78/config.json?%2FHelsinki-NLP%2Fopus-mt-tc-big-en-fr%2Fresolve%2F6e062862ced6f5622a589ab2aadc2a1d4978db78%2Fconfig.json=&etag=%22ca3cbbabcf54d5684af60fd278593b7579278758%22",
+      "sha256": "ac35de27c1645637a46d3b2f41052365ef52a7c23e169719629381f6b1fb025c",
+      "bytes": 1076,
+      "retrieved_at_utc": "2026-11-18T01:52:55.453377Z"
+    },
+    {
+      "path": "opus-mt-tc-big-en-fr/generation_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-fr/resolve/6e062862ced6f5622a589ab2aadc2a1d4978db78/generation_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-en-fr/6e062862ced6f5622a589ab2aadc2a1d4978db78/generation_config.json?%2FHelsinki-NLP%2Fopus-mt-tc-big-en-fr%2Fresolve%2F6e062862ced6f5622a589ab2aadc2a1d4978db78%2Fgeneration_config.json=&etag=%220852b0027501bf71b7a2ced362c4d9120be5fd52%22",
+      "sha256": "e08b63c58a6de96ea4275ac59681cefbf88663a10419e65e1510156061c43a88",
+      "bytes": 301,
+      "retrieved_at_utc": "2026-11-18T01:52:55.777746Z"
+    },
+    {
+      "path": "opus-mt-tc-big-en-fr/tokenizer_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-fr/resolve/6e062862ced6f5622a589ab2aadc2a1d4978db78/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-en-fr/6e062862ced6f5622a589ab2aadc2a1d4978db78/tokenizer_config.json?%2FHelsinki-NLP%2Fopus-mt-tc-big-en-fr%2Fresolve%2F6e062862ced6f5622a589ab2aadc2a1d4978db78%2Ftokenizer_config.json=&etag=%22376b614d11088d4ca501f89ccce619f653b0f75e%22",
+      "sha256": "9cca379c911ab0d3b9138e0de1c521f1d7bad69889e168b3eb0e0f9f47e5a7fd",
+      "bytes": 337,
+      "retrieved_at_utc": "2026-11-18T01:52:56.100300Z"
+    },
+    {
+      "path": "opus-mt-tc-big-fr-en/model_info.json",
+      "source_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "resolved_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "sha256": "64062db95aee5e126debab692e40cce3653e34133fc40ae3e60218a699280933",
+      "bytes": 9230,
+      "retrieved_at_utc": "2026-11-18T01:52:56.100635Z"
+    },
+    {
+      "path": "opus-mt-tc-big-fr-en/README.md",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-fr-en/resolve/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-fr-en/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/README.md?%2FHelsinki-NLP%2Fopus-mt-tc-big-fr-en%2Fresolve%2F5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d%2FREADME.md=&etag=%2295e27b3f949e82edb801458c864f751fb570e188%22",
+      "sha256": "0e74b1b29aff617090d9a1e82b7aaa419da05042a9e57007a0423ea4c4381a8c",
+      "bytes": 10205,
+      "retrieved_at_utc": "2026-11-18T01:52:56.426663Z"
+    },
+    {
+      "path": "opus-mt-tc-big-fr-en/config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-fr-en/resolve/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-fr-en/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/config.json?%2FHelsinki-NLP%2Fopus-mt-tc-big-fr-en%2Fresolve%2F5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d%2Fconfig.json=&etag=%22ca3cbbabcf54d5684af60fd278593b7579278758%22",
+      "sha256": "ac35de27c1645637a46d3b2f41052365ef52a7c23e169719629381f6b1fb025c",
+      "bytes": 1076,
+      "retrieved_at_utc": "2026-11-18T01:52:56.802008Z"
+    },
+    {
+      "path": "opus-mt-tc-big-fr-en/generation_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-fr-en/resolve/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/generation_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-fr-en/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/generation_config.json?%2FHelsinki-NLP%2Fopus-mt-tc-big-fr-en%2Fresolve%2F5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d%2Fgeneration_config.json=&etag=%220852b0027501bf71b7a2ced362c4d9120be5fd52%22",
+      "sha256": "e08b63c58a6de96ea4275ac59681cefbf88663a10419e65e1510156061c43a88",
+      "bytes": 301,
+      "retrieved_at_utc": "2026-11-18T01:52:57.150448Z"
+    },
+    {
+      "path": "opus-mt-tc-big-fr-en/tokenizer_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-fr-en/resolve/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-tc-big-fr-en/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/tokenizer_config.json?%2FHelsinki-NLP%2Fopus-mt-tc-big-fr-en%2Fresolve%2F5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d%2Ftokenizer_config.json=&etag=%22fca6d6a4061b7c97bdb22c18c45cb59ac8a3862d%22",
+      "sha256": "2deaf7b45a3348b8e021002a3fce185bf402272230f41c544f99d3c105b71388",
+      "bytes": 337,
+      "retrieved_at_utc": "2026-11-18T01:52:57.481996Z"
+    },
+    {
+      "path": "opus-mt-tc-big-en-de/model_info.json",
+      "source_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-en-de",
+      "resolved_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-en-de",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "bytes": 41,
+      "retrieved_at_utc": "2026-11-18T01:52:57.482882Z"
+    },
+    {
+      "path": "opus-mt-tc-big-de-en/model_info.json",
+      "source_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-de-en",
+      "resolved_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-tc-big-de-en",
+      "sha256": "65842e3d84e6b7f62a470c85204e80b953bb8f944e9b69813130a9d7f3eaa1d8",
+      "bytes": 41,
+      "retrieved_at_utc": "2026-11-18T01:52:57.483237Z"
+    },
+    {
+      "path": "opus-mt-en-fr/model_info.json",
+      "source_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-en-fr",
+      "resolved_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-en-fr",
+      "sha256": "5c8199ec5855f285b0cc9eb052d6e704c6a02eb1e29eed0aed5e4e2115410ae7",
+      "bytes": 4222,
+      "retrieved_at_utc": "2026-11-18T01:52:57.483619Z"
+    },
+    {
+      "path": "opus-mt-en-fr/README.md",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-fr/resolve/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-en-fr/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/README.md?%2FHelsinki-NLP%2Fopus-mt-en-fr%2Fresolve%2Fdd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18%2FREADME.md=&etag=%22fad8f6c7b5c67443512b804362f2824c6afc21bb%22",
+      "sha256": "695f64a07925db14e3e2f9d0f2074ef8ac86e4d43939451fae5603683dba90a6",
+      "bytes": 1209,
+      "retrieved_at_utc": "2026-11-18T01:52:57.761648Z"
+    },
+    {
+      "path": "opus-mt-en-fr/config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-fr/resolve/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-en-fr/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/config.json?%2FHelsinki-NLP%2Fopus-mt-en-fr%2Fresolve%2Fdd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18%2Fconfig.json=&etag=%221ca77a4a9305ea071d96dd12dbe7c69c3a224f8e%22",
+      "sha256": "df92c371911b45282caac6101fe7e7f5d5e9af7f9a99356067ffe306278ce72b",
+      "bytes": 1416,
+      "retrieved_at_utc": "2026-11-18T01:52:58.021124Z"
+    },
+    {
+      "path": "opus-mt-en-fr/generation_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-fr/resolve/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/generation_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-en-fr/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/generation_config.json?%2FHelsinki-NLP%2Fopus-mt-en-fr%2Fresolve%2Fdd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18%2Fgeneration_config.json=&etag=%22a76623f9e228ce241586c6dc0ede54b9674940a6%22",
+      "sha256": "4956fb9a7caaad7579cf8bb789c1e578b8a1cf48a0a8b779fda2f95dd10bbaa5",
+      "bytes": 293,
+      "retrieved_at_utc": "2026-11-18T01:52:58.273979Z"
+    },
+    {
+      "path": "opus-mt-en-fr/tokenizer_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-fr/resolve/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-en-fr/dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18/tokenizer_config.json?%2FHelsinki-NLP%2Fopus-mt-en-fr%2Fresolve%2Fdd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18%2Ftokenizer_config.json=&etag=%22599f1c74f7e68d1351c801ef3557a03fd846d171%22",
+      "sha256": "3492a8555368d21fc116cac84bdf551aee16783413be3afbfe4823de045960cf",
+      "bytes": 42,
+      "retrieved_at_utc": "2026-11-18T01:52:58.513927Z"
+    },
+    {
+      "path": "opus-mt-fr-en/model_info.json",
+      "source_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-fr-en",
+      "resolved_url": "https://huggingface.co/api/models/Helsinki-NLP/opus-mt-fr-en",
+      "sha256": "0457b8f3aab56f428ba1d9ef7519e297aff56fe9a9ab1bc9e359822b143239e7",
+      "bytes": 4446,
+      "retrieved_at_utc": "2026-11-18T01:52:58.514322Z"
+    },
+    {
+      "path": "opus-mt-fr-en/README.md",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-fr-en/resolve/c4aed37b318c763fd177aa449b44e3b783cc6c02/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-fr-en/c4aed37b318c763fd177aa449b44e3b783cc6c02/README.md?%2FHelsinki-NLP%2Fopus-mt-fr-en%2Fresolve%2Fc4aed37b318c763fd177aa449b44e3b783cc6c02%2FREADME.md=&etag=%22f0f11f00680adb17493b4826ad6804191bfd22ed%22",
+      "sha256": "a923263e9691f40ce7c9afe5d59f6296051439ae7776a158d18d57258be48195",
+      "bytes": 1250,
+      "retrieved_at_utc": "2026-11-18T01:52:58.814526Z"
+    },
+    {
+      "path": "opus-mt-fr-en/config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-fr-en/resolve/c4aed37b318c763fd177aa449b44e3b783cc6c02/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-fr-en/c4aed37b318c763fd177aa449b44e3b783cc6c02/config.json?%2FHelsinki-NLP%2Fopus-mt-fr-en%2Fresolve%2Fc4aed37b318c763fd177aa449b44e3b783cc6c02%2Fconfig.json=&etag=%22e0e6fcaff8387b6648835ff3e326d5bc31b6e7bc%22",
+      "sha256": "b3be13d046d9899d7aab8cf4ed624d9a79f5776038ba793f6b4d2ce3e02192f7",
+      "bytes": 1416,
+      "retrieved_at_utc": "2026-11-18T01:52:59.052972Z"
+    },
+    {
+      "path": "opus-mt-fr-en/generation_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-fr-en/resolve/c4aed37b318c763fd177aa449b44e3b783cc6c02/generation_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-fr-en/c4aed37b318c763fd177aa449b44e3b783cc6c02/generation_config.json?%2FHelsinki-NLP%2Fopus-mt-fr-en%2Fresolve%2Fc4aed37b318c763fd177aa449b44e3b783cc6c02%2Fgeneration_config.json=&etag=%22a76623f9e228ce241586c6dc0ede54b9674940a6%22",
+      "sha256": "4956fb9a7caaad7579cf8bb789c1e578b8a1cf48a0a8b779fda2f95dd10bbaa5",
+      "bytes": 293,
+      "retrieved_at_utc": "2026-11-18T01:52:59.324147Z"
+    },
+    {
+      "path": "opus-mt-fr-en/tokenizer_config.json",
+      "source_url": "https://huggingface.co/Helsinki-NLP/opus-mt-fr-en/resolve/c4aed37b318c763fd177aa449b44e3b783cc6c02/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/Helsinki-NLP/opus-mt-fr-en/c4aed37b318c763fd177aa449b44e3b783cc6c02/tokenizer_config.json?%2FHelsinki-NLP%2Fopus-mt-fr-en%2Fresolve%2Fc4aed37b318c763fd177aa449b44e3b783cc6c02%2Ftokenizer_config.json=&etag=%22f760e5a21202d4bd42837aa777bcd2e9ee7eaffa%22",
+      "sha256": "47de9ce87378593016432f8dc657202c03913ab3ce0c15d7f78d51edfc3ff9a3",
+      "bytes": 42,
+      "retrieved_at_utc": "2026-11-18T01:52:59.567791Z"
+    },
+    {
+      "path": "opus-mt-tc-big-en-de-search.json",
+      "source_url": "https://huggingface.co/api/models?author=Helsinki-NLP&search=opus-mt-tc-big-en-de&limit=10",
+      "sha256": "df346e5c0752fd04d715601408619300a40559e7836e75db44037b75c51551ba",
+      "bytes": 8991,
+      "retrieved_at_utc": "2026-11-18T01:53:48.320232Z"
+    },
+    {
+      "path": "opus-mt-tc-big-de-en-search.json",
+      "source_url": "https://huggingface.co/api/models?author=Helsinki-NLP&search=opus-mt-tc-big-de-en&limit=10",
+      "sha256": "df346e5c0752fd04d715601408619300a40559e7836e75db44037b75c51551ba",
+      "bytes": 8991,
+      "retrieved_at_utc": "2026-11-18T01:53:48.332861Z"
+    },
+    {
+      "path": "opus-mt-tc-big-eng-deu-search.json",
+      "source_url": "https://huggingface.co/api/models?author=Helsinki-NLP&search=opus-mt-tc-big-eng-deu&limit=10",
+      "sha256": "df346e5c0752fd04d715601408619300a40559e7836e75db44037b75c51551ba",
+      "bytes": 8991,
+      "retrieved_at_utc": "2026-11-18T01:53:48.333244Z"
+    },
+    {
+      "path": "opus-mt-tc-big-deu-eng-search.json",
+      "source_url": "https://huggingface.co/api/models?author=Helsinki-NLP&search=opus-mt-tc-big-deu-eng&limit=10",
+      "sha256": "df346e5c0752fd04d715601408619300a40559e7836e75db44037b75c51551ba",
+      "bytes": 8991,
+      "retrieved_at_utc": "2026-11-18T01:53:48.333584Z"
+    }
+  ],
+  "failures": [
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-en-de",
+      "status": 401,
+      "body": "{\"error\":\"Invalid username or password.\"}"
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-de-en",
+      "status": 401,
+      "body": "{\"error\":\"Invalid username or password.\"}"
+    }
+  ],
+  "recommendation_file": "recommendation.json",
+  "german_model_availability_note": "Neither requested exact ID could be verified as publicly retrievable. HTTP401 is not proof that a repository does not exist. Author-scoped searches returned no exact matching ID in the inspected results.",
+  "weights_downloaded": false
+}

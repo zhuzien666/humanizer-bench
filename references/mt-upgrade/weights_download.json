@@ -1,0 +1,106 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-18T01:58:06.605788+00:00",
+  "scope": "Public pinned model downloads only; all model inference remains local.",
+  "models": [
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "snapshot_path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "files": [
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/config.json",
+          "bytes": 1076,
+          "sha256": "ac35de27c1645637a46d3b2f41052365ef52a7c23e169719629381f6b1fb025c"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/generation_config.json",
+          "bytes": 301,
+          "sha256": "e08b63c58a6de96ea4275ac59681cefbf88663a10419e65e1510156061c43a88"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/model.safetensors",
+          "bytes": 461429130,
+          "sha256": "5c88b4f7a63934b8be72372b86661e616227c20be4b75612eeee7dca96494217"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/source.spm",
+          "bytes": 802408,
+          "sha256": "18bb5a422a53a0bd699b005c8086cbd58a85c4be427fd57ca687c958588edcc9"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/target.spm",
+          "bytes": 819955,
+          "sha256": "6437b5600d2ae14888939e589773b09bc667c77e81326e20e3f57698a4078593"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/special_tokens_map.json",
+          "bytes": 65,
+          "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/tokenizer_config.json",
+          "bytes": 337,
+          "sha256": "9cca379c911ab0d3b9138e0de1c521f1d7bad69889e168b3eb0e0f9f47e5a7fd"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-en-fr/snapshots/6e062862ced6f5622a589ab2aadc2a1d4978db78/vocab.json",
+          "bytes": 1332010,
+          "sha256": "2994b7def69d6495d8f02369b57e3f04e2474f76ce64eda2921643e1f76fef41"
+        }
+      ],
+      "wall_seconds": 24.07671541700256
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "snapshot_path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "files": [
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/config.json",
+          "bytes": 1076,
+          "sha256": "ac35de27c1645637a46d3b2f41052365ef52a7c23e169719629381f6b1fb025c"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/generation_config.json",
+          "bytes": 301,
+          "sha256": "e08b63c58a6de96ea4275ac59681cefbf88663a10419e65e1510156061c43a88"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/model.safetensors",
+          "bytes": 461429130,
+          "sha256": "1e9d73c1af19660aad2e0733e12f8d06745eb54c77f48bae4831e377ccaf6d6e"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/source.spm",
+          "bytes": 819955,
+          "sha256": "622a0fef37ea7c6d7cd4a6530c2279d4688987c5417bba26fba9ae416f8b7758"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/target.spm",
+          "bytes": 802408,
+          "sha256": "69e8272c2d215294ae2e19c6fcef39fc26b386fcf64cd07f376b965740c80592"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/special_tokens_map.json",
+          "bytes": 65,
+          "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/tokenizer_config.json",
+          "bytes": 337,
+          "sha256": "2deaf7b45a3348b8e021002a3fce185bf402272230f41c544f99d3c105b71388"
+        },
+        {
+          "path": "/Users/zienzhu/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-tc-big-fr-en/snapshots/5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d/vocab.json",
+          "bytes": 1332010,
+          "sha256": "2994b7def69d6495d8f02369b57e3f04e2474f76ce64eda2921643e1f76fef41"
+        }
+      ],
+      "wall_seconds": 30.762606959004188
+    }
+  ],
+  "errors": [],
+  "finished_at_utc": "2026-11-18T01:58:37.369740+00:00",
+  "wall_seconds": 30.76391266702558
+}

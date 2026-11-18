@@ -1,0 +1,87 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-18T02:29:18.349265+00:00",
+  "provenance": {
+    "git_commit": "837db467c05b538906fce5502e1598282f0c1fde",
+    "git_branch": "sprint",
+    "git_status": "M humanizer_bench/attacks/__init__.py\n M pyproject.toml\n M scripts/run_experiment.py\n M tests/test_experiment_script.py\n?? humanizer_bench/attacks/contextual_synonym.py\n?? references/contextual-synonym/\n?? references/mt-upgrade/\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.independent-review.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.independent-review.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.independent-review.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl\n?? scripts/configs/p3_quality_contextual_synonym.json\n?? tests/test_contextual_synonym.py",
+    "runner_sha256": "dee8f47110d16a1eb8503814d8e86f3d87a10b77c2a3c277f2c784d1f30d23c1",
+    "core_sha256": "747ce8c19f749edcffa0b894181b0e765b870672fdbcee339866ee1c0206c837",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    }
+  },
+  "config": {
+    "detectors_evaluated": [],
+    "attacks_evaluated": [],
+    "threshold": null,
+    "dataset": "saved P2 development AI exploration rows",
+    "n_per_pilot": 32,
+    "split": "development only; confirmation not opened",
+    "seed": 29
+  },
+  "models": [],
+  "inputs": [
+    {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json",
+      "sha256": "35351e7e708144ee29b67c7b1fd68fe46845547c6cb0b3607e6695db57c55ee1",
+      "archive": "results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl",
+      "archive_sha256": "4e72670f4a29015c84590ca94c67d8884b116749b3f6c450eab9779bea679226"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json",
+      "sha256": "f106edf50a41cc4e6e056132fff08ae00552183ec0bd757bb558e08e5ddea2dc",
+      "archive": "results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl",
+      "archive_sha256": "4d20495222edb70cb322b5660c94fb1c01984628727597e6191191b30e00dc73"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json",
+      "sha256": "d62750e8b19b4949d3fb900b38a687c03caf75b55630d84e247b8079000c72aa",
+      "archive": "results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl",
+      "archive_sha256": "9e24a973781a52855c542ddd924329e0495bc3d54c7318c2ec45b9781d810dfb"
+    }
+  ],
+  "checks": [
+    {
+      "pilot": "synonym-rate1_20261118-0158",
+      "code_config_rows_and_hashes_valid": true,
+      "n": 32
+    },
+    {
+      "pilot": "classic-beam4_20261118-0159",
+      "code_config_rows_and_hashes_valid": true,
+      "n": 32
+    },
+    {
+      "pilot": "big-beam4_20261118-0202",
+      "code_config_rows_and_hashes_valid": true,
+      "n": 32
+    },
+    {
+      "frozen_confirmation_unopened": true,
+      "confirmation_n": 64,
+      "basis": "No confirmation pilot output exists; frozen IDs are disjoint from every generated pilot group."
+    }
+  ],
+  "scope": "Archive/config/source-hash validation without inference. The post-run source checkpoint reconstructs the pre-commit dirty files exactly.",
+  "reconstructing_code_commit": "837db467c05b538906fce5502e1598282f0c1fde",
+  "source_identities": {
+    "core_sha256": "e50f7e7f4d30074f764f0709a2346204c62fe057bd49140250fd063fbb2a0616",
+    "runner_sha256": "9dd2821c24f7a13e9563022f7c2cd1f564194fd668acc21024cffccccca6f494",
+    "script_sha256": "4faf50396df542cc1677266d2386c746f23c24648ce994d3d4e472da0530cf97"
+  },
+  "finished_at_utc": "2026-11-18T02:29:18.648040+00:00",
+  "wall_seconds": 0.2987846250180155
+}

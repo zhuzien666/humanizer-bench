@@ -1,0 +1,24 @@
+{
+  "archive_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng.zip",
+  "archive_sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+  "directory": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/averaged_perceptron_tagger_eng",
+  "directory_sha256": "7e45a6b0fb7984db1edbab8e0f6a42d47a4305691098d4440ccca49c4e4589a1",
+  "hash_format": "SHA256 of concatenated UTF8 basename + NUL + raw bytes, sorted expected basenames",
+  "files": [
+    {
+      "name": "averaged_perceptron_tagger_eng.classes.json",
+      "bytes": 285,
+      "sha256": "d152ffa69d45b8357276341a3d592c6c025911d52ec0d9068d4f382560dd48b6"
+    },
+    {
+      "name": "averaged_perceptron_tagger_eng.tagdict.json",
+      "bytes": 25788,
+      "sha256": "4c713731cb06727736962bc8cd94ad919217a040e76691059af99bc0c2c9c246"
+    },
+    {
+      "name": "averaged_perceptron_tagger_eng.weights.json",
+      "bytes": 5677744,
+      "sha256": "789e8e35f6fac656d9b7eccea29ba4e8a137cbb5b525dd31f39e4291a9e80832"
+    }
+  ]
+}

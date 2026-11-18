@@ -1,0 +1,353 @@
+{
+  "status": "completed_pending_quality_review",
+  "started_at_utc": "2026-11-18T02:02:39.805149Z",
+  "provenance": {
+    "git_commit": "06a2c653313719c3bbb36400ea02f9c9590aa6d6",
+    "git_branch": "sprint",
+    "git_status": "M humanizer_bench/attacks/back_translation.py\n M scripts/pilot_attack_quality.py\n M scripts/run_experiment.py\n M tests/test_back_translation_audit.py\n M tests/test_experiment_script.py\n?? docs/p3_attack_upgrade_protocol.md\n?? references/mt-upgrade/\n?? results/hf-matched_none_quality-pilot-big-beam4_20261118-0202.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.json\n?? results/hf-matched_none_quality-pilot-classic-beam4_20261118-0159.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.json\n?? results/hf-matched_none_quality-pilot-synonym-rate1_20261118-0158.rewrites.jsonl\n?? results/hf-matched_none_quality-split_20261118-0156.json\n?? scripts/configs/p3_quality_big_beam4.json\n?? scripts/configs/p3_quality_classic_beam4.json\n?? scripts/configs/p3_quality_synonym_rate1.json\n?? tests/test_quality_pilot.py",
+    "runner_sha256": "9dd2821c24f7a13e9563022f7c2cd1f564194fd668acc21024cffccccca6f494",
+    "core_sha256": "e50f7e7f4d30074f764f0709a2346204c62fe057bd49140250fd063fbb2a0616",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    },
+    "script_sha256": "4faf50396df542cc1677266d2386c746f23c24648ce994d3d4e472da0530cf97"
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "back_translation",
+          "params": {
+            "pivot": "fr",
+            "max_length": 512,
+            "forward_revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+            "backward_revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+            "strict_limits": true,
+            "forward_model_name": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+            "backward_model_name": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+            "num_beams": 4,
+            "model_dtype": "float32"
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "d3d718fd4cf6f74ac233790cca1d5d75d218db98332a23d3ec105e58bb681816",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": 0.5,
+    "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "torch_num_threads": 4,
+    "detectors_evaluated": []
+  },
+  "results": [
+    {
+      "attack": "back_translation",
+      "n": 32,
+      "changed": 30,
+      "changed_fraction": 0.9375
+    }
+  ],
+  "scope": "Attack quality only: no detector is scored and no detector outcome selects attack settings.",
+  "corpus": {
+    "n": 32,
+    "counts_by_label": {
+      "1": 32
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 32
+    },
+    "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "rewrite_artifact": {
+    "path": "hf-matched_none_quality-pilot-big-beam4_20261118-0202.rewrites.jsonl",
+    "row_count": 32,
+    "sha256": "9e24a973781a52855c542ddd924329e0495bc3d54c7318c2ec45b9781d810dfb",
+    "complete": true
+  },
+  "models": [
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "attack_index": 0,
+      "revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "requested_revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "resolved_revision": null,
+      "requested_model_dtype": "float32",
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 4,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 4,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            53016
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 43311,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 53016,
+        "bos_token_id": 0,
+        "eos_token_id": 43311,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 53016,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "attack_index": 0,
+      "revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "requested_revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "resolved_revision": null,
+      "requested_model_dtype": "float32",
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 4,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 4,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            53016
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 43311,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 53016,
+        "bos_token_id": 0,
+        "eos_token_id": 43311,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 53016,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    }
+  ],
+  "finished_at_utc": "2026-11-18T02:05:04.495391Z",
+  "wall_seconds": 144.6898719589808
+}

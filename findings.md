@@ -141,3 +141,28 @@ not the optional P4 document-level extension. Report: `docs/c3_tiebreak_report.m
 verifies all archive identities, counts and row intervals. For the mixed 600-row
 view it retains 294 pairs plus 12 singletons and gives source-block difference CI
 [0.9883527454242929, 1.0], rather than substituting the original row interval.
+
+## P3 quality upgrade remains an open research decision
+
+The maintainer authorized quality upgrades before main P3 inference. The fixed
+quality split in `results/hf-matched_none_quality-split_20261118-0156.json` retains
+the original 32 exploration rows and 64 disjoint confirmation rows. No
+confirmation attack outputs have been generated or inspected; P1/P2 remain fixed.
+
+Five new exploration configurations are archived with complete rewrites and
+per-row reviews: original WordNet rate1, classic MT four-beam, larger MT four-beam,
+and two contextual lexical variants. Larger MT improves some original examples
+but preserves meaning on only 20/32 and retains six severe errors in the
+AI-assisted reviewer labels. The first contextual lexical method changes only
+1/32 texts; expansion to matching-POS WordNet senses changes 27/32 with 66 word
+edits, but introduces clear wrong-sense substitutions such as sugar -> bread and
+product of masses -> intersection of masses. Fluent local context does not
+certify semantic fidelity. These are developmental quality findings, not
+detector robustness results or population fidelity estimates.
+
+The full P3 matrix and Gate P3 remain unrun. Further readable-attack direction is
+being discussed rather than lowering the pre-confirmation screens or tuning on
+the 64 rows. Exact sources and limitations are in `docs/p3_upgrade_report.md` and
+the corresponding `results/*quality-pilot*.json`/reviews. The archive-only
+coverage sensitivity file explicitly distinguishes derived outputs from new
+inference. Software checks most recently measured `245 passed in 24.52s`.
