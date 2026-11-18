@@ -26,6 +26,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from humanizer_bench._jsonl import iter_jsonl  # noqa: E402
 from humanizer_bench.metrics import (  # noqa: E402
     accuracy, bootstrap_ci, bootstrap_ci_diff, false_positive_rate, roc_auc,
 )
@@ -69,7 +70,7 @@ def validate_experiment(experiment_path, reference_path=None):
     _require(artifact["complete"] and artifact["schema_version"] == 1, "Score archive is incomplete or unsupported")
     archive = experiment_path.parent / artifact["path"]
     _require(_hash(archive) == artifact["sha256"], "Score archive hash mismatch")
-    rows = [json.loads(line) for line in archive.read_text().splitlines()]
+    rows = list(iter_jsonl(archive.read_bytes()))
     n = summary["corpus"]["n"]
     config = summary["config"]
     _require(config["threshold"] == 0.5, "P1 H/U/A mechanism analysis requires threshold 0.5")

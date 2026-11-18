@@ -330,3 +330,54 @@ allowed. The outcome and separate-review reconciliation belong in the same-stem
 use as an explicitly quality-limited control requires a new main-study scope
 decision; it cannot be relabeled as successful strict or supplementary fidelity
 qualification. P1/P2 remain frozen, and P3/RAID inference has not started.
+
+## 19. Finish a five-condition quality-limited matrix and narrow C1
+
+After the failed supplementary confirmation, the maintainer explicitly selected
+completion of the quality-limited stress matrix, RAID transfer study and paper,
+with all failures preserved and strictly meaning-preserving-humanizer claims
+withdrawn. This is the authorization required to use failed candidates as
+controls; no quality-gate outcome is changed.
+
+The final configuration is `scripts/configs/p3_limited.json`: retain the original
+four conditions unchanged and add frozen Qwen as a fifth, rather than hide an
+MT replacement or choose another candidate after viewing effects. Record each
+condition's actual quality/coverage limits. The main matrix now requires72,000
+scores,10,000 rewrites and15 direct detector-pair contrasts, with20,000 contrast
+resamples fixed before inference to improve extreme-tail resolution. Cell
+intervals remain1,000, seed0; P1 corpus/P2 settings stay frozen.
+
+The full pre-output scope and acceptance amendment is `docs/p3_limited_protocol.md`.
+The paper may describe algorithm-by-intervention differences, with content drift
+and coverage as limitations; it may not infer pure style effects or causal signal
+destruction. RAID follows the main matrix with a separately frozen cohort and
+transfer protocol. All computation and repository work remain local.
+
+## 20. Repair physical JSONL framing and prepare stratified transfer inference
+
+The first complete RAID preparation (`results/raid_source-paired_none_20261118-0543.json`)
+stopped at replay validation: the1,000 physical JSON records contained15 U+0085
+characters inside five source texts, and `str.splitlines()` split them into
+1,015 fragments. Fix JSONL consumers to split physical LF records, preserving
+all Unicode text and hashes; do not alter or re-encode source text to hide the
+reader defect. New boundary and end-to-end cache/analysis regressions first fail
+on old behavior, then pass. The new0549 preparation replays the identical corpus
+bytes successfully. Preserve both manifests and the original failure.
+
+RAID requires within-domain source-pair resampling. Add optional `strata=None`
+to the two existing bootstrap functions; the default RNG path stays identical,
+while supplied groups independently resample their original sizes with paired
+condition indices shared. Verify unchanged default draws/intervals and new
+stratified properties before freezing core hashes. P3 retains its original
+unstratified length-pair bootstrap.
+
+The completed tokenizer-only RAID audit exposes one525-token AI source under
+Qwen's tokenizer. Before any main P3/RAID output, prospectively use1024 new-token
+ceiling in both studies, retaining all other Qwen settings. The prior64 outputs
+all naturally end by128, so their512-ceiling quality failures remain unchanged.
+This is a declared safety-bound adjustment, not semantic tuning or output repair.
+Scoring caps and P2 cutoff stay fixed. New technical hits still stop progression.
+
+The unexecuted0544 registration remains in the record and is superseded by a new
+preflight/registration with the repaired code hashes and the explicit1024 bound.
+Do not execute or amend the old registration in place.

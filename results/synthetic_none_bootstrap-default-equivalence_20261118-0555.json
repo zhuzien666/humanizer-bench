@@ -1,0 +1,150 @@
+{
+  "status": "completed",
+  "validation_passed": true,
+  "started_at_utc": "2026-11-18T05:55:34.086310+00:00",
+  "run_type": "default bootstrap draw equivalence after optional strata extension",
+  "provenance": {
+    "git_commit": "0e0b013015742b1f1652915c5a7cc5442b50c3cd",
+    "git_branch": "sprint",
+    "git_status": "M docs/decisions.md\n M humanizer_bench/datasets/saved.py\n M humanizer_bench/metrics/core.py\n M scripts/analyze_p1.py\n M scripts/analyze_p3.py\n M scripts/run_experiment.py\n M scripts/run_p2.py\n?? docs/p3_limited_protocol.md\n?? docs/raid_preparation_report.md\n?? humanizer_bench/_jsonl.py\n?? paper/methods_notes.md\n?? references/raid/source-readiness_20261118-0537.json\n?? results/hf-matched_none_limited-preflight_20261118-0542.json\n?? results/hf-matched_none_limited-registration_20261118-0544.json\n?? results/raid_none_source-download_20261118-0538.json\n?? results/raid_source-paired_none_20261118-0543.corpus.jsonl\n?? results/raid_source-paired_none_20261118-0543.json\n?? results/raid_source-paired_none_20261118-0549.corpus.jsonl\n?? results/raid_source-paired_none_20261118-0549.json\n?? results/raid_source-paired_tokenizers_none_20261118-0551.json\n?? scripts/configs/p3_limited.json\n?? scripts/prepare_raid_corpus.py\n?? scripts/validate_p3_gate.py\n?? tests/test_jsonl_boundaries.py\n?? tests/test_p3_gate.py\n?? tests/test_raid_analysis.py\n?? tests/test_raid_preparation.py",
+    "runner_sha256": "a973c5c3d875387e59a9f56d516a022a4d23ca752dd9317ef2c636862cc0250f",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "models": [],
+  "config": {
+    "detectors": [],
+    "attacks": [],
+    "dataset": "synthetic ordered32 paired index units; no text/model inference",
+    "n": 32,
+    "seeds": [
+      0,
+      7,
+      42
+    ],
+    "threshold": null,
+    "n_bootstrap": 300,
+    "old_commit": "0e0b013",
+    "old_source_sha256": "0e3eecc56e2ac3d1485c53a7ea769bc2ea50ad9d2b53a4acb093d8a1de9fe9e5",
+    "current_source_sha256": "bfa6107c316125b512cff0dacbbcef833573877b631c839b7b69cf170d6ccf43"
+  },
+  "checks": [
+    {
+      "function": "bootstrap_ci",
+      "seed": 0,
+      "n": 32,
+      "draws": 300,
+      "all_sample_vectors_equal": true,
+      "intervals_equal": true,
+      "old_interval": [
+        0.40625,
+        0.6048387096774194
+      ],
+      "current_interval": [
+        0.40625,
+        0.6048387096774194
+      ],
+      "trace_sha256": "5d909688dca31ec06a7c50be7a9121451c35e66e70c760dea3a23023242b776b"
+    },
+    {
+      "function": "bootstrap_ci_diff",
+      "seed": 0,
+      "n": 32,
+      "draws": 300,
+      "all_sample_vectors_equal": true,
+      "intervals_equal": true,
+      "old_interval": [
+        0.8125,
+        1.2096774193548387
+      ],
+      "current_interval": [
+        0.8125,
+        1.2096774193548387
+      ],
+      "trace_sha256": "5aa80371baeb8bbc766d900b74aa0ef9cee6571dfc5b07cac4be0d20f10b282c"
+    },
+    {
+      "function": "bootstrap_ci",
+      "seed": 7,
+      "n": 32,
+      "draws": 300,
+      "all_sample_vectors_equal": true,
+      "intervals_equal": true,
+      "old_interval": [
+        0.376008064516129,
+        0.5967741935483871
+      ],
+      "current_interval": [
+        0.376008064516129,
+        0.5967741935483871
+      ],
+      "trace_sha256": "f0284b977f1475b5dc6c3623f5e4e622e49eed31a51a0f32783753cba9d75f85"
+    },
+    {
+      "function": "bootstrap_ci_diff",
+      "seed": 7,
+      "n": 32,
+      "draws": 300,
+      "all_sample_vectors_equal": true,
+      "intervals_equal": true,
+      "old_interval": [
+        0.752016129032258,
+        1.1935483870967742
+      ],
+      "current_interval": [
+        0.752016129032258,
+        1.1935483870967742
+      ],
+      "trace_sha256": "34c7870a49c61575aa3573e820c3f37d1a96e9723fd3cd01ffd632985c035a7e"
+    },
+    {
+      "function": "bootstrap_ci",
+      "seed": 42,
+      "n": 32,
+      "draws": 300,
+      "all_sample_vectors_equal": true,
+      "intervals_equal": true,
+      "old_interval": [
+        0.3951612903225806,
+        0.5957661290322581
+      ],
+      "current_interval": [
+        0.3951612903225806,
+        0.5957661290322581
+      ],
+      "trace_sha256": "4f79a32f9d1b8351b52afbd78cfde668a0722a96c3b9e18615fe795d19ecf725"
+    },
+    {
+      "function": "bootstrap_ci_diff",
+      "seed": 42,
+      "n": 32,
+      "draws": 300,
+      "all_sample_vectors_equal": true,
+      "intervals_equal": true,
+      "old_interval": [
+        0.7903225806451613,
+        1.1915322580645162
+      ],
+      "current_interval": [
+        0.7903225806451613,
+        1.1915322580645162
+      ],
+      "trace_sha256": "b1bc8121e380d092f256bdd390cc93dbc0df2cdd66324e702d65890b0317a742"
+    }
+  ],
+  "finished_at_utc": "2026-11-18T05:55:34.192791+00:00",
+  "wall_seconds": 0.10648791698622517
+}

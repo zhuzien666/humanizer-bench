@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "study": "P3",
+  "status": "frozen",
+  "registered_at_utc": "2026-11-18T05:44:02.724841+00:00",
+  "source_provenance": {
+    "git_commit": "0e0b013015742b1f1652915c5a7cc5442b50c3cd",
+    "git_branch": "sprint",
+    "git_status": "M docs/decisions.md\n?? docs/p3_limited_protocol.md\n?? references/raid/source-readiness_20261118-0537.json\n?? results/hf-matched_none_limited-preflight_20261118-0542.json\n?? results/raid_none_source-download_20261118-0538.json\n?? results/raid_source-paired_none_20261118-0543.corpus.jsonl\n?? results/raid_source-paired_none_20261118-0543.json\n?? scripts/configs/p3_limited.json\n?? scripts/prepare_raid_corpus.py\n?? scripts/validate_p3_gate.py\n?? tests/test_p3_gate.py\n?? tests/test_raid_preparation.py",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "config": {
+    "path": "scripts/configs/p3_limited.json",
+    "sha256": "059d0d1bf6f25bb0de49843f216c39af41af7fc72194a3a32b866489116ae36b"
+  },
+  "corpus": {
+    "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+    "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f",
+    "n": 4000,
+    "counts_by_label": {
+      "0": 2000,
+      "1": 2000
+    },
+    "n_pairs": 2000,
+    "preparation_manifest": {
+      "path": "results/hf-matched_length_none_20261117-2100.json",
+      "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a"
+    }
+  },
+  "p2_reference": {
+    "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.json",
+    "sha256": "f690e9731974aeb883a174f089a935fcabb74c5df5d2e6ca7747416d42fb732b",
+    "criterion_threshold": -0.3237347833091946
+  },
+  "analysis": {
+    "n_bootstrap": 1000,
+    "contrast_bootstrap": 20000,
+    "seed": 0,
+    "contrast_family_size": 15,
+    "family_correction": "Bonferroni familywise95% plus pointwise95%; all detector pairs within each of5conditions",
+    "bootstrap_unit": "saved matched pair_id, human+AI and all conditions retained"
+  },
+  "analysis_script_sha256": "07550c006145b70da32e68a9734d077f06f04dfde7383636b81a1f7e64fd81db",
+  "authorization": {
+    "route": "quality_limited_controls",
+    "maintainer_selected": "完成受限矩阵与论文（推荐）：明确把不合格攻击列为质量受限控制条件，保留全部失败，收窄保义 humanizer 结论，再做 RAID",
+    "local_date": "2026-11-17",
+    "evidence": [
+      {
+        "path": "results/hf-matched_none_quality-pilot_20261117-2333.independent-review.json",
+        "sha256": "74ba431b817d372505d0a72471f93ab6f18f7146c0fd6e5e3c87ef51974e25a1"
+      },
+      {
+        "path": "results/hf-matched_none_upgrade-decision_20261118-0242.json",
+        "sha256": "fa99de7d095edd74a209924b5d5ee1aa53f08b69e69bd82a7d192d23fb9b1a93"
+      },
+      {
+        "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.decision.json",
+        "sha256": "b1d818ddb9fdf44f44a1f8ca299323bd87776fe822dc747390df6a6fbf8a758f"
+      },
+      {
+        "path": "docs/p3_limited_protocol.md",
+        "sha256": "7e7597fb65b9673089b104c38b5c8d3b650b3b165478e9045b98069fa923fb42"
+      }
+    ],
+    "claim_scope": "Measured detector-algorithm by text-intervention differences on this frozen population, including intervention-specific content drift and coverage; not strict-equivalence humanizer robustness or a causal style mechanism.",
+    "limitations": [
+      "Noise is a destructive unrealistic humanizer control.",
+      "Original Marian rewrites failed semantic/readability qualification.",
+      "Original conservative synonym had zero pilot coverage; unchanged scores cannot establish robustness to effective rewriting.",
+      "Qwen revised64 joint45/64 and one shared severe error failed supplementation; retained only by explicit control authorization.",
+      "P1 matches word/character lengths across Alpaca and news, not genre/topic/prompt.",
+      "PPL and Fast statistics share one distilgpt2 base family.",
+      "Quality reviews are AI-assisted, not blinded human annotation or population guarantees."
+    ],
+    "readable_attack_qualification_passed": false,
+    "stress_matrix_completion_is_separate": true
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "precision": "same-forward float64 production/float32 diagnostic",
+      "criterion_threshold": -0.3237347833091946
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-fr-en",
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02"
+    },
+    {
+      "component": "instruct_paraphrase",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "weights_sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8"
+    }
+  ],
+  "execution": {
+    "python": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "torch_num_threads": 4,
+    "python_seed": 0,
+    "torch_seed": 0,
+    "mlx_generation_seed_per_text": 0,
+    "torch_default_dtype": "torch.float32",
+    "devices": "CPU torch detectors/Marian; localGPU MLX Qwen",
+    "network": "offline inference",
+    "retries": 0
+  },
+  "expected": {
+    "n_rows": 4000,
+    "n_pairs": 2000,
+    "detectors": 3,
+    "attacks": 5,
+    "scores": 72000,
+    "rewrites": 10000,
+    "matrix_cells": 15,
+    "direct_contrasts": 15
+  },
+  "preflight": {
+    "path": "results/hf-matched_none_limited-preflight_20261118-0542.json",
+    "sha256": "0623fc6f1b57e330582230e863ddfd4e97db13a2b709d4f9a6c42db6d6c8c69c",
+    "validation_passed": true,
+    "checks_passed": 8012
+  },
+  "protocol": {
+    "path": "docs/p3_limited_protocol.md",
+    "sha256": "7e7597fb65b9673089b104c38b5c8d3b650b3b165478e9045b98069fa923fb42"
+  },
+  "frozen_inputs": [
+    {
+      "path": "scripts/configs/p3_limited.json",
+      "sha256": "059d0d1bf6f25bb0de49843f216c39af41af7fc72194a3a32b866489116ae36b"
+    },
+    {
+      "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    },
+    {
+      "path": "results/hf-matched_length_none_20261117-2100.json",
+      "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a"
+    },
+    {
+      "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.json",
+      "sha256": "f690e9731974aeb883a174f089a935fcabb74c5df5d2e6ca7747416d42fb732b"
+    },
+    {
+      "path": "docs/p3_limited_protocol.md",
+      "sha256": "7e7597fb65b9673089b104c38b5c8d3b650b3b165478e9045b98069fa923fb42"
+    },
+    {
+      "path": "results/hf-matched_none_limited-preflight_20261118-0542.json",
+      "sha256": "0623fc6f1b57e330582230e863ddfd4e97db13a2b709d4f9a6c42db6d6c8c69c"
+    },
+    {
+      "path": "scripts/run_experiment.py",
+      "sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464"
+    },
+    {
+      "path": "scripts/analyze_p3.py",
+      "sha256": "07550c006145b70da32e68a9734d077f06f04dfde7383636b81a1f7e64fd81db"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot_20261117-2333.independent-review.json",
+      "sha256": "74ba431b817d372505d0a72471f93ab6f18f7146c0fd6e5e3c87ef51974e25a1"
+    },
+    {
+      "path": "results/hf-matched_none_upgrade-decision_20261118-0242.json",
+      "sha256": "fa99de7d095edd74a209924b5d5ee1aa53f08b69e69bd82a7d192d23fb9b1a93"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.decision.json",
+      "sha256": "b1d818ddb9fdf44f44a1f8ca299323bd87776fe822dc747390df6a6fbf8a758f"
+    }
+  ],
+  "execution_wrapper": {
+    "sha256": "f9b8cd4aeff856e903f57d65632bea94774c964cd308b3b635cbfbdb3b10778b",
+    "source": "from pathlib import Path\nfrom datetime import datetime,timezone\nimport hashlib,json,random,subprocess,sys,time,traceback\nROOT=Path('/Users/zienzhu/Developer/humanizer-bench');sys.path.insert(0,str(ROOT))\nfrom scripts.run_experiment import _provenance,run_experiment\nregistration_path=Path(sys.argv[1]).resolve()\nregistration=json.loads(registration_path.read_text())\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nassert registration['status']=='frozen' and registration['study']=='P3'\nassert sha(__file__)==registration['execution_wrapper']['sha256']\nfor entry in registration['frozen_inputs']:\n    assert sha(ROOT/entry['path'])==entry['sha256'],entry['path']\ncurrent=_provenance()\nfor key in ['runner_sha256','core_sha256']:\n    assert current[key]==registration['source_provenance'][key],key\nassert current['versions']==registration['source_provenance']['versions']\nregistered_bytes=subprocess.check_output(['git','show',current['git_commit']+':'+str(registration_path.relative_to(ROOT))],cwd=ROOT)\nassert hashlib.sha256(registered_bytes).hexdigest()==sha(registration_path),'Registration not committed before run'\ncfg=json.loads((ROOT/registration['config']['path']).read_text())\npattern='hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_*.json'\nassert not list((ROOT/'results').glob(pattern)),'An earlier main attempt exists; inspect it before retrying'\nstarted=datetime.now(timezone.utc);clock=time.perf_counter()\nmarker_path=ROOT/registration['attempt_marker']\nmarker={'status':'running','started_at_utc':started.isoformat(),'provenance':current,\n 'registration':{'path':str(registration_path.relative_to(ROOT)),'sha256':sha(registration_path)},\n 'config':cfg,'corpus':registration['corpus'],'models':registration['models'],\n 'execution':registration['execution'],'scope':registration['authorization']['claim_scope']}\nwith marker_path.open('x') as f:json.dump(marker,f,ensure_ascii=False,indent=2);f.write('\\n')\ntry:\n    import torch\n    torch.set_num_threads(4);torch.manual_seed(0);random.seed(0)\n    assert str(torch.get_default_dtype())=='torch.float32'\n    marker['actual_torch_threads']=torch.get_num_threads()\n    output=run_experiment(cfg,results_dir=ROOT/'results')\n    marker['experiment']={'path':str(output.relative_to(ROOT)),'sha256':sha(output)}\n    marker['status']='completed_pending_archive_analysis_and_gate'\nexcept BaseException as e:\n    marker['status']='failed'\n    marker['error']={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()}\n    raise\nfinally:\n    marker['finished_at_utc']=datetime.now(timezone.utc).isoformat()\n    marker['wall_seconds']=time.perf_counter()-clock\n    marker['artifacts']=[{'path':str(p.relative_to(ROOT)),'sha256':sha(p),'bytes':p.stat().st_size}\n        for summary in sorted((ROOT/'results').glob(pattern))\n        for p in [summary,summary.with_suffix('.scores.jsonl'),summary.with_suffix('.rewrites.jsonl')] if p.exists()]\n    marker_path.write_text(json.dumps(marker,ensure_ascii=False,indent=2,allow_nan=False)+'\\n')\n    print(json.dumps({'attempt':str(marker_path),'status':marker['status']},ensure_ascii=False),flush=True)\n"
+  },
+  "attempt_marker": "results/hf-matched_none_limited-attempt_20261118-0544.json",
+  "wall_seconds": 0.05493995899450965,
+  "wall_seconds_scope": "Registration construction only; preflight measured separately, inference not started."
+}

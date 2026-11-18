@@ -31,6 +31,7 @@ from humanizer_bench.attacks import (  # noqa: E402
     BackTranslationAttack, ContextualSynonymAttack, MlxInstructParaphraseAttack, NoiseAttack, SentenceMergeAttack, Seq2SeqParaphraseAttack, WordNetSynonymAttack,
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
+from humanizer_bench._jsonl import iter_jsonl  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
 from humanizer_bench.detectors import FastDetectGPTDetector, HeuristicDetector, PerplexityDetector  # noqa: E402
 from humanizer_bench.detectors.base import BaseDetector  # noqa: E402
@@ -272,7 +273,7 @@ def _load_rewrite_cache(spec, config, corpus, examples):
     raw = archive_path.read_bytes()
     check(hashlib.sha256(raw).hexdigest() == artifact["sha256"], "archive hash mismatch")
     expected = {(a, i) for a in range(len(config["attacks"])) for i, e in enumerate(examples) if e.label == 1}
-    rows = [json.loads(line) for line in raw.decode("utf-8").splitlines()]
+    rows = list(iter_jsonl(raw))
     check(len(rows) == artifact["row_count"] == artifact["expected_rows"] == len(expected), "archive row count mismatch")
     cached = {}
     for row in rows:

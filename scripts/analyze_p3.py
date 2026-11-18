@@ -21,6 +21,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from humanizer_bench._jsonl import iter_jsonl  # noqa: E402
 from humanizer_bench.datasets import SavedCorpusDataset  # noqa: E402
 from humanizer_bench.metrics import (  # noqa: E402
     abstention_rate, accuracy, bootstrap_ci, bootstrap_ci_diff, false_positive_rate,
@@ -64,7 +65,7 @@ def _read_artifact(summary_path, manifest, expected):
     path = summary_path.parent / manifest["path"]
     audit._require(manifest["complete"] and manifest["schema_version"] == 1, "Incomplete or unsupported rewrite archive")
     audit._require(audit._hash(path) == manifest["sha256"], "Rewrite archive hash mismatch")
-    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    rows = list(iter_jsonl(path.read_bytes()))
     audit._require(len(rows) == manifest["row_count"] == manifest["expected_rows"] == expected, "Rewrite coverage mismatch")
     return rows
 
@@ -79,7 +80,7 @@ def validate_archives(summary_path):
     examples = list(SavedCorpusDataset(str(corpus_path), params["sha256"]))
     for key, value in _corpus_info(examples).items():
         audit._require(summary["corpus"][key] == value, f"Saved input corpus differs: {key}")
-    metadata = [json.loads(line) for line in corpus_path.read_text().splitlines()]
+    metadata = list(iter_jsonl(corpus_path.read_bytes()))
     paired = defaultdict(list)
     for i, row in enumerate(metadata):
         audit._require(type(row.get("pair_id")) in (str, int) and row["pair_id"] != "", "Missing matched-pair metadata")

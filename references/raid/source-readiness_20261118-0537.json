@@ -1,0 +1,232 @@
+{
+  "checked_at_utc": "2026-11-18T05:37:10.589772Z",
+  "requests": [
+    {
+      "url": "https://dataset.raid-bench.xyz/train_none.csv",
+      "method": "HEAD",
+      "status": 200,
+      "resolved_url": "https://dataset.raid-bench.xyz/train_none.csv",
+      "headers": {
+        "Date": "Wed, 18 Nov 2026 05:37:11 GMT",
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Length": "801662741",
+        "Connection": "close",
+        "ETag": "\"a3b0661bddab1f7e63499e8f309c5eb4-8\"",
+        "Last-Modified": "Tue, 04 Jun 2024 20:20:08 GMT",
+        "Accept-Ranges": "bytes",
+        "Server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\"",
+        "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=LFyA4OP6dA2yke1ENBIL%2BUklFJNd2YBExFJ%2BQ2L0ut58G4jIA1bBTBO%2BRdUQG8cg4zZQFWUIzuat3jNi604QQ5043dfRTa4uWXTAmVPoPVq1tNxikIVryjGCmSmRFqw%2FkHP9jil5pRRR\"}]}",
+        "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "CF-RAY": "a5c49f2aebc8c895-PDX"
+      }
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/liamdugan/raid/tree/865cac74188466cb0c3b7574a10204007b57a459?recursive=true&expand=true",
+      "method": "GET",
+      "status": 200,
+      "resolved_url": "https://huggingface.co/api/datasets/liamdugan/raid/tree/865cac74188466cb0c3b7574a10204007b57a459?recursive=true&expand=true",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "3872",
+        "Connection": "close",
+        "Date": "Wed, 18 Nov 2026 05:37:11 GMT",
+        "ETag": "W/\"f20-suD0ZohmnCuM+2sqCLW+i+IkTSk\"",
+        "X-Powered-By": "huggingface-moon",
+        "X-Request-Id": "Root=1-6afd3987-11b5adb9367e51ef55a9b672",
+        "RateLimit": "\"api\";r=420;t=93",
+        "RateLimit-Policy": "\"fixed window\";\"api\";q=500;w=300",
+        "cross-origin-opener-policy": "same-origin",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Access-Control-Max-Age": "86400",
+        "Access-Control-Allow-Origin": "https://huggingface.co",
+        "Vary": "Origin",
+        "Access-Control-Expose-Headers": "X-Repo-Commit,X-HF-Warning,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash,RateLimit,RateLimit-Policy",
+        "X-Cache": "Miss from cloudfront",
+        "Via": "1.1 f5671a088f5e9aba6155ab2963318b46.cloudfront.net (CloudFront)",
+        "X-Amz-Cf-Pop": "LAX53-P4",
+        "Alt-Svc": "h3=\":443\"; ma=86400",
+        "X-Amz-Cf-Id": "_erSvrePwaM-F_eEuhCO133N8_7L412itEIcUyEDyS_eY982Hw09xw==",
+        "Strict-Transport-Security": "max-age=31536000"
+      },
+      "body": [
+        {
+          "type": "file",
+          "oid": "47199f80d9f1d468076b00faadcbb00be146b3ea",
+          "size": 2461,
+          "path": ".gitattributes",
+          "lastCommit": {
+            "id": "a583fc8418eb30be7e573d5a7483a74d264842c6",
+            "title": "Merge branch 'main' of hf.co:datasets/liamdugan/raid",
+            "date": "2024-09-02T16:34:16.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "unscanned"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "unscanned"
+            }
+          }
+        },
+        {
+          "type": "file",
+          "oid": "b0c825494a817a56b27327f0c547dc71ea41adac",
+          "size": 3664,
+          "path": "README.md",
+          "lastCommit": {
+            "id": "865cac74188466cb0c3b7574a10204007b57a459",
+            "title": "Update names of subsets",
+            "date": "2024-09-17T20:58:57.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "unscanned"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "unscanned"
+            }
+          }
+        },
+        {
+          "type": "file",
+          "oid": "e3246c661f50522af9d7982142ffea397d02023a",
+          "size": 3707337095,
+          "lfs": {
+            "oid": "fed9b80bd6a5712bd49bd035cf92500ac1c562a2da3bbf9a4518b1308b5fbc1f",
+            "size": 3707337095,
+            "pointerSize": 135
+          },
+          "xetHash": "03b296e2c599b2ce473fc51a37ac3c2a344416734cb003ddb05e0a5c92bb52be",
+          "path": "extra.csv",
+          "lastCommit": {
+            "id": "dddac716c09d9c53947f7dd50817e22ede48d8bb",
+            "title": "Added extra",
+            "date": "2024-09-02T15:50:34.000Z"
+          },
+          "securityFileStatus": {
+            "status": "unscanned",
+            "protectAiScan": {
+              "status": "unscanned"
+            },
+            "avScan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.1/27923"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "unscanned",
+              "message": "File not scanned in VirusTotal",
+              "reportLink": "https://www.virustotal.com/gui/file/fed9b80bd6a5712bd49bd035cf92500ac1c562a2da3bbf9a4518b1308b5fbc1f?utm_source=huggingface"
+            }
+          }
+        },
+        {
+          "type": "file",
+          "oid": "3875d4d78b12cae1211146625b23c3978d3eab4b",
+          "size": 1221088550,
+          "lfs": {
+            "oid": "96867bb0cebf4c49f412f78c35bdeb638494547165ca397b056f2734bb702c90",
+            "size": 1221088550,
+            "pointerSize": 135
+          },
+          "xetHash": "46a4308f15bc9d23532f5ef03dde6b8678f9a4b9e9eb0cde37cd52a3ab1bdaad",
+          "path": "test.csv",
+          "lastCommit": {
+            "id": "aa679a8372815a94d6e46e411ed6e7938681ddbc",
+            "title": "Upload test.csv",
+            "date": "2024-09-02T15:38:19.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "unscanned"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "unscanned",
+              "message": "File not scanned in VirusTotal",
+              "reportLink": "https://www.virustotal.com/gui/file/96867bb0cebf4c49f412f78c35bdeb638494547165ca397b056f2734bb702c90?utm_source=huggingface"
+            }
+          }
+        },
+        {
+          "type": "file",
+          "oid": "385ac78fd6151fc193f9d728baf3d7d19e773ab6",
+          "size": 11779491051,
+          "lfs": {
+            "oid": "52f04ceebc126064e68fbd22d8b736964065745464f4bfd52e488150b49f84e4",
+            "size": 11779491051,
+            "pointerSize": 136
+          },
+          "xetHash": "045a842b14c0d2521d127f4e25d89772e9126852f7b5f8905b1a458257b157c9",
+          "path": "train.csv",
+          "lastCommit": {
+            "id": "6749693cab9ccb7452a32d575ecb80abff57b2c0",
+            "title": "Added train.csv",
+            "date": "2024-09-02T16:42:52.000Z"
+          },
+          "securityFileStatus": {
+            "status": "unscanned",
+            "protectAiScan": {
+              "status": "unscanned"
+            },
+            "avScan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.1/27923"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "unscanned",
+              "message": "File not scanned in VirusTotal",
+              "reportLink": "https://www.virustotal.com/gui/file/52f04ceebc126064e68fbd22d8b736964065745464f4bfd52e488150b49f84e4?utm_source=huggingface"
+            }
+          }
+        }
+      ],
+      "body_sha256": "dd96b1c7e5b2783333c7515ac442d1d99346f028fbddf4913efd4992ab364cdb"
+    }
+  ]
+}

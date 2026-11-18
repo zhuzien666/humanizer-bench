@@ -17,6 +17,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from humanizer_bench._jsonl import iter_jsonl  # noqa: E402
 from humanizer_bench.datasets import SavedCorpusDataset, load_hf_dataset  # noqa: E402
 from humanizer_bench.metrics import roc_auc  # noqa: E402
 from scripts import analyze_p1 as audit  # noqa: E402
@@ -91,7 +92,7 @@ def prepare_inputs(protocol, output, record):
     artifact = manifest["corpus_artifact"]
     archive = path.parent / artifact["path"]
     test = list(SavedCorpusDataset(str(archive), artifact["sha256"]))
-    test_rows = [json.loads(line) for line in archive.read_text().splitlines()]
+    test_rows = list(iter_jsonl(archive.read_bytes()))
     record["test_corpus"] = {"manifest_path": str(path.resolve()), "manifest_sha256": spec["sha256"], "corpus": manifest["corpus"], "corpus_artifact": artifact}
     audit._require(_corpus_info(test) == manifest["corpus"], "P1 test corpus contents changed")
     audit._require(Counter(e.label for e in test) == {0: protocol["test_pairs"], 1: protocol["test_pairs"]}, "P1 test class counts differ from protocol")

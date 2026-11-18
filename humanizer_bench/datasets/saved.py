@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 
+from .._jsonl import iter_jsonl
 from .base import BaseDataset, Example
 
 
@@ -34,8 +34,7 @@ class SavedCorpusDataset(BaseDataset):
             if hashlib.sha256(data).hexdigest() != self.sha256:
                 raise ValueError("Saved corpus file hash mismatch")
             examples = []
-            for index, line in enumerate(data.decode("utf-8").splitlines()):
-                row = json.loads(line)
+            for index, row in enumerate(iter_jsonl(data)):
                 if not isinstance(row, dict) or type(row.get("row_id")) is not int or row["row_id"] != index:
                     raise ValueError(f"Saved corpus row IDs must be sequential from zero (row {index})")
                 if type(row.get("label")) is not int or row["label"] not in (0, 1):

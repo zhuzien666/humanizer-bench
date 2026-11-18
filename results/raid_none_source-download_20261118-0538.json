@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-11-18T05:38:27.291355Z",
+  "scope": "One complete no-adversarial RAID train CSV download only; no cohort selection, detector, attack or model inference.",
+  "config": {
+    "url": "https://dataset.raid-bench.xyz/train_none.csv",
+    "expected_bytes_from_HEAD": 801662741,
+    "expected_etag": "\"a3b0661bddab1f7e63499e8f309c5eb4-8\"",
+    "expected_last_modified": "Tue, 04 Jun 2024 20:20:08 GMT",
+    "split": "public labeled train; no-adversarial publisher source",
+    "seed": null,
+    "threshold": null,
+    "detectors": [],
+    "attacks": [],
+    "socket_timeout_seconds": 30,
+    "max_bytes": 801662741,
+    "automatic_retries": 0
+  },
+  "provenance": {
+    "git_commit": "0e0b013015742b1f1652915c5a7cc5442b50c3cd",
+    "git_branch": "sprint",
+    "git_status": "?? references/raid/source-readiness_20261118-0537.json",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    },
+    "producer_sha256": "7a8fec12679c3482380076325d8e222241c18d35da4dd765c606a8273256f6fb",
+    "producer_source": "\"\"\"One bounded complete publisher no-adversarial corpus download, no inference.\"\"\"\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nimport hashlib\nimport json\nimport os\nimport sys\nimport time\nimport traceback\nimport urllib.request\n\nROOT = Path('/Users/zienzhu/Developer/humanizer-bench')\nsys.path.insert(0,str(ROOT))\nfrom scripts.run_experiment import _provenance\n\nURL = 'https://dataset.raid-bench.xyz/train_none.csv'\nSIZE = 801662741\nETAG = '\"a3b0661bddab1f7e63499e8f309c5eb4-8\"'\nMODIFIED = 'Tue, 04 Jun 2024 20:20:08 GMT'\nstarted, clock = datetime.now(timezone.utc), time.perf_counter()\noutput = ROOT/'results'/started.strftime('raid_none_source-download_%Y%m%d-%H%M.json')\ncache = ROOT/'.cache/corpora/raid'\ncache.mkdir(parents=True,exist_ok=True)\npartial = cache/started.strftime('train_none_%Y%m%d-%H%M%S.partial')\nrecord = {'schema_version':1,'status':'running','started_at_utc':started.isoformat().replace('+00:00','Z'),\n          'scope':'One complete no-adversarial RAID train CSV download only; no cohort selection, detector, attack or model inference.',\n          'config':{'url':URL,'expected_bytes_from_HEAD':SIZE,'expected_etag':ETAG,'expected_last_modified':MODIFIED,\n                    'split':'public labeled train; no-adversarial publisher source','seed':None,'threshold':None,\n                    'detectors':[],'attacks':[],'socket_timeout_seconds':30,'max_bytes':SIZE,'automatic_retries':0},\n          'provenance':_provenance(),'downloaded_bytes':0,'source_identification':'Publisher-hosted snapshot, not assumed byte-identical to or pinned by Hugging Face dataset revision.'}\nwith output.open('x'):\n    pass\ntry:\n    own=Path(__file__).read_bytes()\n    record['provenance'].update(producer_sha256=hashlib.sha256(own).hexdigest(),producer_source=own.decode())\n    request=urllib.request.Request(URL,headers={'User-Agent':'humanizer-bench-local-corpus-preparation','Accept-Encoding':'identity','If-Match':ETAG,'If-Unmodified-Since':MODIFIED})\n    record['request_headers']=dict(request.header_items())\n    sha=hashlib.sha256()\n    with urllib.request.urlopen(request,timeout=30) as response:\n        record['response']={'status':response.status,'resolved_url':response.url,'headers':dict(response.headers)}\n        if response.status!=200:\n            raise ValueError(f'Expected complete HTTP200, got {response.status}')\n        if int(response.headers.get('Content-Length','-1'))!=SIZE:\n            raise ValueError('Publisher Content-Length differs from current HEAD')\n        if response.headers.get('ETag')!=ETAG or response.headers.get('Last-Modified')!=MODIFIED:\n            raise ValueError('Publisher snapshot headers changed')\n        if response.headers.get('Content-Encoding','identity')!='identity':\n            raise ValueError('Unexpected content encoding for byte-identified source')\n        next_progress=64*1024*1024\n        with partial.open('xb') as handle:\n            while True:\n                block=response.read(min(1024*1024,SIZE-record['downloaded_bytes']+1))\n                if not block:\n                    break\n                handle.write(block)\n                sha.update(block)\n                record['downloaded_bytes']+=len(block)\n                if record['downloaded_bytes']>SIZE:\n                    raise ValueError('Publisher body exceeds declared bounded source size')\n                if record['downloaded_bytes']>=next_progress:\n                    print(json.dumps({'downloaded_bytes':record['downloaded_bytes'],'expected_bytes':SIZE}),flush=True)\n                    next_progress+=64*1024*1024\n            handle.flush()\n            os.fsync(handle.fileno())\n    if record['downloaded_bytes']!=SIZE or partial.stat().st_size!=SIZE:\n        raise ValueError('Incomplete publisher CSV transfer')\n    digest=sha.hexdigest()\n    final=cache/f'train_none-{digest}.csv'\n    if final.exists():\n        raise FileExistsError('Content-addressed destination already exists; do not overwrite')\n    partial.rename(final)\n    record['source_artifact']={'path':str(final.relative_to(ROOT)),'bytes':SIZE,'sha256':digest,'complete':True,'hash_scope':'All downloaded publisher file bytes, from beginning to EOF; no ranges or early stop.'}\n    record['status']='completed'\nexcept BaseException as error:\n    record['status']='failed'\n    record['error']={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()}\n    if partial.exists():\n        record['partial_artifact']={'path':str(partial.relative_to(ROOT)),'bytes':partial.stat().st_size,'complete':False}\n    raise\nfinally:\n    record['finished_at_utc']=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')\n    record['wall_seconds']=time.perf_counter()-clock\n    output.write_text(json.dumps(record,ensure_ascii=False,indent=2,allow_nan=False)+'\\n')\n    print(json.dumps({'status':record['status'],'manifest':str(output),'source_artifact':record.get('source_artifact'),'wall_seconds':record['wall_seconds']}),flush=True)\n"
+  },
+  "downloaded_bytes": 801662741,
+  "source_identification": "Publisher-hosted snapshot, not assumed byte-identical to or pinned by Hugging Face dataset revision.",
+  "request_headers": {
+    "User-agent": "humanizer-bench-local-corpus-preparation",
+    "Accept-encoding": "identity",
+    "If-match": "\"a3b0661bddab1f7e63499e8f309c5eb4-8\"",
+    "If-unmodified-since": "Tue, 04 Jun 2024 20:20:08 GMT"
+  },
+  "response": {
+    "status": 200,
+    "resolved_url": "https://dataset.raid-bench.xyz/train_none.csv",
+    "headers": {
+      "Date": "Wed, 18 Nov 2026 05:38:27 GMT",
+      "Content-Type": "text/csv; charset=utf-8",
+      "Content-Length": "801662741",
+      "Connection": "close",
+      "Accept-Ranges": "bytes",
+      "ETag": "\"a3b0661bddab1f7e63499e8f309c5eb4-8\"",
+      "Last-Modified": "Tue, 04 Jun 2024 20:20:08 GMT",
+      "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "Server": "cloudflare",
+      "Cache-Control": "max-age=14400",
+      "cf-cache-status": "BYPASS",
+      "Server-Timing": "cfCacheStatus;desc=\"BYPASS\"",
+      "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=yzSA55NVEA5Xzaj22vM33fbE5lUjvErIbfH3MQln2medSCeRMIpng8scNs9%2BkqhpfnXfVdr5VNO08%2BijHax%2BovUZXfOgY%2F0v5GxYSX2CKeeUix2syPnm8Bsd8ulsae36YvhE2iZzGFrj\"}]}",
+      "CF-RAY": "a5c4a1096958284e-LAX"
+    }
+  },
+  "source_artifact": {
+    "path": ".cache/corpora/raid/train_none-c5467bca6fc7f5c728c676450c7f84ce401df6c6ccc6d82c47e3b5f3c6d6fce4.csv",
+    "bytes": 801662741,
+    "sha256": "c5467bca6fc7f5c728c676450c7f84ce401df6c6ccc6d82c47e3b5f3c6d6fce4",
+    "complete": true,
+    "hash_scope": "All downloaded publisher file bytes, from beginning to EOF; no ranges or early stop."
+  },
+  "finished_at_utc": "2026-11-18T05:38:43.293270Z",
+  "wall_seconds": 16.001793958013877
+}
