@@ -1,0 +1,287 @@
+{
+  "status": "completed_pending_quality_review",
+  "started_at_utc": "2026-11-18T04:20:13.015444Z",
+  "provenance": {
+    "git_commit": "256a8e2ceea3aeee85726f2362b93af701d8aae2",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_instruct-dual-attempt_20261118-0419.json\n?? results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.json",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    },
+    "script_sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "instruct_paraphrase",
+          "params": {
+            "model_name": "mlx-community/Qwen3-8B-4bit",
+            "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+            "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+            "user_prefix": "Paraphrase this passage:\n\n",
+            "max_input_tokens": 4096,
+            "max_new_tokens": 512
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 73,
+    "threshold": 0.5,
+    "selection": "16 AI rows from each original full-development sorted word-length quartile; seed 73; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "confirmation"
+    },
+    "selected_development_row_ids": [
+      11,
+      17,
+      19,
+      55,
+      57,
+      105,
+      107,
+      125,
+      155,
+      167,
+      171,
+      221,
+      225,
+      229,
+      253,
+      261,
+      279,
+      289,
+      293,
+      297,
+      301,
+      307,
+      313,
+      319,
+      331,
+      341,
+      363,
+      367,
+      375,
+      377,
+      393,
+      403,
+      413,
+      415,
+      419,
+      421,
+      425,
+      429,
+      431,
+      453,
+      457,
+      465,
+      483,
+      499,
+      505,
+      537,
+      541,
+      579,
+      597,
+      607,
+      613,
+      633,
+      645,
+      659,
+      663,
+      665,
+      669,
+      687,
+      693,
+      717,
+      735,
+      761,
+      777,
+      791
+    ],
+    "torch_num_threads": 4,
+    "generation_seed": 0,
+    "detectors_evaluated": []
+  },
+  "results": [
+    {
+      "attack": "instruct_paraphrase",
+      "n": 64,
+      "changed": 63,
+      "changed_fraction": 0.984375
+    }
+  ],
+  "scope": "Attack quality only: no detector is scored and no detector outcome selects attack settings.",
+  "corpus": {
+    "n": 64,
+    "counts_by_label": {
+      "1": 64
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 64
+    },
+    "sha256": "c3d407b722ae167f9f3bf0bf099e0d9c2918673e6155876c1c5d73eb67b6138e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "rewrite_artifact": {
+    "path": "hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.rewrites.jsonl",
+    "row_count": 64,
+    "sha256": "17bcb386b6ba691231845f0e0767863e7fc41b39930d8849eefe99694d4ad7cf",
+    "complete": true
+  },
+  "models": [
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 0,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 512,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "finished_at_utc": "2026-11-18T04:22:47.651388Z",
+  "wall_seconds": 154.6343835000007
+}

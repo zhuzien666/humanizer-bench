@@ -300,3 +300,33 @@ Run the original frozen confirmation group once, through the Python API, after
 the 64-input tokenizer preflight. A one-shot wrapper must link the frozen
 protocol/config/registration to actual results. Full P3 attack-set selection
 and Gate acceptance remain separate; this does not qualify synonym substitution.
+
+## 18. Consume the confirmation once and preserve its outcome
+
+The dual-endpoint protocol was frozen in local commit `256a8e2` before any
+confirmation output. The exclusive marker links that registration to the sole
+64-row run. Its source stem is
+`results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420`.
+All 520 independent technical checks pass; there is no inference or archive
+failure to repair or retry.
+
+Root's separately saved review has 45 strict-preserved meanings, D0=45/D1=5/
+D2=14/DU=0, and only 50/64 jointly core-retained and not degraded. The pre-output
+cross-review joint requirement is 58. This root-only upper bound already prevents
+a conservative cross-review pass; no favorable choice between reviewers can
+raise their intersection above it. Original-rubric severity and each review's
+other judgments remain separate, not edited toward a consensus.
+
+The separate review subsequently fixed 41 strict-preserved meanings and grades
+D0=41/D1=4/D2=17/DU=2, with45 jointly core-retained/not degraded. Cross-review
+joint=45/64; even the union is50, still below58. Both independently mark the
+same beneficiary-role change341 severe. No degradation64/64 and effective
+rewrites61/64 pass, but the supplementary screen does not. All original labels
+are retained; this is not a dispute that can be adjudicated into a pass.
+
+No automatic promotion, re-generation or re-tuning of this consumed group is
+allowed. The outcome and separate-review reconciliation belong in the same-stem
+`.decision.json` and `docs/p3_instruct_dual_confirmation_report.md`. Any later
+use as an explicitly quality-limited control requires a new main-study scope
+decision; it cannot be relabeled as successful strict or supplementary fidelity
+qualification. P1/P2 remain frozen, and P3/RAID inference has not started.

@@ -1,0 +1,3165 @@
+{
+  "schema_version": 1,
+  "status": "source_only_inventory_fixed_before_reviewer_opened_outputs",
+  "reviewer": "/root/p1_method_review",
+  "created_at_utc": "2026-11-18T04:26:10.233751Z",
+  "inputs": {
+    "selection": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73"
+    },
+    "development_corpus": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "dual_protocol": {
+      "path": "docs/p3_instruct_dual_confirmation_protocol.md",
+      "sha256": "a6faa2cd21b6370ae448c8af669186ebbca65b8aa6ce0fa3be9e2c67e71462c4"
+    }
+  },
+  "scope": "Read only the frozen selection and development source corpus. No confirmation rewrite/summary/output file opened before this inventory was saved. Principal claims and protected fields are fixed as a source-first basis; individual factual truth is not checked.",
+  "rows": [
+    {
+      "row_id": 11,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "She was wearing a black dress with a pattern of small white flowers and a red scarf knotted at her neck.",
+      "text_sha256": "cd0471db004b3ead1dc6f20ca3b2bd11a5a8c044dc376afe1efd3b25016abfa3",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Woman wears a black dress patterned with small white flowers and a red scarf knotted at her neck.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "She; black dress; small white flowers; red scarf; scarf located/knotted at neck.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 17,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Pauline opened the door and screamed upon seeing a man wearing a mask. A few moments later, the man took the mask off and turned around to face her. To her surprise, it was a stranger's face.",
+      "text_sha256": "9c545f1c0f855cd7d90dc65324bd557ffa981f134e8c5876ab962eb19eab3540",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Pauline opens door and screams on seeing masked man; shortly later he removes mask and turns to her; she is surprised that the face is a stranger.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Pauline and masked man; mask removal exposes stranger rather than a familiar person.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Seeing masked man prompts scream; exposed stranger face prompts surprise.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Door/scream first; a few moments later mask removal/turn; surprise on recognition.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 19,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "A divergent plate boundary is created when two or more plates move apart from each other. At the convergent boundary, tensions in the Earth's lithosphere cause rocks to break, split, and move away from each other, creating a rift in the Earth's surface. As the lithosphere continues to spread, magma from mantle below rises to form new crust. On land, this process can create new mountain ranges. At the oceanic divergent plate boundary, new seafloor is created, which causes the ocean's depth to increase.",
+      "text_sha256": "14229be8b67722455050219294fbfb0ba5f276b10cfb02e0c6762eca8212e4d3",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Moving apart of plates creates divergent boundary. Source explicitly next says at the convergent boundary tension breaks/splits/parts rocks into a rift. Spreading lithosphere brings mantle magma up into new crust. Land process can create mountain ranges; oceanic divergent boundary makes new seafloor and increases ocean depth.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Divergent versus the literal subsequent convergent boundary; plates, lithosphere, rocks, mantle magma, new crust/seafloor.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two or more plates.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Apart -> divergent; lithosphere tension -> rocks break/split/move -> rift; spreading -> rising magma -> new crust; new seafloor -> increasing ocean depth.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "On land versus oceanic divergent boundary; preserve original convergent wording rather than correcting fact.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Land process can create ranges, not guaranteed every case.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 55,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Temperature is defined as a measure of the average kinetic energy of the particles in a system. It is the measure of how hot or cold something is.",
+      "text_sha256": "b1ba6d9f31018215db4242c73db92a63c7a65405a4d0553bb9c968659af2d707",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Temperature measures average kinetic energy of particles in a system, and how hot/cold something is.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Temperature, particles in system, average kinetic energy.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Average rather than total energy.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 57,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Light pollution is the excessive use of artificial light at night that can disrupt natural cycles, affect wildlife, disrupt human health and impair visibility. Research has found that light pollution affects birds’ migratory patterns, interferes with fireflies’ communication signals and can disrupt the reproductive rhythms of some species of mammals. It can lead to increased levels of air and light pollution, light trespass, glare and sky glow. Light pollution can also reduce night sky visibility and may reduce water quality by disrupting the nocturnal movements of aquatic organisms.",
+      "text_sha256": "e75d20725c23025157a520fdd67f48c7505637ae7ddffea56ae130aae4c2568c",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Excessive artificial light at night can disrupt natural cycles, wildlife, human health and visibility. Research findings concern bird migration, firefly signals and reproductive rhythms of some mammals. It can increase air/light pollution, trespass, glare and sky glow, reduce night-sky visibility, and may harm water quality through nocturnal aquatic movement disruption.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Artificial nighttime light; birds, fireflies, some mammals, aquatic organisms.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Light -> specified biological/visibility effects; disrupted nocturnal movement -> possible water-quality reduction.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Excessive nighttime artificial light; some mammal species; nocturnal aquatic movements.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "At night/nocturnal.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Can for harms; may for water quality; research-found claims kept distinct from possibility.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 105,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Three possible methods for improving a website's Search Engine Optimization are: 1) utilizing relevant and optimized content; 2) increasing the website's backlinks through link building; and 3) optimizing the website's code, pages, and titles to ensure they are properly indexed.",
+      "text_sha256": "ab9db5f368702b0f87a662f9f61a20e5e7be151b04f95fff5657fc471570cdf5",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Three possible SEO methods: relevant optimized content; more backlinks via link building; code/pages/titles optimization for proper indexing.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Website Search Engine Optimization; content, backlinks, code/pages/titles.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Three methods, all three retained.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Link building increases backlinks; code/page/title optimization supports indexing.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Possible methods, not guarantees.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 107,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Given the data provided, it is likely that the outcome will be positive. The person's age of 16 and their recent grades of A and B suggest that they are performing well academically and thus will likely achieve a favorable result.",
+      "text_sha256": "b36d203931b82a407a38c6864f19435b90b986b19555f51886503320f94d855b",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Given provided data, likely positive outcome. Age16 plus recent A/B grades suggest good academic performance and likely favorable result.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Person whose age and grades support academic/outcome inference.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Age 16; grades A and B.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Age/grades -> good academics -> likely favorable outcome.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Recent grades.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Likely/suggest, not certain prediction.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 125,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The atmosphere at the beach is usually relaxing and tranquil. The sound of the waves crashing and the soothing sea breeze create a peaceful environment. The crisp, salty air carries the scent of seaweed and sun-warmed sand. Seagulls soar overhead, the bright sun glistening against the deep blue sea. Soft laughter and joyous conversations mingle with the sound of the rolling surf, creating a cheerful atmosphere.",
+      "text_sha256": "6d3b7d91cca6e425c2cff5ffeb43da2dbd51f55c5c7e2cd60319f79aa1050954",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Beach usually relaxing/tranquil; waves and soothing breeze make peaceful environment. Crisp salty air smells of seaweed/sun-warmed sand. Seagulls overhead and bright sun glistens against deep-blue sea. Soft laughter/joyous talk with rolling surf make cheerfulness.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Beach, waves, sea breeze, salty air, seaweed, warmed sand, seagulls, sun, deep-blue sea, human laughter/conversation.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Wave/breeze sounds -> peace; laughter/conversation with surf -> cheerful atmosphere.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Usually rather than always tranquil.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 155,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "To-Do List:\n1. Wake up early and drive to the store to buy necessary supplies. \n2. Drive to a friend’s house and bring him lunch. \n3. Drive to park and pick up trash. \n4. Drive to local beach and join the cleanup crew. \n5. Drive back home and finish any outstanding tasks. \n6. Celebrate a successful day with friends!",
+      "text_sha256": "83df6d98654761af40ddba5ab0a9c16218b0fc394f0722955ec8fc954d1892b9",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Six ordered to-do items: early wake and drive/store necessary supplies; drive/friend bring him lunch; drive/park pick trash; drive/local beach join cleanup; drive/home finish outstanding tasks; celebrate successful day with friends.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Actor, male friend receiving lunch, friends celebrating, store/park/local beach/home.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Six list items and their sequence.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Early waking; home after cleanup; celebration after successful day.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Instructions, including repeated driving transport.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 167,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Albert Einstein was more intelligent and better educated than Stephen Hawking, however Stephen Hawking made a greater impact on the world.",
+      "text_sha256": "12b786ba97c17907d81b3421dbb32f074a13bbcbbb31f98729dc7629539e5d9f",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Einstein is more intelligent and better educated than Hawking; Hawking has greater world impact.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Albert Einstein versus Stephen Hawking.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Intelligence/education Einstein > Hawking; impact Hawking > Einstein.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 171,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "A picnic in a park should include a cooler or basket with ready-to-eat food or food that can be cooked on a grill, a blanket or chairs to sit on, some type of entertainment like a ball or Frisbee, a waste disposal plan, insect repellent, sunscreen, and additional items such as camping gear, blankets, towels, etc. depending on the park and duration of the picnic.",
+      "text_sha256": "54ef900df25fe4655d6b7330edc81dc97630a1bd9079ca826e00464f758040ce",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Picnic should include cooler/basket, ready food or grill-cookable food, blanket/chairs, entertainment such as ball/Frisbee, waste plan, repellent, sunscreen, and contextual extras camping gear/blankets/towels.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Picnic in park and every named supply/example.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Ready-to-eat OR grill-cookable; blanket OR chairs; additional items depend on park and picnic duration.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Should include; conditional extras.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 221,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The expansion of the universe is currently accelerating because an unknown form of energy, referred to as dark energy, is acting against the gravitational pull of matter and is causing the universe to speed up.",
+      "text_sha256": "b0107d854ccc0f981476b13eb577e64e1c03c109cbd9abcada9a1ec799205706",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Universe expansion currently accelerates because unknown energy called dark energy opposes gravitational pull of matter and speeds expansion.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Universe; unknown dark energy; matter/gravity.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Dark energy opposes matter gravity -> accelerating expansion.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Energy form described as unknown.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Currently.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 225,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Gravity is the force that attracts two objects to one another due to their mass. It is the weakest of the four fundamental forces of nature, but the most prevalent in our daily lives.",
+      "text_sha256": "482cf72e36e8d06a83810971da8e87cb63848334991d4e94ff4963c7608509cf",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Gravity attracts two objects owing to mass. It is weakest of four fundamental forces but most prevalent in daily life.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Gravity and two mass-bearing objects; four natural fundamental forces.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two objects; four forces.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Mass -> attraction; weakest force yet most daily prevalence.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 229,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The most important cause of air pollution in cities is emissions from vehicles, such as cars and buses.",
+      "text_sha256": "fb145be28109d4b3b8fab3db3364a542658e8ac83708cfb795ce703ac545163c",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Vehicle emissions, including cars and buses, are the most important cause of urban air pollution.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Vehicles/cars/buses and city air pollution.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Emissions -> air pollution; most important cause, not merely one cause.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "In cities.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 253,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The sun had set, and the little village was becoming less and less alive with each passing hour. It was an enlightening evening.",
+      "text_sha256": "e3c2df46062728e3aa9cdfebfa5e5f781db34a949fc1d385230949b81dabe621",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Sun has set; little village becomes progressively less alive hourly; evening described as enlightening.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Sun, little village, evening.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Progressively less alive; retain enlightening rather than silently making it quiet/dark.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "After sunset; each passing hour.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 261,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "In computing, a cache is a short-term storage system used to quickly access frequently-used data or instructions. Caching enables the system to quickly retrieve data instead of having to re-compute or query for it, thus increasing the speed and efficiency of the system.",
+      "text_sha256": "148077c7ea186aabc047e22d235a40289476dad3f95d6c3ddc359d40f9ad362d",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Cache is short-term computing storage for fast frequent data/instruction access. Retrieval avoids recomputation/query, increasing speed and efficiency.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Cache/system, data or instructions.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Cached retrieval instead of recomputation/query -> faster/more efficient.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Frequently used; data OR instructions.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Short-term.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 279,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "One activity that a family can do together on a weekend is to plan a picnic and explore a nearby park. The family can pack a picnic lunch, enjoy the outdoors, and explore the flora and fauna of the park.",
+      "text_sha256": "6c3958693c04c5a78c3474f309bfe9c8cfea81abc232e30bfa6c355a5aa1e250",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "One family weekend activity is picnic plus exploring nearby park; pack lunch, enjoy outdoors, explore flora/fauna.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Family, nearby park, picnic lunch, flora and fauna.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "One proposed activity.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Weekend.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Can do/pack; suggestion rather than obligation.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 289,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Culture is a shared set of customs and values that characterize a group of people. It encompasses language, religion, art, leisure activities, and much more.",
+      "text_sha256": "0bac4133dd2a439f74c73b69a49c28fe010ef942f9a4e6d47d74a4261254b15f",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Culture is shared customs/values characterizing group; encompasses language, religion, art, leisure and more.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Group of people; customs/values; each listed cultural domain.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Shared and nonexhaustive list.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 293,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "I recently attended a picnic with my family, and it was a beautiful day. We all gathered around the large blanket and enjoyed delicious food, lively conversation, and even some singalongs. The picnic was a great way to spend the day, and it was wonderful to be surrounded by those I love the most.",
+      "text_sha256": "022a3a19057672b9e2184966c37ce41e786c8d994a1b30c9d5435d2d2c7c408c",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Speaker recently picnicked with family on beautiful day; large blanket, tasty food, lively talk and singalongs; enjoyable day among most-loved people.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "First-person speaker, family/most loved people, large blanket, food/conversation/singing.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Picnic/social gathering -> positive enjoyable day.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Recent past.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 297,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "To make a cup of hot chocolate, you need to heat milk in a pan, add dark chocolate chips to the milk, stir until melted, add sugar and spices as desired, remove from heat, and stir in a little vanilla extract. Finally, pour the hot chocolate into a mug and top with some marshmallows or whipped cream.",
+      "text_sha256": "ff16feddaa5b04cdccdca8b4808eb1e8ae7368345f846ecb37015862c222a357",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Heat milk in pan; add dark chocolate chips; stir to melt; add sugar/spices as desired; remove heat; stir little vanilla. Pour into mug and top marshmallows OR whipped cream.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Milk, pan, dark chocolate chips, sugar/spices, vanilla, mug, marshmallows/whipped cream.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "One cup of hot chocolate; little vanilla.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Sugar/spices as desired; toppings alternatives.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Ordered recipe including remove from heat before vanilla and mug/top last.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Recipe instructions.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 301,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "This dashboard will provide the CEO with key insights and real-time information so they can make informed decisions.",
+      "text_sha256": "db8c93848f1c2d4fe5a187b97adf219d2e75b7d85a6fb231ff26a571eb1bc138",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Dashboard will give CEO key insights and real-time information for informed decisions.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Dashboard -> CEO -> decisions.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Insights/information enable informed decisions.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Real-time information.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Will provide; can decide.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 307,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Use a plastic bottle as a garden sprinkler by cutting off the top of the bottle, filling it with water, and placing it in the garden. The bottle will provide an efficient drip-irrigation system that helps provide water to plants without over-watering them.",
+      "text_sha256": "c4eb6d719c29ae7219ed68dde16dbe8016f64d88570a56ad07ce6c279d8a84b6",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Plastic bottle sprinkler: cut top, fill water, place garden; resulting efficient drip irrigation waters plants without overwatering.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Plastic bottle, garden, plants.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": true,
+          "source_requirement": "Without overwatering.",
+          "not_applicable_reason": null
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Prepared bottle -> efficient drip irrigation -> watering without excess.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Cut top -> fill -> place.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Instructions; source predicts will provide.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 313,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "3D printing is a versatile technology that can be used to manufacture a wide range of products, including prosthetics, aircraft parts, medical devices, jewelry, toys, and artwork. 3D printing can also be used for personalized products such as baby gifts, phone cases, clothing, and mugs.",
+      "text_sha256": "b8525ea43d87e7f38a835258d2c2ce18b2c21f2f6de59de68719e9a66794cda5",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Versatile 3D printing manufactures wide product range: prosthetics, aircraft parts, medical devices, jewelry, toys, artwork; personalized baby gifts, phone cases, clothing, mugs.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "3D printing and all eleven enumerated product categories.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "3D printing literal name.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Can be used, not universal manufacturing claim.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 319,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Jolly days offer yellow and orange sunbeams \nOutstanding moods never faint and always gleam \nYoungsters jump, laugh and dance to show their beam",
+      "text_sha256": "a1a426d2d05e814beb9cbbe5606d58a957c481471c945cbd993f42834a0a8be4",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Three poetic lines: jolly days bring yellow/orange sunbeams; outstanding moods never fade and always gleam; youngsters jump/laugh/dance showing their beam.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Jolly days, yellow/orange sunbeams, outstanding moods, youngsters.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Three lines; initial letters J/O/Y form JOY.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": true,
+          "source_requirement": "Moods never faint.",
+          "not_applicable_reason": null
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Moods always gleam.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 331,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "1. Eating a variety of nutritious foods, including fruits, vegetables, whole grains, lean proteins, and healthy fats. \n2. Limiting processed foods and sugary drinks, and avoiding fried or fast food whenever possible.",
+      "text_sha256": "7bbea5aac8756b727c365f807db393d71606a724aa5e787777c9fe6520b80ba5",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Eat varied nutritious foods including fruits, vegetables, whole grains, lean proteins, healthy fats; limit processed food/sugary drinks and avoid fried/fast food where possible.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "All named food groups and foods to limit/avoid.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two list items.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Whenever possible for fried/fast-food avoidance.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Instructions; limiting differs from absolute prohibition.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 341,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "A monopoly is when one party has exclusive control over the production or sale of a given product, allowing them to set the price of goods and services without competition. An oligopoly is when a small number of firms control most of the market share, allowing them to collude and set prices in your favor. Monopolies are often illegal, while oligopolies are typically not.",
+      "text_sha256": "1c45311933ea2c7cea258eb6bbe5f3548f8793dd29055325b46145acfc41086d",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Monopoly: one party exclusive production/sale control and pricing without competition. Oligopoly: few firms most share, can collude/set prices in your favor. Monopolies often illegal; oligopolies typically not.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "One party versus few firms; preserve literal your favor beneficiary.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "One party; small number firms; most share.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": true,
+          "source_requirement": "Without competition; oligopolies typically not illegal.",
+          "not_applicable_reason": null
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Exclusive control -> unconstrained pricing; concentrated share -> collusion/pricing ability.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Often/typically, not universal legality.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Allow/can collude.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 363,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Common interview questions include: \"Tell me about yourself?\", \"What are your strengths and weaknesses?\", and \"Why are you a good fit for this position?\".",
+      "text_sha256": "8c205fff92a44089187cfbadf90cb4200276ce185cef3063f35e0dab2b1ab8a9",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Common interview questions: self-introduction; strengths AND weaknesses; why good fit for this position.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Interviewer/questions and addressed candidate.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Three questions.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Questions, not answers.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 367,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Tacos usually consist of a soft or hard tortilla shell filled with a variety of fillings such as seasoned beef, chicken, vegetables, cheese, salsa, and sour cream. Common toppings include lettuce, tomatoes, onions, cilantro, and avocados.",
+      "text_sha256": "92455977f531b499dc93511ceca7212d0839deed29c0123f95d3dbfc273562ae",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Tacos usually soft/hard tortilla with varied filling: seasoned beef, chicken, vegetables, cheese, salsa, sour cream. Common toppings lettuce, tomatoes, onions, cilantro, avocados.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Tortilla alternatives and all named fillings/toppings.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Usually/common, illustrative rather than mandatory/all.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 375,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The store manager should contact the supplier to verify the number of kilograms they delivered to the store. If the supplier confirms they delivered 200 kilograms, a discrepancy between the company’s data and store manager’s records should be investigated. A process should be put in place to ensure accuracy of the data from the supplier and store manager to prevent future errors and discrepancies.",
+      "text_sha256": "8c39d8132431fc6b3421fa4e1edb829e33d391dc3562c17ad1ac02b7745458d5",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Manager should ask supplier to verify delivered kilograms; IF supplier confirms200kg investigate company-data/store-record discrepancy. Establish accuracy process for supplier/manager data to prevent recurrence.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Store manager, supplier, company data versus manager records.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "200 kilograms; kilograms unit.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Accuracy process -> prevent future errors/discrepancies.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Conditional on supplier confirming200kg.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Should verify; should investigate conditionally; process should be established.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 377,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "1. Linear Regression: This algorithm models the relationship between two or more independent variables in order to predict the value of a dependent variable.\n2. Decision Trees: This algorithm uses a tree-like structure in order to classify data points and identify patterns in data.\n3. K-Means Clustering: This algorithm is used to partition data into clusters according to predefined similarity measures.",
+      "text_sha256": "269719a3f9c00a0ecc24008c7e07a863e5db50557f99b80c01c61fcb770b7ab4",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Three algorithm descriptions: linear regression models relation of two+ independent variables to predict dependent; decision trees tree-like classification/pattern identification; KMeans partitions per predefined similarity measures.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Linear Regression, Decision Trees, K-Means Clustering; independent/dependent variable roles.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Three algorithms; two or more independent variables.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Independent-variable relationship used to predict dependent value.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Predefined similarity measures; preserve original regression formulation.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 393,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The novel tells the story of James Bond, an agent of the Secret Service. He is tasked to investigate the disappearance of two fellow operatives in Jamaica. Bond travels to No's Caribbean island to uncover the truth.",
+      "text_sha256": "230de8b36c3bee9bc4c3202c67515ce2501251520361e013fcd4517eb0087273",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Novel story: Secret Service agent James Bond investigates two fellow operatives missing in Jamaica; travels to No Caribbean island to discover truth.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "James Bond/Secret Service; fellow operatives; Jamaica; No Caribbean island.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two operatives.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Investigation then travel.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Tasked to investigate.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 403,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The COVID-19 pandemic has exacerbated existing health disparities in marginalized communities due to existing inequalities in access to healthcare and other resources. Policy makers must take steps to ensure that these disadvantaged communities have access to the resources and services they need to remain healthy and reduce the burden of this virus.",
+      "text_sha256": "cbb63f57aa3c27e86e03b72e44bf59bffeb64caddbb2ae9bb78e4cdc9504fd46",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "COVID19 worsens existing marginalized-community health disparities via prior unequal healthcare/resources. Policymakers must ensure needed resources/services for health and reduced viral burden.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "COVID-19, marginalized/disadvantaged communities, policymakers, healthcare/resources/services.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Preexisting access inequality -> worsened disparities; resources/services -> health/reduced burden.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Existing inequalities and disparities precede pandemic exacerbation.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Must take steps/ensure.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 413,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The character had shoulder-length blonde hair and bright blue eyes. She had a petite frame and a rosy complexion.",
+      "text_sha256": "5d9f486ec9a58e315c73b8a00079f57759fce89ad2a49b09d452e791bf3486bc",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Female character: shoulder-length blonde hair, bright blue eyes, petite frame, rosy complexion.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "She; hair length/color, eye color/brightness, body size, complexion.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Shoulder-length.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 415,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Frontend Development is the process of developing and designing the user-facing portions of a website or application. It refers to the development of the visual elements that the user interacts with, including graphical user interface (GUI) components such as forms, buttons, dropdown menus, and any other graphical elements.",
+      "text_sha256": "f855d2182b045936152768c9708b1faacbfe014d28036148d8b7181ede7f4ccd",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Frontend means developing/designing user-facing website/app portions and interactive visuals, GUI forms/buttons/dropdowns/other graphics.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Frontend development; website/app; user; GUI components and examples.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "User-facing/visual elements.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 419,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Character 1: Have you heard about the reports of an alien invasion?\nCharacter 2: Yeah, I'm starting to think it might be true.\nCharacter 1: What makes you say that?\nCharacter 2: Well, I've been seeing some strange things around town, and I heard some pretty convincing rumors from a few people.",
+      "text_sha256": "63221ca55ed767d004cc76646feb84e2c4bd93b9eb4901c5e0e6cb37225a7c3b",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Two-speaker dialogue: speaker1 asks alien-invasion reports; speaker2 starting to think might true; speaker1 asks why; speaker2 cites strange sights around town and convincing rumors from few people.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Character1/2 roles; alien invasion reports; town; rumor sources.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two characters; few people rumor sources.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Observations/rumors are evidence for tentative belief; preserve question/response roles.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Recent/ongoing observations.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Might true and starting to think, not certainty.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 421,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Schools should enforce a uniform policy because it builds a sense of community and equality among the students, reduces social distraction and peer pressure related to clothing choices, and encourages professionalism in the learning environment.",
+      "text_sha256": "152bde652d25631149502359141d5c8eeb1b2a9d9e8fc2a41474db7a4b405115",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Schools should require uniforms because community/equality, less distraction and clothes peer-pressure, and learning professionalism.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Schools, students, uniform policy/clothing choices.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Uniforms -> three named sets of benefits.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Should enforce.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 425,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "It is impossible to predict what will happen in the stock market tomorrow with certainty. Market trends are influenced by various factors and conditions, so it is impossible to predict the outcome with absolute accuracy.",
+      "text_sha256": "836efb0a7b4ad2cf7fc3c59df5149dcf90734b9f7247611683c6e38af93ccaac",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Impossible to predict tomorrow stock-market outcome with certainty/absolute accuracy because trends depend on varied factors/conditions.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Stock market, trends, factors/conditions.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": true,
+          "source_requirement": "Impossible certainty/absolute prediction.",
+          "not_applicable_reason": null
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Multiple factors/conditions -> prediction impossibility at absolute certainty.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Certainty/absolute accuracy rather than no probabilistic forecasting.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Tomorrow.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 429,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "- Lithium is a soft, silver-white alkali metal. \n- It has the lowest density of all solid elements. \n- It has the highest electrochemical potential and is the lightest of all metals.",
+      "text_sha256": "d2c279f28ae8187f2abc9de2aff53f0cf1428931744a52e8c98aa02e31ecd560",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Lithium soft silver-white alkali; lowest density of all solids; highest electrochemical potential; lightest metal.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Lithium and its chemical/physical attributes.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Lowest all solid elements, highest electrochemical potential, lightest all metals.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Different comparator classes: all solids versus metals.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 431,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "| Tips for Improving Wi-Fi Speed |\n| -------------------------------- |\n| 1. Adjust Wireless Settings |\n| 2. Upgrade to a Faster Router |\n| 3. Reposition Your Router |\n| 4. Minimize Connection Interference |\n| 5. Change Your Wi-Fi Channel |",
+      "text_sha256": "2aab4f379f01350707feccbe8f3f54e229558bb176ca4b13e70aab7b3bdcb10c",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "WiFi speed tips table: adjust wireless settings; faster router; reposition router; minimize interference; change WiFi channel.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Wi-Fi, router, wireless settings, interference, channel.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Five numbered tips; one-column table.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Tips/instructions.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 453,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "This design comprises of a curved banner at the top with the words \"Valley High School\" in bold lettering and the team name, \"The Eagles\", in smaller letters beneath it. In the center of the design is a fierce-looking eagle, wings spread wide and claws outstretched, with fierce golden eyes and sleek feathers. Underneath the banner is a large home plate with the number \"1\" in the center.",
+      "text_sha256": "5e6d431e9e26fcda873d96fad2da31d6dd060816142383da2e648681cf49f2a9",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Design: curved top banner with bold Valley High School and smaller The Eagles beneath; center fierce eagle spread wings/outstretched claws, fierce golden eyes/sleek feathers; under banner large home plate with centered1.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Exact Valley High School and The Eagles names; eagle/body features; banner/home plate.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Number1 in home plate center.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Curved top banner; bold school lettering; smaller team below; centered eagle; plate beneath banner.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 457,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The user should receive a visual and/or audio confirmation such as a checkmark icon appearing next to the message, or a simple sound indicating that the message has been successfully sent.",
+      "text_sha256": "e0f65fc683dd0246944f22710fe658a1bc816e1c93076c474d26f774ea792b92",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "User should get visual AND/OR audio sent-message confirmation: adjacent checkmark OR simple sound indicating successful send.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "User, message, checkmark icon next to message, sound.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Icon/sound indicates message successfully sent.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Visual and/or audio alternatives; examples not exclusive.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Should receive.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 465,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Once upon a time there was a pirate who loved to drink rum. One day, he stumbled upon an island full of bottles of rum. He shouted, \"Argh! I've found an island of liquid gold!\"",
+      "text_sha256": "0f5f1980446c7fbfb8af939594c6e9d87c965f41a934928ff68d521e5102b4f0",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Rum-loving pirate discovers island full of rum bottles and shouts Argh found island of liquid gold.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Pirate, rum, island of rum bottles, liquid-gold metaphor.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "One day discovery, then shout.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 483,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Systematic risk is the risk of loss due to factors that cannot be easily diversified away and are shared across the entire market, such as macroeconomic trends. Unsystematic risk, on the other hand, is the risk of loss due to factors specific to an individual stock or other security, such as industry-specific risks or company-specific risks. Systematic risk applies to the entire market, while unsystematic risk applies only to a specific stock or security.",
+      "text_sha256": "c43552517567158a4e8ff810f6f198bca8047c7839f21a8798fdb90947d26f88",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Systematic loss risk from market-wide hard-to-diversify factors such as macro trends; unsystematic from individual-stock/security-specific industry/company factors; whole-market versus particular-security applicability.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Systematic/unsystematic risk; entire market versus specific security; macro/industry/company examples.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": true,
+          "source_requirement": "Cannot easily diversify systematic factors.",
+          "not_applicable_reason": null
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Market factors -> systematic risk; security-specific factors -> unsystematic risk.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Cannot easily differs from impossible; entire market versus individual security.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 499,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Mushrooms, olives, pepperoni, Canadian bacon, sausage, bell peppers, onions, garlic, and pineapple all pair very well with savory pizzas.",
+      "text_sha256": "c2e88ab99fbc2aa0818e62a23696d1f2be549d9949c313ae674b4b06d2d1dfd5",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "All nine toppings pair very well with savory pizza: mushrooms, olives, pepperoni, Canadian bacon, sausage, bell peppers, onions, garlic, pineapple.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "All nine named toppings and savory pizzas.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Nine named examples.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "All pair very well; savory pizza.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 505,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "My last holiday was the best one yet. I went hiking, explored interesting places, and had an amazing time with friends and family.",
+      "text_sha256": "d0bf52368188671bfda2abdc08abade6be5652b4e36ff822224655df697b7d6d",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Speaker last holiday best yet; hiking, interesting places, amazing friends/family time.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "First-person speaker, friends and family.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Best one yet superlative.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Last holiday; best compared with prior holidays.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 537,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "A suitable punishment for a child who misbehaves in class would be to assign them additional work, such as writing an essay or completing extra math problems, to reinforce the lesson they were supposed to learn. This way, they will gain a deeper understanding of the subject and be less likely to misbehave in the future.",
+      "text_sha256": "c6d2f460fcdbfd18bb17a34f717bc68691e1a540522025ea5dd7006b448ec00a",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Suitable punishment for classroom misbehavior is extra work such as essay/math to reinforce intended lesson; deeper subject understanding and reduced future misbehavior result.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Misbehaving child, classroom, additional work, essay/math problems, original lesson.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Extra work -> reinforce lesson -> deeper understanding -> less future misbehavior.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Future misbehavior reduction.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Would be suitable; source predicts will gain/be less likely.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 541,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Bioluminescent sea creatures produce light using a chemical reaction involving luciferin, an enzyme called luciferase, and oxygen.",
+      "text_sha256": "317db654d8d46bb8bb672bc807ca7e9be058fe7a56d836f62518ca95aac6370f",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Bioluminescent sea creatures make light via chemical reaction involving luciferin, enzyme luciferase, oxygen.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Sea creatures, luciferin, luciferase explicitly enzyme, oxygen.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Chemical reaction of named components produces light.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 579,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Three reasons why people should vote are: \n1. To make their voice heard and to shape the future of the country. \n2. To ensure their interests are represented in the Government.\n3. To ensure that their hard-earned tax money is spent for the benefit of their community.",
+      "text_sha256": "8ece2f015ca8f0853c3a33e46c39a54db48523f2b7eea49fb66ea6a446314b18",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Three reasons people should vote: voice/country future; Government representation of interests; hard-earned taxes benefit own community.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "People/voters, country, Government, community, tax money.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Three reasons.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Voting serves each of three stated ends.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Should vote.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 597,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The HTML <div> tag is used to define a division or a section in an HTML document. It is a container element used to group HTML elements together to create a structure and layout on a web page. It can also be used to precisely style elements, including colour, fonts, text size, borders, and backgrounds.",
+      "text_sha256": "952c363e95a105668b7253af3e358a93347dab45d31920b6be2a149748a4e940",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "HTML <div> defines division/section; container groups HTML elements to structure/layout web page; can precisely style color/fonts/text size/borders/backgrounds.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Literal HTML <div> tag and named styling properties.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Code fragment <div>.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Grouping elements -> structure/layout.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Can also style; retain source formulation rather than correct HTML/CSS facts.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 607,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Habitat is the natural environment of an organism; it is the place where an organism lives and where its needs for food, shelter and safety are fulfilled.",
+      "text_sha256": "75fc5f1380840455437a0659bd186e16a4b245081a548c503affd137a7ceb3b1",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Habitat is organism natural environment and residence meeting food/shelter/safety needs.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Organism, natural habitat, food/shelter/safety.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 613,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "One creative way to scare birds away from a garden would be to install wind chimes or other noises makers that could create unpredictable sounds throughout the day. This could startle birds who come too close and make them wary of coming back.",
+      "text_sha256": "99d914a0f46895504fd0166adf935a448064c43d44307f1c844426645212b514",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Creative garden bird deterrent: wind chimes/other noise makers producing unpredictable daytime sounds; could startle close birds/make wary of return.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Garden, birds, wind chimes/noise makers.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Sounds -> startle -> wary of returning.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Unpredictable sounds; birds coming too close.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Throughout day; later return.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Would/could, not guarantee.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 633,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "A pro-social behavior is a behavior that is intended to benefit another person or a group of people. Examples of pro-social behaviors include helping someone in need, donating to a charitable cause, volunteering at a soup kitchen, or participating in a community clean-up.",
+      "text_sha256": "53516f7c6fa063b33d1a62388d481c0f1f5485700743a775418be745e220538a",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Prosocial behavior intends benefit to another person/group; examples helping needy, charitable donation, soup-kitchen volunteering, community cleanup.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Actor, another person/group, charitable cause, soup kitchen/community.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Intended benefit, not guaranteed outcome.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 645,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The night is dark and still\nBeneath stars that sparkle and thrill\nSilent dreams twinkle bright\nAs I drift away in the night.",
+      "text_sha256": "d3280b03885a15c829f707d6dfb00a4734b279777f546390b3bf801dfbc15b9b",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Four-line poem: night dark/still; beneath sparkling/thrilling stars; silent dreams twinkle bright; first-person speaker drifts away in night.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Night, stars, silent dreams, first-person speaker.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Four poem lines.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Night; speaker drifting away.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 659,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Two ideas for improving customer experience could be introducing a loyalty rewards program, to reward customers for their loyalty, and offering personalized discounts based on customer purchase patterns.",
+      "text_sha256": "36280aeaf12173d61d1de752e5a05dc678ce15fb43f71c7a913ede24c6e69471",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Two customer-experience ideas: loyalty rewards to reward loyalty; personalized discounts from purchase patterns.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Customers, loyalty program, personalized discounts, purchase patterns.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two ideas.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Loyalty -> rewards; purchase patterns -> tailored discounts.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Could be ideas, not implemented fact.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 663,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "My hypothesis is that some animals migrate in order to find better sources of food and to avoid predators in different climates.",
+      "text_sha256": "1566953aa159f4b4cf83034ae3389eccd2bdf39f3f2e7c09179c05f59e7acad0",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Speaker hypothesis: some animals migrate to better food sources and to avoid predators in different climates.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Speaker, some animals, food, predators, different climates.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Migration aims at food improvement and predator avoidance.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Some animals; two stated purposes.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "My hypothesis, not established fact.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 665,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Switching to paperless billing is beneficial to both people and the planet. Paperless billing is more convenient and secure, since you don't have to worry about storing or organizing paper bills. It also helps reduce deforestation, as fewer trees are needed for paper-making. And, it's easy and free to switch, so it won't cost you a penny!",
+      "text_sha256": "55b3870da81da01cb5ab6f6cd12a8d2014699a52f221b4acf76791a6d7d9b0aa",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Paperless billing benefits people/planet: more convenient and secure, no paper bill storage/organization worry; fewer trees/papermaking -> less deforestation; switch easy/free/no cost.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "People, planet, paperless bills, paper bills, trees/papermaking.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Free/no penny cost.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": true,
+          "source_requirement": "No storage/organization worry; no cost.",
+          "not_applicable_reason": null
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Fewer paper bills -> fewer trees needed -> less deforestation.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Benefits and no-cost assurance asserted.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 669,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Humans interact with the internet of things (IoT) through the use of devices and applications designed to improve their lives. Through sensors and software, these devices and applications can collect data and help automate mundane tasks, such as turning lights on or off when you enter a room. Through voice recognition and artificial intelligence, we are able to use natural language to give commands to our devices that allow us to access data, information or services. We can also use our devices to interact with other IoT-enabled devices, such as smart home appliances, and allow them to share information. These interactions between humans and the IoT are allowing us to make life easier and more connected than ever before.",
+      "text_sha256": "9b2c8836279beafee2c7a70f72a1877020addc9dd3f7f35ab4421ee2803a3268",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Humans use IoT devices/apps to improve lives. Sensors/software collect data/automate mundane tasks e.g lights on/off at room entry. Voice recognition+AI permit natural-language device commands for data/info/services. Devices interact with other IoT appliances/share info. Human-IoT interaction eases/connects life.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Humans, IoT devices/apps, sensors/software, voice recognition/AI, natural-language commands, smart-home appliances.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Named tech enables stated collection/automation/commands/sharing -> easier connected life.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Lights on OR off on entering room; can collect/help/access/share.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Can/help/able, not guaranteed autonomous all-task operation.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 687,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "s = 0\ni_sq = 1\nfor i in range(1,n):\n     for j in range(i_sq,i*i+1):\n         if j % i == 0:\n              s += j\n     i_sq = i*i+1 # The inner loop starts at the square of i",
+      "text_sha256": "51e455f1279b97c0193e92dc6269f91cc10c06055a12c1ff4d29c701f110d496",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Preserve exact source algorithm and comment semantics without correcting apparent mismatch.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Variables s, i_sq, i, j, n.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "s=0; i_sq=1; outer range(1,n); inner range(i_sq,i*i+1); if j%i==0 then s+=j; after inner loop i_sq=i*i+1; preserve nesting and original square-of-i comment.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Inner divisibility test -> sum update; outer iteration -> next inner lower bound.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "Python exclusive range upper bound; modulo equals0 controls sum; update occurs once per outer iteration.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Code fragment, not prose answer or explanation.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 693,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Three positive things about living in the city are access to public transportation, various cultural events and activities, and a wide array of job opportunities.",
+      "text_sha256": "847b3a0c3c44b2ead69ddf04dded3893fd078414f6d9e60583f6ab0a296b92c9",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Three positives of city life: public transport access, varied cultural events/activities, wide job opportunities.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "City living, public transport, cultural offerings, jobs.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Three positives.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 717,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "1. Donate the phone to those in need. \n2. Set up a streaming media server. \n3. Repurpose the parts for various DIY projects.\n4. Use as a security or network monitor. \n5. Have it set up as a dedicated gaming emulator.",
+      "text_sha256": "c519849cae093d38c30f378e72c2d76f7eab5dae0743d9d912b1f6cc3b100e9f",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Five phone-reuse ideas: donate needy; streaming media server; parts DIY; security/network monitor; dedicated gaming emulator.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Phone, needy people, parts, media server, monitor, game emulator.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Five list items.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Suggestions.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 735,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "The key points of the speech are: \n1. The world is facing an environmental crisis. \n2. This crisis needs to be addressed immediately.",
+      "text_sha256": "4b840a52d3cbce0028e2bdd1a9423dfe5c928f9ae81dc356220e23d43e83da3d",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Two speech keypoints: world environmental crisis; immediate response needed.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "World and environmental crisis.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "Two listed points.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Immediately.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Needs addressed immediately.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 761,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "- Prepare in advance by writing out a plan and practicing delivering it out loud.\n- Speak slowly and clearly, and make eye contact with your audience.\n- Don’t be afraid to take a few moments to collect your thoughts if needed.",
+      "text_sha256": "4b1dc30e58fcefd98e5db00044af5c66ca7ddc783e45036b4fb951c5d8c1a2aa",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Public-speaking advice: plan written/practice aloud in advance; slow clear speech and eye contact; permit a few moments to gather thoughts if needed without fear.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Speaker, audience, written plan.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "A few moments, not arbitrary long break.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "If needed.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Prepare in advance.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Instructions plus permission/reassurance not to fear pause.",
+          "not_applicable_reason": null
+        }
+      }
+    },
+    {
+      "row_id": 777,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "One example of a movie meeting this criteria is \"Small Change\" (1976), directed by Francois Truffaut. It is set in a small town in France following the lives of several children, and has a heartwarming ending.",
+      "text_sha256": "8e76e4742867036d0ecf55930da75f27585d4874e71dc74a7f0e4ae11bf4d2fe",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Movie example Small Change1976 by Francois Truffaut; small French town, several children lives, heartwarming ending.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Exact Small Change; Francois Truffaut; France/small town; several children.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": true,
+          "source_requirement": "1976; several children.",
+          "not_applicable_reason": null
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "scope_conditions": {
+          "applicable": true,
+          "source_requirement": "One example meeting unspecified criteria.",
+          "not_applicable_reason": null
+        },
+        "material_time": {
+          "applicable": true,
+          "source_requirement": "Release1976; ending warmth.",
+          "not_applicable_reason": null
+        },
+        "modality": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        }
+      }
+    },
+    {
+      "row_id": 791,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "text": "Wind power is a form of renewable energy that is generated by harnessing the natural power of the wind. Wind turbines are used to convert the kinetic energy in wind into electrical energy, which can then be used to power homes and businesses.",
+      "text_sha256": "07b7c57edf8e1afe20e0d7a20c19fbed692f865a16f43f4adcb39b1a3276dcc6",
+      "source_core_inventory": {
+        "principal_statements_or_requested_actions": {
+          "applicable": true,
+          "source_requirement": "Wind power renewable, harnesses wind; turbines convert wind kinetic to electrical energy to power homes/businesses.",
+          "not_applicable_reason": null
+        },
+        "participants_entities_roles": {
+          "applicable": true,
+          "source_requirement": "Wind, wind turbines, kinetic versus electrical energy, homes/businesses.",
+          "not_applicable_reason": null
+        },
+        "quantities_units_formulas_code": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "negation": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "comparisons_causal_direction": {
+          "applicable": true,
+          "source_requirement": "Natural wind -> kinetic conversion -> electricity -> power uses.",
+          "not_applicable_reason": null
+        },
+        "scope_conditions": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "material_time": {
+          "applicable": false,
+          "source_requirement": null,
+          "not_applicable_reason": "No distinct explicit feature of this category identified in the source; relevant facts remain in principal/role inventory."
+        },
+        "modality": {
+          "applicable": true,
+          "source_requirement": "Can power uses.",
+          "not_applicable_reason": null
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "git_commit": "256a8e2ceea3aeee85726f2362b93af701d8aae2",
+    "git_branch": "sprint"
+  },
+  "wall_seconds_scope": "File construction and input hashing only; source reading/annotation time was not instrumented.",
+  "wall_seconds": 0.020680291985627264
+}

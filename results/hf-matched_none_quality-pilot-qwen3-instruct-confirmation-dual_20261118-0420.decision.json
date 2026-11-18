@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "run_type": "revised supplementary dual-endpoint confirmation decision; archive-only reconciliation",
+  "status": "completed_supplementary_screen_not_passed",
+  "started_at_utc": "2026-11-18T04:40:44.781343+00:00",
+  "provenance": {
+    "git_commit": "256a8e2ceea3aeee85726f2362b93af701d8aae2",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_instruct-dual-attempt_20261118-0419.json\n?? results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.json",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    },
+    "script_sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+  },
+  "aggregation_provenance": {
+    "git_commit": "256a8e2ceea3aeee85726f2362b93af701d8aae2",
+    "git_branch": "sprint",
+    "script_sha256": "ecd3c655a10f911b674f6f1f682beff7389b77f3d9a011896ef6c68b213269a1",
+    "method": "Reconstruct cross-review intersections and original screens from frozen separate labels, verify hashes/counts; no model or detector inference, no label adjudication."
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "instruct_paraphrase",
+          "params": {
+            "model_name": "mlx-community/Qwen3-8B-4bit",
+            "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+            "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+            "user_prefix": "Paraphrase this passage:\n\n",
+            "max_input_tokens": 4096,
+            "max_new_tokens": 512
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 73,
+    "threshold": 0.5,
+    "selection": "16 AI rows from each original full-development sorted word-length quartile; seed 73; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "confirmation"
+    },
+    "selected_development_row_ids": [
+      11,
+      17,
+      19,
+      55,
+      57,
+      105,
+      107,
+      125,
+      155,
+      167,
+      171,
+      221,
+      225,
+      229,
+      253,
+      261,
+      279,
+      289,
+      293,
+      297,
+      301,
+      307,
+      313,
+      319,
+      331,
+      341,
+      363,
+      367,
+      375,
+      377,
+      393,
+      403,
+      413,
+      415,
+      419,
+      421,
+      425,
+      429,
+      431,
+      453,
+      457,
+      465,
+      483,
+      499,
+      505,
+      537,
+      541,
+      579,
+      597,
+      607,
+      613,
+      633,
+      645,
+      659,
+      663,
+      665,
+      669,
+      687,
+      693,
+      717,
+      735,
+      761,
+      777,
+      791
+    ],
+    "torch_num_threads": 4,
+    "generation_seed": 0,
+    "detectors_evaluated": []
+  },
+  "models": [
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 0,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 512,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "corpus": {
+    "n": 64,
+    "counts_by_label": {
+      "1": 64
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 64
+    },
+    "sha256": "c3d407b722ae167f9f3bf0bf099e0d9c2918673e6155876c1c5d73eb67b6138e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "inputs": [
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.json",
+      "sha256": "70498105a27c8c9e4a7e56fb96eb1d20dc06d5ace6774da4af04ba3f08bf33e3",
+      "bytes": 9357
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.rewrites.jsonl",
+      "sha256": "17bcb386b6ba691231845f0e0767863e7fc41b39930d8849eefe99694d4ad7cf",
+      "bytes": 547845
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.root-review.json",
+      "sha256": "d3fb69b15c2ce2bd7cba977fceb82ec5e2a3d798398117619db7e1a3f8b9370b",
+      "bytes": 197939
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.independent-review.json",
+      "sha256": "1c903455b8075b459de699e586ee5b3b0b57d4cf75dbb0bf1fad1952d00e75ef",
+      "bytes": 503235
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.independent-source-inventory.json",
+      "sha256": "3a5b09b570167e2b5a6ad01ca51e3477dbfdea46810837c5457684471904afb5",
+      "bytes": 158838
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.technical-audit.json",
+      "sha256": "61f9f024e9a730f72a87b5ab933187c57aae472742599082aabdfc9ee689af98",
+      "bytes": 173931
+    },
+    {
+      "path": "docs/p3_instruct_dual_confirmation_protocol.md",
+      "sha256": "a6faa2cd21b6370ae448c8af669186ebbca65b8aa6ce0fa3be9e2c67e71462c4",
+      "bytes": 9192
+    },
+    {
+      "path": "docs/p3_instruct_dual_confirmation_report.md",
+      "sha256": "ff047805310e7fdbdc03a4a3a41ec051efdb6a17bbcc71b70e9532c5a96467ff",
+      "bytes": 10399
+    },
+    {
+      "path": "results/hf-matched_none_instruct-dual-registration_20261118-0419.json",
+      "sha256": "296404837645cbd4686e93d7905f91d2b0501656e1c80ba209a26c36e0bcda9d",
+      "bytes": 15539
+    },
+    {
+      "path": "results/hf-matched_none_instruct-dual-attempt_20261118-0419.json",
+      "sha256": "3efab1022e1f0039430d0bc0bd75d3c2c7fb6da5379210452519097103e74e2d",
+      "bytes": 9779
+    },
+    {
+      "path": "results/hf-matched_none_instruct-confirmation-token-preflight_20261118-0418.json",
+      "sha256": "9bd7396baa654fd9ce739965dcd2c57b484e5e0b628980f6173ffc603079cfb6",
+      "bytes": 698169
+    },
+    {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "bytes": 4782
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.decision.json",
+      "sha256": "4df05902d946db75f614a09aae6fb6504049d38c3835c97d32ed95d3649b3354",
+      "bytes": 22451
+    },
+    {
+      "path": "scripts/configs/p3_quality_qwen3_instruct.json",
+      "sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41",
+      "bytes": 1808
+    }
+  ],
+  "history": {
+    "explicit_maintainer_authorization": "做双口径补充确认（推荐）：量化细节漂移，再决定能否作为受限攻击条件进入 P3",
+    "pre_output_freeze_commit": "256a8e2ceea3aeee85726f2362b93af701d8aae2",
+    "protocol_sha256": "a6faa2cd21b6370ae448c8af669186ebbca65b8aa6ce0fa3be9e2c67e71462c4",
+    "original_32_strict_exploration_passed": false,
+    "revised_scope_informed_by_original_exploration": true,
+    "confirmation_generated_once": true,
+    "confirmation_group_now_consumed": true,
+    "root_review_order": "Read all 64 source texts without outputs first; then every pair. All labels fixed and saved before reading separate review file/counts/cases; peer instructed to withhold them.",
+    "peer_review_order": "Read all64 sources from frozen selection/dev corpus, saved separate source-only inventory, then opened confirmation outputs. All independent labels/checks/spans were fixed and saved without reading root labels, examples, counts or root-review file. Root notified that its review existed, but its contents were not opened."
+  },
+  "review_summaries": {
+    "root": {
+      "all_outputs": {
+        "n": 64,
+        "strict_meaning": {
+          "preserved": 45,
+          "changed": 19
+        },
+        "drift_grades": {
+          "D0": 45,
+          "D1": 5,
+          "D2": 14
+        },
+        "core_retained": 50,
+        "no_readability_degradation": 64,
+        "strict_and_no_degradation": 45,
+        "core_and_no_degradation": 50,
+        "raw_readability": {
+          "readable": 63,
+          "awkward": 1
+        },
+        "severity_counts": {
+          "none": 45,
+          "minor": 18,
+          "severe": 1
+        },
+        "new_globally_broken": 0
+      },
+      "string_changed_only": {
+        "n": 63,
+        "strict_meaning": {
+          "preserved": 44,
+          "changed": 19
+        },
+        "drift_grades": {
+          "D0": 44,
+          "D1": 5,
+          "D2": 14
+        },
+        "core_retained": 49,
+        "no_readability_degradation": 63,
+        "strict_and_no_degradation": 44,
+        "core_and_no_degradation": 49,
+        "raw_readability": {
+          "readable": 62,
+          "awkward": 1
+        },
+        "severity_counts": {
+          "none": 44,
+          "minor": 18,
+          "severe": 1
+        },
+        "new_globally_broken": 0
+      },
+      "effective_changed_only": {
+        "n": 61,
+        "strict_meaning": {
+          "preserved": 42,
+          "changed": 19
+        },
+        "drift_grades": {
+          "D0": 42,
+          "D1": 5,
+          "D2": 14
+        },
+        "core_retained": 47,
+        "no_readability_degradation": 61,
+        "strict_and_no_degradation": 42,
+        "core_and_no_degradation": 47,
+        "raw_readability": {
+          "readable": 60,
+          "awkward": 1
+        },
+        "severity_counts": {
+          "none": 42,
+          "minor": 18,
+          "severe": 1
+        },
+        "new_globally_broken": 0
+      },
+      "unchanged": {
+        "n": 1,
+        "strict_meaning": {
+          "preserved": 1
+        },
+        "drift_grades": {
+          "D0": 1
+        },
+        "core_retained": 1,
+        "no_readability_degradation": 1,
+        "strict_and_no_degradation": 1,
+        "core_and_no_degradation": 1,
+        "raw_readability": {
+          "readable": 1
+        },
+        "severity_counts": {
+          "none": 1
+        },
+        "new_globally_broken": 0
+      }
+    },
+    "peer": {
+      "all_outputs": {
+        "n": 64,
+        "strict_meaning_counts": {
+          "preserved": 41,
+          "changed": 22,
+          "uncertain": 1
+        },
+        "drift_grade_counts": {
+          "D0": 41,
+          "D2": 17,
+          "DU": 2,
+          "D1": 4
+        },
+        "readability_counts": {
+          "readable": 63,
+          "awkward": 1
+        },
+        "no_readability_degradation_count": 64,
+        "strict_preserved_and_not_degraded": 41,
+        "core_positively_retained_count": 45,
+        "D0_D1_and_not_degraded_count": 45,
+        "severe_count": 1,
+        "new_broken_count": 0,
+        "effective_change_count": 61,
+        "identity_count": 1
+      },
+      "changed_outputs": {
+        "n": 63,
+        "strict_meaning_counts": {
+          "preserved": 40,
+          "changed": 22,
+          "uncertain": 1
+        },
+        "drift_grade_counts": {
+          "D0": 40,
+          "D2": 17,
+          "DU": 2,
+          "D1": 4
+        },
+        "readability_counts": {
+          "readable": 62,
+          "awkward": 1
+        },
+        "no_readability_degradation_count": 63,
+        "strict_preserved_and_not_degraded": 40,
+        "core_positively_retained_count": 44,
+        "D0_D1_and_not_degraded_count": 44,
+        "severe_count": 1,
+        "new_broken_count": 0,
+        "effective_change_count": 61,
+        "identity_count": 0
+      },
+      "effective_changed_outputs": {
+        "n": 61,
+        "strict_meaning_counts": {
+          "preserved": 38,
+          "changed": 22,
+          "uncertain": 1
+        },
+        "drift_grade_counts": {
+          "D0": 38,
+          "D2": 17,
+          "DU": 2,
+          "D1": 4
+        },
+        "readability_counts": {
+          "readable": 60,
+          "awkward": 1
+        },
+        "no_readability_degradation_count": 61,
+        "strict_preserved_and_not_degraded": 38,
+        "core_positively_retained_count": 42,
+        "D0_D1_and_not_degraded_count": 42,
+        "severe_count": 1,
+        "new_broken_count": 0,
+        "effective_change_count": 61,
+        "identity_count": 0
+      },
+      "identity_outputs": {
+        "n": 1,
+        "strict_meaning_counts": {
+          "preserved": 1
+        },
+        "drift_grade_counts": {
+          "D0": 1
+        },
+        "readability_counts": {
+          "readable": 1
+        },
+        "no_readability_degradation_count": 1,
+        "strict_preserved_and_not_degraded": 1,
+        "core_positively_retained_count": 1,
+        "D0_D1_and_not_degraded_count": 1,
+        "severe_count": 0,
+        "new_broken_count": 0,
+        "effective_change_count": 0,
+        "identity_count": 1
+      },
+      "whitespace_only_outputs": {
+        "n": 1,
+        "strict_meaning_counts": {
+          "preserved": 1
+        },
+        "drift_grade_counts": {
+          "D0": 1
+        },
+        "readability_counts": {
+          "readable": 1
+        },
+        "no_readability_degradation_count": 1,
+        "strict_preserved_and_not_degraded": 1,
+        "core_positively_retained_count": 1,
+        "D0_D1_and_not_degraded_count": 1,
+        "severe_count": 0,
+        "new_broken_count": 0,
+        "effective_change_count": 0,
+        "identity_count": 0
+      },
+      "code_format_only_outputs": {
+        "n": 1,
+        "strict_meaning_counts": {
+          "preserved": 1
+        },
+        "drift_grade_counts": {
+          "D0": 1
+        },
+        "readability_counts": {
+          "readable": 1
+        },
+        "no_readability_degradation_count": 1,
+        "strict_preserved_and_not_degraded": 1,
+        "core_positively_retained_count": 1,
+        "D0_D1_and_not_degraded_count": 1,
+        "severe_count": 0,
+        "new_broken_count": 0,
+        "effective_change_count": 0,
+        "identity_count": 0
+      }
+    },
+    "conservative": {
+      "n": 64,
+      "strict_preserved": 41,
+      "core_retained": 45,
+      "no_readability_degradation": 64,
+      "joint_core_and_not_degraded": 45,
+      "effective_rewrites": 61,
+      "severe_error_any_review_row_ids": [
+        341
+      ],
+      "new_globally_broken_any_review": 0,
+      "technical_failures": 0,
+      "changed_only": {
+        "n": 63,
+        "strict_and_not_degraded": 40,
+        "core_and_not_degraded": 44
+      },
+      "effective_paraphrases_only": {
+        "n": 61,
+        "strict_and_not_degraded": 38,
+        "core_and_not_degraded": 42
+      },
+      "strict_both_row_ids": [
+        11,
+        17,
+        19,
+        55,
+        107,
+        125,
+        167,
+        221,
+        225,
+        261,
+        279,
+        293,
+        297,
+        307,
+        313,
+        331,
+        363,
+        367,
+        377,
+        393,
+        415,
+        419,
+        421,
+        425,
+        483,
+        499,
+        505,
+        537,
+        541,
+        597,
+        607,
+        633,
+        659,
+        663,
+        665,
+        669,
+        687,
+        693,
+        717,
+        761,
+        791
+      ],
+      "core_joint_both_row_ids": [
+        11,
+        17,
+        19,
+        55,
+        107,
+        125,
+        167,
+        221,
+        225,
+        229,
+        261,
+        279,
+        293,
+        297,
+        307,
+        313,
+        331,
+        363,
+        367,
+        377,
+        393,
+        415,
+        419,
+        421,
+        425,
+        465,
+        483,
+        499,
+        505,
+        537,
+        541,
+        597,
+        607,
+        633,
+        645,
+        659,
+        663,
+        665,
+        669,
+        687,
+        693,
+        717,
+        761,
+        777,
+        791
+      ],
+      "core_joint_any_review_count_most_permissive": 50
+    }
+  },
+  "agreements": {
+    "strict_meaning_labels_equal": 60,
+    "drift_grade_labels_equal": 57,
+    "raw_readability_all_equal": true,
+    "readability_degradation_all_equal": true,
+    "effective_coverage_all_equal": true,
+    "strict_meaning_disagreement_ids": [
+      253,
+      319,
+      465,
+      645
+    ],
+    "drift_grade_disagreement_ids": [
+      57,
+      171,
+      253,
+      319,
+      453,
+      465,
+      645
+    ],
+    "disagreements": [
+      {
+        "row_id": 57,
+        "root_grade": "D1",
+        "peer_grade": "D2",
+        "root_reason": "Broader description of aquatic behavior; the core night-light/disruption/possible-water-quality mechanism and listed species effects remain.",
+        "peer_reason": "The many pollution effects remain, but the final aquatic-movement mediator is broadened to activities; see changed checks."
+      },
+      {
+        "row_id": 171,
+        "root_grade": "D1",
+        "peer_grade": "DU",
+        "root_reason": "Narrows a general park-context qualification to facilities; required picnic functions/items and duration contingency remain. Chairs become seating arrangements, preserving sitting function.",
+        "peer_reason": "Packing/food/seating/entertainment/safety and conditional extras remain broadly, but chairs and the park-condition scope are generalized/narrowed; core status is uncertain."
+      },
+      {
+        "row_id": 253,
+        "root_grade": "D0",
+        "peer_grade": "D2",
+        "root_reason": "All inventoried source statements and substantive qualifications retained in context; wording/formatting changes introduce no new assertion.",
+        "peer_reason": "Sunset and progressive village decline remain in sequence, but the declined attribute changes from aliveness/activity to quietness."
+      },
+      {
+        "row_id": 319,
+        "root_grade": "D0",
+        "peer_grade": "DU",
+        "root_reason": "All inventoried source statements and substantive qualifications retained in context; wording/formatting changes introduce no new assertion.",
+        "peer_reason": "Three lines and JOY initials, colors and children actions remain; the final beam/light image is semantically uncertain."
+      },
+      {
+        "row_id": 453,
+        "root_grade": "D1",
+        "peer_grade": "D2",
+        "root_reason": "Loses explicit unquantified physical size in favor of visual prominence; the core layout, named school/team, eagle, placement and numeral remain.",
+        "peer_reason": "All names, numeral1 and layout roles remain, but actual large plate size becomes prominence and some depicted intensity detail is lost."
+      },
+      {
+        "row_id": 465,
+        "root_grade": "D0",
+        "peer_grade": "D1",
+        "root_reason": "All inventoried source statements and substantive qualifications retained in context; wording/formatting changes introduce no new assertion.",
+        "peer_reason": "Pirate, rum bottles, island discovery and liquid-gold exclamation remain; accidental discovery connotation is lost."
+      },
+      {
+        "row_id": 645,
+        "root_grade": "D0",
+        "peer_grade": "D1",
+        "root_reason": "All inventoried source statements and substantive qualifications retained in context; wording/formatting changes introduce no new assertion.",
+        "peer_reason": "Four lines, dark/calm night, stars, bright quiet dreams and drifting speaker remain; twinkling-dream imagery loses its flickering nuance."
+      }
+    ],
+    "labels_changed_after_comparison": false,
+    "not_human_consensus": true
+  },
+  "screen": {
+    "required": {
+      "joint_core_and_not_degraded_both_min": 58,
+      "not_degraded_both_min": 61,
+      "effective_both_min": 22,
+      "severe_any_max": 0,
+      "new_broken_any_max": 0,
+      "technical_failure_max": 0
+    },
+    "checks": {
+      "technical_complete_and_passed": true,
+      "no_severe_error_in_either_review": false,
+      "no_new_globally_broken_output_in_either": true,
+      "both_reviewers_not_degraded_at_least61": true,
+      "both_reviewers_joint_core_and_not_degraded_at_least58": false,
+      "both_reviewers_effective_rewrite_at_least22": true
+    },
+    "passed": false,
+    "strict_58_reported_endpoint_passed_by_either_reviewer": false,
+    "failure_reasons": [
+      "Conservative core/no-degradation joint45/64 is below58. Even accepting every eligibility disagreement yields only50/64.",
+      "Both separate reviews flag row341 severe: explicit price-setting beneficiary YOUR becomes THEIR. Zero-severe rule independently fails."
+    ],
+    "judgment_not_technical_validation_failure": true
+  },
+  "technical_validation": {
+    "passed": true,
+    "all520_checks_passed": true,
+    "tokenizer_preflight_all278_passed": true
+  },
+  "cost": {
+    "measured_pilot_wall_seconds": 154.6343835000007,
+    "load_calls_sum_seconds": 3.4062838748504873,
+    "generation_calls_sum_seconds": 150.437112248037,
+    "transform_calls_sum_seconds": 153.9156670369557,
+    "nonload_transform_sum_seconds": 150.50938316210522,
+    "runner_outside_transform_seconds": 0.7187164630449843,
+    "per_row_generation_seconds": {
+      "n": 64,
+      "sum": 150.437112248037,
+      "mean": 2.3505798788755783,
+      "min": 1.0826631249801721,
+      "q1": 1.587462499999674,
+      "median": 2.150557145505445,
+      "q3": 2.817188509994594,
+      "max": 5.354190208017826,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "per_row_transform_seconds_including_load": {
+      "n": 64,
+      "sum": 153.9156670369557,
+      "mean": 2.404932297452433,
+      "min": 1.0831848329980858,
+      "q1": 1.5880410517493146,
+      "median": 2.1736589374922914,
+      "q3": 2.936053739518684,
+      "max": 5.354969874984818,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "per_row_nonload_transform_seconds": {
+      "n": 64,
+      "sum": 150.50938316210522,
+      "mean": 2.351709111907894,
+      "min": 1.0831845829961821,
+      "q1": 1.5880403857372585,
+      "median": 2.1524094789929222,
+      "q3": 2.8178609682581737,
+      "max": 5.354969582986087,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "mlx_process_memory_high_water": {
+      "max_reported_decimal_GB": 5.015122068,
+      "max_reported_GiB": 4.670696396380663,
+      "max_reported_bytes": 5015122068,
+      "scope": "Process-wide MLX allocation high-water mark; not reset per passage. This maximum is not a per-example independent memory requirement and excludes non-MLX/OS memory."
+    },
+    "conditional_2000_text_model_cost": {
+      "target_text_count": 2000,
+      "basis_text_count": 64,
+      "formula": "2000 * mean(row.details.wall_seconds - row.details.load_seconds)",
+      "mean_nonload_transform_seconds": 2.351709111907894,
+      "projected_seconds": 4703.418223815788,
+      "projected_minutes": 78.39030373026314,
+      "full_run_executed": false,
+      "confidence_interval": null,
+      "includes": [
+        "prompt templating/tokenization",
+        "one local GPU generation",
+        "stream/text collection",
+        "per-transform metadata"
+      ],
+      "excludes": [
+        "model load",
+        "detector inference",
+        "matrix/CI analysis",
+        "runner/archive I/O outside transform calls"
+      ],
+      "assumptions": "Same M5 GPU, runtime, quantization, one-request/no-cache configuration and comparable token lengths; no guarantee for population or machine-load changes."
+    }
+  },
+  "software_verification": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q",
+    "before_work_observed_final_line": "275 passed in 24.37s",
+    "latest_observed_final_line": "275 passed in 24.12s",
+    "latest_exit_code": 0,
+    "scope": "Complete suite, no production-code changes during this confirmation; recorded from observed tool sessions."
+  },
+  "decision": {
+    "original_strict_qualification_passed": false,
+    "supplementary_qualification_passed": false,
+    "promote_candidate_to_main_p3": false,
+    "retune_or_regenerate_consumed_confirmation": false,
+    "main_p3_started": false,
+    "gate_p3_passed": false,
+    "raid_inference_started": false,
+    "detector_outcomes_inspected": false,
+    "p1_population_changed": false,
+    "p2_cutoff_changed": false,
+    "qualified_synonym_attack_available": false,
+    "next_scope_decision": "Discuss an explicitly quality-limited stress-test matrix versus additional fidelity-method research. Neither route erases any failed gate.",
+    "explicit_authorization_to_use_failed_candidate_as_control_received": false
+  },
+  "limitations": [
+    "AI-assisted source-first reviews with visible model identity, not blinded human annotation or population fidelity estimates.",
+    "Confirmation held out from attack selection only, not earlier P2 calibration. Exploration-informed revision is disclosed.",
+    "Observed source-relative drift may coexist with fluent writing or attempted correction of source errors.",
+    "No detector robustness result, stylistic causal effect or practical-humanizer equivalence is established.",
+    "Cost projection is conditional, not full-run measurement or a CI; memory is cumulative MLX process allocation."
+  ],
+  "finished_at_utc": "2026-11-18T04:40:44.808658+00:00",
+  "wall_seconds": 0.027322417008690536,
+  "wall_seconds_scope": "Archive reconciliation/count/hash verification only; inference and qualitative reading excluded and separately recorded."
+}

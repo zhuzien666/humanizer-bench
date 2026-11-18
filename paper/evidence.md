@@ -226,3 +226,41 @@ MLX 累计进程分配峰值 4.974767152 GB，不是逐条独立峰值或系统�
 宽口径补充确认，必须在打开该组前另行登记，保留本次原资格失败并限制论文结论；
 不能称为原两阶段协议通过。报告在 `docs/p3_instruct_report.md`，不构成 C1 检测器
 稳健性的主证据，P3/RAID 仍待实测。
+
+## 10. 双口径补充确认：一次性确认已执行，不是原资格翻案
+
+新协议 `docs/p3_instruct_dual_confirmation_protocol.md` 在 `256a8e2` 中先于输出冻结；
+登记在 `results/hf-matched_none_instruct-dual-registration_20261118-0419.json`，
+独占执行标记在 `results/hf-matched_none_instruct-dual-attempt_20261118-0419.json`。
+模型、提示、生成参数未变，无检测器评分或输出筛选。原32探索的严格25/32失败保持。
+
+新结果公共前缀：
+`results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420`。
+`.json` 的 `corpus.n=64`，来自既定P2开发AI确认组，与32探索不重叠；不是4,000条P1测试。
+`.rewrites.jsonl` 保留全部输入/输出及prompt/token来源。`.root-review.json`
+`summaries.all_outputs`：strict preserved45、D0=45/D1=5/D2=14/DU=0，
+core与不降可读性交集50，不降可读性64，原rubric severe1。`coverage`：有效改写61，
+恒等293，格式变化419/687；不能用63个字符串变化替代61个有效改写。
+
+补充资格要求两评认可的同一组至少58条同时核心保留且不降可读性。因此仅主评50条
+已构成最终交集的上界，不能选择有利评审来过线。严重错误及分歧保留两份原始记录，
+最终跨评审数字以同前缀`.decision.json`为准；AI辅助标签不是人类共识。
+
+`.technical-audit.json` 的520项全部通过，64条自然EOS、零cap/blank/截断；
+`cost.measured_pilot_wall_seconds=154.6343835000007`，去load均值
+`cost.per_row_nonload_transform_seconds.mean=2.351709111907894`，条件外推
+`cost.conditional_2000_text_model_cost.projected_minutes=78.39030373026314`。
+没有全量执行、没有CI、不含检测器/分析/load；MLX进程累计高水位5.015122068GB
+不是总RAM或逐条独立峰值。
+
+报告为 `docs/p3_instruct_dual_confirmation_report.md`。此结果不支持严格保义攻击
+通过，也不因输出流畅就排除内容漂移。若以后明确授权作为质量受限控制条件运行，
+检测变化仍是整个改写干预的效应，不能归因于纯文风变化。确认组不得用于继续调参。
+
+单独评审`.independent-review.json`的`summaries.all_outputs`：strict
+preserved41/changed22/uncertain1，D0=41/D1=4/D2=17/DU=2，core与不降可读性交集45，
+severe1；severe与主评同为341。两评保守交集45/64<58，全部争议取宽也最多50/64；
+不是评审分歧造成的临界失败。严格两评都保留41/64。发生字符串变化的63条中，保守
+strict/core联合计数为40/44；有效改写的61条中为38/42。必须连同有效覆盖和独立
+评审范围报告，不能把恒等/格式输出当作完整改写的保真证据。漂移分级一致57/64，
+严格meaning标签一致60/64；这些是描述性一致数量，不是独立人类一致性统计。

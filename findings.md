@@ -221,3 +221,41 @@ rewriting with minor drift is being discussed before opening the 64 outputs.
 There is no silent threshold change, confirmation generation or detector scoring.
 P3 and RAID remain unrun; synonym qualification is still unresolved. See
 `docs/p3_instruct_report.md` for cases, provenance and claim boundaries.
+
+## Revised dual-endpoint supplementary confirmation
+
+After explicit authorization, the revised protocol was committed as `256a8e2`
+before the once-only 64-row run. The same model, prompt, sampler, generation
+seed0 and caps remain fixed. Source stem:
+`results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420`.
+The selected data are the original 64 held-out-for-attack-selection development
+AI rows, not the P1 test corpus. The original exploration's strict failure is
+unchanged, and the 64 group is now consumed rather than available for retuning.
+
+Root's independently saved review finds 45/64 strict preservation, D0=45/D1=5/
+D2=14/DU=0, and 50/64 jointly core-retained and not degraded, below the revised
+cross-review joint minimum58. All64 avoid new readability degradation; 61 have
+effective rewrites, with identity293 and formatting-only419/687 separated.
+Root marks the change from prices in your favor to prices to their advantage
+as a severe beneficiary-role change. The individual judgments and full positive
+core checks are retained, not averaged into human consensus. The final decision
+reconciles the separately saved peer review without modifying either original.
+
+The separate source-first AI review finds strict preserved41/changed22/uncertain1,
+grades D0=41/D1=4/D2=17/DU=2, and joint core/no-degradation45/64. The conservative
+cross-review joint is45/64<58; strict preserved by both41/64. Even accepting every
+eligibility dispute gives at most50/64, so disagreement cannot account for the
+failure. Both flag the same severe beneficiary-role change341. Readability and
+effective coverage pass; revised fidelity qualification fails and no promotion
+to main P3 is made. Changed-only conservative strict/core joint counts40/63 and
+44/63; effective-paraphrase-only38/61 and42/61. The labels remain AI-assisted
+judgments, not population-level fidelity rates or human consensus.
+
+All520 technical checks pass. Actual wall=154.6343835000007s; nonload mean
+2.351709111907894s/text gives a conditional2000-text projection78.39030373026314min
+(not a full run or CI, excluding detectors/analysis/load). MLX cumulative
+allocation high-water=5.015122068GB, not total system RAM or per-text peak.
+The pre- and post-work software checks are `275 passed in 24.37s` and
+`275 passed in 24.12s`. No detector outcome was inspected and no full P3/RAID
+inference occurred. Detailed cases, scope and decision sources are in
+`docs/p3_instruct_dual_confirmation_report.md`.
