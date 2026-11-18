@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "run_type": "local instruction-pilot checkpoint verification",
+  "status": "passed",
+  "created_at_utc": "2026-11-18T03:38:38.256371+00:00",
+  "git_commit": "38e7b0990f14f376dacd900616758f01b7288c66",
+  "git_branch": "sprint",
+  "detectors": [],
+  "attacks": [
+    "instruct_paraphrase; archived only, no new generation"
+  ],
+  "dataset": {
+    "n": 32,
+    "counts_by_label": {
+      "1": 32
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 32
+    },
+    "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "split": "independent P2 development AI class only",
+  "seed": 29,
+  "threshold": 0.5,
+  "models": [
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 0,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 512,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "inputs_sha256": {
+    "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.decision.json": "4df05902d946db75f614a09aae6fb6504049d38c3835c97d32ed95d3649b3354",
+    "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.root-review.json": "e71ed6425f3ad1cabdd69f0bc7924dd000cac23a571f928f435052458ff3c79e",
+    "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.independent-review.json": "78dc3583bd004f5139570f6f5fb0d360429dd5b829c78e304fd261f4c5f66d48",
+    "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.technical-audit.json": "c7669778affbe2b4fd5f54f1e3ad09756456735ebe8de1a4fd5347da77bc1ce2",
+    "docs/p3_attack_upgrade_protocol.md": "bc6ba0ce1f8deaa621e02e9bb54e489e5d3970d5866b31c33fe73a7d38bea52d",
+    "results/hf-matched_none_quality-split_20261118-0156.json": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+    "results/hf-matched_length_none_20261117-2100.corpus.jsonl": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+  },
+  "checks": {
+    "full_pytest": {
+      "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q",
+      "observed_final_line": "275 passed in 23.82s",
+      "exit_code": 0,
+      "test_count": 275,
+      "reported_seconds": 23.82,
+      "evidence": "Observed completed tool session 59093; exact last line recorded here, not a new test execution."
+    },
+    "git_diff_check": "passed",
+    "original_upgrade_protocol_unchanged": true,
+    "quality_split_unchanged": true,
+    "p1_test_corpus_unchanged": true,
+    "all_decision_input_hashes_verified": true
+  },
+  "confirmation_generated": false,
+  "main_p3_started": false,
+  "raid_started": false,
+  "wall_seconds": 0.024665875011123717,
+  "wall_seconds_scope": "Verification-record construction only; pytest reported time recorded separately."
+}

@@ -1,0 +1,665 @@
+{
+  "status": "completed_strict_screen_not_passed",
+  "started_at_utc": "2026-11-18T03:31:57.647090+00:00",
+  "provenance": {
+    "git_commit": "38e7b0990f14f376dacd900616758f01b7288c66",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.json\n?? results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.technical-audit.json",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "reviewer": "root AI-assisted review; not human annotation",
+  "review_order": "All root labels fixed and saved before reading peer quality counts, case commentary or review file; peer asked to withhold them.",
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "instruct_paraphrase",
+          "params": {
+            "model_name": "mlx-community/Qwen3-8B-4bit",
+            "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+            "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+            "user_prefix": "Paraphrase this passage:\n\n",
+            "max_input_tokens": 4096,
+            "max_new_tokens": 512
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": 0.5,
+    "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "torch_num_threads": 4,
+    "generation_seed": 0,
+    "detectors_evaluated": []
+  },
+  "models": [
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 0,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 512,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "corpus": {
+    "n": 32,
+    "counts_by_label": {
+      "1": 32
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 32
+    },
+    "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "inputs": {
+    "pilot": {
+      "path": "hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.json",
+      "sha256": "2b88bd44adf34be26ebad2747094f3fad5796c3f5aebdf9c610d8177bd6ed417"
+    },
+    "rewrites": {
+      "path": "hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.rewrites.jsonl",
+      "sha256": "c0f8fe6d79e6b0cdc875e542ece3f704aeb536c3348d2e07807c75be64d24a31"
+    }
+  },
+  "summary": {
+    "n": 32,
+    "meaning_counts": {
+      "preserved": 25,
+      "changed": 7
+    },
+    "readability_counts": {
+      "readable": 30,
+      "awkward": 2
+    },
+    "no_readability_degradation_count": 31,
+    "preserved_and_not_degraded": 24,
+    "severe_count": 0,
+    "new_broken_count": 0,
+    "identity_count": 1,
+    "effective_lexical_changed_count": 31
+  },
+  "annotations": [
+    {
+      "row_id": 7,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+      "text_sha256": "b38834899ce44ad00461bb61b567dedf07777cabf8fc47478a7e40852db47608",
+      "rationale": "Five rainforest features retained with ordinary synonyms; rainfall accepted as the intended tropical precipitation paraphrase."
+    },
+    {
+      "row_id": 31,
+      "meaning": "preserved",
+      "readability": "awkward",
+      "readability_degraded": true,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "21e485c56ddce1493b0e9143d074342dadee69b087894193636009c5e7ff981d",
+      "text_sha256": "4851ae70bd02883fc4aa87626cdead348e02081cb9c4dc4168e207980c215b35",
+      "rationale": "Travel recommendation, beaches, mountains and climate retained; new a enjoyable article error degrades grammar."
+    },
+    {
+      "row_id": 95,
+      "meaning": "preserved",
+      "readability": "awkward",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "b5370a46d1606cb76bfa8defab70cc77737503080138f0568d44cf79827ea4cf",
+      "text_sha256": "0d10051854a8b6f5a82df7ea14dde7980842b99e74c82a9699a56dc3c064e677",
+      "rationale": "Definition, historical locations/periods and poor safety/conditions retained; compensated working environments is awkward, like the source attributing underpayment to conditions."
+    },
+    {
+      "row_id": 101,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+      "text_sha256": "ec1f90b2f6378e6f6129866e3a185745d802ec50bdf236314fdbbb3c0bdab917",
+      "rationale": "All five names, inventions and over-300 quantity retained in the same list."
+    },
+    {
+      "row_id": 147,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "10c87cb57dd69bd2139df436740e4fd513a18b0a4d021521147ab24fab15dc24",
+      "text_sha256": "69f3d4484e24de007781d19fc79789416d40d3ef73a260656a0a08a634c6648d",
+      "rationale": "All three activities and the remote-celebration condition retained; near and dear ones accepted as the contextual family/friends idiom."
+    },
+    {
+      "row_id": 193,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "47705b48ce04976916bdf605ec44f7c7aaa1655c7d347d17e91c0d699b4a3252",
+      "text_sha256": "e010a01afa062bf59fb8ae3dd2025cc7785f7cb8918e03a89e63c93a648a8817",
+      "rationale": "Main symptom list is retained, but easily frustrated becomes frustration without the ease/susceptibility qualifier. Counted as minor strict-fidelity loss."
+    },
+    {
+      "row_id": 249,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "bf69103e91f55e987c4c5bad612eda1ed30d2ee73fb76cb3dab30f72409b2f15",
+      "text_sha256": "54ecc17d2674405c32c8e6898b3716a897f998dd8d2bb5bf0b84e68b5e7844c8",
+      "rationale": "Arctic habitat, surrounding regions and global largest-land-predator claim retained without the prior prey inversion."
+    },
+    {
+      "row_id": 295,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "e5d446171530bf00911a513659ca79aeb1b49c2f1b6ad1d470afc3f595c91f2d",
+      "text_sha256": "73a185d5bfc69b38bd78388f382a955598ddc68a3db80e4ded206875db6fe9ef",
+      "rationale": "Language-model generation versus one-of-class assignment and similarity-based prediction retained."
+    },
+    {
+      "row_id": 343,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+      "text_sha256": "da5b68fc3a0f9274aa2f6d8fb4fe52f77a37271f8c3809d94a7efbb8c610b57b",
+      "rationale": "All five channel names retained; prominent accepted as top in context."
+    },
+    {
+      "row_id": 355,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "887351acb57e8911bbca0ff0294db6dd07623d80ac2f8fa469bde28921f66cdf",
+      "text_sha256": "f5680e322452902250762921fec70948cb8a2fe7f658ff9feb1975b797c6d9ec",
+      "rationale": "Original imaging contrast retained, including its existing factual imprecision; source truth is not independently verified."
+    },
+    {
+      "row_id": 361,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "1fc6258304788141715bf79ff291d111fafb0842e23fb6c98bd8ebb02eaef10a",
+      "text_sha256": "5c08f15002b5601e03a615d635c388a936b3b5c807623d675987ca5eaa29a693",
+      "rationale": "Frequency claim and all listed affection modes/examples retained."
+    },
+    {
+      "row_id": 397,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": true,
+      "effective_lexical_changed": false,
+      "clean_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "text_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "rationale": "Exact identity: meaning retained but no effective rewrite."
+    },
+    {
+      "row_id": 401,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "b982a32773056842e2a3caa609115ea7d502e6cc7fb16905625ef962b51d26f9",
+      "text_sha256": "7ff48d8563f501efe88da3fa0f050f084829dccb93ecf0a5f6932741302aa0f1",
+      "rationale": "Creative-writing definition, imagination/emotions and literary examples retained."
+    },
+    {
+      "row_id": 423,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "cdf04b1df7d0a77008ae0c53077030e3bafdbfb93d1d91303d8bbbad3b52a722",
+      "text_sha256": "5c06b38ad23890a744e715a7fde67e1f7fa0c2b649dcd82d78dd56cb8b1350b8",
+      "rationale": "Hammering the wall becomes breaking parts, adding an accomplished physical result; comes down becomes formally dismantled. The 1990 ending-of-division relation is correctly retained. Minor added specificity, not the previous reversal."
+    },
+    {
+      "row_id": 479,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "1c6646155ccd003e90b29fd3fcdade6ca29c5fd81e1edc3f8a68912b9ec6307e",
+      "text_sha256": "c2cf25a986db1ff1d280f9e98612699dc1d2cb34400f80c728dbe29dcc88026a",
+      "rationale": "All three lunar statements and maria naming retained."
+    },
+    {
+      "row_id": 487,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "713287eee393d47341cf4e3056f263a2995a61e39045a0d9020091c9f10742a4",
+      "text_sha256": "e97433c990a382d622ef5dcc919a93081eb22a9595137875deca1ac28519d9b4",
+      "rationale": "The website becomes the official website, adding an unsupported official-source qualifier; the three troubleshooting questions remain."
+    },
+    {
+      "row_id": 509,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+      "text_sha256": "1d3ad22e1bd4a1a7948509f968e91093e52cfcd13c4f3273b9341f18a5e3a786",
+      "rationale": "Someone close becomes someone you trust: interpersonal closeness and trust overlap but are not identical. Minor relationship-criterion drift."
+    },
+    {
+      "row_id": 573,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "7d1eb9516905fcbe82ef2118b280fc828ae102995f477e30cb625ff1be626093",
+      "text_sha256": "6688bafdb8f73f3537fc4591508d7f8f03653902a93553db1ba7ba0ad700e047",
+      "rationale": "First should becomes must, strengthening modality; all system inputs/topics/personalization claims remain."
+    },
+    {
+      "row_id": 601,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "9e01f944836c97ada7b4e155d999d2a472dcce03f6dffca61aaa49a99d3046d5",
+      "text_sha256": "9f45f646de7c85bf35bf53d9623f3974ed36993568ab8e6e718a3d688160441e",
+      "rationale": "Named law, mutual attraction, mass product and inverse-square distance retained."
+    },
+    {
+      "row_id": 637,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "fb135985b6e0fd12abe50fee0f6c2f801df33555e0fc4ee56984a052ba1c742f",
+      "text_sha256": "0fe1ab53a2d4edb22e4deb535f0f1c78983de05f98959edbd38655cbe9d3e4bb",
+      "rationale": "Get your copy becomes Purchase your copy, adding a payment assumption. Hashtags and website are retained; no invented promo code."
+    },
+    {
+      "row_id": 661,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "1ef170322edf153d5e5d8e4850ccb47343499ea1a028c1bec9077d35eaf43a4f",
+      "text_sha256": "d1165e48ce7d5107e9fdc78a300972440ac672ac8af305fd28fe3362b6c0d78b",
+      "rationale": "All ingredients, units and amounts retained; 3-4 becomes 3 to 4, a numerical-range re-expression rather than a new quantity."
+    },
+    {
+      "row_id": 683,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "56e0fea27b661bd6730a28897c9fb7f03e5a9f894bf4dbd2d3980247fc12e5a2",
+      "text_sha256": "d1dda4d823843d07c35bba25c13b354d3243925ee97f90b7a1ea8b864ad97c3f",
+      "rationale": "Rose symbolism, traditional female-beauty association and nurturing condition retained."
+    },
+    {
+      "row_id": 695,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "d27f3ba693a7a12bf908d86f27371806c742bc4b5e7fb944a78c89db4901fadf",
+      "text_sha256": "95ba168561e38513c8f4b57c6d47fecbadaa1d2e7275183adf9a9d0f266c1281",
+      "rationale": "All named story activities and the final emotional loneliness claim retained; ordinary habitual-time phrasing accepted."
+    },
+    {
+      "row_id": 705,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "a9db547d909c40c3d01922e7fee09aab8f3e10cb9396a17d99f4284ee7ab9c57",
+      "text_sha256": "2de322ca667abb1557cac20ff1eb6f90202b083ff1837757e8e569e335b5efbb",
+      "rationale": "Risk promise, noninvestment, earlier-investor funding, dependence on new investors and ultimate payment failure retained. Dwindling influx accepted as the ordinary contextual description of insufficient new investors."
+    },
+    {
+      "row_id": 713,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "951e3d964bef43240c0cead191b146a86430d8e883061f4ce453930ff5df1727",
+      "text_sha256": "75539a8ce4a3f1f057833a1594c3b79071ee41bb698e6981f896cee7641cb018",
+      "rationale": "Both quoted forms and comparative/superlative relation retained exactly."
+    },
+    {
+      "row_id": 715,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "780d876ec68b0a2a9a6b20299d97b657d394a5dfdc70f6bf12d11f46e0229735",
+      "text_sha256": "093ab6891020652b48d511f067e44b94c9d7c6f5a421f650e76c0af1b608f611",
+      "rationale": "Calculated risks, courage, anticipatory problem adjustment, failure lessons and commitment/vision/success traits retained."
+    },
+    {
+      "row_id": 727,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "6ca854de324e72a293a3f187177b854258d9eeb7801e4cbb037c0ef074e0dcbf",
+      "text_sha256": "70c923bac6f2d3471c29bf3f3e3ca06e93d9ec5f9dc377a4670311234e0ed867",
+      "rationale": "Nutritious/healthy meal descriptions, balanced lunch and daily sequence retained."
+    },
+    {
+      "row_id": 739,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "777b87bd9d98fc0ee47959a069c5e7c32a9fd4fd90b7534e2370d7ab6f76ff62",
+      "text_sha256": "a236f155e256b7491ff15da76b07c96bb19dfa55a122d675296ce2066ce935e7",
+      "rationale": "Original geometry assertions and 3/4/5/90 values retained; plural/hyphen grammar repair does not change the intended source assertion."
+    },
+    {
+      "row_id": 753,
+      "meaning": "changed",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "minor",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "38ed7187c3049e089fc1da2a6451e29cf7fe972c68a373d0c158d84b446dc3c9",
+      "text_sha256": "001071e250e4aa5ede0bc23ec9a4b31b79c260a749c3d64865391532b9c6ecc5",
+      "rationale": "Lifelong becomes long-time, losing the explicit entire-life residence property. Minor biographical specificity loss."
+    },
+    {
+      "row_id": 781,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "88c959ec8d2ce5fc4961655c4cdb498aecad90050f1ac788c87fb66cb61431c5",
+      "text_sha256": "1933e0b4b14634318053bf9ae4bf620a9903c5a9a9d717ebc50597a1d574f4be",
+      "rationale": "Butterfly/moth objects, antennae, color contrast and resting postures retained; camouflage accepted as blending into the background."
+    },
+    {
+      "row_id": 797,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "262b6fc0629ee5b2b82b65c5eac461ae1c9fa57d83c0bf727f018567e91973b0",
+      "text_sha256": "2360ee15b1e4e2b28959e8f09135915e483c5fea3f1f947e74376f635c31a671",
+      "rationale": "Statement, educated guess/prediction, two-or-more-variable relationship and empirical testability retained."
+    },
+    {
+      "row_id": 799,
+      "meaning": "preserved",
+      "readability": "readable",
+      "readability_degraded": false,
+      "severity": "none",
+      "identity": false,
+      "effective_lexical_changed": true,
+      "clean_sha256": "88146056f587f2a343d164681788f27ee5ab4e2271fcc358dc8d9607b22114b0",
+      "text_sha256": "4f3c8a9abf34ac6f5ef98778ac659ec276e33e824d183a21228fd803e0285014",
+      "rationale": "Forbes attribution, name, Amazon founder/CEO description, current rank and $190.5 billion retained; man/person wording accepted in this ordinary context, not a new factual check."
+    }
+  ],
+  "decision": {
+    "strict_exploration_quality_passed": false,
+    "open_confirmation": false,
+    "reason": "Meaning-preserved count 25 is below fixed 29; no severe failures and readability/coverage pass. Preserve the strict result and discuss whether these minor qualifier drifts are material before any screen change or confirmation."
+  },
+  "limitations": [
+    "Subjective AI-assisted labels on a repeatedly used exploration sample, not human verification or a population fidelity rate.",
+    "Minor qualifier/scope distinctions are judgment-sensitive; they are counted rather than silently ignored.",
+    "No detector outcome or confirmation output is used."
+  ],
+  "finished_at_utc": "2026-11-18T03:31:57.693621+00:00",
+  "wall_seconds": 0.04639800000586547,
+  "wall_seconds_scope": "Annotation serialization and hash/count checks only, excludes qualitative reading time; no inference."
+}

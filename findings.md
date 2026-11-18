@@ -193,3 +193,31 @@ approved expanded execution, while restricted execution reported unavailable.
 The tiny GPU arithmetic check passes; this is not a language-model result.
 The new fixed-model protocol is `docs/p3_instruct_trial_protocol.md`; P1/P2
 and the confirmation selection remain frozen.
+
+## Stronger local instruction-model pilot
+
+The single fixed Qwen3-8B 4-bit candidate is technically valid but misses the
+original strict screen. Source stem:
+`results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326`.
+Both separately saved AI reviews find meaning preserved 25/32 (required 29),
+readability not degraded 31/32, raw readable 30/32, joint strict preservation and
+no degradation 24/32, and severe new errors zero. Their meaning labels agree on
+30/32 rows; even accepting both disputed cases gives only 26/32. Six shared
+minor losses include should -> must, lifelong -> long-time and adding official
+to website. There are 30 effective paraphrases, one identical output and one
+notation-only change. Zero severe findings does not establish population fidelity
+or a separately measured core-preservation endpoint.
+
+All 237 independent technical checks pass, including prompt re-encoding and
+raw-output reconstruction from every saved token ID; EOS 32/32, cap/blank zero.
+Measured pilot wall time is 84.90143020800315 seconds; nonload mean
+2.5232501276859693 seconds/text gives a conditional 2000-text projection of
+84.10833758953231 minutes, not a full run or interval. MLX cumulative process
+allocation high-water is 4.974767152 GB, not total system RAM or a per-row peak.
+
+The strict failure and separate reviews are retained in `.decision.json`.
+Whether to add an explicitly revised, dual-endpoint confirmation for readable
+rewriting with minor drift is being discussed before opening the 64 outputs.
+There is no silent threshold change, confirmation generation or detector scoring.
+P3 and RAID remain unrun; synonym qualification is still unresolved. See
+`docs/p3_instruct_report.md` for cases, provenance and claim boundaries.

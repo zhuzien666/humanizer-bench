@@ -1,0 +1,2105 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "technical_validation_passed": true,
+  "started_at_utc": "2026-11-18T03:31:51.115817Z",
+  "scope": "Archive/source audit and local-only AutoTokenizer prompt re-encoding/output decoding. No MLX imports, model forward, new generation, detector scoring, semantic labels or confirmation output access.",
+  "inputs": [
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.json",
+      "role": "completed 32-row pilot summary",
+      "bytes": 8898,
+      "sha256": "2b88bd44adf34be26ebad2747094f3fad5796c3f5aebdf9c610d8177bd6ed417"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.rewrites.jsonl",
+      "role": "immutable 32 rewrite/token/diagnostic rows",
+      "bytes": 273359,
+      "sha256": "c0f8fe6d79e6b0cdc875e542ece3f704aeb536c3348d2e07807c75be64d24a31"
+    },
+    {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "role": "frozen quality selection; exploration metadata only used",
+      "bytes": 4782,
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73"
+    },
+    {
+      "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "role": "P2 development source identity and independent selection reconstruction",
+      "bytes": 388456,
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    {
+      "path": "docs/p3_instruct_trial_protocol.md",
+      "role": "predeclared single Qwen3 instruction pilot protocol",
+      "bytes": 6662,
+      "sha256": "b21c55f885ece3289afea62cc86d3a3f460bd776344ccbde720251d829fd48c9"
+    },
+    {
+      "path": "scripts/configs/p3_quality_qwen3_instruct.json",
+      "role": "frozen input configuration",
+      "bytes": 1808,
+      "sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41"
+    },
+    {
+      "path": "references/instruct-paraphrase/weights_download.json",
+      "role": "pinned prior model/tokenizer download and local content hashes",
+      "bytes": 2896,
+      "sha256": "77b0472e61cb49da0fb77077a6bb21be0e1196278c081a98092a0e65723a8108"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/added_tokens.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/config.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 939,
+      "sha256": "e5485285fd7e289e76e9cffa112f6dc2e3426519082f7db9b69041589f81a218"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/merges.txt",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/model.safetensors",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 4607835174,
+      "sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/model.safetensors.index.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 64065,
+      "sha256": "3fb25463b4078b1fc27159daa605190029c2e965f533bf0b1b594f96cbfceb8a"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/special_tokens_map.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/tokenizer.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/tokenizer_config.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 9706,
+      "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192/vocab.json",
+      "role": "cached model/tokenizer file integrity; bytes hashed only, no model load",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "path": "results/local_none_resource-probe_20261118-0314.json",
+      "role": "root GPU hardware arithmetic record",
+      "bytes": 2846,
+      "sha256": "a3bdb616e58eaaac29a5568401a446e10b1dfd0a10da3c5d36e9d899a96d3677"
+    },
+    {
+      "path": "results/hf-matched_none_instruct-token-preflight-corrected_20261118-0324.json",
+      "role": "prior corrected tokenizer-only preflight; exploration rows used",
+      "bytes": 543679,
+      "sha256": "b1bb7e15787ddb8e94211e0f5aa177825a17f6cbe1db1ee58623e6cd69f7ba4a"
+    },
+    {
+      "path": "humanizer_bench/attacks/instruct_paraphrase.py",
+      "role": "pilot source, inspected not executed",
+      "bytes": 11114,
+      "sha256": "667a15b656831a8643cfc0528bc7421f40559f4a312fc932d0be75dfc4993d09"
+    },
+    {
+      "path": "scripts/pilot_attack_quality.py",
+      "role": "pilot source, inspected not executed",
+      "bytes": 8103,
+      "sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+    },
+    {
+      "path": "scripts/run_experiment.py",
+      "role": "pilot source, inspected not executed",
+      "bytes": 26329,
+      "sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/mlx_lm/generate.py",
+      "role": "installed MLX-LM source read as bytes only, no import",
+      "bytes": 78615,
+      "sha256": "9d46803799f99d6fc7c35fff2d4357c79b1a25ae98cc63efeaaebeb50a7b5f33"
+    },
+    {
+      "path": "references/instruct-paraphrase/runtime/mlx_lm_source/mlx_lm/generate.py",
+      "role": "pinned author release implementation",
+      "bytes": 78615,
+      "sha256": "9d46803799f99d6fc7c35fff2d4357c79b1a25ae98cc63efeaaebeb50a7b5f33"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/mlx_lm/utils.py",
+      "role": "installed MLX-LM source read as bytes only, no import",
+      "bytes": 42836,
+      "sha256": "2803ff8d2298b0854797d78b16387c394801d16c57bfb30cf42ac4efbdee2873"
+    },
+    {
+      "path": "references/instruct-paraphrase/runtime/mlx_lm_source/mlx_lm/utils.py",
+      "role": "pinned author release implementation",
+      "bytes": 42836,
+      "sha256": "2803ff8d2298b0854797d78b16387c394801d16c57bfb30cf42ac4efbdee2873"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/mlx_lm/tokenizer_utils.py",
+      "role": "installed MLX-LM source read as bytes only, no import",
+      "bytes": 25019,
+      "sha256": "a6c3b727ae30989c5d65d4c1e81b8616cd3e960f02cf6e9cd5474c14926fe49f"
+    },
+    {
+      "path": "references/instruct-paraphrase/runtime/mlx_lm_source/mlx_lm/tokenizer_utils.py",
+      "role": "pinned author release implementation",
+      "bytes": 25019,
+      "sha256": "a6c3b727ae30989c5d65d4c1e81b8616cd3e960f02cf6e9cd5474c14926fe49f"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/mlx_lm/sample_utils.py",
+      "role": "installed MLX-LM source read as bytes only, no import",
+      "bytes": 12783,
+      "sha256": "3aac92d804b6b91c82a4e2844697a8723de26f6af57e10013a482b967e739cfa"
+    },
+    {
+      "path": "references/instruct-paraphrase/runtime/mlx_lm_source/mlx_lm/sample_utils.py",
+      "role": "pinned author release implementation",
+      "bytes": 12783,
+      "sha256": "3aac92d804b6b91c82a4e2844697a8723de26f6af57e10013a482b967e739cfa"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/mlx_lm/models/qwen3.py",
+      "role": "installed MLX-LM source read as bytes only, no import",
+      "bytes": 7892,
+      "sha256": "7e29b7055d8e526a0ede6e2740a3038ad24d0cef6a1abb446c411d3fbd0efa2d"
+    },
+    {
+      "path": "references/instruct-paraphrase/runtime/mlx_lm_source/mlx_lm/models/qwen3.py",
+      "role": "pinned author release implementation",
+      "bytes": 7892,
+      "sha256": "7e29b7055d8e526a0ede6e2740a3038ad24d0cef6a1abb446c411d3fbd0efa2d"
+    }
+  ],
+  "checks": [
+    {
+      "name": "source_completed_pending_quality_review",
+      "passed": true
+    },
+    {
+      "name": "rewrite_archive_sha",
+      "passed": true
+    },
+    {
+      "name": "rewrite_archive_complete_32",
+      "passed": true
+    },
+    {
+      "name": "f2f_selection_sha",
+      "passed": true
+    },
+    {
+      "name": "selection_group_exploration",
+      "passed": true
+    },
+    {
+      "name": "development_corpus_sha",
+      "passed": true
+    },
+    {
+      "name": "development_identity_and_counts",
+      "passed": true
+    },
+    {
+      "name": "exact_32_frozen_and_independently_reconstructed_ids",
+      "passed": true
+    },
+    {
+      "name": "quartile_seed_and_counts",
+      "passed": true
+    },
+    {
+      "name": "selected_corpus_metadata",
+      "passed": true,
+      "evidence": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a"
+      }
+    },
+    {
+      "name": "config_file_sha",
+      "passed": true
+    },
+    {
+      "name": "one_attack_no_detector_scoring",
+      "passed": true
+    },
+    {
+      "name": "attack_config_matches_file",
+      "passed": true
+    },
+    {
+      "name": "literal_prompt_matches_protocol",
+      "passed": true
+    },
+    {
+      "name": "model_download_completed_same_pin",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:added_tokens.json",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:config.json",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:merges.txt",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:model.safetensors",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:model.safetensors.index.json",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:special_tokens_map.json",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:tokenizer_config.json",
+      "passed": true
+    },
+    {
+      "name": "cached_file_integrity:vocab.json",
+      "passed": true
+    },
+    {
+      "name": "local_snapshot_pinned",
+      "passed": true
+    },
+    {
+      "name": "resource_gpu_probe",
+      "passed": true
+    },
+    {
+      "name": "corrected_preflight_completed_same_ids",
+      "passed": true
+    },
+    {
+      "name": "pilot_code_commit",
+      "passed": true
+    },
+    {
+      "name": "source_matches_pilot_commit:humanizer_bench/attacks/instruct_paraphrase.py",
+      "passed": true
+    },
+    {
+      "name": "source_matches_pilot_commit:scripts/pilot_attack_quality.py",
+      "passed": true
+    },
+    {
+      "name": "source_matches_pilot_commit:scripts/run_experiment.py",
+      "passed": true
+    },
+    {
+      "name": "runner_hash",
+      "passed": true
+    },
+    {
+      "name": "pilot_script_hash",
+      "passed": true
+    },
+    {
+      "name": "core_hash",
+      "passed": true
+    },
+    {
+      "name": "static_once_only_generation_site",
+      "passed": true
+    },
+    {
+      "name": "installed_runtime_matches_primary:mlx_lm/generate.py",
+      "passed": true
+    },
+    {
+      "name": "installed_runtime_matches_primary:mlx_lm/utils.py",
+      "passed": true
+    },
+    {
+      "name": "installed_runtime_matches_primary:mlx_lm/tokenizer_utils.py",
+      "passed": true
+    },
+    {
+      "name": "installed_runtime_matches_primary:mlx_lm/sample_utils.py",
+      "passed": true
+    },
+    {
+      "name": "installed_runtime_matches_primary:mlx_lm/models/qwen3.py",
+      "passed": true
+    },
+    {
+      "name": "tokenizer_library_version",
+      "passed": true
+    },
+    {
+      "name": "summary_gpu_quantization_runtime",
+      "passed": true
+    },
+    {
+      "name": "row_7:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_7:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_7:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_7:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_7:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_7:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_31:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_31:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_31:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_31:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_31:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_31:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_95:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_95:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_95:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_95:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_95:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_95:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_101:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_101:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_101:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_101:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_101:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_101:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_147:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_147:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_147:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_147:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_147:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_147:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_193:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_193:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_193:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_193:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_193:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_193:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_249:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_249:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_249:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_249:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_249:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_249:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_295:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_295:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_295:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_295:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_295:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_295:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_343:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_343:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_343:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_343:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_343:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_343:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_355:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_355:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_355:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_355:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_355:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_355:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_361:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_361:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_361:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_361:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_361:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_361:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_397:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_397:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_397:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_397:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_397:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_397:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_401:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_401:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_401:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_401:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_401:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_401:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_423:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_423:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_423:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_423:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_423:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_423:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_479:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_479:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_479:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_479:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_479:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_479:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_487:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_487:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_487:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_487:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_487:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_487:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_509:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_509:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_509:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_509:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_509:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_509:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_573:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_573:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_573:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_573:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_573:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_573:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_601:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_601:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_601:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_601:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_601:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_601:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_637:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_637:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_637:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_637:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_637:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_637:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_661:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_661:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_661:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_661:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_661:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_661:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_683:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_683:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_683:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_683:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_683:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_683:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_695:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_695:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_695:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_695:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_695:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_695:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_705:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_705:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_705:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_705:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_705:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_705:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_713:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_713:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_713:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_713:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_713:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_713:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_715:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_715:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_715:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_715:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_715:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_715:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_727:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_727:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_727:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_727:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_727:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_727:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_739:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_739:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_739:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_739:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_739:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_739:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_753:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_753:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_753:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_753:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_753:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_753:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_781:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_781:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_781:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_781:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_781:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_781:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_797:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_797:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_797:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_797:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_797:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_797:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "row_799:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_799:complete_source_prompt_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "row_799:independent_generated_ids_decode",
+      "passed": true
+    },
+    {
+      "name": "row_799:terminal_eos_and_all_token_counts",
+      "passed": true
+    },
+    {
+      "name": "row_799:frozen_model_metadata",
+      "passed": true
+    },
+    {
+      "name": "row_799:finite_timing_and_memory",
+      "passed": true
+    },
+    {
+      "name": "no_mlx_imports_in_audit",
+      "passed": true
+    },
+    {
+      "name": "changed_count_summary",
+      "passed": true
+    },
+    {
+      "name": "serial_transform_wall_within_run_wall",
+      "passed": true
+    }
+  ],
+  "provenance": {
+    "git_commit_at_audit": "38e7b0990f14f376dacd900616758f01b7288c66",
+    "branch": "sprint",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "transformers": "5.20.2",
+      "tokenizers": "0.23.3",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4",
+      "torch": "2.14.1",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0"
+    },
+    "producer_sha256": "4011037846f0fd93687b741fe0d0e951f0451cd85e8a53d10a434aaa1d87c1c8",
+    "producer_source": "\"\"\"Reconstruct saved Qwen3 pilot evidence with a tokenizer only; no MLX or forward.\"\"\"\nfrom collections import Counter\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nimport ast\nimport hashlib\nimport importlib.metadata\nimport json\nimport math\nimport platform\nimport random\nimport subprocess\nimport sys\nimport time\nimport traceback\n\nROOT = Path('/Users/zienzhu/Developer/humanizer-bench')\nSOURCE = ROOT/'results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.json'\nOUTPUT = SOURCE.with_suffix('.technical-audit.json')\nREV = '545dc4251c05440727734bcd94334791f6ab0192'\nCOMMIT = '38e7b0990f14f376dacd900616758f01b7288c66'\nSELECT_SHA = 'f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73'\nclock = time.perf_counter()\nrecord = {'schema_version':1, 'status':'running', 'technical_validation_passed':False,\n          'started_at_utc':datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),\n          'scope':'Archive/source audit and local-only AutoTokenizer prompt re-encoding/output decoding. No MLX imports, model forward, new generation, detector scoring, semantic labels or confirmation output access.',\n          'inputs':[], 'checks':[]}\n\ndef digest(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef path_for(path):\n    p = Path(path)\n    return p if p.is_absolute() else ROOT/p\n\ndef track(path, role, stream=False):\n    p = path_for(path)\n    try:\n        name = str(p.relative_to(ROOT))\n    except ValueError:\n        name = str(p)\n    if stream:\n        h = hashlib.sha256()\n        with p.open('rb') as handle:\n            for block in iter(lambda:handle.read(1024*1024), b''):\n                h.update(block)\n        entry = {'path':name, 'role':role, 'bytes':p.stat().st_size, 'sha256':h.hexdigest()}\n        record['inputs'].append(entry)\n        return entry\n    data = p.read_bytes()\n    record['inputs'].append({'path':name,'role':role,'bytes':len(data),'sha256':digest(data)})\n    return data\n\ndef check(name, condition, evidence=None):\n    entry = {'name':name,'passed':bool(condition)}\n    if evidence is not None:\n        entry['evidence'] = evidence\n    record['checks'].append(entry)\n    if not condition:\n        raise ValueError(name)\n\ndef stats(values):\n    values = sorted(values)\n    def q(frac):\n        pos = (len(values)-1)*frac\n        lo = int(pos)\n        return values[lo]+(values[min(lo+1,len(values)-1)]-values[lo])*(pos-lo)\n    return {'n':len(values),'sum':sum(values),'mean':sum(values)/len(values),'min':values[0],\n            'q1':q(.25),'median':q(.5),'q3':q(.75),'max':values[-1],\n            'quantile_method':'linear interpolation at (n-1)*q'}\n\ndef corpus(rows):\n    h = hashlib.sha256()\n    for row in rows:\n        ex = {k:row[k] for k in ('text','label','source')}\n        h.update((json.dumps(ex,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\\n').encode())\n    return {'n':len(rows),'counts_by_label':dict(Counter(str(r['label']) for r in rows)),\n            'counts_by_source':dict(Counter(r['source'] for r in rows)),'sha256':h.hexdigest()}\n\ndef git(*args):\n    return subprocess.check_output(['git',*args],cwd=ROOT).decode().strip()\n\nwith OUTPUT.open('x'):\n    pass\ntry:\n    own = Path(__file__).read_bytes()\n    record['provenance'] = {'git_commit_at_audit':git('rev-parse','HEAD'),'branch':git('branch','--show-current'),\n                            'python':platform.python_version(),'platform':platform.platform(),\n                            'versions':{p:importlib.metadata.version(p) for p in ('transformers','tokenizers','mlx','mlx-lm','mlx-metal','torch','datasets','huggingface-hub')},\n                            'producer_sha256':digest(own),'producer_source':own.decode(),\n                            'confirmation_output_files_opened':[]}\n    summary = json.loads(track(SOURCE,'completed 32-row pilot summary'))\n    check('source_completed_pending_quality_review',summary['status']=='completed_pending_quality_review')\n    cfg = summary['config']\n    manifest = summary['rewrite_artifact']\n    raw = track(SOURCE.parent/manifest['path'],'immutable 32 rewrite/token/diagnostic rows')\n    check('rewrite_archive_sha',digest(raw)==manifest['sha256'])\n    rows = [json.loads(line) for line in raw.decode().splitlines()]\n    check('rewrite_archive_complete_32',manifest['complete'] is True and manifest['row_count']==len(rows)==32)\n    ss = cfg['selection_artifact']\n    selection_raw = track(ss['path'],'frozen quality selection; exploration metadata only used')\n    check('f2f_selection_sha',digest(selection_raw)==ss['sha256']==SELECT_SHA)\n    selection = json.loads(selection_raw)\n    group = selection['groups']['exploration']\n    check('selection_group_exploration',ss['group']=='exploration')\n    dev_raw = track(cfg['quality_dataset']['path'],'P2 development source identity and independent selection reconstruction')\n    check('development_corpus_sha',digest(dev_raw)==cfg['quality_dataset']['sha256']==selection['quality_dataset']['sha256'])\n    dev = [json.loads(line) for line in dev_raw.decode().splitlines()]\n    check('development_identity_and_counts',len(dev)==800 and all(r['row_id']==i for i,r in enumerate(dev)) and Counter(r['label'] for r in dev)=={0:400,1:400})\n    candidates = sorted((i for i,r in enumerate(dev) if r['label']==1),key=lambda i:(len(dev[i]['text'].split()),i))\n    pools = [candidates[len(candidates)*q//4:len(candidates)*(q+1)//4] for q in range(4)]\n    rng, selected = random.Random(29), []\n    for pool in pools:\n        selected.extend(rng.sample(pool,8))\n    selected.sort()\n    ids = [r['row_id'] for r in rows]\n    check('exact_32_frozen_and_independently_reconstructed_ids',ids==cfg['selected_development_row_ids']==group['row_ids']==selected and len(set(ids))==32)\n    check('quartile_seed_and_counts',cfg['seed']==group['seed']==29 and [sum(i in p for i in ids) for p in pools]==[8]*4)\n    ci = corpus([dev[i] for i in ids])\n    check('selected_corpus_metadata',all(summary['corpus'][k]==group['corpus'][k]==v for k,v in ci.items()),ci)\n    protocol = track('docs/p3_instruct_trial_protocol.md','predeclared single Qwen3 instruction pilot protocol')\n    raw_cfg = track('scripts/configs/p3_quality_qwen3_instruct.json','frozen input configuration')\n    check('config_file_sha',digest(raw_cfg)==cfg['evaluation_config_sha256'])\n    input_cfg = json.loads(raw_cfg)\n    attack = cfg['evaluation_config']['attacks'][0]\n    params = attack['params']\n    check('one_attack_no_detector_scoring',len(cfg['evaluation_config']['attacks'])==1 and cfg['detectors_evaluated']==[] and attack['name']=='instruct_paraphrase')\n    check('attack_config_matches_file',input_cfg['attacks']==[attack] and params['model_name']=='mlx-community/Qwen3-8B-4bit' and params['revision']==REV and params['max_input_tokens']==4096 and params['max_new_tokens']==512)\n    check('literal_prompt_matches_protocol',params['system_prompt'].encode() in protocol and params['user_prefix']=='Paraphrase this passage:\\n\\n')\n    download = json.loads(track('references/instruct-paraphrase/weights_download.json','pinned prior model/tokenizer download and local content hashes'))\n    check('model_download_completed_same_pin',download['status']=='completed' and download['model_id']==params['model_name'] and download['revision']==REV)\n    snapshot = None\n    for f in download['files']:\n        got = track(f['path'],'cached model/tokenizer file integrity; bytes hashed only, no model load',stream=True)\n        check('cached_file_integrity:'+Path(f['path']).name,got['bytes']==f['bytes'] and got['sha256']==f['sha256'])\n        snapshot = Path(f['path']).parent\n    check('local_snapshot_pinned',snapshot.name==REV)\n    resource = json.loads(track('results/local_none_resource-probe_20261118-0314.json','root GPU hardware arithmetic record'))\n    check('resource_gpu_probe',resource['status']=='completed' and resource['mlx']['tiny_arithmetic_result']==resource['mlx']['expected_result']==14.0 and resource['mlx']['default_device']=='Device(gpu, 0)')\n    corrected = json.loads(track('results/hf-matched_none_instruct-token-preflight-corrected_20261118-0324.json','prior corrected tokenizer-only preflight; exploration rows used'))\n    preflight_rows = {r['row_id']:r for r in next(g for g in corrected['groups'] if g['name']=='exploration32')['rows']}\n    check('corrected_preflight_completed_same_ids',corrected['status']=='completed' and set(preflight_rows)==set(ids))\n    source_names = ['humanizer_bench/attacks/instruct_paraphrase.py','scripts/pilot_attack_quality.py','scripts/run_experiment.py']\n    source = {name:track(name,'pilot source, inspected not executed') for name in source_names}\n    check('pilot_code_commit',summary['provenance']['git_commit']==COMMIT)\n    for name,data in source.items():\n        check('source_matches_pilot_commit:'+name,data==subprocess.check_output(['git','show',f'{COMMIT}:{name}'],cwd=ROOT))\n    check('runner_hash',digest(source[source_names[2]])==summary['provenance']['runner_sha256'])\n    check('pilot_script_hash',digest(source[source_names[1]])==summary['provenance']['script_sha256'])\n    core = hashlib.sha256()\n    for p in sorted((ROOT/'humanizer_bench').rglob('*.py')):\n        core.update(p.relative_to(ROOT).as_posix().encode()+b'\\0'+p.read_bytes())\n    check('core_hash',core.hexdigest()==summary['provenance']['core_sha256'])\n    node = next(n for n in ast.walk(ast.parse(source[source_names[0]])) if isinstance(n,ast.FunctionDef) and n.name=='transform')\n    calls = [n for n in ast.walk(node) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='stream_generate']\n    check('static_once_only_generation_site',len(calls)==1 and len([n for n in ast.walk(node) if isinstance(n,ast.For)])==1 and not any(isinstance(n,ast.While) for n in ast.walk(node)))\n    for rel in ('mlx_lm/generate.py','mlx_lm/utils.py','mlx_lm/tokenizer_utils.py','mlx_lm/sample_utils.py','mlx_lm/models/qwen3.py'):\n        installed = ROOT/'.venv/lib/python3.12/site-packages'/rel\n        data = track(installed,'installed MLX-LM source read as bytes only, no import')\n        primary = track('references/instruct-paraphrase/runtime/mlx_lm_source/'+rel,'pinned author release implementation')\n        check('installed_runtime_matches_primary:'+rel,data==primary)\n    from transformers import AutoTokenizer\n    check('tokenizer_library_version',importlib.metadata.version('transformers')=='5.20.2')\n    tok = AutoTokenizer.from_pretrained(params['model_name'],revision=REV,local_files_only=True,trust_remote_code=False)\n    template_sha = digest(tok.chat_template.encode())\n    local_model_cfg = json.loads((snapshot/'config.json').read_text())\n    options = {'tokenize':False,'add_generation_prompt':True,'enable_thinking':False}\n    settings = {'temperature':0.0,'sampler':'argmax','seed':0,'max_tokens':512,'num_return_sequences':1,'draft_model':None,'logits_processors':None,'prompt_cache':None,'max_kv_size':None,'kv_bits':None,'prefill_step_size':2048}\n    sm = summary['models'][0]\n    check('summary_gpu_quantization_runtime',len(summary['models'])==1 and sm['device']=='Device(gpu, 0)' and sm['device_info']==resource['mlx']['device_info'] and sm['model_config']==local_model_cfg and sm['quantization']=={'bits':4,'group_size':64} and sm['generation_settings']==settings and sm['chat_template_options']==options and sm['chat_template_sha256']==template_sha and sm['runtime_versions']=={k:importlib.metadata.version(k) for k in ('mlx','mlx-lm','mlx-metal','transformers','tokenizers')})\n    row_audits = []\n    for pos,row in enumerate(rows):\n        i,d = row['row_id'],row['details']\n        original = dev[i]\n        check(f'row_{i}:identity_and_hashes',row['pilot_position']==pos and row['attack_index']==0 and row['attack']=='instruct_paraphrase' and row['label']==original['label']==1 and row['source']==original['source'] and row['clean_text']==original['text'] and digest(row['clean_text'].encode())==row['clean_sha256']==original['text_sha256'] and digest(row['text'].encode())==row['text_sha256'])\n        messages = [{'role':'system','content':params['system_prompt']},{'role':'user','content':params['user_prefix']+row['clean_text']}]\n        prompt = tok.apply_chat_template(messages,**options)\n        prompt_ids = tok.encode(prompt,add_special_tokens=False,truncation=False)\n        check(f'row_{i}:complete_source_prompt_reconstruction',d['input_text']==row['clean_text'] and d['messages']==messages and d['templated_prompt']==prompt and prompt.endswith('<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n') and row['clean_text'] in prompt and d['prompt_token_ids']==prompt_ids and d['input_tokens']==len(prompt_ids))\n        token_ids = d['generated_token_ids']\n        decoded = tok.decode(token_ids,skip_special_tokens=True,clean_up_tokenization_spaces=False)\n        check(f'row_{i}:independent_generated_ids_decode',decoded==d['raw_generated_text']==d['output_text']==row['text'])\n        check(f'row_{i}:terminal_eos_and_all_token_counts',d['status']=='completed' and d['finish_reason']=='stop' and token_ids and len(token_ids)==d['event_count']==d['generated_new_tokens']==d['reported_generation_tokens'] and all(type(t) is int and 0<=t<local_model_cfg['vocab_size'] for t in token_ids) and d['eos_token_ids']==[151645] and token_ids[-1]==d['final_token_id']==151645 and not any(t in d['eos_token_ids'] for t in token_ids[:-1]) and d['eos_hit'] is True and len(token_ids)<512 and len(prompt_ids)<=4096 and all(d[k] is False for k in ('input_limit_hit','output_limit_hit','blank_output','blank_input_passthrough')) and bool(decoded.strip()))\n        model = {k:v for k,v in sm.items() if k not in ('component','attack_index','role')}\n        check(f'row_{i}:frozen_model_metadata',d['model']==model and model['requested_revision']==model['revision']==model['tokenizer_revision']==REV and model['trust_remote_code'] is False and model['tokenization']=={'add_special_tokens':False,'truncation':False})\n        timing = {k:d[k] for k in ('load_seconds','generation_seconds','wall_seconds')}\n        check(f'row_{i}:finite_timing_and_memory',all(math.isfinite(v) and v>=0 for v in timing.values()) and timing['wall_seconds']+1e-9>=timing['load_seconds']+timing['generation_seconds'] and math.isfinite(d['peak_memory_gb']) and d['peak_memory_gb']>0)\n        row_audits.append({'row_id':i,'pilot_position':pos,'label':row['label'],'source':row['source'],'clean_sha256':row['clean_sha256'],'output_sha256':row['text_sha256'],'independent_decode_sha256':digest(decoded.encode()),'prompt_sha256':digest(prompt.encode()),'prompt_ids_sha256':digest(json.dumps(prompt_ids,separators=(',',':')).encode()),'generated_ids_sha256':digest(json.dumps(token_ids,separators=(',',':')).encode()),'input_tokens':len(prompt_ids),'generated_new_tokens_including_eos':len(token_ids),'finish_reason':d['finish_reason'],'terminal_token_id':token_ids[-1],'prompt_reconstruction_passed':True,'generated_decode_reconstruction_passed':True,**timing,'nonload_transform_seconds':timing['wall_seconds']-timing['load_seconds'],'literal_generated_think_marker_present':any(mark in decoded for mark in ('<think>','</think>'))})\n    record['rows'] = row_audits\n    check('no_mlx_imports_in_audit',not any(name=='mlx' or name.startswith('mlx.') or name=='mlx_lm' or name.startswith('mlx_lm.') for name in sys.modules))\n    changed = sum(r['clean_text']!=r['text'] for r in rows)\n    check('changed_count_summary',summary['results']==[{'attack':'instruct_paraphrase','n':32,'changed':changed,'changed_fraction':changed/32}])\n    total_load = sum(r['load_seconds'] for r in row_audits)\n    total_gen = sum(r['generation_seconds'] for r in row_audits)\n    row_wall = sum(r['wall_seconds'] for r in row_audits)\n    nonload = sum(r['nonload_transform_seconds'] for r in row_audits)\n    check('serial_transform_wall_within_run_wall',row_wall<=summary['wall_seconds'])\n    peaks = [r['details']['peak_memory_gb'] for r in rows]\n    record['technical_summary'] = {'n':32,'selected_development_row_ids':ids,'quartile_counts':[8]*4,'technical_failure_count':0,'input_cap_hits':0,'output_cap_hits':0,'blank_outputs':0,'eos_hit_count':32,'changed_count_string_inequality_only':changed,'input_tokens':stats([r['input_tokens'] for r in row_audits]),'generated_new_tokens_including_eos':stats([r['generated_new_tokens_including_eos'] for r in row_audits]),'prompt_reencode_and_raw_output_decode_all_32_exact':True,'generated_literal_think_marker_ids':[r['row_id'] for r in row_audits if r['literal_generated_think_marker_present']]}\n    record['cost'] = {'measured_pilot_wall_seconds':summary['wall_seconds'],'load_calls_sum_seconds':total_load,'generation_calls_sum_seconds':total_gen,'transform_calls_sum_seconds':row_wall,'nonload_transform_sum_seconds':nonload,'runner_outside_transform_seconds':summary['wall_seconds']-row_wall,'per_row_generation_seconds':stats([r['generation_seconds'] for r in row_audits]),'per_row_transform_seconds_including_load':stats([r['wall_seconds'] for r in row_audits]),'per_row_nonload_transform_seconds':stats([r['nonload_transform_seconds'] for r in row_audits]),'mlx_process_memory_high_water':{'max_reported_decimal_GB':max(peaks),'max_reported_GiB':max(peaks)*1e9/2**30,'max_reported_bytes':round(max(peaks)*1e9),'scope':'Process-wide MLX allocation high-water mark; not reset per passage. This maximum is not a per-example independent memory requirement and excludes non-MLX/OS memory.'},'conditional_2000_text_model_cost':{'target_text_count':2000,'basis_text_count':32,'formula':'2000 * mean(row.details.wall_seconds - row.details.load_seconds)','mean_nonload_transform_seconds':nonload/32,'projected_seconds':2000*nonload/32,'projected_minutes':2000*nonload/32/60,'full_run_executed':False,'confidence_interval':None,'includes':['prompt templating/tokenization','one local GPU generation','stream/text collection','per-transform metadata'],'excludes':['model load','detector inference','matrix/CI analysis','runner/archive I/O outside transform calls'],'assumptions':'Same M5 GPU, runtime, quantization, one-request/no-cache configuration and comparable token lengths; no guarantee for population or machine-load changes.'}}\n    record['method'] = {'selection':'Reconstruct original four full-development AI length-rank quartiles; Random(29), eight per quartile, sorted original IDs. Compare frozen selection SHA and exact source identities.','prompt':'Local-only AutoTokenizer from exact model revision; explicit same two messages, hard thinking-disabled template and add_special_tokens=False/truncation=False; exact prompt string and IDs comparison.','output':'Independently decode all saved generated IDs including terminal EOS using the same tokenizer, skip_special_tokens=True and clean_up_tokenization_spaces=False; compare complete raw string, output and rewrite text.','source':'Inspect pilot-commit attack and installed pinned MLX-LM source; one stream_generate call site, no retry/chunk path, argmax sampler/seed0, independent prompt cache and full stream final flush. No execution of those sources.','semantic_review_performed':False,'confirmation_output_files_opened':[]}\n    record['source_provenance'] = summary['provenance']\n    record['tokenizer_audit'] = {'model_id':params['model_name'],'revision':REV,'local_files_only':True,'trust_remote_code':False,'transformers_version':importlib.metadata.version('transformers'),'tokenizer_class':type(tok).__name__,'chat_template_sha256':template_sha,'snapshot_path':str(snapshot),'mlx_or_model_imports_performed':False}\n    record['limitations'] = ['Technical reconstruction is not semantic/readability qualification and does not accept Gate P3.','Once-only generation, seed, GPU choice and fresh-cache behavior are supported by frozen source, runtime API and saved metadata; no independent hardware call counter was recorded.','The 2000-text figure is only a conditional projection from 32 previously explored development inputs, not an executed full run, with no CI and no detector or analysis cost.','MX memory is a process-wide cumulative high-water mark, not independent row memory or total system peak memory.','No model was loaded or run in this audit. Only AutoTokenizer was loaded; local checkpoint/tokenizer files were hashed as bytes. No confirmation output file was accessed.']\n    record['status'],record['technical_validation_passed'] = 'completed',True\nexcept BaseException as error:\n    record['status'] = 'failed'\n    record['error'] = {'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()}\n    raise\nfinally:\n    record['finished_at_utc'] = datetime.now(timezone.utc).isoformat().replace('+00:00','Z')\n    record['audit_wall_seconds'] = time.perf_counter()-clock\n    OUTPUT.write_text(json.dumps(record,ensure_ascii=False,indent=2,allow_nan=False)+'\\n')\n    print(json.dumps({'output':str(OUTPUT),'status':record['status'],'technical_validation_passed':record['technical_validation_passed'],'checks':len(record['checks']),'sha256':digest(OUTPUT.read_bytes())}))\n",
+    "confirmation_output_files_opened": []
+  },
+  "rows": [
+    {
+      "row_id": 7,
+      "pilot_position": 0,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+      "output_sha256": "b38834899ce44ad00461bb61b567dedf07777cabf8fc47478a7e40852db47608",
+      "independent_decode_sha256": "b38834899ce44ad00461bb61b567dedf07777cabf8fc47478a7e40852db47608",
+      "prompt_sha256": "ec927c2ee2cbff643b4bdbcc40d288f0619c07624ac0564eede1ab509e7ac1aa",
+      "prompt_ids_sha256": "4d189c2cfda5c79e98f957be6075db2e50a53560c961308a187e638fec27b8a5",
+      "generated_ids_sha256": "bef312487988d2cac6f9921cedeadff377653cd779ad7970fe4f84ef588044d6",
+      "input_tokens": 163,
+      "generated_new_tokens_including_eos": 30,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.494620624987874,
+      "generation_seconds": 4.086422958003823,
+      "wall_seconds": 7.598303999984637,
+      "nonload_transform_seconds": 4.103683374996763,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 31,
+      "pilot_position": 1,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "21e485c56ddce1493b0e9143d074342dadee69b087894193636009c5e7ff981d",
+      "output_sha256": "4851ae70bd02883fc4aa87626cdead348e02081cb9c4dc4168e207980c215b35",
+      "independent_decode_sha256": "4851ae70bd02883fc4aa87626cdead348e02081cb9c4dc4168e207980c215b35",
+      "prompt_sha256": "bdb619c1c8a2a8a2002f3094939365bf8b2ed2e4cb67afce37a944ce4ea15ec2",
+      "prompt_ids_sha256": "0fd0ee31dc3baf125457cdbcf0ac774d8b8b6d5196a6512be68d01d0d2b4174e",
+      "generated_ids_sha256": "6593f657bb6f1afd4cc3f24b67e3c87ab6c7f9b8afb43cf1723e793fbd025e19",
+      "input_tokens": 164,
+      "generated_new_tokens_including_eos": 33,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.958004526793957e-06,
+      "generation_seconds": 1.624663208000129,
+      "wall_seconds": 1.6259887079941109,
+      "nonload_transform_seconds": 1.625984749989584,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 95,
+      "pilot_position": 2,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "b5370a46d1606cb76bfa8defab70cc77737503080138f0568d44cf79827ea4cf",
+      "output_sha256": "0d10051854a8b6f5a82df7ea14dde7980842b99e74c82a9699a56dc3c064e677",
+      "independent_decode_sha256": "0d10051854a8b6f5a82df7ea14dde7980842b99e74c82a9699a56dc3c064e677",
+      "prompt_sha256": "1404b9e93454598588cb7f6311d557aaed6ce7770b2f25e15d0381f6174b911e",
+      "prompt_ids_sha256": "8b017a1c3da13dc308e1428ee15fecf132ec1aa9cde4d9b01171ed0179960149",
+      "generated_ids_sha256": "6666908dcc7c065e28ac936ab44693d8b05353b25565d33edbebaefeeafd343a",
+      "input_tokens": 199,
+      "generated_new_tokens_including_eos": 66,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.33995558321476e-07,
+      "generation_seconds": 3.00112137501128,
+      "wall_seconds": 3.0021952090028208,
+      "nonload_transform_seconds": 3.0021948750072625,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 101,
+      "pilot_position": 3,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+      "output_sha256": "ec1f90b2f6378e6f6129866e3a185745d802ec50bdf236314fdbbb3c0bdab917",
+      "independent_decode_sha256": "ec1f90b2f6378e6f6129866e3a185745d802ec50bdf236314fdbbb3c0bdab917",
+      "prompt_sha256": "62402ae0f78042fc5fb8e0f95cc3eca26b78317159560e3ce02cef2fc3809666",
+      "prompt_ids_sha256": "3526aee30b0d7b4eb30318458304908d00a75917e1898ae5b57d7613d55630f3",
+      "generated_ids_sha256": "663f50e77a8ee1c31690cc38e3a6a919f722ee15a50979129783e0791d41489b",
+      "input_tokens": 215,
+      "generated_new_tokens_including_eos": 84,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.9098009690642357e-07,
+      "generation_seconds": 3.6537051670020446,
+      "wall_seconds": 3.654378583014477,
+      "nonload_transform_seconds": 3.65437829203438,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 147,
+      "pilot_position": 4,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "10c87cb57dd69bd2139df436740e4fd513a18b0a4d021521147ab24fab15dc24",
+      "output_sha256": "69f3d4484e24de007781d19fc79789416d40d3ef73a260656a0a08a634c6648d",
+      "independent_decode_sha256": "69f3d4484e24de007781d19fc79789416d40d3ef73a260656a0a08a634c6648d",
+      "prompt_sha256": "6b0bc6ed982d2dc0e4ff8899b2bd173addffc0556a257aff08ea2ef85689dc52",
+      "prompt_ids_sha256": "171e5bc1b661b7ecc0f9e8b19a3e57e07f315ec2a82510015cb4f7e0a3d53b33",
+      "generated_ids_sha256": "a981f6fc5d50f0c7a2d8299b971b1eebf60dd078b61af1c9920762b70f67d87c",
+      "input_tokens": 187,
+      "generated_new_tokens_including_eos": 63,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 2.7764914160070475,
+      "wall_seconds": 2.777012584003387,
+      "nonload_transform_seconds": 2.777012292004656,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 193,
+      "pilot_position": 5,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "47705b48ce04976916bdf605ec44f7c7aaa1655c7d347d17e91c0d699b4a3252",
+      "output_sha256": "e010a01afa062bf59fb8ae3dd2025cc7785f7cb8918e03a89e63c93a648a8817",
+      "independent_decode_sha256": "e010a01afa062bf59fb8ae3dd2025cc7785f7cb8918e03a89e63c93a648a8817",
+      "prompt_sha256": "b6f3e76438f65c0ffdf00ffcfd0e1ec1969b58d494ba685e64a44261bf2be215",
+      "prompt_ids_sha256": "186243791183415aec1b455dd16f197351c3cd7b5676b8dc9d65b91d94cbed16",
+      "generated_ids_sha256": "f5f0e0f3f81bba499ab5d20fa2515268c27fa93f8f4ca9e9a5dd7404351303d6",
+      "input_tokens": 190,
+      "generated_new_tokens_including_eos": 61,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 4.5899651013314724e-07,
+      "generation_seconds": 2.758965291985078,
+      "wall_seconds": 2.7595833340019453,
+      "nonload_transform_seconds": 2.759582875005435,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 249,
+      "pilot_position": 6,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "bf69103e91f55e987c4c5bad612eda1ed30d2ee73fb76cb3dab30f72409b2f15",
+      "output_sha256": "54ecc17d2674405c32c8e6898b3716a897f998dd8d2bb5bf0b84e68b5e7844c8",
+      "independent_decode_sha256": "54ecc17d2674405c32c8e6898b3716a897f998dd8d2bb5bf0b84e68b5e7844c8",
+      "prompt_sha256": "26d8a9bf8ba10229a44035f65b85a795498e89fe7178f307bc9ea9728484ecbc",
+      "prompt_ids_sha256": "798edd36f310b322c800dc7a4c728e54361050172ac28d105dba5d8346a67676",
+      "generated_ids_sha256": "7c14fa7adc00ffab94b62f67604d91deebeb02568c234f5d9f8f391496f245f2",
+      "input_tokens": 168,
+      "generated_new_tokens_including_eos": 37,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 5.00003807246685e-07,
+      "generation_seconds": 1.7737100840022322,
+      "wall_seconds": 1.774759542022366,
+      "nonload_transform_seconds": 1.7747590420185588,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 295,
+      "pilot_position": 7,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "e5d446171530bf00911a513659ca79aeb1b49c2f1b6ad1d470afc3f595c91f2d",
+      "output_sha256": "73a185d5bfc69b38bd78388f382a955598ddc68a3db80e4ded206875db6fe9ef",
+      "independent_decode_sha256": "73a185d5bfc69b38bd78388f382a955598ddc68a3db80e4ded206875db6fe9ef",
+      "prompt_sha256": "ccb53206c9aef6becce03b3f48468045c45e3e2c5aa4c2101ddfb8719660051d",
+      "prompt_ids_sha256": "47bd4d9fef7bc81d0045b0f4ddca05f7d46d4b999b37815b471016fc80aa07ae",
+      "generated_ids_sha256": "ce80ce43d20682fbd660f22fb03457485ad278341ee10ee54fe7a752c940ee38",
+      "input_tokens": 195,
+      "generated_new_tokens_including_eos": 61,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 8.33999365568161e-07,
+      "generation_seconds": 2.796929917007219,
+      "wall_seconds": 2.7979074999748264,
+      "nonload_transform_seconds": 2.797906665975461,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 343,
+      "pilot_position": 8,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+      "output_sha256": "da5b68fc3a0f9274aa2f6d8fb4fe52f77a37271f8c3809d94a7efbb8c610b57b",
+      "independent_decode_sha256": "da5b68fc3a0f9274aa2f6d8fb4fe52f77a37271f8c3809d94a7efbb8c610b57b",
+      "prompt_sha256": "60c76ee2b6d9c5df7453eb303d8ebcb41f948ab56886ddea5f230cec796ce23d",
+      "prompt_ids_sha256": "d758bb4895680cc31003fbd911afa487a3cdf84579d3e416ce974b8f20140278",
+      "generated_ids_sha256": "4d0de225a6e3b9ead206437d5e01e4872ebf22be8029366b4c116d61abf903f1",
+      "input_tokens": 170,
+      "generated_new_tokens_including_eos": 40,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 1.853710958006559,
+      "wall_seconds": 1.8542951669951435,
+      "nonload_transform_seconds": 1.8542948339891154,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 355,
+      "pilot_position": 9,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "887351acb57e8911bbca0ff0294db6dd07623d80ac2f8fa469bde28921f66cdf",
+      "output_sha256": "f5680e322452902250762921fec70948cb8a2fe7f658ff9feb1975b797c6d9ec",
+      "independent_decode_sha256": "f5680e322452902250762921fec70948cb8a2fe7f658ff9feb1975b797c6d9ec",
+      "prompt_sha256": "084116a54ddcd8579cf02cd361da395612e729d03c6969df600104f1c202fdc1",
+      "prompt_ids_sha256": "55795865ea6989a371a3dbf9e436154c7d461225620d1074e06f482eec01e2f2",
+      "generated_ids_sha256": "46ebc51f6c9043b1662394d6fd1185793b80acfe064a9c27080728c018345bb6",
+      "input_tokens": 174,
+      "generated_new_tokens_including_eos": 43,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 1.96592287500971,
+      "wall_seconds": 1.9664631250198,
+      "nonload_transform_seconds": 1.9664627920137718,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 361,
+      "pilot_position": 10,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "1fc6258304788141715bf79ff291d111fafb0842e23fb6c98bd8ebb02eaef10a",
+      "output_sha256": "5c08f15002b5601e03a615d635c388a936b3b5c807623d675987ca5eaa29a693",
+      "independent_decode_sha256": "5c08f15002b5601e03a615d635c388a936b3b5c807623d675987ca5eaa29a693",
+      "prompt_sha256": "caf5b757f4cd7a3a59be143e07097cca44fcf5cbb1f2d24ee42ff0eb946bd506",
+      "prompt_ids_sha256": "1d4f35df35b948e54f897d65bbb9ea02d01f1f38c181717b931a2bd7c539eacb",
+      "generated_ids_sha256": "0a994771400123d493a5da7221fee027988a48f9f4a8579660db957020f99698",
+      "input_tokens": 201,
+      "generated_new_tokens_including_eos": 60,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 2.695928625005763,
+      "wall_seconds": 2.6966627500078175,
+      "nonload_transform_seconds": 2.6966624580090865,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 397,
+      "pilot_position": 11,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "output_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "independent_decode_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "prompt_sha256": "5d841863fa8900e80cb8c26377fe3ac267cf54467896e436a370fa8419f4b9bb",
+      "prompt_ids_sha256": "3b7aee47b30a10772a271bfcff9fe9767c40419d7df7d8ad2313a42e3bec84da",
+      "generated_ids_sha256": "a2c002786c65d18dd21762132c985b2bfb88831cb61f230d8f3ddcea1a96d87b",
+      "input_tokens": 158,
+      "generated_new_tokens_including_eos": 27,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.92027834802866e-07,
+      "generation_seconds": 1.3506004579830915,
+      "wall_seconds": 1.3510162910097279,
+      "nonload_transform_seconds": 1.351015998981893,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 401,
+      "pilot_position": 12,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "b982a32773056842e2a3caa609115ea7d502e6cc7fb16905625ef962b51d26f9",
+      "output_sha256": "7ff48d8563f501efe88da3fa0f050f084829dccb93ecf0a5f6932741302aa0f1",
+      "independent_decode_sha256": "7ff48d8563f501efe88da3fa0f050f084829dccb93ecf0a5f6932741302aa0f1",
+      "prompt_sha256": "53e003443579a2a3b95a148c53d5b603efd6fd86021e8f1649008c587ecc8bdf",
+      "prompt_ids_sha256": "f9d775341ef207618add362cdbee99ba3b7053c9d684f0e4bb8300849abf4f13",
+      "generated_ids_sha256": "f8b0b4ed5354b8b3e44d5482a3cf1f57d59fb8fb3eb292169c0badf5650f4337",
+      "input_tokens": 159,
+      "generated_new_tokens_including_eos": 28,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 1.386795708007412,
+      "wall_seconds": 1.3873611250019167,
+      "nonload_transform_seconds": 1.3873608330031857,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 423,
+      "pilot_position": 13,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "cdf04b1df7d0a77008ae0c53077030e3bafdbfb93d1d91303d8bbbad3b52a722",
+      "output_sha256": "5c06b38ad23890a744e715a7fde67e1f7fa0c2b649dcd82d78dd56cb8b1350b8",
+      "independent_decode_sha256": "5c06b38ad23890a744e715a7fde67e1f7fa0c2b649dcd82d78dd56cb8b1350b8",
+      "prompt_sha256": "baefc7e20c95dd18dcdd8cf54a132758c51e6abfb63e96291a21b9aed71b3c54",
+      "prompt_ids_sha256": "ff711dfba276636b43350d6e494fe171577f7a230e3681d6295824be006be430",
+      "generated_ids_sha256": "3e38f41aa8a8ff4024814d5d9c2f0cd16cb1e630114a0f7e2ea7d892f04e113a",
+      "input_tokens": 211,
+      "generated_new_tokens_including_eos": 83,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 3.6279810829728376,
+      "wall_seconds": 3.6286006669979542,
+      "nonload_transform_seconds": 3.6286003749992233,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 479,
+      "pilot_position": 14,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "1c6646155ccd003e90b29fd3fcdade6ca29c5fd81e1edc3f8a68912b9ec6307e",
+      "output_sha256": "c2cf25a986db1ff1d280f9e98612699dc1d2cb34400f80c728dbe29dcc88026a",
+      "independent_decode_sha256": "c2cf25a986db1ff1d280f9e98612699dc1d2cb34400f80c728dbe29dcc88026a",
+      "prompt_sha256": "2dbbbd35ebcf8358c931034c5e0ec750640f7d2f34f099243e60a9bea0fb68a4",
+      "prompt_ids_sha256": "ce77bfce150da0e4bd94afc365b4239f39fe6df5deaa260dd08191cc9280c246",
+      "generated_ids_sha256": "04e64617f9d8397968362b63c844483e813c2e5b878e5100a2499b235da32c14",
+      "input_tokens": 168,
+      "generated_new_tokens_including_eos": 36,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 1.2090022210031748e-06,
+      "generation_seconds": 1.7811205000034533,
+      "wall_seconds": 1.7817510000022594,
+      "nonload_transform_seconds": 1.7817497910000384,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 487,
+      "pilot_position": 15,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "713287eee393d47341cf4e3056f263a2995a61e39045a0d9020091c9f10742a4",
+      "output_sha256": "e97433c990a382d622ef5dcc919a93081eb22a9595137875deca1ac28519d9b4",
+      "independent_decode_sha256": "e97433c990a382d622ef5dcc919a93081eb22a9595137875deca1ac28519d9b4",
+      "prompt_sha256": "fca56309931020a546aea1fe2e1686b424fbaf5044d4a15672573f1fff69d7d6",
+      "prompt_ids_sha256": "160e86d6f0eb1c6587eb7c4d4260734ea7a22033df29ca86436062851e4a5844",
+      "generated_ids_sha256": "6b35f6661706dc893674bcc7d71c41c5830fd942830069f40ae6abebb40c258f",
+      "input_tokens": 172,
+      "generated_new_tokens_including_eos": 41,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 4.169996827840805e-07,
+      "generation_seconds": 1.9464117079915013,
+      "wall_seconds": 1.9470965410000645,
+      "nonload_transform_seconds": 1.9470961240003817,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 509,
+      "pilot_position": 16,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+      "output_sha256": "1d3ad22e1bd4a1a7948509f968e91093e52cfcd13c4f3273b9341f18a5e3a786",
+      "independent_decode_sha256": "1d3ad22e1bd4a1a7948509f968e91093e52cfcd13c4f3273b9341f18a5e3a786",
+      "prompt_sha256": "347db03dde73346b387f191ed45c70c816961aa97e19623e825add920d7fceec",
+      "prompt_ids_sha256": "48f6c442fb821cf1ad79495ea2133fd18fbcddd1bd2ea7bef3fbd74c88527bcd",
+      "generated_ids_sha256": "b8a6873b1b32c059be6b34934de09dd0c04d8511b23ed57f3b236b504e0b42c3",
+      "input_tokens": 175,
+      "generated_new_tokens_including_eos": 36,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 4.1601015254855156e-07,
+      "generation_seconds": 1.8322664169827476,
+      "wall_seconds": 1.8329587089829147,
+      "nonload_transform_seconds": 1.8329582929727621,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 573,
+      "pilot_position": 17,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "7d1eb9516905fcbe82ef2118b280fc828ae102995f477e30cb625ff1be626093",
+      "output_sha256": "6688bafdb8f73f3537fc4591508d7f8f03653902a93553db1ba7ba0ad700e047",
+      "independent_decode_sha256": "6688bafdb8f73f3537fc4591508d7f8f03653902a93553db1ba7ba0ad700e047",
+      "prompt_sha256": "3c426fd499dc73622673d8a15e4ad6c06618f17c3788b2f9b0fe661e6614993d",
+      "prompt_ids_sha256": "be384c79cf815b9b8c48ad04d63b077b3ad7e785e1c0618058fcb3d8cc8fb10c",
+      "generated_ids_sha256": "41b5cf8b12c0f169a1dc10837b565bc853505bba786ede2c62728289a2aaa1b5",
+      "input_tokens": 198,
+      "generated_new_tokens_including_eos": 63,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 5.166017217561603e-06,
+      "generation_seconds": 3.240487332979683,
+      "wall_seconds": 3.242583624989493,
+      "nonload_transform_seconds": 3.2425784589722753,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 601,
+      "pilot_position": 18,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "9e01f944836c97ada7b4e155d999d2a472dcce03f6dffca61aaa49a99d3046d5",
+      "output_sha256": "9f45f646de7c85bf35bf53d9623f3974ed36993568ab8e6e718a3d688160441e",
+      "independent_decode_sha256": "9f45f646de7c85bf35bf53d9623f3974ed36993568ab8e6e718a3d688160441e",
+      "prompt_sha256": "c5712bbe6216c43337e4148b43701868419b8e17080eb2bdf364d9c9f729733e",
+      "prompt_ids_sha256": "993adf6439e880c2748fb0c6121f904ddfcc6143fefab2546991fe1e002bbf10",
+      "generated_ids_sha256": "f4d5fa7791be8689240941b1259175264ebb4ec0b89025bfa14a6d1914b52034",
+      "input_tokens": 182,
+      "generated_new_tokens_including_eos": 54,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 4.3330073822289705e-06,
+      "generation_seconds": 2.777319416985847,
+      "wall_seconds": 2.79075987500255,
+      "nonload_transform_seconds": 2.7907555419951677,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 637,
+      "pilot_position": 19,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "fb135985b6e0fd12abe50fee0f6c2f801df33555e0fc4ee56984a052ba1c742f",
+      "output_sha256": "0fe1ab53a2d4edb22e4deb535f0f1c78983de05f98959edbd38655cbe9d3e4bb",
+      "independent_decode_sha256": "0fe1ab53a2d4edb22e4deb535f0f1c78983de05f98959edbd38655cbe9d3e4bb",
+      "prompt_sha256": "adbd4bc41a019f502333ccd6fc59704be80decce0566bb848b4fc88c95d83507",
+      "prompt_ids_sha256": "28823141190be9a282c2d51ffd0fc79f101e1adce59b63b9729298b4a4b21aff",
+      "generated_ids_sha256": "f6aa3eef89bf11e0e8d2f3d6098bafbfe0e4502f72c22e2b4498f86669fae76c",
+      "input_tokens": 174,
+      "generated_new_tokens_including_eos": 42,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.875021891668439e-06,
+      "generation_seconds": 2.0212952079891693,
+      "wall_seconds": 2.0232794170151465,
+      "nonload_transform_seconds": 2.023276541993255,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 661,
+      "pilot_position": 20,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "1ef170322edf153d5e5d8e4850ccb47343499ea1a028c1bec9077d35eaf43a4f",
+      "output_sha256": "d1165e48ce7d5107e9fdc78a300972440ac672ac8af305fd28fe3362b6c0d78b",
+      "independent_decode_sha256": "d1165e48ce7d5107e9fdc78a300972440ac672ac8af305fd28fe3362b6c0d78b",
+      "prompt_sha256": "87a3139227160111446180d87c7945248d0dbad133fffb3cbcfdda8ad7eac958",
+      "prompt_ids_sha256": "9ffd77b53abf66db891f1379b8963ff42cd50c88493feb86d21b3f40e565e84c",
+      "generated_ids_sha256": "25104d1782877dc97664897b8d030a91d7bfa6e56384b5b9f9656e37aa254add",
+      "input_tokens": 210,
+      "generated_new_tokens_including_eos": 80,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.1669915188103914e-06,
+      "generation_seconds": 3.823982000001706,
+      "wall_seconds": 3.8261349170061294,
+      "nonload_transform_seconds": 3.8261317500146106,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 683,
+      "pilot_position": 21,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "56e0fea27b661bd6730a28897c9fb7f03e5a9f894bf4dbd2d3980247fc12e5a2",
+      "output_sha256": "d1dda4d823843d07c35bba25c13b354d3243925ee97f90b7a1ea8b864ad97c3f",
+      "independent_decode_sha256": "d1dda4d823843d07c35bba25c13b354d3243925ee97f90b7a1ea8b864ad97c3f",
+      "prompt_sha256": "2ea2cc47c8738987536fab2ebeb0031f78914a38817080320e727a3378d77fff",
+      "prompt_ids_sha256": "17a12faaf24ba93416b8503d31413f74b2a05feb162723e9d34ea77769cb5791",
+      "generated_ids_sha256": "b1d47fd30160557f2b1dcf131f6f9fe3e6c8a858faec08d3b497255b07bcfdbd",
+      "input_tokens": 182,
+      "generated_new_tokens_including_eos": 55,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.249995643272996e-06,
+      "generation_seconds": 2.4541687089949846,
+      "wall_seconds": 2.456223000015598,
+      "nonload_transform_seconds": 2.4562197500199545,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 695,
+      "pilot_position": 22,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "d27f3ba693a7a12bf908d86f27371806c742bc4b5e7fb944a78c89db4901fadf",
+      "output_sha256": "95ba168561e38513c8f4b57c6d47fecbadaa1d2e7275183adf9a9d0f266c1281",
+      "independent_decode_sha256": "95ba168561e38513c8f4b57c6d47fecbadaa1d2e7275183adf9a9d0f266c1281",
+      "prompt_sha256": "b48d3f992cb88316ba9c51ef4659b58d9d13f7018aafb2d3d9e5251c848cf2a9",
+      "prompt_ids_sha256": "f640ee49b52ce9b4248030ad024ebde0c622b9430145c6b5b2ba00d30560d588",
+      "generated_ids_sha256": "ef88e468eeb1d8a28fb83989fcf9627430011bf472568193fe90f7afddb4a099",
+      "input_tokens": 206,
+      "generated_new_tokens_including_eos": 80,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 9.580107871443033e-07,
+      "generation_seconds": 3.5046573340077884,
+      "wall_seconds": 3.5057049169845413,
+      "nonload_transform_seconds": 3.505703958973754,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 705,
+      "pilot_position": 23,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "a9db547d909c40c3d01922e7fee09aab8f3e10cb9396a17d99f4284ee7ab9c57",
+      "output_sha256": "2de322ca667abb1557cac20ff1eb6f90202b083ff1837757e8e569e335b5efbb",
+      "independent_decode_sha256": "2de322ca667abb1557cac20ff1eb6f90202b083ff1837757e8e569e335b5efbb",
+      "prompt_sha256": "fef3753f49595addb8a4e7adda0593979a54ebf7161f658cda002fad6d6ab4e5",
+      "prompt_ids_sha256": "0a4bba2d03bdefa50a0146ab3c068e6dcad72f1ec8a9c125b61e45cbc0a14e7b",
+      "generated_ids_sha256": "b09327bf6374882325f3c0695b175378bc95a6a4fb494df2702ae11c1de2d051",
+      "input_tokens": 231,
+      "generated_new_tokens_including_eos": 106,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 4.565917125000851,
+      "wall_seconds": 4.566710499988403,
+      "nonload_transform_seconds": 4.566710124985548,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 713,
+      "pilot_position": 24,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "951e3d964bef43240c0cead191b146a86430d8e883061f4ce453930ff5df1727",
+      "output_sha256": "75539a8ce4a3f1f057833a1594c3b79071ee41bb698e6981f896cee7641cb018",
+      "independent_decode_sha256": "75539a8ce4a3f1f057833a1594c3b79071ee41bb698e6981f896cee7641cb018",
+      "prompt_sha256": "95773a99a2cb4d4751a0690548ea1325ab89b6f530fe9d15dae3f2f40db4e363",
+      "prompt_ids_sha256": "1a7a84c8249db1cf3bf28849bb0ab9455691cda695130c2afe3b777abda71506",
+      "generated_ids_sha256": "666cccdd581309722d1e39b74065697d57de792fef7fd2c17db005b151220964",
+      "input_tokens": 157,
+      "generated_new_tokens_including_eos": 24,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 1.2297507500043139,
+      "wall_seconds": 1.2301684999838471,
+      "nonload_transform_seconds": 1.2301682079851162,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 715,
+      "pilot_position": 25,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "780d876ec68b0a2a9a6b20299d97b657d394a5dfdc70f6bf12d11f46e0229735",
+      "output_sha256": "093ab6891020652b48d511f067e44b94c9d7c6f5a421f650e76c0af1b608f611",
+      "independent_decode_sha256": "093ab6891020652b48d511f067e44b94c9d7c6f5a421f650e76c0af1b608f611",
+      "prompt_sha256": "564919b8bf8438a882804257538caae74fb9f5a8d84358c7bfd3d7652511e367",
+      "prompt_ids_sha256": "69418711c561bef7b8b8948211322f26f733ad6ebe80071f4f62b85873921892",
+      "generated_ids_sha256": "c75cb2baf905c08ed0c8e7fae1b24aa82a25d1b3623773cfd94e1eb95e52b31e",
+      "input_tokens": 218,
+      "generated_new_tokens_including_eos": 90,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 5.409820005297661e-07,
+      "generation_seconds": 3.9166162500041537,
+      "wall_seconds": 3.917191709013423,
+      "nonload_transform_seconds": 3.9171911680314224,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 727,
+      "pilot_position": 26,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "6ca854de324e72a293a3f187177b854258d9eeb7801e4cbb037c0ef074e0dcbf",
+      "output_sha256": "70c923bac6f2d3471c29bf3f3e3ca06e93d9ec5f9dc377a4670311234e0ed867",
+      "independent_decode_sha256": "70c923bac6f2d3471c29bf3f3e3ca06e93d9ec5f9dc377a4670311234e0ed867",
+      "prompt_sha256": "d1dbf2e29dde045c65d7bfa06563dd1461bb030fd3a391954fff29c8465b6d42",
+      "prompt_ids_sha256": "e76f11e58ecb96eb9d7beb2e8c5b972d45d9f1f029a1c78a2c0c2cf0d202956a",
+      "generated_ids_sha256": "ff7238b24c6683484b2879ba5a7e7a8ccf140dab12657483257463f5422816e6",
+      "input_tokens": 159,
+      "generated_new_tokens_including_eos": 30,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 2.500019036233425e-07,
+      "generation_seconds": 1.450488917005714,
+      "wall_seconds": 1.4508763329940848,
+      "nonload_transform_seconds": 1.4508760829921812,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 739,
+      "pilot_position": 27,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "777b87bd9d98fc0ee47959a069c5e7c32a9fd4fd90b7534e2370d7ab6f76ff62",
+      "output_sha256": "a236f155e256b7491ff15da76b07c96bb19dfa55a122d675296ce2066ce935e7",
+      "independent_decode_sha256": "a236f155e256b7491ff15da76b07c96bb19dfa55a122d675296ce2066ce935e7",
+      "prompt_sha256": "5ffaf4063b3da5d1376fce25bc1e8d314686cf79de3df89642118b0ff890bc85",
+      "prompt_ids_sha256": "e50b7df3044aff5a890c9d20799b6a23217df4dc91e399f64c65cd195bd0df33",
+      "generated_ids_sha256": "c86d5a95125b8f2c7cf2f49e74d07987f71cf49a25555edf69b7bdabb8f3bfa9",
+      "input_tokens": 189,
+      "generated_new_tokens_including_eos": 59,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 4.1601015254855156e-07,
+      "generation_seconds": 2.5974209160194732,
+      "wall_seconds": 2.5978978750063106,
+      "nonload_transform_seconds": 2.597897458996158,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 753,
+      "pilot_position": 28,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "38ed7187c3049e089fc1da2a6451e29cf7fe972c68a373d0c158d84b446dc3c9",
+      "output_sha256": "001071e250e4aa5ede0bc23ec9a4b31b79c260a749c3d64865391532b9c6ecc5",
+      "independent_decode_sha256": "001071e250e4aa5ede0bc23ec9a4b31b79c260a749c3d64865391532b9c6ecc5",
+      "prompt_sha256": "f1baac8854f2ac7edce90600e7f264b0155d2d121332941b373defadfbc49991",
+      "prompt_ids_sha256": "4d1e52ec8dc36c4028fb9772e0c4b8f2964e494ec1498bc4d2ea9fa0332c1adf",
+      "generated_ids_sha256": "029e05fba1050b432f04900ecdad415b26d08f1727b06362028a15df9feb167c",
+      "input_tokens": 153,
+      "generated_new_tokens_including_eos": 25,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 1.253983666014392,
+      "wall_seconds": 1.254403375001857,
+      "nonload_transform_seconds": 1.2544029999990016,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 781,
+      "pilot_position": 29,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "88c959ec8d2ce5fc4961655c4cdb498aecad90050f1ac788c87fb66cb61431c5",
+      "output_sha256": "1933e0b4b14634318053bf9ae4bf620a9903c5a9a9d717ebc50597a1d574f4be",
+      "independent_decode_sha256": "1933e0b4b14634318053bf9ae4bf620a9903c5a9a9d717ebc50597a1d574f4be",
+      "prompt_sha256": "0ddd5ef21c75ef56ceeb617540575033ea6982809a103216f9252b2103c514cb",
+      "prompt_ids_sha256": "4f9d296c43d1c295433b9e9407c9a097925ab4a719156454d7025d72e0154318",
+      "generated_ids_sha256": "8a5cbc94ee44883c737a861cdc9888d3d3ddd3c110900fa9b9c5b93cea9c51e3",
+      "input_tokens": 207,
+      "generated_new_tokens_including_eos": 75,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 3.3009471670084167,
+      "wall_seconds": 3.3015008750080597,
+      "nonload_transform_seconds": 3.3015005420020316,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 797,
+      "pilot_position": 30,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "262b6fc0629ee5b2b82b65c5eac461ae1c9fa57d83c0bf727f018567e91973b0",
+      "output_sha256": "2360ee15b1e4e2b28959e8f09135915e483c5fea3f1f947e74376f635c31a671",
+      "independent_decode_sha256": "2360ee15b1e4e2b28959e8f09135915e483c5fea3f1f947e74376f635c31a671",
+      "prompt_sha256": "20c0aa432f53e5479588c215513779989671bb74c63011bab94784794bfa10aa",
+      "prompt_ids_sha256": "d70527471729e06380d2ad675e680a165f12ab530dce0b11a6858ff3ee92667c",
+      "generated_ids_sha256": "e19c4e9ca666447bcedb82adeff69d1ab5cedae6b45972c15226122356fd2ce8",
+      "input_tokens": 169,
+      "generated_new_tokens_including_eos": 40,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 1.9369545419758651,
+      "wall_seconds": 1.9374370829900727,
+      "nonload_transform_seconds": 1.9374367079872172,
+      "literal_generated_think_marker_present": false
+    },
+    {
+      "row_id": 799,
+      "pilot_position": 31,
+      "label": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "88146056f587f2a343d164681788f27ee5ab4e2271fcc358dc8d9607b22114b0",
+      "output_sha256": "4f3c8a9abf34ac6f5ef98778ac659ec276e33e824d183a21228fd803e0285014",
+      "independent_decode_sha256": "4f3c8a9abf34ac6f5ef98778ac659ec276e33e824d183a21228fd803e0285014",
+      "prompt_sha256": "482470221d47ef92abac9a1c943e687ecc13ffc3676171c3e10de57f541048fb",
+      "prompt_ids_sha256": "03b4f091ac04e95e7eea02f399f6e93c18687c670e9fe201de9e3c5e164b60e6",
+      "generated_ids_sha256": "fa5b50a13555adf80e3f862a5eaadc98e88f6124d3148af0458ddfcb428a2db1",
+      "input_tokens": 165,
+      "generated_new_tokens_including_eos": 35,
+      "finish_reason": "stop",
+      "terminal_token_id": 151645,
+      "prompt_reconstruction_passed": true,
+      "generated_decode_reconstruction_passed": true,
+      "load_seconds": 7.500057108700275e-07,
+      "generation_seconds": 1.7008183750149328,
+      "wall_seconds": 1.7014518750074785,
+      "nonload_transform_seconds": 1.7014511250017677,
+      "literal_generated_think_marker_present": false
+    }
+  ],
+  "technical_summary": {
+    "n": 32,
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "quartile_counts": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "technical_failure_count": 0,
+    "input_cap_hits": 0,
+    "output_cap_hits": 0,
+    "blank_outputs": 0,
+    "eos_hit_count": 32,
+    "changed_count_string_inequality_only": 31,
+    "input_tokens": {
+      "n": 32,
+      "sum": 5869,
+      "mean": 183.40625,
+      "min": 153,
+      "q1": 167.25,
+      "median": 178.5,
+      "q3": 199.5,
+      "max": 231,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "generated_new_tokens_including_eos": {
+      "n": 32,
+      "sum": 1687,
+      "mean": 52.71875,
+      "min": 24,
+      "q1": 35.75,
+      "median": 48.5,
+      "q3": 63.75,
+      "max": 106,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "prompt_reencode_and_raw_output_decode_all_32_exact": true,
+    "generated_literal_think_marker_ids": []
+  },
+  "cost": {
+    "measured_pilot_wall_seconds": 84.90143020800315,
+    "load_calls_sum_seconds": 3.494654625072144,
+    "generation_calls_sum_seconds": 80.68755545798922,
+    "transform_calls_sum_seconds": 84.23865871102316,
+    "nonload_transform_sum_seconds": 80.74400408595102,
+    "runner_outside_transform_seconds": 0.6627714969799854,
+    "per_row_generation_seconds": {
+      "n": 32,
+      "sum": 80.68755545798922,
+      "mean": 2.521486108062163,
+      "min": 1.2297507500043139,
+      "q1": 1.779267896003148,
+      "median": 2.525794812507229,
+      "q3": 3.2556022914868663,
+      "max": 4.565917125000851,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "per_row_transform_seconds_including_load": {
+      "n": 32,
+      "sum": 84.23865871102316,
+      "mean": 2.632458084719474,
+      "min": 1.2301684999838471,
+      "q1": 1.780003135507286,
+      "median": 2.527060437510954,
+      "q3": 3.2573129374941345,
+      "max": 7.598303999984637,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "per_row_nonload_transform_seconds": {
+      "n": 32,
+      "sum": 80.74400408595102,
+      "mean": 2.5232501276859693,
+      "min": 1.2301682079851162,
+      "q1": 1.7800021037546685,
+      "median": 2.5270586045080563,
+      "q3": 3.2573089797297143,
+      "max": 4.566710124985548,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "mlx_process_memory_high_water": {
+      "max_reported_decimal_GB": 4.974767152,
+      "max_reported_GiB": 4.6331129521131516,
+      "max_reported_bytes": 4974767152,
+      "scope": "Process-wide MLX allocation high-water mark; not reset per passage. This maximum is not a per-example independent memory requirement and excludes non-MLX/OS memory."
+    },
+    "conditional_2000_text_model_cost": {
+      "target_text_count": 2000,
+      "basis_text_count": 32,
+      "formula": "2000 * mean(row.details.wall_seconds - row.details.load_seconds)",
+      "mean_nonload_transform_seconds": 2.5232501276859693,
+      "projected_seconds": 5046.500255371939,
+      "projected_minutes": 84.10833758953231,
+      "full_run_executed": false,
+      "confidence_interval": null,
+      "includes": [
+        "prompt templating/tokenization",
+        "one local GPU generation",
+        "stream/text collection",
+        "per-transform metadata"
+      ],
+      "excludes": [
+        "model load",
+        "detector inference",
+        "matrix/CI analysis",
+        "runner/archive I/O outside transform calls"
+      ],
+      "assumptions": "Same M5 GPU, runtime, quantization, one-request/no-cache configuration and comparable token lengths; no guarantee for population or machine-load changes."
+    }
+  },
+  "method": {
+    "selection": "Reconstruct original four full-development AI length-rank quartiles; Random(29), eight per quartile, sorted original IDs. Compare frozen selection SHA and exact source identities.",
+    "prompt": "Local-only AutoTokenizer from exact model revision; explicit same two messages, hard thinking-disabled template and add_special_tokens=False/truncation=False; exact prompt string and IDs comparison.",
+    "output": "Independently decode all saved generated IDs including terminal EOS using the same tokenizer, skip_special_tokens=True and clean_up_tokenization_spaces=False; compare complete raw string, output and rewrite text.",
+    "source": "Inspect pilot-commit attack and installed pinned MLX-LM source; one stream_generate call site, no retry/chunk path, argmax sampler/seed0, independent prompt cache and full stream final flush. No execution of those sources.",
+    "semantic_review_performed": false,
+    "confirmation_output_files_opened": []
+  },
+  "source_provenance": {
+    "git_commit": "38e7b0990f14f376dacd900616758f01b7288c66",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.json",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    },
+    "script_sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+  },
+  "tokenizer_audit": {
+    "model_id": "mlx-community/Qwen3-8B-4bit",
+    "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+    "local_files_only": true,
+    "trust_remote_code": false,
+    "transformers_version": "5.20.2",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+    "snapshot_path": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-4bit/snapshots/545dc4251c05440727734bcd94334791f6ab0192",
+    "mlx_or_model_imports_performed": false
+  },
+  "limitations": [
+    "Technical reconstruction is not semantic/readability qualification and does not accept Gate P3.",
+    "Once-only generation, seed, GPU choice and fresh-cache behavior are supported by frozen source, runtime API and saved metadata; no independent hardware call counter was recorded.",
+    "The 2000-text figure is only a conditional projection from 32 previously explored development inputs, not an executed full run, with no CI and no detector or analysis cost.",
+    "MX memory is a process-wide cumulative high-water mark, not independent row memory or total system peak memory.",
+    "No model was loaded or run in this audit. Only AutoTokenizer was loaded; local checkpoint/tokenizer files were hashed as bytes. No confirmation output file was accessed."
+  ],
+  "finished_at_utc": "2026-11-18T03:31:55.338227Z",
+  "audit_wall_seconds": 4.222401042003185
+}

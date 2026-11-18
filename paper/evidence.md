@@ -198,3 +198,31 @@ QREVIEW `decision.main_p3_started`=`false`；`decision.readable_humanizer_qualif
 - RAID：用户同意后续补做；在结果落盘前不写外部有效性或跨域稳健性结论。
 - C2：继续引用现有说明并带完整范围限制；文档级 non-native 扩展尚不是本索引已有证据。
 - 每张表按使用的具体源文件和 JSON key 引用；不要用本文的四舍五入展示值替代原始存档。
+
+## 9. Qwen3 本地指令模型：严格保义仍未过，不能代替 P3 主表
+
+源文件公共前缀：
+`results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326`。
+`.json` 是固定配置的 32 条开发试点，`.rewrites.jsonl` 保存完整原文、输出、标签、
+来源、prompt 和生成 token IDs；两个独立保存的 AI 辅助评审仍分别保留。
+
+`.decision.json` 的 `quality.strict_screen_passed=false`。主评
+`quality.root.meaning_counts.preserved=25`；单独评审
+`quality.peer.all_outputs.meaning_counts.preserved=25`，原要求为 29。
+两评 no-degradation 均为 31，严格保义与不降可读性的交集均为 24；severe 均为 0。
+`quality.meaning_agreement`：30/32 相同，分歧是 423、781；即全部争议都取 preserved，
+最多 26/32，不能将失败归咎于评审分歧。共同细节漂移包括 should→must、
+lifelong→long-time、the website→the official website。有效改写采用保守 30/32，
+另有 397 恒等和 661 数值范围记法变化，不能用字符串变化率代替有效覆盖。
+
+`.technical-audit.json`：237 项技术检查全部通过，32 条自然 EOS、零截断/空输出；
+所有 prompt 重编码与输出 token 解码精确对齐。`.decision.json` 的 `cost` 保存实测
+wall=84.90143020800315 秒、去加载均值=2.5232501276859693 秒/条，以及条件外推
+2000 条=84.10833758953231 分钟。外推并未全量执行、无 CI、不含检测器与矩阵分析。
+MLX 累计进程分配峰值 4.974767152 GB，不是逐条独立峰值或系统总 RAM。
+
+此结果只表明固定候选的严重错误现象改善，严格限定词仍有漂移；零 severe 不能
+直接推导新的核心保义指标通过，更不是总体保证。64 条确认输出仍未生成。若新增
+宽口径补充确认，必须在打开该组前另行登记，保留本次原资格失败并限制论文结论；
+不能称为原两阶段协议通过。报告在 `docs/p3_instruct_report.md`，不构成 C1 检测器
+稳健性的主证据，P3/RAID 仍待实测。

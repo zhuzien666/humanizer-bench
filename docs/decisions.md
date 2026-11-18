@@ -254,3 +254,26 @@ resource probe established that prior MPS unavailability was specific to
 restricted execution; approved local accelerator access is available on the
 M5/16-GiB machine. Use the separately fixed instruction-model protocol and keep
 all earlier trials, quality screens, P1/P2 settings and confirmation IDs intact.
+
+## 16. Preserve the instruction-model strict failure before discussing scope
+
+The single fixed Qwen3-8B 4-bit local trial is complete. Both separately saved
+AI-assisted reviews find 25/32 complete meanings preserved, 31/32 without
+readability degradation and zero severe new errors. They differ on two meaning
+labels; even accepting both disputed cases reaches only 26, below the unchanged
+29 threshold. Independent technical validation passes all 237 checks. This is
+a strict quality-screen failure, not a technical or numerical-validation failure.
+
+The conservative effective-paraphrase count is 30, excluding the identical row
+and number-range notation-only row. Original per-review counts and rationales
+remain unchanged. Details and hashes are in
+`results/hf-matched_none_quality-pilot-qwen3-instruct_20261118-0326.decision.json`
+and `docs/p3_instruct_report.md`.
+
+The maintainer is being asked whether a separately registered supplementary
+confirmation of readable rewriting with measured minor drift serves the paper's
+goal. No such amendment has been approved by this result, no original gate is
+retroactively passed, and no 64-row confirmation output has been generated.
+Zero observed severe errors is not by itself a measured core-fidelity guarantee.
+Do not tune the prompt, relabel the seven changes, or automatically promote a
+broader supplemental endpoint into strict-equivalence C1 evidence.
