@@ -1,4 +1,4 @@
-# A Local Audit of AI-Text Detector Evaluation: Length, Abstention, and Transformation Quality
+# A local audit of AI-text detector evaluation: length, abstention, and transformation quality
 
 *Working manuscript. The registered four-control stress experiment has passed
 its archive/point-metric Gate; RAID detector results are not yet available.*
@@ -20,11 +20,17 @@ the intended screening policy. Evaluating both errors requires relevant human
 and machine populations, explicit decision rules and transformations whose
 quality is measured separately from their detector scores.
 
+Liang et al. (2023) documented false accusations on non-native English essays
+among the public detectors they evaluated, and found that lexical rewriting
+changed decisions. This motivates examining both writing populations and edits.
+Our learner/correction comparison concerns one corpus and detector at sentence
+level, so it is a separate, narrower study.
+
 We audit these choices in a small, fully local benchmark containing a
 sentence-length-variation heuristic, a perplexity score and an analytical
 Fast-DetectGPT variant using one small pretrained language model. This
-reconstructable evaluation concerns these implementations, not commercial
-systems or general detection performance.
+evaluation concerns these implementations. Commercial systems and general
+detection performance remain outside its scope.
 
 We ask how much separation length supplies in an initial human/machine corpus,
 what remains after controlling it, how specified transformations affect the
@@ -102,7 +108,9 @@ The perplexity detector maps average next-token likelihood from distilgpt2
 through its existing fixed transform; higher perplexity lowers its machine score.
 Both algorithms retain their existing decision thresholds.
 
-The Fast-DetectGPT variant follows Bao et al.'s (2024) analytical conditional
+DetectGPT (Mitchell et al., 2023) compares a passage's log probability with those
+of perturbed passages to estimate a local curvature statistic. The
+Fast-DetectGPT variant follows Bao et al.'s (2024) analytical conditional
 discrepancy: the summed deviation of observed next-token log probabilities from
 their conditional expectations, standardized by the square root of summed
 conditional variance. Scoring and reference distributions use the same pinned
@@ -179,7 +187,7 @@ Its 12 pooled direct contrasts form a separate family; domain cell/drop interval
 are secondary and domain contrast points descriptive. Significance in either
 study alone is not treated as a joint confirmation. Bootstrap intervals condition
 on the archived samples, fixed models, transformations and calibration; they do
-not include retraining or calibration uncertainty. Independent Gate checks bind
+not include retraining or calibration uncertainty. Independent validation scripts bind
 complete archives to the registrations and reconstruct point estimates and
 transitions. CI checks verify the frozen implementation, paired method, draws,
 family and interval structure, without claiming a second independent resampling
@@ -191,7 +199,9 @@ of every interval. Sources: RP and RL.
 
 On the initial sample, the word-only histogram classifier reaches 0.794
 held-out accuracy, exceeding fixed perplexity by 0.078 (paired 95% interval about
-[0.053, 0.108]). Exact word-count overlap is 0.359. This supported replacing the
+[0.053, 0.108]). Human word-count Q1/median/Q3 are 27/38/47, versus 8/23/66
+for machine text. Exact overlap is 0.359, fixed-bin overlap 0.389 and KS distance
+0.425. This supported replacing the
 population before new detector evaluation. It does not show that all perplexity
 separation was caused by length: genre and topic also differ, and matching
 changes which examples are evaluated. Source: P1A.
@@ -220,8 +230,8 @@ errors; their records are retained rather than selected according to detector
 outcomes. In the revised Qwen confirmation, the two reviewers find 45 and 41
 strictly preserved outputs, respectively. Their conservative core-preserved/
 nondegraded intersection is 45/64, below 58. Both find one severe beneficiary-role
-change. Readability does not degrade on 64/64 and 61 outputs are effective
-paraphrases. Even accepting every eligibility dispute yields only 50/64. Source:
+change. Readability does not degrade on 64/64, and 61 outputs meet the rubric's
+effective lexical-change criterion. Even accepting every eligibility dispute yields only 50/64. Source:
 Q64.
 
 Examples include strengthening should to must, weakening real-time to up-to-date,
@@ -240,8 +250,8 @@ with no fabricated MT accuracy or interval. Source: MTF.
 ### 3.3 Four-control stress matrix
 
 The registered four-control run completes with 60,000 scores and 8,000
-rewrites, and passes its independent archive/point-metric Gate. The original
-five-condition attempt and fidelity qualification remain failed. Tables 1--2
+rewrites, and passes independent checks of its archives and point estimates. The original
+five-condition attempt and fidelity qualification remain failed. Tables 1 and 2
 report all 12 cells; human-input invariance fixes each detector's attacked FPR
 to its clean value. All cell intervals retain complete length pairs.
 
@@ -267,10 +277,10 @@ to its clean value. All cell intervals retain complete length pairs.
 | Fast | Qwen | 0.81050 [0.79875, 0.82250] | 0.06100 [0.05250, 0.06925] | 0.00050 [0.00000, 0.00125] | 0.89440 |
 
 
-*Tables 1--2. Fractions, with 1,000-draw paired-block 95% intervals; AUROC is
+*Tables 1 and 2. Fractions, with 1,000-draw paired-block 95% intervals; AUROC is
 descriptive. Source:
 `results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json`,
-`matrix`. Main Gate:
+`matrix`. Validation record:
 `results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json`.*
 
 Merging costs the heuristic 7.25 percentage points, versus 3.725 for perplexity
@@ -281,12 +291,17 @@ Noise barely changes the heuristic but costs perplexity 36.15 points and Fast
 42.35. This destructive control does not establish readable-humanizer evasion.
 
 Qwen costs perplexity 8.65 points and Fast 6.10; their difference is 2.55
-[0.85, 4.25]. The heuristic's 0.525-point improvement has a cell interval
-including zero. Original synonym substitution changes only 133/2,000 texts;
+[0.85, 4.25]. The heuristic's point-estimated 0.525-percentage-point accuracy increase
+has a cell interval including zero. Original synonym substitution changes only 133/2,000 texts;
 its small drops cannot establish resistance to effective rewriting. String-change
 coverage is 1,378/2,000 for merging, 1,995 for noise and 1,959 for Qwen. These
 counts do not certify effective semantic paraphrases. Source: the same analyzed
 file, `contrasts` and `rewrite_diagnostics`.
+
+All 12 primary direct contrasts appear in [Supplementary Table S1](/Users/zienzhu/Developer/humanizer-bench/paper/supplement.md).
+Eleven familywise intervals exclude zero. The exception is perplexity-minus-Fast
+under synonym substitution: 0.0005, with familywise interval [-0.00275, 0.00375].
+This unresolved difference does not establish equivalence.
 
 The heuristic's merge losses are mixed: 537 newly missed AI texts comprise
 401 new abstentions and 136 active human predictions; 247 newly correct texts
@@ -298,9 +313,12 @@ signal-removal/contamination explanation. Source: `matrix[].transitions`.
 
 A separate tokenizer audit finds no input above 512 tokens in any of the 20,000
 main row/condition observations, ruling out scoring-window truncation here.
-The complete Fast numerical audit requires no review: at the production cutoff,
+The complete Fast numerical audit triggers no prespecified materiality flag:
+at the production cutoff,
 float32 changes one noise prediction (1/4,000); the fixed development32 cutoff
-changes none. The production64 estimates remain primary. Sources: ST and
+changes none. The largest absolute AUROC difference is 0.0000035; the
+0.00025 accuracy difference is below the frozen 0.001 review threshold. The
+production64 estimates remain primary. Sources: ST and
 `precision_audit` in the analyzed main file.
 
 ### 3.4 Source-linked transfer and residual length differences
@@ -363,8 +381,19 @@ authorship evidence. Neutral coverage is therefore necessary to interpret FPR.
 The historical learner/correction study cannot establish the machine-text
 sensitivity absent from a human-only evaluation.
 
-<!-- Add the measured primary-contrast and transfer interpretation here after
-the complete archives and numerical reviews are available. -->
+Relative loss also depends on the intervention. Fast loses more than perplexity
+under noise, whereas perplexity loses more under Qwen; both direct contrasts
+exclude zero after the stated family correction. A single robustness ranking
+would hide that reversal. The result concerns their full transformations,
+including content drift, rather than an isolated style feature.
+
+Threshold performance and score ordering can also diverge. Under merging, the
+heuristic's accuracy falls while its AUROC increases from 0.607850125 to
+0.611691125. This small descriptive increase does not cancel the classification
+loss or establish improvement. Reporting both endpoints exposes the difference.
+Source: the accepted main analyzed file, `matrix` and `contrasts`.
+
+<!-- Add the accepted RAID transfer interpretation here. -->
 
 The benchmark covers English and a few implementations whose likelihood
 methods share one small surrogate. Labels are inherited, and length matching
@@ -414,6 +443,16 @@ Dugan, L., Hwang, A., Trhlik, F., Ludan, J. M., Zhu, A., Xu, H., Ippolito, D., a
 Callison-Burch, C. (2024). *RAID: A Shared Benchmark for Robust Evaluation of
 Machine-Generated Text Detectors*. ACL.
 [Primary paper](https://aclanthology.org/2024.acl-long.674/).
+
+Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., and Zou, J. (2023). *GPT detectors
+are biased against non-native English writers*. Patterns 4(7), 100779.
+DOI: 10.1016/j.patter.2023.100779.
+[Published article](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/).
+
+Mitchell, E., Lee, Y., Khazatsky, A., Manning, C. D., and Finn, C. (2023).
+*DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability
+Curvature*. ICML, PMLR 202, 24950-24962.
+[Primary paper](https://proceedings.mlr.press/v202/mitchell23a.html).
 
 Napoles, C., Sakaguchi, K., and Tetreault, J. (2017). *JFLEG: A Fluency Corpus
 and Benchmark for Grammatical Error Correction*. EACL, Short Papers, 229-234.

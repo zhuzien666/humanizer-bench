@@ -2,13 +2,13 @@
 
 这是供后续写作核对的证据索引，不是最终论文，也不把计划或会话记录当成测量。所有下列数值在写本文件时重新从列明的源文件读取；展示值可四舍五入，阈值和配置以原 JSON 为准。JSON 定位使用零起始数组下标。
 
-**当前边界：P3 完整矩阵尚未运行；现有质量试点未通过 readable-humanizer 资格审查。RAID 是用户同意稍后补做的工作，尚无本索引可引用的 RAID 测量。**
+**当前边界：四控制 P3 完整矩阵、Gate 与独立逐条归档核查已通过；12 项直接对比中 11 项家族校正区间不跨零。它仍是质量受限压力测试，现有候选并未因此通过 readable-humanizer 资格。RAID 的语料准备、长度审计和 0755 正式登记已完成，迁移运行中；本索引尚不引用其未完成的检测效果或 Gate。**
 
 后续质量升级也尚未填补这一缺口。新探索配置、来源及逐条复核见
 [P3 升级报告](../docs/p3_upgrade_report.md)：更大回译仍有核心意义损坏；上下文
 词汇方法分别表现为覆盖不足或错义替换。引用时直接读取该报告列出的新
-`results/` 文件；不得将这些质量筛查计数写成主矩阵结果。64 条确认攻击
-输出尚未生成，P1 测试集和 P2 阈值没有重选。
+`results/` 文件；不得将这些质量筛查计数写成主矩阵结果。当时尚未生成的
+64 条确认输出后来已执行，见第 10 节；P1 测试集和 P2 阈值没有重选。
 
 新增的专用 T5 改写试验也未通过资格：源 stem 为
 `results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300`，
@@ -37,13 +37,20 @@
 | QREVIEW | [hf-matched_none_quality-review_20261117-2340.json](../results/hf-matched_none_quality-review_20261117-2340.json) | `completed_review_direction_pending` | 逐条质量判断、候选覆盖和资格决定 |
 | C3NOW | [jfleg_heuristic_tiebreak-audit_20261117-2343.json](../results/jfleg_heuristic_tiebreak-audit_20261117-2343.json) | `completed` | 当前版本 JFLEG/heuristic 阈值规则审计及逐条存档 |
 | C3V | [jfleg_heuristic_tiebreak-audit-validation_20261117-2343.json](../results/jfleg_heuristic_tiebreak-audit-validation_20261117-2343.json) | `completed` | 逐条归档独立验证及混合组来源块区间 |
+| P3REG | [hf-matched_none_four-control-registration_20261118-0609.json](../results/hf-matched_none_four-control-registration_20261118-0609.json) | `frozen` | MT 技术失败后、评分前冻结的四控制登记 |
+| P3RAW | [hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json](../results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json) | `completed` | 完整主运行、60,000 分数及 8,000 改写 |
+| P3A | [hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json](../results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json) | `completed` | 12 单元、12 直接对比、转移/覆盖/精度分支 |
+| P3G | [hf-matched_three-detectors_p3-gate_20261118-074917-570166.json](../results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json) | `completed`, `gate_passed=true` | 与预登记绑定的归档和统计协议核验 |
+| P3V | [hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json](../results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json) | `completed`, `validation_passed=true` | 独立 stdlib 点值、rank AUROC、逐条状态/覆盖/精度重建 |
+| RPREP | [raid_source-paired_none_20261118-0549.json](../results/raid_source-paired_none_20261118-0549.json) | `completed` | 已冻结的 500 来源对；不是检测效果 |
+| RREG | [raid_source-paired_none_four-control-registration_20261118-0755.json](../results/raid_source-paired_none_four-control-registration_20261118-0755.json) | `frozen` | 在 P3 Gate 通过后冻结的 RAID 执行登记；效果待完成 |
 | JFLEG | [examples/nonnative_fpr.md](../examples/nonnative_fpr.md) | 已有测量说明，非本轮重跑 | C2 既有配对结果及 C3 历史机制说明 |
 
 P0R 的 `score_artifact`、`rewrite_artifact`，P1 的 `heldout_predictions_artifact`，MATCH 的 `corpus_artifact`，P2 的 `development_score_artifact` 与 `score_artifact`，QPILOT 的 `rewrite_artifact` 均指向相邻的逐条存档；路径、行数及 SHA256 以各自清单为准。除 JFLEG 旧说明外，重建环境和代码身份优先查源 JSON 的 `config`、`provenance`、`models`。
 
-## 2. C1：攻击与检测器相关的响应——现有初步证据，主张仍待 P3
+## 2. C1 的早期 P0 证据：与第 13 节已完成主 P3 分开
 
-可引用的最窄陈述：在未校正长度混杂的 P0 样本上，两个检测器对句子合并和字符噪声的响应不同。不能据此宣布对保持可读性的人类化攻击具有一般性鲁棒性规律，也没有完成交互效应的专门统计检验。下表弃权率以全体文本为分母；C2 的旧表则按各自人类组报告。
+P0 本身可支持的最窄陈述：在未校正长度混杂的样本上，两个检测器对句子合并和字符噪声的响应不同。该早期运行没有专门的直接交互对比检验，也不能据此宣布对保持可读性的人类化攻击具有一般性鲁棒性规律。后来的匹配语料与 12 项直接对比见第 13 节，不应把 P0 数字当作主 P3 结果。下表弃权率以全体文本为分母；C2 的旧表则按各自人类组报告。
 
 | P0 组合 | n | clean accuracy | attacked accuracy | drop 及配对 95% CI | clean FPR | clean / attacked abstention | JSON 定位 |
 | --- | ---: | ---: | ---: | --- | ---: | --- | --- |
@@ -173,7 +180,7 @@ C3NOW `score_artifact.row_count`=900 是两个重叠 cohort 的记录行数，�
 
 辅助说明见 [docs/c3_tiebreak_report.md](../docs/c3_tiebreak_report.md)；论文数值仍引 C3NOW 及其后续独立验证 JSON。C2 的 PPL 配对结论保持单独来源和旧环境范围。
 
-## 7. P3 当前阻碍：技术改写完成不等于合格可读攻击
+## 7. 早期 P3 质量试点：技术改写完成不等于合格可读攻击
 
 QPILOT `corpus.n`=32、只含 AI 文本；`scope` 明确不运行检测器、未用检测器结果选择攻击设置。`rewrite_artifact.row_count`=128 是四种攻击的改写记录，不是完整矩阵评分。
 
@@ -188,14 +195,14 @@ QREVIEW `results.back_translation`：语义 preserved=16、changed=12、uncertai
 
 QREVIEW `results.synonym`：候选位置 24、有候选的文本 15、实际替换 0。没有 changed 输出，因此不能用恒等输出宣称同义替换已通过可读性/语义保持验证，更不能用潜在零 drop 宣称检测器鲁棒。
 
-QREVIEW `decision.main_p3_started`=`false`；`decision.readable_humanizer_qualification`=`not approved as-is`。`limitations` 限定这是小规模固定开发样本上的 AI 辅助定性审查，不是独立人类标注，也不是总体语义错误率的估计。
+QREVIEW 当时的 `decision.main_p3_started`=`false`；`decision.readable_humanizer_qualification`=`not approved as-is`。这不是现在主运行的状态。`limitations` 限定这是小规模固定开发样本上的 AI 辅助定性审查，不是独立人类标注，也不是总体语义错误率的估计。
 
 ## 8. 后续写作前必须补齐/核对
 
-- P3 主表：等待真正的完整矩阵与配对区间存档；不能用 P0、质量 pilot 或计划表代替。
+- P3 主表：使用已接受的 P3A/P3G/P3V 和第 13 节的完整 12 项对比；不能用 P0、质量 pilot 或计划表代替。
 - 攻击资格：保留 MT 语义损失和 synonym 覆盖结果；若改变攻击策略，先说明选择依据并重新记录质量检查，不按检测结果筛选。
-- C3：引用当前新审计的主 learner 结果；补入独立来源块验证文件后再使用 mixed-cohort 不确定性估计，保留历史环境缺口。
-- RAID：用户同意后续补做；在结果落盘前不写外部有效性或跨域稳健性结论。
+- C3：引用当前新审计的主 learner 结果；mixed-cohort 主要区间使用已完成的 C3V 来源块验证，保留历史环境缺口。
+- RAID：0755 登记后已启动；完整效果和独立 Gate 待完成，不提前写外部有效性或跨域稳健性结论。
 - C2：继续引用现有说明并带完整范围限制；文档级 non-native 扩展尚不是本索引已有证据。
 - 每张表按使用的具体源文件和 JSON key 引用；不要用本文的四舍五入展示值替代原始存档。
 
@@ -222,10 +229,10 @@ wall=84.90143020800315 秒、去加载均值=2.5232501276859693 秒/条，以及
 MLX 累计进程分配峰值 4.974767152 GB，不是逐条独立峰值或系统总 RAM。
 
 此结果只表明固定候选的严重错误现象改善，严格限定词仍有漂移；零 severe 不能
-直接推导新的核心保义指标通过，更不是总体保证。64 条确认输出仍未生成。若新增
-宽口径补充确认，必须在打开该组前另行登记，保留本次原资格失败并限制论文结论；
-不能称为原两阶段协议通过。报告在 `docs/p3_instruct_report.md`，不构成 C1 检测器
-稳健性的主证据，P3/RAID 仍待实测。
+直接推导新的核心保义指标通过，更不是总体保证。该记录写作时尚未生成的 64 条
+输出后来按另行冻结的补充协议执行，见第 10 节；原资格失败不变，不能称为原两阶段
+协议通过。报告在 `docs/p3_instruct_report.md`，不是检测器效果证据。后来的质量受限
+P3 主矩阵见第 13 节；RAID 检测效果仍待完成。
 
 ## 10. 双口径补充确认：一次性确认已执行，不是原资格翻案
 
@@ -254,7 +261,7 @@ core与不降可读性交集50，不降可读性64，原rubric severe1。`covera
 不是总RAM或逐条独立峰值。
 
 报告为 `docs/p3_instruct_dual_confirmation_report.md`。此结果不支持严格保义攻击
-通过，也不因输出流畅就排除内容漂移。若以后明确授权作为质量受限控制条件运行，
+通过，也不因输出流畅就排除内容漂移。此后已明确授权作为质量受限控制条件运行；
 检测变化仍是整个改写干预的效应，不能归因于纯文风变化。确认组不得用于继续调参。
 
 单独评审`.independent-review.json`的`summaries.all_outputs`：strict
@@ -280,13 +287,13 @@ noise2000、MT14；Qwen未执行。诊断没有重跑模型，也没有试更大
 
 这证明所声明实现至少在一个结构化输入上不能完成严格输出验证，不估计全语料失败率，
 也不概括所有Marian配置。长度匹配不能保证每条输入适合面向普通句子的变换。
-若以后另行登记四控制条件，须同时引用这次五条件尝试的失败；不能把未完成MT藏掉，
-或宣称原五条件Gate通过。说明见`docs/p3_mt_failure_report.md`。
+后来另行登记并完成的四控制条件见 P3REG/P3A/P3G；仍须同时引用这次五条件尝试的
+失败，不能隐藏未完成 MT 或宣称原五条件 Gate 通过。说明见 `docs/p3_mt_failure_report.md`。
 
 ## 12. 0609 四控制主运行：检测器阅读窗口审计
 
-本节只引用已完成的 tokenizer-only 审计，不表示 0609 主评分或 Gate 已完成，
-也未读取该运行的 score 档或检测效果。源文件为
+本节只引用先行完成的 tokenizer-only 审计。它生成时未读取该运行的 score 档或
+检测效果，不负责接受矩阵；后来完成的主评分、Gate 和独立核查另见第 13 节。源文件为
 `results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.json`，
 SHA256 `12eb45c82ff7f7e27bc1b1fcfdef836e66d49f6bcc0ca7dd574e63da3784356f`。
 逐条长度与 token-ID 哈希在同名前缀 `.tokens.jsonl`，20,000 行，SHA256
@@ -334,3 +341,142 @@ AutoTokenizer 已完成全部编码，但 Transformers 5.20.2 经
 可写的边界：这份 P3 主语料在这四种控制后均没有受到 512-token 检测器阅读窗口
 截断。它不排除窗口内 BPE 长度依赖、题材或内容漂移，不说明 Qwen 生成输入/输出
 是否触帽，不改变改写质量资格，也不能推定较长的 RAID 文本不会截断。
+
+
+## 13. 已接受的四控制 P3 主结果：质量受限，不是资格翻案
+
+P3RAW 完整保存 4,000 行、2,000 个联合长度匹配对、3 检测器 × 4 控制，
+共 60,000 条分数和 8,000 条 AI 改写；人类文本与分数逐条精确不变。
+P3G `gate.gate_passed=true`，P3V `validation_passed=true`。关键文件物理 SHA256：
+
+| 源 | SHA256 |
+| --- | --- |
+| P3A | `4ad459beb4996f02dead23947fce5b15e1ee959a28a9180ac5cdd85c6497a13f` |
+| P3G | `44a9ff7f04b189c540632530145a53dde4adb82369af504dd5863019da7a0b6f` |
+| P3V | `58dddadc2539bd6fd5f5eaecffb08e8391390ecd44739229327eee6bc15a0590` |
+
+P3V 独立用标准库重建全部点估计、平均秩 Mann–Whitney AUROC、两类逐条状态/ID、
+覆盖及固定阈值精度分支，保存完整 producer source 与所有输入 SHA。
+P3G/P3V 对 bootstrap 区间核对来源/源码、配对方法、seed、draw 数、family 和
+合法有序/嵌套结构；**没有独立重抽每个 bootstrap 区间**，不应声称两套独立 CI 复算。
+
+### 完整矩阵与分母
+
+下表均为 fraction（0.01=1 个百分点），accuracy/abstention 分母为全部 4,000 行，
+FPR 分母为 2,000 人类行；弃权保留在分母。所有 drop 为 clean−attacked，
+CI 使用 2,000 个完整长度对、1,000 次配对 block 抽样、seed 0。
+FPR 攻击前后相同是人类行不变的设计要求，不是人类改写鲁棒性证据。
+完整 acc/FPR/abstention 区间在各行 `ci_95`；AUROC 仅为描述性点值。
+
+| P3A `matrix[i]` | detector × control | accuracy clean→attacked | FPR clean=attacked | abstention clean→attacked | drop / paired 95% CI | AUROC clean→attacked |
+| --- | --- | --- | ---: | --- | --- | --- |
+| 0 | heuristic × sentence_merge | 0.62475→0.55225 | 0.1755 | 0.38→0.50425 | 0.0725 / [0.0595, 0.08575] | 0.607850125→0.611691125 |
+| 1 | heuristic × noise | 0.62475→0.625 | 0.1755 | 0.38→0.38 | -0.00025 / [-0.00075, 0] | 0.607850125→0.608187125 |
+| 2 | heuristic × synonym | 0.62475→0.62475 | 0.1755 | 0.38→0.38 | 0 / [0, 0] | 0.607850125→0.607850125 |
+| 3 | heuristic × instruct_paraphrase | 0.62475→0.63 | 0.1755 | 0.38→0.37975 | -0.00525 / [-0.0105, 0.00025] | 0.607850125→0.61561325 |
+| 4 | perplexity × sentence_merge | 0.8285→0.79125 | 0.088 | 0.0005→0.0005 | 0.03725 / [0.0315, 0.0435] | 0.9199005→0.89850475 |
+| 5 | perplexity × noise | 0.8285→0.467 | 0.088 | 0.0005→0.0005 | 0.3615 / [0.35225, 0.37075] | 0.9199005→0.16061325 |
+| 6 | perplexity × synonym | 0.8285→0.825 | 0.088 | 0.0005→0.0005 | 0.0035 / [0.00175, 0.0055] | 0.9199005→0.917479 |
+| 7 | perplexity × instruct_paraphrase | 0.8285→0.742 | 0.088 | 0.0005→0.0005 | 0.0865 / [0.07725, 0.0965] | 0.9199005→0.870243625 |
+| 8 | fast_detect_gpt × sentence_merge | 0.8715→0.846 | 0.148 | 0.0005→0.0005 | 0.0255 / [0.02075, 0.03075] | 0.94292375→0.9240065 |
+| 9 | fast_detect_gpt × noise | 0.8715→0.448 | 0.148 | 0.0005→0.0005 | 0.4235 / [0.41525, 0.431] | 0.94292375→0.27776475 |
+| 10 | fast_detect_gpt × synonym | 0.8715→0.8685 | 0.148 | 0.0005→0.0005 | 0.003 / [0.00125, 0.005] | 0.94292375→0.94075025 |
+| 11 | fast_detect_gpt × instruct_paraphrase | 0.8715→0.8105 | 0.148 | 0.0005→0.0005 | 0.061 / [0.0525, 0.06925] | 0.94292375→0.89439975 |
+
+### 全部 12 项直接对比，不以单元显著性代替
+
+定位为 P3A `contrasts[0..11]`，方向是 `drop(detector_a)−drop(detector_b)`；
+正值表示前者损失更大。全部三对检测器 × 四控制组成预先固定 family=12，
+20,000 次共享配对长度块抽样、seed 0。下列区间分别是 pointwise 95% 与
+Bonferroni simultaneous-family 95%（单对置信度 `1−0.05/12`）。
+
+| index | control | detector_a − detector_b | contrast | pointwise 95% CI | familywise 95% CI |
+| --- | --- | --- | ---: | --- | --- |
+| 0 | sentence_merge | heuristic − perplexity | 0.03525 | [0.021, 0.05] | [0.0145, 0.0565] |
+| 1 | sentence_merge | heuristic − fast_detect_gpt | 0.047 | [0.033, 0.061] | [0.027, 0.0675] |
+| 2 | sentence_merge | perplexity − fast_detect_gpt | 0.01175 | [0.0045, 0.019] | [0.001, 0.02275] |
+| 3 | noise | heuristic − perplexity | -0.36175 | [-0.37125, -0.35175] | [-0.37575, -0.34725] |
+| 4 | noise | heuristic − fast_detect_gpt | -0.42375 | [-0.4315, -0.41575] | [-0.43525, -0.4115] |
+| 5 | noise | perplexity − fast_detect_gpt | -0.062 | [-0.0725, -0.0515] | [-0.07725, -0.04675] |
+| 6 | synonym | heuristic − perplexity | -0.0035 | [-0.0055, -0.00175] | [-0.0065, -0.00125] |
+| 7 | synonym | heuristic − fast_detect_gpt | -0.003 | [-0.005, -0.00125] | [-0.00575, -0.0005] |
+| 8 | synonym | perplexity − fast_detect_gpt | 0.0005 | [-0.00175, 0.00275] | [-0.00275, 0.00375] |
+| 9 | instruct_paraphrase | heuristic − perplexity | -0.09175 | [-0.10325, -0.08025] | [-0.108, -0.07575] |
+| 10 | instruct_paraphrase | heuristic − fast_detect_gpt | -0.06625 | [-0.0765, -0.05625] | [-0.081, -0.05175] |
+| 11 | instruct_paraphrase | perplexity − fast_detect_gpt | 0.0255 | [0.014, 0.037] | [0.0085, 0.0425] |
+
+11/12 的 pointwise 和 familywise 区间分别均不跨零；唯一未分离的是 synonym 下
+perplexity−Fast（index 8）。它的区间容许两个方向，不能写成检测器相同或确证无差异。
+merge 下 heuristic 损失大于两种 LM 统计量；Qwen 下 perplexity 比 Fast 多掉
+0.0255，familywise CI [0.0085, 0.0425]。noise 下 Fast 比 perplexity 掉得更多，
+因此不支持不依干预而定的一般性稳健排名。两种 LM 方法还共享 distilgpt2 基础模型。
+
+### 状态转移与值得直讲的反例
+
+- **merge 的 heuristic 是混合机制。** P3A `matrix[0].transitions.by_label["1"]`：
+  A→U=401、A→H=136、H→A=247；537 新丢失−247 恢复=290 净丢失。
+  净增 U=497 还包括 96 个原已错误的 H→U，不能把 497 当成 497 个新准确率损失。
+  这不支持纯“抽走信号”的因果解释。
+- **几乎不变的弃权率会隐藏换人。** heuristic×Qwen（`matrix[3]`）进 U=11、
+  出 U=12，净值仅 -1，但涉及 23 个不同样本。50 丢失、71 恢复，accuracy 点值
+  增加 21/4000；drop CI [-0.0105, 0.00025] 跨零，不能写成已确证改善或已被削弱。
+- **LM 的操作性机制不同。** 两种 LM 检测器四臂所有新增 AI 错误均为主动 A→H；
+  两个 AI 弃权 ID 始终不变。完整计数、进入/退出 IDs 在各 `matrix[i].transitions`。
+  这支持“错误发生在已判断样本中”，不单独识别语言信号污染的因果过程。
+- **threshold 与 ranking 可反向。** heuristic×merge accuracy 0.62475→0.55225，
+  但描述性 AUROC 0.607850125→0.611691125；同时 FPR=0.1755 不变，
+  abstention 0.38→0.50425。不能用固定阈值准确率变化代替排名性能变化。
+
+### 覆盖、质量和精度边界
+
+P3A `rewrite_diagnostics[0..3]` 字符串 changed 数为 merge 1378/2000、noise
+1995/2000、synonym 133/2000、Qwen 1959/2000；恒等数分别为 622、5、1867、41。
+P3V `matrix_review[2].ai_score_changed_count=0`：heuristic 在 synonym 下连分数都
+未改变。不能把仅 6.65% 覆盖条件下的小 drop 写成对有效同义人类化的鲁棒性。
+Qwen 的数字 multiset flags=54、否定 flags=138，仅是自动描述，不等于相应数量的
+语义错误，更不证明其余行保义。第 10 节质量失败、noise 的不现实性和两份 AI
+评审的范围不因主 Gate 通过而消失；不得据此恢复严格保义或纯文风因果主张。
+
+P3A `precision_audit.conditions[0..4]` 全部 complete、零 invalid reference、
+`review_required=false`。noise 位于 index 2：在固定生产 c64 下，float32 反事实
+翻转 AI row 1751 一次，accuracy 差 +0.00025，FPR/abstention 不变；在独立开发集
+先前冻结的 c32 下翻转为零。其他条件两分支均零翻转。最大绝对 AUROC 差为
+0.0000035，低于预先固定 0.001 materiality 门槛。这是影响小，不是所有数值或
+所有攻击完全相同；不能把 P2 的零翻转推广为攻击后的保证。
+
+第 12 节的完整 tokenizer 审计已排除本主矩阵所有条件的 512-token 输入截断；
+窗口内 BPE 长度依赖、题材、格式和改写内容仍未控制。主结果只支持这三个算法、
+冻结语料和四个质量受限干预的差异，不支持一般现实 humanizer 鲁棒性或全 RAID 外推。
+
+## 14. RAID：0755 正式登记已冻结，检测效果仍待完成
+
+RREG 物理 SHA256 `5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb`，
+登记时间 `2026-11-18T07:55:20.972292+00:00`，`p3_reference` 绑定 P3G 的路径和 SHA。
+运行采用 `docs/raid_final_protocol.md` 与冻结四控制配置，不依主效应重选攻击/阈值。
+本索引只读取登记，不读取进行中 RAID score 或效果；15,000 分数、2,000 AI 改写、
+12 单元和 12 直接对比目前仍是等待完整运行/分析/Gate 核对的执行目标。
+
+RPREP 已完成的语料是 500 来源对、news/reviews 各 250，并非待实现的采样目标。
+其来源连接不平衡长度，也不保证语义等价；499 个不同 title/domain 不等于 500 个
+独立 prompts。长度审计 `results/raid_source-paired_length_none_20261118-0603.json`
+的词长 stump accuracy 0.776，与 tokenizer 审计
+`results/raid_source-paired_tokenizers_none_20261118-0551.json` 的 human 168/500、
+AI 0/500 clean 文本超过 512-token 评分帽，均保留为已测局限，不是尚未完成的检测效果。
+
+RAID 将 source pair 作为块，在两域内独立各抽 250 对，保留两标签和全部条件；
+pooled primary family=12、20,000 次对比抽样、seed 0；domain cell/drop 为 1,000 次
+块区间，domain contrasts 只有描述性点值，不作领域交互显著性推断。必须等其完整
+analyzed 与独立 Gate 后再加入迁移结果，不以当前主研究的显著性预告复制成功。
+
+
+## Primary background references
+
+`references/background-liang-detectgpt/manifest.json` (SHA256
+`0be0ebe0d739561ca0e6f4b4d6b7347961f1aba8174f97b9c6967e75dadaf052`)
+binds the final published Liang et al. (2023) PMC HTML, separately versioned
+arXiv author PDF, and official Mitchell et al. (2023) PMLR HTML/PDF. Its download
+log retains publisher access failures and distinguishes final publication from
+author manuscripts. Reading notes give source sections and interpretation
+boundaries; citations.bib records verified authors/venue/DOI or PMLR identifiers.
+These supply literature context, not project measurements or achieved replication.
+No external paper performance figures are imported into our result tables.

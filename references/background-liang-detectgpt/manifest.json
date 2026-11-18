@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "created_at_utc": "2026-11-18T08:33:28.942791+00:00",
+  "scope": "Download/read/verify two primary background articles only; no experiment, model, detector score file or paper-body modification",
+  "provenance": {
+    "git_commit": "771adce1c53dacb242421210894217c130a67525",
+    "python_executable": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "python_version": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pdftotext_version": "pdftotext version 26.03.0"
+  },
+  "web_verified_primary_urls": [
+    "https://doi.org/10.1016/j.patter.2023.100779",
+    "https://www.cell.com/patterns/fulltext/S2666-3899(23)00130-7",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
+    "https://arxiv.org/abs/2304.02819v3",
+    "https://proceedings.mlr.press/v202/mitchell23a.html",
+    "https://proceedings.mlr.press/v202/mitchell23a/mitchell23a.pdf",
+    "https://proceedings.mlr.press/pmlr-license-agreement.pdf"
+  ],
+  "downloads_manifest": {
+    "path": "references/background-liang-detectgpt/downloads.json",
+    "bytes": 13440,
+    "sha256": "5d18f13f73c401667ed24e8ff07ffec38a65bdd27d09194ee9d9c1f5322107ab"
+  },
+  "articles": [
+    {
+      "citation_key": "liang2023gpt",
+      "title": "GPT detectors are biased against non-native English writers",
+      "authors": [
+        "Weixin Liang",
+        "Mert Yuksekgonul",
+        "Yining Mao",
+        "Eric Wu",
+        "James Zou"
+      ],
+      "year": 2023,
+      "venue": "Patterns",
+      "volume": "4",
+      "issue": "7",
+      "article_number": "100779",
+      "doi": "10.1016/j.patter.2023.100779",
+      "publication_date_displayed": "2023-07-10",
+      "issue_collection_date_displayed": "2023-07-14",
+      "publication_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
+      "primary_source_status": "Original published article deposited in PMC courtesy of Elsevier, not a secondary summary",
+      "author_preprint": {
+        "id": "2304.02819v3",
+        "revision_date": "2023-07-10",
+        "url": "https://arxiv.org/abs/2304.02819v3"
+      },
+      "licenses": [
+        {
+          "applies_to": "Final published article",
+          "identifier": "CC-BY-NC-ND-4.0",
+          "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "evidence": "liang/pmc_article.html Copyright and License information explicitly states this license"
+        },
+        {
+          "applies_to": "arXiv v3 author manuscript",
+          "identifier": "arXiv non-exclusive distribution license",
+          "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+          "evidence": "liang/arxiv_v3_abstract.html view-license link; not the final article license"
+        }
+      ],
+      "read_locators": [
+        "Published article: GPT detectors exhibit bias against non-native English authors",
+        "Published article: Mitigating bias through linguistic diversity enhancement of non-native samples",
+        "Published article: Discussion",
+        "Author manuscript: Discussion limitations paragraph"
+      ],
+      "supported_background": "Liang et al. documented false accusations of AI authorship on non-native English essays among the public detectors they evaluated, and showed that lexical rewriting changed detector decisions.",
+      "limitations": [
+        "Different essay populations and assignments; not matched learner/correction counterfactuals",
+        "Historical evaluated public detectors do not represent every present or future detector",
+        "Semantic fidelity of every lexical rewrite is not established by detection changes",
+        "Final published and author-manuscript estimates differ; do not mix versions",
+        "No external detector-performance figures are copied into the project paper"
+      ]
+    },
+    {
+      "citation_key": "pmlr-v202-mitchell23a",
+      "title": "DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature",
+      "authors": [
+        "Eric Mitchell",
+        "Yoonho Lee",
+        "Alexander Khazatsky",
+        "Christopher D. Manning",
+        "Chelsea Finn"
+      ],
+      "year": 2023,
+      "venue": "Proceedings of the 40th International Conference on Machine Learning",
+      "series": "Proceedings of Machine Learning Research",
+      "volume": "202",
+      "pages": "24950-24962",
+      "conference_dates_displayed": "2023-07-23/2023-07-29",
+      "doi": null,
+      "doi_note": "No DOI is listed on the official publication page; use the PMLR citation/URL",
+      "publication_source": "https://proceedings.mlr.press/v202/mitchell23a.html",
+      "pdf": "https://proceedings.mlr.press/v202/mitchell23a/mitchell23a.pdf",
+      "licenses": [
+        {
+          "applies_to": "PMLR standard publication agreement",
+          "identifier": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "evidence": "detectgpt/pmlr_publication_agreement.pdf clause2; official publisher template, not a paper-specific signed agreement",
+          "article_specific_imprint": "mitchell23a.pdf first page states copyright2023 by the authors; no separate CC marker was identified in that imprint"
+        }
+      ],
+      "read_locators": [
+        "PDF Section3: source-model scoring and primary white-box setting",
+        "PDF Section4, Equation1 and Algorithm1: normalized perturbation discrepancy",
+        "PDF Section5.2: proxy/black-box settings",
+        "PDF Section6 Limitations: scoring access, perturbation quality and computational cost"
+      ],
+      "supported_background": "Mitchell et al. introduced DetectGPT, which compares a passage log probability with those of perturbed passages to approximate local probability curvature without training a separate detector.",
+      "limitations": [
+        "Source-model scoring access and perturbation quality matter",
+        "Proxy scoring is a separate evaluated condition, not a license for arbitrary-surrogate equivalence",
+        "DetectGPT textual perturbations differ from Fast-DetectGPT analytic conditional moments",
+        "No new experiment or claimed reproduction of the authors performance"
+      ]
+    }
+  ],
+  "reading_notes": {
+    "path": "references/background-liang-detectgpt/reading_notes.md",
+    "bytes": 5566,
+    "sha256": "de0b7189fe2bbffea5591f22ea42e3f946f465196ddbe0c94a0814cf94f85dd1"
+  },
+  "bibtex": {
+    "path": "references/background-liang-detectgpt/citations.bib",
+    "bytes": 1000,
+    "sha256": "8b33018d6af033944b182c5fd9918d6928fb43aa32b8ad4730ea2e1ce11efd9e"
+  },
+  "artifacts": [
+    {
+      "path": "references/background-liang-detectgpt/citations.bib",
+      "bytes": 1000,
+      "sha256": "8b33018d6af033944b182c5fd9918d6928fb43aa32b8ad4730ea2e1ce11efd9e"
+    },
+    {
+      "path": "references/background-liang-detectgpt/detectgpt/mitchell23a.pdf",
+      "bytes": 1940994,
+      "sha256": "9308930c0fe31b344c6fd017ea327696b185158b3b517c9d8631f0581a9d0081"
+    },
+    {
+      "path": "references/background-liang-detectgpt/detectgpt/mitchell23a.txt",
+      "bytes": 102300,
+      "sha256": "cbcd5330e5fad85a1b9934fbd458f2a859768e43c3853c797fd40cf6ed1e0587"
+    },
+    {
+      "path": "references/background-liang-detectgpt/detectgpt/pmlr_article.html",
+      "bytes": 16167,
+      "sha256": "00e08c78c3ba03a01708e5c1b2653e62658aca5730365f29586b5fe0009e141e"
+    },
+    {
+      "path": "references/background-liang-detectgpt/detectgpt/pmlr_article.txt",
+      "bytes": 6000,
+      "sha256": "e5d953255b0e08d1f6a566e68210aef3207e8b27471918e7a8d466e591a56c3c"
+    },
+    {
+      "path": "references/background-liang-detectgpt/detectgpt/pmlr_publication_agreement.pdf",
+      "bytes": 125997,
+      "sha256": "3a3eac0ebdded57660c12c59028c5429b6d2b328be2c6fde534a104438444c31"
+    },
+    {
+      "path": "references/background-liang-detectgpt/detectgpt/pmlr_publication_agreement.txt",
+      "bytes": 3736,
+      "sha256": "42a8f0886784876a0cc62ec9b86ba693b08e94156d60f00e9106f794faab315d"
+    },
+    {
+      "path": "references/background-liang-detectgpt/downloads.json",
+      "bytes": 13440,
+      "sha256": "5d18f13f73c401667ed24e8ff07ffec38a65bdd27d09194ee9d9c1f5322107ab"
+    },
+    {
+      "path": "references/background-liang-detectgpt/liang/arxiv_v3.pdf",
+      "bytes": 2004775,
+      "sha256": "9019ad9a465a7e5a6d13e372a1eccbb51321aa50a046e4510385865234194efb"
+    },
+    {
+      "path": "references/background-liang-detectgpt/liang/arxiv_v3.txt",
+      "bytes": 33276,
+      "sha256": "368cbe63ef69fc376e3af65fbb6cfd550ace97a6a954fe1c9580d584f57e7214"
+    },
+    {
+      "path": "references/background-liang-detectgpt/liang/arxiv_v3_abstract.html",
+      "bytes": 41939,
+      "sha256": "4209fbf64ac21b267520aae85888762e4929e8ff91c6b2199a39aace2b8e287e"
+    },
+    {
+      "path": "references/background-liang-detectgpt/liang/arxiv_v3_abstract.txt",
+      "bytes": 4878,
+      "sha256": "04c5ba040311dad37fa2ad8effc13898e5d63aaa9604f2bc52d7cc873774196e"
+    },
+    {
+      "path": "references/background-liang-detectgpt/liang/pmc_article.html",
+      "bytes": 123832,
+      "sha256": "9912c3042b3f8112132c8f5108c84b1695a505f0f757a50a962049c4ad72c203"
+    },
+    {
+      "path": "references/background-liang-detectgpt/liang/pmc_article.txt",
+      "bytes": 24723,
+      "sha256": "8e9fc1ac72c601666f1fb2f936f8d6158c00ff575a45b8159cee6ad664282115"
+    },
+    {
+      "path": "references/background-liang-detectgpt/reading_notes.md",
+      "bytes": 5566,
+      "sha256": "de0b7189fe2bbffea5591f22ea42e3f946f465196ddbe0c94a0814cf94f85dd1"
+    }
+  ],
+  "derivations": {
+    "pdf_text": "pdftotext -layout, from each archived PDF, no OCR or content editing",
+    "html_text": "stdlib HTMLParser text extraction dropping script/style only, whitespace-separating block tags; derived convenience text, original HTML retained"
+  },
+  "access_limits": [
+    "Cell publisher endpoint HTTP403 saved as failed download metadata",
+    "PMC PDF endpoint returned browser-check HTML, rejected by %PDF signature verification; no fake PDF written",
+    "Final Liang article archived as original PMC HTML; author preprint PDF separately identified, not mislabeled as the final journal PDF"
+  ],
+  "citation_boundaries": [
+    "Background only, not evidence validating our measured detector effects",
+    "No paper body edited",
+    "No model/attack/detector/score/CI computation",
+    "No secondary source substituted for either original article"
+  ]
+}
