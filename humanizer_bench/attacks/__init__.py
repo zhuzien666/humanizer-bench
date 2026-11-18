@@ -2,6 +2,7 @@
 
 from .back_translation import BackTranslationAttack
 from .base import BaseAttack
+from .contextual_synonym import ContextualSynonymAttack
 from .noise import NoiseAttack
 from .sentence_merge import SentenceMergeAttack
 from .synonym import WordNetSynonymAttack
@@ -12,4 +13,5 @@ __all__ = [
     "SentenceMergeAttack",
     "BackTranslationAttack",
     "WordNetSynonymAttack",
+    "ContextualSynonymAttack",
 ]

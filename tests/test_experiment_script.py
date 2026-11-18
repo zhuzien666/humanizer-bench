@@ -512,3 +512,21 @@ def test_translation_metadata_uses_explicit_model_ids_and_beams():
         assert row["effective_generation_config"]["num_beams"] == 4
         assert row["effective_generation_config"]["do_sample"] is False
         assert row["requested_model_dtype"] is None
+
+
+def test_contextual_synonym_factory_paths_and_model_resources(config, tmp_path):
+    config["attacks"] = [{"name": "contextual_synonym", "params": {
+        "tagger_path": os.path.relpath(tmp_path / "tagger", experiment.ROOT), "tagger_sha256": "a" * 64,
+        "wordnet_path": os.path.relpath(tmp_path / "wordnet.zip", experiment.ROOT), "wordnet_sha256": "b" * 64,
+    }}]
+    resolved, components = experiment._resolve_config(config)
+    attack = components["attacks"][0]
+    params = resolved["attacks"][0]["params"]
+    assert params["tagger_path"] == str((tmp_path / "tagger").resolve())
+    assert params["wordnet_path"] == str((tmp_path / "wordnet.zip").resolve())
+    metadata = experiment._model_info(components)[0]
+    assert metadata["model_id"] == "distilbert/distilroberta-base"
+    assert metadata["revision"] == "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b"
+    assert metadata["resources"]["tagger_sha256"] == "a" * 64
+    assert metadata["resources"]["wordnet_sha256"] == "b" * 64
+    assert not metadata["loaded_in_current_run"]

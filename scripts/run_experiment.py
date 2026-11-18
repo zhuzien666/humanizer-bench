@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from humanizer_bench.attacks import (  # noqa: E402
-    BackTranslationAttack, NoiseAttack, SentenceMergeAttack, WordNetSynonymAttack,
+    BackTranslationAttack, ContextualSynonymAttack, NoiseAttack, SentenceMergeAttack, WordNetSynonymAttack,
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
@@ -49,6 +49,10 @@ def _resolve_spec(spec, factories, seed=None):
         params["path"] = str((ROOT / Path(params["path"])).resolve())
     if spec["name"] == "synonym" and "wordnet_path" in params:
         params["wordnet_path"] = str((ROOT / Path(params["wordnet_path"])).resolve())
+    if spec["name"] == "contextual_synonym":
+        for key in ("wordnet_path", "tagger_path"):
+            if key in params:
+                params[key] = str((ROOT / Path(params[key])).resolve())
     signature = inspect.signature(factory)
     if seed is not None and "seed" in signature.parameters:
         params.setdefault("seed", seed)
@@ -81,6 +85,7 @@ def _resolve_config(config):
             "noise": NoiseAttack,
             "back_translation": BackTranslationAttack,
             "synonym": WordNetSynonymAttack,
+            "contextual_synonym": ContextualSynonymAttack,
         },
     }
     components = {}
@@ -100,7 +105,7 @@ def _git(*args):
 
 def _provenance():
     versions = {}
-    for package in ("torch", "transformers", "datasets", "huggingface-hub", "tokenizers"):
+    for package in ("torch", "transformers", "datasets", "huggingface-hub", "tokenizers", "nltk"):
         try:
             versions[package] = version(package)
         except PackageNotFoundError:
@@ -324,6 +329,24 @@ def _model_info(components):
                 )
             models.append(entry)
     for index, attack in enumerate(components.get("attacks", [])):
+        if isinstance(attack, ContextualSynonymAttack):
+            entry = {
+                "component": attack.name, "attack_index": index,
+                "role": "independent masked-LM lexical candidate scorer",
+                "model_id": attack.model_name, "revision": attack.revision,
+                "loaded_in_current_run": attack._model is not None,
+                "requested_model_dtype": "float32", "max_context_tokens": attack.max_context_tokens,
+                "context_words_each_side": attack.context_words,
+                "resources": {"wordnet_path": attack.wordnet_path, "wordnet_sha256": attack.wordnet_sha256,
+                              "tagger_path": attack.tagger_path, "tagger_sha256": attack.tagger_sha256},
+            }
+            if attack._model is not None:
+                entry.update(
+                    resolved_revision=getattr(attack._model.config, "_commit_hash", None),
+                    device=str(attack._model.device), dtype=str(attack._model.dtype),
+                    torch_num_threads=attack._torch.get_num_threads(),
+                )
+            models.append(entry)
         if isinstance(attack, BackTranslationAttack):
             for model_name, requested, loaded in (
                 (attack.forward_model_name, attack.forward_revision, attack._forward),
