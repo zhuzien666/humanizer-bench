@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-11-18T09:06:05.171891+00:00",
+  "backend": "auto",
+  "scope": "Tokenizer APIs only; no model construction, model weights, forward, generation or score file reads",
+  "framework_import_policy": "AutoTokenizer transitive imports allowed and recorded",
+  "config": {
+    "dataset": {
+      "name": "raid-source-paired",
+      "params": {
+        "path": "results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+        "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": ".cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ],
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0
+  },
+  "sources": {
+    "config": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/configs/raid_four_controls.json",
+      "sha256": "a9bbea85e0805d333f8b48a338ac9aafded2033c35e076804eb27a520a4c8474",
+      "bytes": 2281
+    },
+    "registration": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_four-control-registration_20261118-0755.json",
+      "sha256": "5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb",
+      "bytes": 15005
+    },
+    "corpus": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+      "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071",
+      "bytes": 2395020
+    },
+    "rewrites": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl",
+      "sha256": "ab5ba9c4618a776e6d0afd7e865f97639bb319405032236746907abd083dae48",
+      "bytes": 10417255,
+      "row_count": 2000,
+      "complete": true
+    }
+  },
+  "provenance": {
+    "git_commit": "4406336567aa2f64de2d15e5f86b4eb0e95ebd46",
+    "git_branch": "sprint",
+    "git_status": "?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrite-audit.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.scores.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json\n?? results/raid_source-paired_none_four-control-attempt_20261118-0755.json",
+    "script_sha256": "8f1be03195497272e6474310cf1f37da04df3ac3ec4c285e914981cd2dc892a0",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    },
+    "helper_sha256": "4f39309a0fbcadef29b018e63078426223c7855a3377f176e9b4b94676d23904"
+  },
+  "tokenizer": {
+    "backend": "auto",
+    "class": "GPT2Tokenizer",
+    "model_id": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "local_files_only": true,
+    "input_cap": 512,
+    "add_special_tokens": true,
+    "truncation_side": "right",
+    "files": {
+      "config.json": {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/fed02aafb76b46aa5da200966f9e42262e758023",
+        "sha256": "4ec5947c1d59fee6212cdf3b0ec1a53eac02092554c5ff0a733488cbd2c64f3a",
+        "bytes": 762
+      },
+      "tokenizer_config.json": {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/be4d21d94f3b4687e5a54d84bf6ab46ed0f8defd",
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+        "bytes": 26
+      },
+      "tokenizer.json": {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/4b988bccc9dc5adacd403c00b4704976196548f8",
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "bytes": 1355256
+      },
+      "vocab.json": {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/1f1d9aaca301414e7f6c9396df506798ff4eb9a6",
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+        "bytes": 1042301
+      },
+      "merges.txt": {
+        "path": "/Users/zienzhu/.cache/huggingface/hub/models--distilbert--distilgpt2/blobs/226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "bytes": 456318
+      }
+    }
+  },
+  "runtime": {
+    "frameworks_imported": [
+      "torch"
+    ],
+    "transformers_module_imported": true,
+    "python_executable": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "model_forwards": 0,
+    "generations": 0,
+    "environment_modified": false
+  },
+  "validation_passed": true,
+  "token_lengths_artifact": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.tokens.jsonl",
+    "sha256": "3295f4eb017b3cda1ea4d820da36f105d7c16b46d6a0c380c0872ba0b2cfa94d",
+    "bytes": 4632844,
+    "row_count": 5000,
+    "complete": true
+  },
+  "finished_at_utc": "2026-11-18T09:06:09.235404+00:00",
+  "wall_seconds": 4.063405666995095
+}

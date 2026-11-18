@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "study": "RAID",
+  "status": "completed",
+  "original_automated_gate_passed": false,
+  "post_review_acceptance": {
+    "accepted": true,
+    "production_precision": "registered production64",
+    "original_gate_override": false
+  },
+  "inputs": {
+    "registration": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_four-control-registration_20261118-0755.json",
+      "sha256": "5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb"
+    },
+    "experiment": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json",
+      "sha256": "13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea"
+    },
+    "analysis": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json",
+      "sha256": "e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d"
+    },
+    "failed_gate": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_transfer-gate_20261118-091939-412437.json",
+      "sha256": "d0e30ae3d381093e7b4553554359a65163ca1638e66775118b71b737ee63f40a"
+    },
+    "review": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_precision-review_20261118-092704-427875.json",
+      "sha256": "f567d59bfbd2b5d49ff859843da8c0bab13d4fc3ddc7db4a57a10c4d42a05e2f"
+    },
+    "adjudication": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/docs/raid_precision_adjudication.md",
+      "sha256": "2977f4c3e0a7507f8da0b3b8ad46c848b30c50b013a01f0b469956fc1a7d1d88"
+    }
+  },
+  "started_at_utc": "2026-11-18T09:41:09.022819Z",
+  "provenance": {
+    "script_sha256": "1aff2dcf28ba40d0efbd5e2eba59c85f3b44271ec70735523a208d3f8a6d7c27",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git_commit": "22a0415116b0d347f81f3d2c9703ec2ad1acd7d9"
+  },
+  "validation_scope": "Frozen automatic Gate rerun unchanged to its exact precision stop; original precision reconstruction and every remaining Gate check completed. Primary CI identity is proved from exact original call arguments; no 20k redraw. Bound independent review, not this validator, actually reran36 cell-drop bootstraps. Absolute metric intervals are not declared invariant.",
+  "automatic_gate_replay": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.automatic-replay/raid_three-detectors_transfer-gate_20261118-094109-040681.json",
+    "sha256": "08374f83171480d157fddc61b3007b4fb9a3d03b72b9a2fbfaf19b848291e5ee",
+    "original_gate_still_failed": true
+  },
+  "precision_review": {
+    "review_required_retained": true,
+    "materiality_threshold_retained": 0.001,
+    "verified_pair_losses": 6000,
+    "primary_contrasts_with_identical_arguments": 12,
+    "primary_argument_hashes": [
+      {
+        "attack_index": 0,
+        "detector_a_index": 0,
+        "detector_b_index": 1,
+        "sha256": "a32119c8bbe43bca8f54fd7e8b2aa5a6f43009e39db79ef783bb7e7de8ebb1b9"
+      },
+      {
+        "attack_index": 0,
+        "detector_a_index": 0,
+        "detector_b_index": 2,
+        "sha256": "2aaae5a7b4eddf01bbb8909861b552be1ab65f941f87fe97a046bd1b413eed07"
+      },
+      {
+        "attack_index": 0,
+        "detector_a_index": 1,
+        "detector_b_index": 2,
+        "sha256": "b84aee388f3fe4dd7aaa91b5749fd3186f693f06fb1d4da527de4cbb9a673dd7"
+      },
+      {
+        "attack_index": 1,
+        "detector_a_index": 0,
+        "detector_b_index": 1,
+        "sha256": "ad1cdab3176219d5b8097667a58ef7aa0bcb491f3398728fcb48056a9e15e8f3"
+      },
+      {
+        "attack_index": 1,
+        "detector_a_index": 0,
+        "detector_b_index": 2,
+        "sha256": "d74923f006f1ed9c42e2102a4230fcee81861d003dcc9d162daf142d435184cd"
+      },
+      {
+        "attack_index": 1,
+        "detector_a_index": 1,
+        "detector_b_index": 2,
+        "sha256": "a03e83a7841569f6ee2f1c1d9ee4804e29f9448d7b577ad23f47fea5513df827"
+      },
+      {
+        "attack_index": 2,
+        "detector_a_index": 0,
+        "detector_b_index": 1,
+        "sha256": "042cf6a6d91276d54d1fd150e27d6eca159d621ef272303ba806c1a1186a7f2d"
+      },
+      {
+        "attack_index": 2,
+        "detector_a_index": 0,
+        "detector_b_index": 2,
+        "sha256": "8c9106708e453614cbee7ef507b5cecf4d85e94df64adfc1070654185efc548d"
+      },
+      {
+        "attack_index": 2,
+        "detector_a_index": 1,
+        "detector_b_index": 2,
+        "sha256": "239e5d7f8e8eb1e92e78857df2622a57af14f7a5039d2d54a705116ed41849b9"
+      },
+      {
+        "attack_index": 3,
+        "detector_a_index": 0,
+        "detector_b_index": 1,
+        "sha256": "96fc7e748a1f63bfe69101dfd25a1efe18a9c5a3d73314ca4db610c95f579dc2"
+      },
+      {
+        "attack_index": 3,
+        "detector_a_index": 0,
+        "detector_b_index": 2,
+        "sha256": "d34eb69744a3d6430a38de1b9d443b1ce4017e9792f8998f1c771423c6aae939"
+      },
+      {
+        "attack_index": 3,
+        "detector_a_index": 1,
+        "detector_b_index": 2,
+        "sha256": "5f32a55f339c51df3f5b8b0c6b530d350aa01eef3100ff49b4934262c5e04a5b"
+      }
+    ],
+    "cell_drop_empirical_endpoint_difference": 0.0,
+    "absolute_metric_CIs_claimed_invariant": false,
+    "absolute_metrics_and_AUROC_claimed_invariant": false,
+    "classification_sensitivity": {
+      "pooled_accuracy": -0.001,
+      "pooled_fpr": 0.002,
+      "reviews_accuracy": -0.002,
+      "reviews_fpr": 0.004
+    }
+  },
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "raid-source-paired",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+        "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ]
+  },
+  "corpus": {
+    "n": 1000,
+    "counts_by_label": {
+      "0": 500,
+      "1": 500
+    },
+    "counts_by_source": {
+      "liamdugan/raid:news:human": 250,
+      "liamdugan/raid:news:gpt3": 250,
+      "liamdugan/raid:reviews:human": 250,
+      "liamdugan/raid:reviews:gpt3": 250
+    },
+    "sha256": "54a31eda0a093b32fb37c8d9480e557bd48b23af765f8885460f76a83ea5187c",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+    "input_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+      "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+    }
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "requested_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "max_input_tokens": 512,
+      "torch_num_threads": 4
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "sampling_model_id": "distilbert/distilgpt2",
+      "sampling_model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "max_input_tokens": 512,
+      "minimum_english_words": 5,
+      "criterion_threshold": -0.3237347833091946,
+      "precision_audit": true,
+      "conditional_moments_dtype": "torch.float64",
+      "score_mapping": "uncalibrated sigmoid(raw_discrepancy - criterion_threshold); valid ties nudged away from reserved 0.5",
+      "resolved_revision": null,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    },
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 3,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 1024,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "source_provenance": {
+    "git_commit": "771adce1c53dacb242421210894217c130a67525",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json\n?? results/raid_source-paired_none_four-control-attempt_20261118-0755.json",
+    "runner_sha256": "f3ce11766b794a5d51144429abf951e192ceb12c04b9ed126ff9015f1572f80a",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "registered_analysis": {
+    "n_bootstrap": 1000,
+    "contrast_bootstrap": 20000,
+    "seed": 0,
+    "contrast_family_size": 12,
+    "family_correction": "Bonferroni familywise95% plus pointwise95%; all detector pairs within each of4conditions; separate family from main P3",
+    "strata": {
+      "field": "domain",
+      "pairs_by_domain": {
+        "news": 250,
+        "reviews": 250
+      },
+      "unit": "source_pair_id",
+      "domain_contrasts": "descriptive_only"
+    }
+  },
+  "dimensions": {
+    "n_rows": 1000,
+    "n_pairs": 500,
+    "detectors": 3,
+    "attacks": 4,
+    "score_rows": 15000,
+    "rewrite_rows": 2000,
+    "primary_contrasts": 12
+  },
+  "coverage_of_original_gate": {
+    "prefix_through_precision_stop": "unchanged original validate replay",
+    "precision_reconstruction_after_stop": "independent exact comparison via paired.precision_by_condition",
+    "authorization_strata_counts_methods": "original tail predicates retained",
+    "pooled_and_domain_cells_contrasts": "unchanged original _cells/_contrasts helpers",
+    "rewrite_diagnostics_expected_dimensions": "original tail predicates retained"
+  },
+  "limitations": [
+    "Noise is a destructive unrealistic humanizer control.",
+    "Original conservative synonym had zero pilot coverage; unchanged scores cannot establish robustness to effective rewriting.",
+    "Qwen revised64 joint45/64 and one shared severe error failed supplementation; retained only by explicit control authorization.",
+    "P1 matches word/character lengths across Alpaca and news, not genre/topic/prompt.",
+    "PPL and Fast statistics share one distilgpt2 base family.",
+    "Quality reviews are AI-assisted, not blinded human annotation or population guarantees.",
+    "MT technical failure on a69-token Markdown table remains reported; the five-condition attempt produced no scores and is not a completed matrix. Four remaining arms were selected before any detector outcome.",
+    "RAID human/AI word length is strongly separated: fixed OOF word-stump accuracy0.776; source-pair title/domain linkage is not semantic equivalence or length matching.",
+    "Scoring tokenizer clean >512:human168/500,AI0/500. Same frozen scoring limits retained.",
+    "500 source-ID pairs but499 distinct title/domain combinations; source-pair uncertainty omits repeated-title dependence.",
+    "Publisher literal gpt3/sampling/no-penalty release tags do not resolve conflicting model/backend/source descriptions in references.",
+    "Original automatic Gate remains failed; acceptance is retrospective explicit numerical reassessment.",
+    "Absolute accuracy, FPR, AUROC and their intervals are not precision-invariant claims."
+  ],
+  "finished_at_utc": "2026-11-18T09:41:09.801694Z",
+  "wall_seconds": 0.7788321249827277
+}

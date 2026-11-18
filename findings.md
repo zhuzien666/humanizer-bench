@@ -315,3 +315,43 @@ difference0.00025 is below the frozen0.001materiality threshold. Its fixed
 float32 development cutoff flips none. No numerical review flag remains.
 RAID keeps all previously fixed systems,cohort and analysis; no threshold or
 attack choice is made from the main effects. Its detector results remain pending.
+
+
+## Completed RAID transfer and final claim boundary
+
+The fixed 500-source-pair transfer completes 1,000 texts, 2,000 rewrites and
+15,000 scores. Its measured source is
+`results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json`.
+The original automatic Gate correctly stops at its numerical review flag.
+Independent diagnosis, explicit adjudication and
+`results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json`
+complete the remaining checks and accept registered production64. The original
+failed Gate, true flag, 0.001 policy and observations remain unchanged. See
+`docs/raid_precision_adjudication.md` for the cause and paired-invariance proof.
+The final independent study review finds no point/transition/coverage mismatch.
+
+RAID clean accuracy/FPR/abstention are 0.665/0.198/0.004 for the heuristic,
+0.680/0.630/0.001 for perplexity, and 0.858/0.258/0.001 for Fast. Perplexity's
+AUROC of 0.93848 coexists with 315/500 human false positives. No RAID calibration
+is performed. Only 3/12 familywise direct contrasts exclude zero, all under
+noise. Qwen perplexity-minus-Fast is 0.018 with familywise interval [0, 0.037],
+which does not confirm separation. The noise contrast changes from -0.062 in
+main to +0.040 in RAID: a descriptive reversal, not a between-population test.
+Heuristic merging loses 69 active decisions and gains 55, net 14, with no A→U
+losses. Its one new neutral input was already incorrect. A general pure-abstention
+mechanism is unsupported. Source pairing retains length separation and
+asymmetric scoring visibility, as documented in the transfer report.
+
+C1 is partially supported and narrowed to conditional algorithm-by-intervention
+contrasts. Strictly equivalent readable-humanizer robustness, a universal ranking
+and a causal style-signal account are not established. C2 remains a historical,
+single-detector, sentence-level human-only result from one corpus. C3 concerns
+this project's neutral-state/tie convention and does not establish machine-text
+sensitivity. Optional P4 has not been added.
+
+The finished `paper/paper.md` and `paper/supplement.md` quote archived measurements.
+Both figures have source manifests, vector/raster exports and visual checks;
+failed layouts remain. Scores, rewrite texts and intermediate statistics support
+archive-only reassessment without model reruns. Final software verification:
+`367 passed in 22.88s`, exit0, stored in
+`results/software_full-suite_20261118-095141-634776.json`.

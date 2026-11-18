@@ -126,8 +126,45 @@ def load_contrasts(path):
     _require(set(indexed) == expected, "Missing contrast grid entries")
     return {"rows": [indexed[key] for key in sorted(expected)], "detectors": detectors, "attacks": attacks,
             "source": file_info(path), "analysis_config": data["analysis_config"],
+            "corpus": data.get("corpus"), "dataset": data["config"].get("dataset"),
+            "models": data.get("models"), "producer_provenance": data.get("provenance"),
             "precision_audit": data.get("precision_audit"), "limitations": data.get("limitations"),
             "gate_note": "Completed analysis is not itself a study Gate acceptance"}
+
+
+def load_contrast_acceptance(p3_gate_path, raid_acceptance_path, p3_path, raid_path):
+    """Bind plotted analyses to saved decisions without rerunning their Gates."""
+    _require(p3_gate_path is not None and raid_acceptance_path is not None,
+             "Forest requires saved P3 Gate and explicit RAID post-review acceptance")
+    p3_gate, accepted = [json.loads(Path(path).read_bytes()) for path in (p3_gate_path, raid_acceptance_path)]
+    _require(p3_gate["status"] == "completed" and p3_gate["study"] == "P3" and p3_gate["gate"]["gate_passed"] is True,
+             "P3 automatic Gate has not passed")
+    _require(accepted["status"] == "completed" and accepted["study"] == "RAID"
+             and accepted["post_review_acceptance"]["accepted"] is True
+             and accepted["post_review_acceptance"]["original_gate_override"] is False
+             and accepted["original_automated_gate_passed"] is False
+             and accepted["precision_review"]["review_required_retained"] is True,
+             "RAID must retain its failed original Gate and explicit accepted precision review")
+    def bound(reference):
+        path = Path(reference["path"])
+        current = file_info(path if path.is_absolute() else ROOT / path)
+        _require(current["sha256"] == reference["sha256"], "Acceptance context source hash differs")
+        return current
+    for decision, analysis_path in ((p3_gate, p3_path), (accepted, raid_path)):
+        _require(bound(decision["inputs"]["analysis"]) == file_info(analysis_path), "Acceptance is bound to a different analysis")
+    context = {"p3_automatic_gate": file_info(p3_gate_path), "raid_post_review_acceptance": file_info(raid_acceptance_path),
+               "p3_inputs": {name: bound(reference) for name, reference in p3_gate["inputs"].items()},
+               "raid_inputs": {name: bound(reference) for name, reference in accepted["inputs"].items()},
+               "raid_original_automated_gate_passed": False, "raid_post_review_accepted": True,
+               "raid_precision_review_flag_retained": True,
+               "scope": "Use registered production64 saved estimates/intervals; no absolute-metric precision invariance or original automatic Gate pass claimed"}
+    failed = json.loads(Path(context["raid_inputs"]["failed_gate"]["path"]).read_bytes())
+    _require(failed["status"] == "failed" and failed["gate"]["gate_passed"] is False
+             and failed["error"]["message"] == "RAID precision audit is incomplete or requires review",
+             "RAID original precision-review failure context differs")
+    if "automatic_gate_replay" in accepted:
+        context["raid_automatic_gate_replay"] = bound(accepted["automatic_gate_replay"])
+    return context
 
 
 def draw_lengths(panels, stem, width):
@@ -170,21 +207,23 @@ def draw_contrasts(studies, stem, width):
     from matplotlib.lines import Line2D
     first, second = studies
     _require(first["detectors"] == second["detectors"] and first["attacks"] == second["attacks"], "Study component specifications differ")
-    fig, axes = plt.subplots(1, 2, figsize=(width, 5.6), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(width, 5.9), sharex=True, sharey=True)
     pairs = list(combinations(range(3), 2))
     maximum = max(abs(value) for study in studies for row in study["rows"] for value in [row["contrast"], *row["familywise_ci_95"], *row["pointwise_ci_95"]])
-    bound = max(.05, math.ceil(maximum / .05) * .05)
+    bound = max(.05, math.ceil(maximum * 1.08 / .05) * .05)
     names = {"heuristic": "H", "perplexity": "P", "fast_detect_gpt": "F"}
+    attack_labels = {"sentence_merge": "Sentence merge", "noise": "Character noise",
+                     "synonym": "WordNet synonym", "instruct_paraphrase": "Qwen rewrite"}
     labels = []
     for index, row in enumerate(first["rows"]):
-        labels.append(f"{row['attack'].replace('_', ' ')}\n{names.get(row['detector_a'], row['detector_a'])} − {names.get(row['detector_b'], row['detector_b'])}")
-    for ax, study, title in zip(axes, studies, ("P3: length-matched corpus", "RAID: source-paired corpus")):
+        labels.append(f"{attack_labels.get(row['attack'], row['attack'].replace('_', ' '))}\n{names.get(row['detector_a'], row['detector_a'])} − {names.get(row['detector_b'], row['detector_b'])}")
+    for ax, study, title in zip(axes, studies, ("P3: length-matched corpus", "RAID: source-paired corpus\npost-review accepted*")):
         for index, row in enumerate(study["rows"]):
             pair = pairs.index((row["detector_a_index"], row["detector_b_index"]))
             y = 11 - index
-            ax.hlines(y, *row["familywise_ci_95"], color="0.55", linewidth=.8)
-            ax.hlines(y, *row["pointwise_ci_95"], color=figstyle.COLORS[pair], linewidth=2.7)
-            ax.plot(row["contrast"], y, marker=figstyle.MARKERS[pair], markersize=4,
+            ax.hlines(y, *row["familywise_ci_95"], color="0.55", linewidth=1.2)
+            ax.hlines(y, *row["pointwise_ci_95"], color=figstyle.COLORS[pair], linewidth=2)
+            ax.plot(row["contrast"], y, marker=figstyle.MARKERS[pair], markersize=3,
                     color=figstyle.COLORS[pair], linestyle="none")
         ax.axvline(0, color="0.25", linewidth=.7, linestyle=":")
         for y in (2.5, 5.5, 8.5):
@@ -192,21 +231,24 @@ def draw_contrasts(studies, stem, width):
         ax.set_xlim(-bound, bound)
         ax.set_ylim(-.7, 11.7)
         ax.set_yticks(list(reversed(range(12))), labels)
-        ax.set_xlabel("Accuracy-drop contrast\n(first − second)")
+        ax.set_xlabel("Accuracy-drop contrast\n(fraction; first − second)")
         figstyle.panel_title(ax, title)
-    handles = [Line2D([], [], color="0.55", linewidth=.8, label="Familywise 95% (12 per study)"),
-               Line2D([], [], color="0.2", linewidth=2.7, label="Pointwise 95%")]
+    handles = [Line2D([], [], color="0.55", linewidth=1.2, label="Familywise 95% (12 per study)"),
+               Line2D([], [], color="0.2", linewidth=2, label="Pointwise 95%")]
     fig.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(.58, .995))
-    fig.text(.54, .015, "H: heuristic   P: perplexity   F: Fast-DetectGPT surrogate; positive = first detector loses more accuracy",
+    fig.text(.52, .065, "H: heuristic   P: perplexity   F: Fast-DetectGPT surrogate; positive = first detector loses more accuracy",
              ha="center", fontsize=figstyle.ANNOT)
-    fig.subplots_adjust(left=.23, right=.985, bottom=.10, top=.87, wspace=.17)
+    fig.text(.52, .022, "* RAID accepted after precision review; original automatic Gate failed. Families are separate.",
+             ha="center", fontsize=figstyle.ANNOT)
+    fig.subplots_adjust(left=.23, right=.985, bottom=.22, top=.85, wspace=.17)
     figstyle.panel_letters(fig, axes)
     paths = figstyle.save(fig, stem)
     plt.close(fig)
     return paths
 
 
-def render(*, figure="ecdf", p3=None, raid=None, figures_dir=ROOT / "paper/figures", results_dir=ROOT / "results", width=7.0):
+def render(*, figure="ecdf", p3=None, raid=None, p3_gate=None, raid_acceptance=None,
+           figures_dir=ROOT / "paper/figures", results_dir=ROOT / "results", width=7.0):
     started, clock = datetime.now(timezone.utc), time.perf_counter()
     stamp = started.strftime("%Y%m%d-%H%M%S-%f")
     output = Path(results_dir) / f"paper_figures_{stamp}.json"
@@ -215,7 +257,7 @@ def render(*, figure="ecdf", p3=None, raid=None, figures_dir=ROOT / "paper/figur
               "config": {"figure": figure, "width_inches": width, "width_basis": "Provisional draft; venue class/textwidth not yet selected or measured",
                          "seed": None, "detectors_executed": [], "attacks_executed": [], "bootstrap_resamples": 0},
               "method": {"words": "len(text.split()), exact ECDF; all observations retained with no bins or truncation",
-                         "axis": "Shared log10 word-count axis and CDF [0,1]",
+                         "axis": "ECDF uses shared log10 word-count axis/CDF[0,1]; forest uses shared symmetric linear accuracy-drop-contrast axis",
                          "intervals": "Use saved pointwise/familywise intervals verbatim; separate 12-contrast family per study",
                          "figure_gate": "Plots describe saved evidence; completed analysis does not replace study Gate acceptance"}}
     with output.open("x"):
@@ -227,6 +269,7 @@ def render(*, figure="ecdf", p3=None, raid=None, figures_dir=ROOT / "paper/figur
             _require(p3 is not None and raid is not None, "Both real --p3 and --raid analyzed JSONs are required; no placeholder forest is produced")
             studies = [load_contrasts(p3), load_contrasts(raid)]
             record["contrast_sources"] = studies
+            record["acceptance_context"] = load_contrast_acceptance(p3_gate, raid_acceptance, p3, raid)
         record["provenance"] = audit._provenance()
         record["provenance"]["script_sha256"] = audit._hash(__file__)
         record["provenance"]["helper_sources"] = [file_info(p) for p in (Path(figstyle.__file__), Path(audit.__file__), ROOT / "humanizer_bench/_jsonl.py", ROOT / "humanizer_bench/datasets/saved.py")]
@@ -274,6 +317,9 @@ if __name__ == "__main__":
     parser.add_argument("--figure", choices=("ecdf", "contrasts", "all"), default="ecdf")
     parser.add_argument("--p3", type=Path)
     parser.add_argument("--raid", type=Path)
+    parser.add_argument("--p3-gate", type=Path)
+    parser.add_argument("--raid-acceptance", type=Path)
     parser.add_argument("--width-inches", type=float, default=7.0)
     args = parser.parse_args()
-    render(figure=args.figure, p3=args.p3, raid=args.raid, width=args.width_inches)
+    render(figure=args.figure, p3=args.p3, raid=args.raid, p3_gate=args.p3_gate,
+           raid_acceptance=args.raid_acceptance, width=args.width_inches)

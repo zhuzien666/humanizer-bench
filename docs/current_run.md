@@ -1,134 +1,83 @@
-# Execution checkpoint: RAID inference active
+# Completed local research checkpoint
 
-Continue through the completed RAID transfer, accepted analysis, and finished
-3,000--4,000-word English paper. The user approved this route, including keeping
-quality-limited controls and reporting MT as an uncompleted failure. No direction
-question is pending. Do not stop at a plan or restart completed model runs.
+The authorized sequence is complete: the amended four-control P3 matrix, fixed
+RAID transfer, numerical reassessment, independent reviews and finished paper.
+No model or validation process remains active. Do not restart these experiments
+merely to analyze a new question; use the saved scores, rewrites and statistics.
 
-## Workspace and constraints
+Workspace: `/Users/zienzhu/Developer/humanizer-bench`, local branch `sprint`.
+All Python commands use the absolute project virtualenv interpreter. Everything
+remains local. No push, PR or gh was used. README/CLI/registry match the initial
+sprint handover baseline f1a5c41; README's earlier difference from main is retained.
 
-- True workspace: `/Users/zienzhu/Developer/humanizer-bench`, branch `sprint`.
-- Always use `/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python`.
-- All local. No push, PR, gh, external model inference, or global config edits.
-  Necessary research downloads are authorized; current inference is offline.
-- Local git writes require `require_escalated`; auto-review has accepted them.
-  Stage explicit paths, no attribution trailers.
-- User wants findings explained directly in Chinese chat, alongside saved reports.
-- Stop on a genuine unresolved validation failure; do not tune thresholds, remove
-  samples, retry models or increase caps automatically.
+## Deliverables
 
-## Active RAID process -- do not duplicate
+- `paper/paper.md`: finished English manuscript, including all 24 matrix cells,
+  source references, both figures and the scoped findings.
+- `paper/supplement.md`: all 24 primary direct contrasts with pointwise and
+  familywise intervals, separate 12-comparison families.
+- `paper/evidence.md` and `paper/methods_notes.md`: detailed source keys and scope.
+- `docs/p3_matrix_report.md` and `docs/raid_transfer_report.md`: direct Chinese
+  explanations and complete numerical tables.
+- `findings.md` and `docs/decisions.md`: claim judgments and decision history.
 
-- Tool exec session **87232**, running `/tmp/run_humanizer_raid_four.py`.
-- Registered and committed BEFORE inference in local commit **771adce**.
-- Registration: `results/raid_source-paired_none_four-control-registration_20261118-0755.json`.
-  SHA256 `5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb`.
-- Raw result stem (note leading hyphen in scientific dataset name):
-  `results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755`.
-  Files: `.json`, `.rewrites.jsonl`, `.scores.jsonl`.
-- Attempt marker: `results/raid_source-paired_none_four-control-attempt_20261118-0755.json`.
-- Read-only progress helper: absolute project Python `/tmp/humanizer_raid_progress.py`.
-  At07:56:11Z merge/noise/synonym each500, Qwen2/500, scores0; no error.
-- All rewriting precedes scoring. Scores0 during Qwen generation is normal.
-- Expected completed dimensions: 1,000 rows, 500 source pairs, 2,000 AI rewrites,
-  15,000 scores, 12 cells and 12 primary direct contrasts.
-- Frozen runner SHA `f3ce11766b794a5d51144429abf951e192ceb12c04b9ed126ff9015f1572f80a`.
-- Frozen core SHA `bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced`.
-  Do not edit runner/core/analyze_p1/analyze_p3/analyze_raid/run_p2/Gates or
-  configuration while this run and Gate remain active. Prose/new audit scripts okay.
-- Same three detectors and four controls as accepted main. Qwen max_new_tokens1024,
-  full input4096, greedy nonthinking, seed0 per text, raw stream unchanged.
-  CPU torch threads4, defaultfloat32. Fast production momentsfloat64.
-- Wrapper checks registration in HEAD, all frozen input hashes and versions, and
-  sets process-local offline variables before imports. MLX GPU needs escalated mode.
+## Accepted evidence and retained failures
 
-## RAID population and known limitations
+Main P3 analysis:
+`results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json`.
+Main Gate:
+`results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json`.
+Raw0609 contains 4,000 rows, 2,000 length blocks, 8,000 rewrites and 60,000 scores;
+its model source is fc74878. Independent main point/transition review075422 passes.
 
-- Fixed config `scripts/configs/raid_four_controls.json`, SHA
-  `a9bbea85e0805d333f8b48a338ac9aafded2033c35e076804eb27a520a4c8474`.
-- Corpus `results/raid_source-paired_none_20261118-0549.corpus.jsonl`, SHA
-  `849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071`.
-- Prep manifest0549 SHA `5073b3fd003701de9f7a34b39c9a0f4c811caa09f22162a3547b1fce1be44b92`.
-- 500 source-ID pairs, 250 news +250 reviews, 1,000 unique texts.499 distinct
-  title/domain combinations (two news pairs share a title); no500 independent prompts claim.
-- Publisher literal gpt3/sampling/no-penalty/clean tags; backend/source discrepancies
-  between references remain unresolved. Source pairing is title/domain context,
-  not semantic equivalence or length matching.
-- Length audit0603: word stump OOF accuracy0.776, human median313 words vs AI132.5.
-  Token audit0551: human168/500 exceed512, AI0/500; keep cohort/cap/threshold unchanged.
-- Fast cutoff remains **-0.3237347833091946**, P2 clean reference
-  `results/hf-matched_fast_detect_gpt_clean_20261117-2155.json`.
+RAID analysis:
+`results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json`.
+Raw0755 contains 1,000 rows, 500 source pairs, 2,000 rewrites and 15,000 scores;
+its model source is771adce. The original automatic Gate091939 remains failed:
+`results/raid_three-detectors_transfer-gate_20261118-091939-412437.json`.
+Both fixed float32 diagnostics flip the same unchanged human row920; pooled FPR
+changes0.258→0.260, reviews0.336→0.340. No invalid references occur. Independent
+review092704 proves all6,000 integer pair losses and12 primary contrast inputs
+identical, and actually reruns36 cell-drop interval calls with endpoint difference0.
+Absolute metrics and their CIs are not declared precision invariant.
 
-## After raw RAID completion
+`docs/raid_precision_adjudication.md` records the explicit judgment to retain the
+registered production64 calculation. The0.001 flag threshold is not relaxed and
+no observation/model/cutoff is changed. New validation source22a0415 replays the
+unmodified automatic Gate to its same stop, independently checks the narrow
+review evidence and completes every original remaining check. Accepted record:
+`results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json`.
+It explicitly says original_automated_gate_passed=false. Its replay failure is
+also retained. Final independent study review094556 finds no mismatch.
 
-1. Check process exit, summary status and complete2,000/15,000 archives.
-2. Agent `persist_scores` is preparing an independent rewrite audit and may poll;
-   execute only at full2,000 rows, check500Qwen prompt/IDs/decode/EOS/caps/resources,
-   without score-effect reads. It must report real mismatch immediately.
-3. Notify `p2_local_scout` to reuse `scripts/audit_scoring_tokens.py` for all clean/
-   attacked full token lengths; no model forwards. Its main audit passed and notes
-   explain an earlier retained import-isolation failure and full ID equivalence.
-4. Run `scripts.analyze_raid.analyze(raw, p2_reference=P2, n_bootstrap=1000,
-   contrast_bootstrap=20000, seed=0)` via absolute Python. Domains are independently
-   resampled source pairs250/domain; domain contrasts descriptive points only.
-5. Run `scripts.validate_raid_gate.validate(registration,raw,analysis,
-   registration_sha256=actual,experiment_sha256=actual,analysis_sha256=actual)`.
-   Three SHA arguments required. Generic analysis completed is not Gate acceptance.
-   Any precision.review_required or invalid reference rows require diagnosis.
-   Gate reconstructs points/contrasts/transitions/precision and verifies frozen CI
-   provenance/method/seed/draw/family/shape; it does not independently redraw all CIs.
-6. Ask agent `p1_method_review` for independent actual-RAID/result-to-claim review.
-   Do not retune to make transfer good. Preserve opposite/null effects and limitations.
+The original five-arm MT attempt0557 remains a technical failure before scores;
+no MT retry or fabricated effect. No readable attack passed fidelity qualification.
+Qwen's held-out supplementary screen remains45/64<58 with one severe error.
+These are quality-limited controls, not strictly equivalent humanizers.
 
-## Accepted main P3 -- do not rerun
+## Final findings and limits
 
-Main sourcefc74878 / raw0609 completed, old process47222 exited0.
-Raw wall5808.836195459007s;4,000rows,2,000length blocks,8,000rewrites,60,000scores.
-Raw SHA `b5a114bdd894179aeba74431269c9ccb7765e535763fd29f1650fd163288e22c`.
-Analysis:
-`results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json`
-SHA `4ad459beb4996f02dead23947fce5b15e1ee959a28a9180ac5cdd85c6497a13f`.
-Passed Gate `results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json`.
-Independent stdlib point/AUC/transition/coverage/precision review:
-`results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json`,
-SHA `58dddadc2539bd6fd5f5eaecffb08e8391390ecd44739229327eee6bc15a0590`.
-No discrepancy. Review file may remain uncommitted; add at next stable checkpoint.
+Main has11/12 familywise contrasts excluding0; RAID has3/12, all noise. Different
+significance counts alone do not test corpus interaction. Noise loss ordering
+reverses; structural heuristic errors do not share one universal mechanism.
+RAID perplexity AUROC0.93848 coexists with FPR0.63/abstention0.001. The fixed
+source-linked corpus retains word-length separation (OOF stump0.776) and unequal
+prefix visibility (human168/500>512; AIclean0/noise26/Qwen5). Thresholds and cohort
+are retained. C1 is a conditional evaluation finding; C2/C3 keep their own scope.
 
-Results directly explained in Chinese chat; complete tables in `docs/p3_matrix_report.md`.
-Drops(H/P/F): merge .0725/.03725/.0255; noise-.00025/.3615/.4235;
-syn0/.0035/.003; Qwen-.00525/.0865/.061.11/12 familywise intervals exclude0;
-PPL−Fast synonym uncertain. QwenPPL−Fast .0255 FW[.0085,.0425].
-Heuristic merge537newlosses(401U,136H),247gains,290net; U+497 includes96already
-wrong. PPL150active losses/1gain; Fast107/5; their neutral ID sets unchanged.
-Heuristic merge AUC slightly rises despite accuracy loss. Qwen heuristic neutral
-net−1 hides11entering/12leaving. Synonym changes133/2000 only. Qwen quality remains
-failed (64confirmation joint45<58, severe1); noise is unrealistic destructive control.
-Fastfloat32 atproductioncutoff noise flips1/4000, below0.001materiality; ownfixed
-float32devcutoff flips0. No reviewflag. Main token audit074028:20kobservations,
-all<512; no scoring-window truncation. Technical rewrite audit48178checks passed.
-The old five-condition MT failure0557 (15th AI table, punctuation/cap) remains failed;
-no further MT retry/repair and no MT accuracy is fabricated.
+## Figures and verification
 
-## Paper, plots and final work
+Figure1 adopted stem:
+`paper/figures/word_count_ecdf_20261118-062149-105583`.
+Figure2 adopted stem:
+`paper/figures/detector_drop_contrasts_20261118-094654-963397`.
+Each has PNG/SVG/PDF, exact-source manifest and visual QA underresults. Older
+layouts are retained but not adopted. Plot packages are isolated under/private/tmp;
+the model virtualenv was not changed for plotting. Source code and QA preserve
+original vs post-review RAID acceptance distinctions.
 
-- `paper/paper.md` has accepted main tables/interpretation but remains WIP:
-  abstract, actual RAID result and final discussion still pending. Target3k--4kwords.
-- `paper/evidence.md`, `paper/methods_notes.md`, findings and decisions are updated
-  for four-control scope; add accepted RAID paths/keys and main independent review.
-- Need complete all12 primary contrasts per study, pooled RAID full matrix,
-  domain descriptive scope, actual coverage/cap/numerical caveats, no causal or
-  strictly equivalent humanizer claim. C2 historical scope and current C3 retained.
-- Figure1 accepted stem `paper/figures/word_count_ecdf_20261118-062149-105583`;
-  source manifest and visual audit saved underresults. Root inspected clear PNG.
-- Figure2 after both accepted analyses:
-  `PYTHONPATH=/private/tmp/humanizer-bench-paper-plot-20261118`
-  `MPLCONFIGDIR=/private/tmp/humanizer-bench-paper-mplconfig-20261118`
-  `XDG_CACHE_HOME=/private/tmp/humanizer-bench-paper-fontcache-20261118`
-  absolutePython `scripts/plot_paper.py --figure contrasts --p3 <0746> --raid <real>`.
-  InspectPNG, preserve manifests and record visual QA. Isolated plot deps installed;
-  main modelvenv unchanged. Do not alter generatedSVG bytes for whitespace.
-- Latest full verification **351 passed in 19.53s**, exit0 (session47315 ended).
-  Repeat fullsuite before final handoff after changes; report actual final line.
-- Completed main/adapter local commit749b0ac, registration771adce. No push/PR/gh.
-  Git diff whitespace check scoped to Python/Markdown/JSON/JSONL to avoid intentional
-  upstreamHTML/MatplotlibSVG whitespace. Finish local commits and clean status.
+Final full software result: **367 passed in 22.88s**, exit0.
+`results/software_full-suite_20261118-095141-634776.json` stores command, output,
+versions and producer hashes. The final paper audit records its exact word-count
+method, source/link checks, immutable evidence hashes and manuscript/figure hashes.
+All mandatory work is complete; optional P4 and remote publication are not performed.

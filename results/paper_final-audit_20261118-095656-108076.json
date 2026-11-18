@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "kind": "final_paper_and_artifact_audit",
+  "status": "completed",
+  "validation_passed": true,
+  "started_at_utc": "2026-11-18T09:56:56.108076+00:00",
+  "scope": "No model inference or bootstrap re-estimation. Immutable evidence/source checks, manuscript links/count and final-review adoption.",
+  "provenance": {
+    "git_commit": "22a0415116b0d347f81f3d2c9703ec2ad1acd7d9",
+    "git_branch": "sprint",
+    "git_status": "M docs/current_run.md\n M docs/decisions.md\n M findings.md\n M paper/evidence.md\n M paper/methods_notes.md\n M paper/paper.md\n M paper/supplement.md\n M scripts/plot_paper.py\n M tests/test_paper_plots.py\n?? docs/raid_transfer_report.md\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.png\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.svg\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.png\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.svg\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.png\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.svg\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.png\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.svg\n?? results/paper_figures_20261118-094336-676573.json\n?? results/paper_figures_20261118-094427-536567.json\n?? results/paper_figures_20261118-094553-426114.json\n?? results/paper_figures_20261118-094654-963397.json\n?? results/paper_figures_visual-audit_20261118-094750-056498.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrite-audit.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.scores.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.tokens.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.tokens.jsonl\n?? results/raid_source-paired_none_four-control-attempt_20261118-0755.json\n?? results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json\n?? results/raid_three-detectors_final-study-review_20261118-094556-212219.json\n?? results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.automatic-replay/\n?? results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json\n?? results/raid_three-detectors_transfer-gate_20261118-091939-412437.json\n?? results/software_full-suite_20261118-095141-634776.json",
+    "producer_source": "from pathlib import Path\nfrom datetime import datetime,timezone\nimport hashlib,json,re,subprocess,time\nROOT=Path('/Users/zienzhu/Developer/humanizer-bench');started=datetime.now(timezone.utc);clock=time.perf_counter()\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nread=lambda p:json.loads((ROOT/p).read_text())\nref=lambda p:{'path':str(p),'sha256':sha(ROOT/p),'bytes':(ROOT/p).stat().st_size}\npaper='paper/paper.md';supp='paper/supplement.md';text=(ROOT/paper).read_text()\nassert not any(x in text for x in ['<!--','Working manuscript','TODO','WIP'])\nrefs=sorted(set(re.findall(r'results/[A-Za-z0-9_+.\\-]+\\.json',text)))\nassert all((ROOT/p).is_file() for p in refs)\nlocal=sorted(set(re.findall(r'!?\\[[^\\]]*\\]\\((/Users/[^)]+)\\)',text)))\nassert all(Path(p).is_file() for p in local)\nbody=text.split('## Evidence locations')[0]\nbody=re.sub(r'<!--.*?-->','',body,flags=re.S)\nbody='\\n'.join(x for x in body.splitlines() if not x.startswith(('|','![','#')))\nbody=re.sub(r'\\[([^\\]]+)\\]\\([^)]*\\)',r'\\1',body);body=re.sub(r'`[^`]+`','',body)\nwords=sum(bool(re.search(r'\\w',x)) for x in body.split());assert 3000<=words<=4000,words\nsoftware='results/software_full-suite_20261118-095141-634776.json';sw=read(software)\nassert sw['verification_passed'] and sw['exit_code']==0 and sw['passed_count']==367\nfor p,h in sw['provenance']['source_sha256'].items():assert sha(ROOT/p)==h,p\nreg=read('results/raid_source-paired_none_four-control-registration_20261118-0755.json')\nfor r in reg['frozen_inputs']:assert sha(ROOT/r['path'])==r['sha256'],r['path']\naccept_path='results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json';acc=read(accept_path)\nassert acc['status']=='completed' and acc['post_review_acceptance']['accepted'] is True and acc['original_automated_gate_passed'] is False\nfor r in acc['inputs'].values():assert sha(r['path'])==r['sha256'],r['path']\nfailed=read('results/raid_three-detectors_transfer-gate_20261118-091939-412437.json');assert failed['status']=='failed' and failed['gate']['gate_passed'] is False\nraid=read('results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json');assert raid['precision_audit']['review_required'] is True\np3gate=read('results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json');assert p3gate['gate']['gate_passed']\nfor r in p3gate['inputs'].values():assert sha(r['path'])==r['sha256'],r['path']\nfigures=[]\nfor p in ['results/paper_figures_20261118-062149-105583.json','results/paper_figures_20261118-094654-963397.json']:\n r=read(p);assert r['status']=='completed'\n for o in r['outputs']:assert sha(o['path'])==o['sha256'] and Path(o['path']).stat().st_size==o['bytes']\n figures.append(ref(p))\nprotected={}\nfor p in ['README.md','humanizer_bench/cli.py','humanizer_bench/registry.py']:\n old=subprocess.check_output(['git','show','f1a5c41:'+p],cwd=ROOT)\n assert hashlib.sha256(old).hexdigest()==sha(ROOT/p),p\n protected[p]={'baseline':'f1a5c41','unchanged':True,'sha256':sha(ROOT/p)}\ngit=lambda *a:subprocess.check_output(['git',*a],cwd=ROOT,text=True).strip()\nrecord={'schema_version':1,'kind':'final_paper_and_artifact_audit','status':'completed','validation_passed':True,\n 'started_at_utc':started.isoformat(),'scope':'No model inference or bootstrap re-estimation. Immutable evidence/source checks, manuscript links/count and final-review adoption.',\n 'provenance':{'git_commit':git('rev-parse','HEAD'),'git_branch':git('branch','--show-current'),'git_status':git('status','--porcelain'),'producer_source':Path(__file__).read_text(),'producer_sha256':sha(__file__)},\n 'manuscript':{**ref(paper),'prose_word_count':words,'word_count_method':'Before Evidence locations; whitespace tokens containing word characters; Markdown table rows/headings/image lines, inline code citations, link destinations and comments excluded; captions retained.','target':[3000,4000]},\n 'supplement':ref(supp),'cited_result_files':[ref(p) for p in refs],'local_links_and_images':local,\n 'figures':figures,'root_visual_review':{'both_adopted_pngs_inspected':True,'figure2_marker_and_interval_visibility_checked':True,'prior_layouts_retained':True},\n 'independent_text_and_number_review':{'ai_assisted':True,'metric_table_rows_checked':30,'primary_contrast_rows_checked':24,'pointwise_and_familywise_intervals_checked':48,'remaining_blockers':[],\n 'underlying_independent_reviews':[ref('results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json'),ref('results/raid_three-detectors_final-study-review_20261118-094556-212219.json')]},\n 'verification':ref(software),'observed_full_pytest_final_line':sw['observed_final_line'],'tested_source_hashes_still_current':True,\n 'protected_files':protected,'protected_scope_note':'README differs from main074af86 due to pre-experiment handover8511419; unchanged from initial sprint f1a5c41. No revert of pre-existing work.',\n 'raid_acceptance':ref(accept_path),'original_raid_automatic_gate_passed':False,'original_precision_review_required':True,'raid_post_review_accepted':True,\n 'frozen_raid_inputs_unchanged':True,'main_gate_artifact_and_bound_outputs_unchanged':True,\n 'claim_scope':{'C1':'partial; conditional algorithms/interventions/populations, quality-limited stress controls','C2':'historical single-detector sentence-level human-only scope retained','C3':'current project no-evidence/tie convention; no machine sensitivity claim','strict_equivalence_humanizer_qualification_passed':False,'original_five_arm_MT_attempt_completed':False},\n 'finished_at_utc':datetime.now(timezone.utc).isoformat(),'wall_seconds':time.perf_counter()-clock}\nout=ROOT/'results'/started.strftime('paper_final-audit_%Y%m%d-%H%M%S-%f.json')\nwith out.open('x') as f:json.dump(record,f,ensure_ascii=False,indent=2,allow_nan=False);f.write('\\n')\nprint(json.dumps({'path':str(out),'word_count':words,'result_links':len(refs),'local_links':len(local),'validation_passed':True,'last_test_line':sw['observed_final_line']}),flush=True)\n",
+    "producer_sha256": "e22c2bc210003c2345a14cc7e037ba509f440046acb1173a64c3de9e7628cb2c"
+  },
+  "manuscript": {
+    "path": "paper/paper.md",
+    "sha256": "cce4dad853171ea54c8609d58e47cd2790270211dd9580216193284159b6de1c",
+    "bytes": 36510,
+    "prose_word_count": 3729,
+    "word_count_method": "Before Evidence locations; whitespace tokens containing word characters; Markdown table rows/headings/image lines, inline code citations, link destinations and comments excluded; captions retained.",
+    "target": [
+      3000,
+      4000
+    ]
+  },
+  "supplement": {
+    "path": "paper/supplement.md",
+    "sha256": "e5ba0077c6d4f8b2d8730c725fd06a437eea5f00dc52478a9e1e760aea1cb65f",
+    "bytes": 4029
+  },
+  "cited_result_files": [
+    {
+      "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.json",
+      "sha256": "f690e9731974aeb883a174f089a935fcabb74c5df5d2e6ca7747416d42fb732b",
+      "bytes": 16613
+    },
+    {
+      "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json",
+      "sha256": "4ad459beb4996f02dead23947fce5b15e1ee959a28a9180ac5cdd85c6497a13f",
+      "bytes": 287171
+    },
+    {
+      "path": "results/hf-matched_length_none_20261117-2100.json",
+      "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a",
+      "bytes": 22929
+    },
+    {
+      "path": "results/hf-matched_none_four-control-registration_20261118-0609.json",
+      "sha256": "e904aa34ca2d35d3dee5866e22dee028d6edd4a93dbb122766e7ea2889482a77",
+      "bytes": 15741
+    },
+    {
+      "path": "results/hf-matched_none_mt-limit-diagnosis_20261118-0601.json",
+      "sha256": "1fe5bc1a46ad03dae89092ce14beae90bf50e049f2da1a51426d84b647cd0aa5",
+      "bytes": 18637
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-qwen3-instruct-confirmation-dual_20261118-0420.decision.json",
+      "sha256": "b1d818ddb9fdf44f44a1f8ca299323bd87776fe822dc747390df6a6fbf8a758f",
+      "bytes": 30892
+    },
+    {
+      "path": "results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.json",
+      "sha256": "12eb45c82ff7f7e27bc1b1fcfdef836e66d49f6bcc0ca7dd574e63da3784356f",
+      "bytes": 23167
+    },
+    {
+      "path": "results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json",
+      "sha256": "44a9ff7f04b189c540632530145a53dde4adb82369af504dd5863019da7a0b6f",
+      "bytes": 10811
+    },
+    {
+      "path": "results/hf-mixed_length+mechanisms_clean+attacks_20261117-2053.json",
+      "sha256": "5a00eb4ce3a2314676ee3ccb3e0d94d012aea1b709e609ba2f89b747cbe52ce2",
+      "bytes": 89106
+    },
+    {
+      "path": "results/jfleg_heuristic_tiebreak-audit_20261117-2343.json",
+      "sha256": "7324399591ebd6553c92abee4061ef84195f9efee3a9c74a55fd54a8b1b563dc",
+      "bytes": 7366
+    },
+    {
+      "path": "results/paper_figures_20261118-062149-105583.json",
+      "sha256": "3d009648d0c197e19aead580bedf42e0abf621f6a2d9b961f0f991ed4e23505b",
+      "bytes": 15751
+    },
+    {
+      "path": "results/paper_figures_20261118-094654-963397.json",
+      "sha256": "892850002cf075ffb07f7e90008d31b2c0568b310adf8433d26739ac8093003a",
+      "bytes": 72441
+    },
+    {
+      "path": "results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json",
+      "sha256": "fcac22fe7e83ff2e7e3e5a034b8d12e2496578c60ed98519fdadb2e8aeb4c3b7",
+      "bytes": 53974
+    },
+    {
+      "path": "results/raid_source-paired_length_none_20261118-0603.json",
+      "sha256": "dadab5706a7789c3e0725da3aa92694876429f2675cc0c8222604389eede9ff2",
+      "bytes": 1087234
+    },
+    {
+      "path": "results/raid_source-paired_none_20261118-0549.json",
+      "sha256": "5073b3fd003701de9f7a34b39c9a0f4c811caa09f22162a3547b1fce1be44b92",
+      "bytes": 2340779
+    },
+    {
+      "path": "results/raid_source-paired_tokenizers_none_20261118-0551.json",
+      "sha256": "bf14fdbd9130d0003077599eaad81ec552462e4d28a9b6751a34cadb8116754e",
+      "bytes": 545526
+    },
+    {
+      "path": "results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json",
+      "sha256": "e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d",
+      "bytes": 330993
+    },
+    {
+      "path": "results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json",
+      "sha256": "ccb3143d0829f210fca318d7f37718f3c14664bdcfdf870679b9f5f7303fcd5a",
+      "bytes": 17267
+    },
+    {
+      "path": "results/raid_three-detectors_precision-review_20261118-092704-427875.json",
+      "sha256": "f567d59bfbd2b5d49ff859843da8c0bab13d4fc3ddc7db4a57a10c4d42a05e2f",
+      "bytes": 96341
+    }
+  ],
+  "local_links_and_images": [
+    "/Users/zienzhu/Developer/humanizer-bench/paper/figures/detector_drop_contrasts_20261118-094654-963397.png",
+    "/Users/zienzhu/Developer/humanizer-bench/paper/figures/word_count_ecdf_20261118-062149-105583.png",
+    "/Users/zienzhu/Developer/humanizer-bench/paper/supplement.md"
+  ],
+  "figures": [
+    {
+      "path": "results/paper_figures_20261118-062149-105583.json",
+      "sha256": "3d009648d0c197e19aead580bedf42e0abf621f6a2d9b961f0f991ed4e23505b",
+      "bytes": 15751
+    },
+    {
+      "path": "results/paper_figures_20261118-094654-963397.json",
+      "sha256": "892850002cf075ffb07f7e90008d31b2c0568b310adf8433d26739ac8093003a",
+      "bytes": 72441
+    }
+  ],
+  "root_visual_review": {
+    "both_adopted_pngs_inspected": true,
+    "figure2_marker_and_interval_visibility_checked": true,
+    "prior_layouts_retained": true
+  },
+  "independent_text_and_number_review": {
+    "ai_assisted": true,
+    "metric_table_rows_checked": 30,
+    "primary_contrast_rows_checked": 24,
+    "pointwise_and_familywise_intervals_checked": 48,
+    "remaining_blockers": [],
+    "underlying_independent_reviews": [
+      {
+        "path": "results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json",
+        "sha256": "58dddadc2539bd6fd5f5eaecffb08e8391390ecd44739229327eee6bc15a0590",
+        "bytes": 290991
+      },
+      {
+        "path": "results/raid_three-detectors_final-study-review_20261118-094556-212219.json",
+        "sha256": "1bb4b791a30287893ac06111afcbefa655399389df10ed7834bce873be411e34",
+        "bytes": 304377
+      }
+    ]
+  },
+  "verification": {
+    "path": "results/software_full-suite_20261118-095141-634776.json",
+    "sha256": "9dc5705e083dd0f8a7ae9684d6e9b17dc62cce41ca50ac7ba79bca5c5f78daab",
+    "bytes": 5527
+  },
+  "observed_full_pytest_final_line": "367 passed in 22.88s",
+  "tested_source_hashes_still_current": true,
+  "protected_files": {
+    "README.md": {
+      "baseline": "f1a5c41",
+      "unchanged": true,
+      "sha256": "d810db094f7fc2430bfefc3f4ea13f8a6a0d0919286ade542de73d45d4db6412"
+    },
+    "humanizer_bench/cli.py": {
+      "baseline": "f1a5c41",
+      "unchanged": true,
+      "sha256": "835f318418db0decff54d0cf4f25c974e019f40960f38264277f709ea2c80878"
+    },
+    "humanizer_bench/registry.py": {
+      "baseline": "f1a5c41",
+      "unchanged": true,
+      "sha256": "9e8b19031dead0b57aba663da67f510802b44e1aac7bd2c2bea999e0d3003515"
+    }
+  },
+  "protected_scope_note": "README differs from main074af86 due to pre-experiment handover8511419; unchanged from initial sprint f1a5c41. No revert of pre-existing work.",
+  "raid_acceptance": {
+    "path": "results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json",
+    "sha256": "ccb3143d0829f210fca318d7f37718f3c14664bdcfdf870679b9f5f7303fcd5a",
+    "bytes": 17267
+  },
+  "original_raid_automatic_gate_passed": false,
+  "original_precision_review_required": true,
+  "raid_post_review_accepted": true,
+  "frozen_raid_inputs_unchanged": true,
+  "main_gate_artifact_and_bound_outputs_unchanged": true,
+  "claim_scope": {
+    "C1": "partial; conditional algorithms/interventions/populations, quality-limited stress controls",
+    "C2": "historical single-detector sentence-level human-only scope retained",
+    "C3": "current project no-evidence/tie convention; no machine sensitivity claim",
+    "strict_equivalence_humanizer_qualification_passed": false,
+    "original_five_arm_MT_attempt_completed": false
+  },
+  "finished_at_utc": "2026-11-18T09:56:56.181292+00:00",
+  "wall_seconds": 0.07308445899980143
+}

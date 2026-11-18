@@ -462,3 +462,24 @@ checks plus independently reconstructed narrow-case evidence. It must never
 label the original automaticGate passed. Concrete judgment, evidence SHA and
 remaining validation conditions are in `docs/raid_precision_adjudication.md`.
 No model forward, cutoff, precision selection or sample change is introduced.
+
+
+## 25. Finish the paper as an evaluation audit, with explicit transfer limits
+
+The separate post-review acceptance verifies every original RAID check while
+retaining the automatic failure and numerical flag. The final independent study
+review reconstructs the complete archives and pooled/domain results. RAID has
+3/12 familywise nonzero contrasts, all noise, versus 11/12 in main. Different
+significance counts alone do not establish population interaction. Perplexity's
+AUROC 0.93848, FPR 0.63 and abstention 0.001 expose a fixed-threshold transfer
+problem rather than establish authorship validity.
+
+Finish P5 with both complete matrices and primary families, quality/MT failures,
+coverage, transitions, length/visibility confounds and numerical sensitivity.
+Keep C1 conditional; retain C2's historical scope and the separate current C3
+audit. Do not add a model, attack, calibration, cohort or optional P4 to obtain a
+broader claim. The manuscript, supplement, exports and verification remain local.
+
+README, CLI and registry match the initial sprint handover baseline f1a5c41.
+README already differed from main074af86 before the experiment-runner work;
+do not undo that pre-existing change.

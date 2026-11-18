@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "validation_passed": true,
+  "started_at_utc": "2026-11-18T09:47:50.056498+00:00",
+  "scope": "Source-identity and visual QA of Figure2; no model calls or bootstrap recomputation",
+  "provenance": {
+    "git_commit": "22a0415116b0d347f81f3d2c9703ec2ad1acd7d9",
+    "git_branch": "sprint",
+    "git_status": "M docs/current_run.md\n M paper/evidence.md\n M paper/methods_notes.md\n M paper/paper.md\n M paper/supplement.md\n M scripts/plot_paper.py\n M tests/test_paper_plots.py\n?? docs/raid_transfer_report.md\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.png\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.svg\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.png\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.svg\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.png\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.svg\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.png\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.svg\n?? results/paper_figures_20261118-094336-676573.json\n?? results/paper_figures_20261118-094427-536567.json\n?? results/paper_figures_20261118-094553-426114.json\n?? results/paper_figures_20261118-094654-963397.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrite-audit.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.scores.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.tokens.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.tokens.jsonl\n?? results/raid_source-paired_none_four-control-attempt_20261118-0755.json\n?? results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json\n?? results/raid_three-detectors_final-study-review_20261118-094556-212219.json\n?? results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.automatic-replay/\n?? results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json\n?? results/raid_three-detectors_transfer-gate_20261118-091939-412437.json",
+    "script_sha256": "145e91f354571b99f105e7a8e395c21fd0b3332670168d1461582f6779094e6f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4"
+    }
+  },
+  "input_manifest": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-094654-963397.json",
+    "sha256": "892850002cf075ffb07f7e90008d31b2c0568b310adf8433d26739ac8093003a",
+    "bytes": 72441
+  },
+  "data_verification": [
+    {
+      "study": "P3",
+      "source": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json",
+        "sha256": "4ad459beb4996f02dead23947fce5b15e1ee959a28a9180ac5cdd85c6497a13f",
+        "bytes": 287171
+      },
+      "exact_saved_contrasts_and_CIs": true,
+      "contrasts": 12,
+      "family_size": 12,
+      "corpus": {
+        "n": 4000,
+        "counts_by_label": {
+          "0": 2000,
+          "1": 2000
+        },
+        "counts_by_source": {
+          "fancyzhx/ag_news": 2000,
+          "tatsu-lab/alpaca": 2000
+        },
+        "sha256": "08a820ad991b3f9ace4f147b356b8a39d0ab946b234bd7cff04de38f8429820e",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+        "input_artifact": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "analysis_config": {
+        "n_bootstrap": 1000,
+        "contrast_bootstrap": 20000,
+        "seed": 0,
+        "drop_metric": "bootstrap_ci_diff(block_accuracy), flatten both members inside metric",
+        "contrast_metric": "bootstrap_ci_diff(mean per-pair correctness loss)",
+        "family_correction": "Bonferroni familywise 95% intervals in addition to pointwise 95% intervals",
+        "auc_intervals": "not computed; clean/attacked AUC are point estimates",
+        "contrast_family_size": 12
+      }
+    },
+    {
+      "study": "RAID",
+      "source": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json",
+        "sha256": "e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d",
+        "bytes": 330993
+      },
+      "exact_saved_contrasts_and_CIs": true,
+      "contrasts": 12,
+      "family_size": 12,
+      "corpus": {
+        "n": 1000,
+        "counts_by_label": {
+          "0": 500,
+          "1": 500
+        },
+        "counts_by_source": {
+          "liamdugan/raid:news:human": 250,
+          "liamdugan/raid:news:gpt3": 250,
+          "liamdugan/raid:reviews:human": 250,
+          "liamdugan/raid:reviews:gpt3": 250
+        },
+        "sha256": "54a31eda0a093b32fb37c8d9480e557bd48b23af765f8885460f76a83ea5187c",
+        "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+        "input_artifact": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+          "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+        }
+      },
+      "analysis_config": {
+        "n_bootstrap": 1000,
+        "contrast_bootstrap": 20000,
+        "seed": 0,
+        "bootstrap_unit": "source pair_id; both labels and all detector/condition observations kept together",
+        "stratification": "independent within-domain replacement draws at original domain size; no fixed cross-domain superblocks",
+        "drop_metric": "bootstrap_ci_diff(block_accuracy, strata=pair_domains); flatten both members inside metric",
+        "contrast_metric": "bootstrap_ci_diff(mean per-source-pair correctness loss, strata=pair_domains)",
+        "contrast_family_size": 12,
+        "family_correction": "pointwise 95% plus Bonferroni simultaneous familywise 95% over all declared pooled detector/control contrasts",
+        "domain_contrasts": "descriptive point estimates only; no additional inferential family or domain-interaction claim",
+        "auc_intervals": "not computed; clean/attacked AUROC are descriptive point estimates"
+      }
+    }
+  ],
+  "acceptance_context": {
+    "p3_automatic_gate": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json",
+      "sha256": "44a9ff7f04b189c540632530145a53dde4adb82369af504dd5863019da7a0b6f",
+      "bytes": 10811
+    },
+    "raid_post_review_acceptance": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json",
+      "sha256": "ccb3143d0829f210fca318d7f37718f3c14664bdcfdf870679b9f5f7303fcd5a",
+      "bytes": 17267
+    },
+    "p3_inputs": {
+      "registration": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_none_four-control-registration_20261118-0609.json",
+        "sha256": "e904aa34ca2d35d3dee5866e22dee028d6edd4a93dbb122766e7ea2889482a77",
+        "bytes": 15741
+      },
+      "experiment": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0609.json",
+        "sha256": "b5a114bdd894179aeba74431269c9ccb7765e535763fd29f1650fd163288e22c",
+        "bytes": 15405
+      },
+      "analysis": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase-analyzed_20261118-0746.json",
+        "sha256": "4ad459beb4996f02dead23947fce5b15e1ee959a28a9180ac5cdd85c6497a13f",
+        "bytes": 287171
+      }
+    },
+    "raid_inputs": {
+      "registration": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_four-control-registration_20261118-0755.json",
+        "sha256": "5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb",
+        "bytes": 15005
+      },
+      "experiment": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json",
+        "sha256": "13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea",
+        "bytes": 15613
+      },
+      "analysis": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json",
+        "sha256": "e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d",
+        "bytes": 330993
+      },
+      "failed_gate": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_transfer-gate_20261118-091939-412437.json",
+        "sha256": "d0e30ae3d381093e7b4553554359a65163ca1638e66775118b71b737ee63f40a",
+        "bytes": 2321
+      },
+      "review": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_precision-review_20261118-092704-427875.json",
+        "sha256": "f567d59bfbd2b5d49ff859843da8c0bab13d4fc3ddc7db4a57a10c4d42a05e2f",
+        "bytes": 96341
+      },
+      "adjudication": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/docs/raid_precision_adjudication.md",
+        "sha256": "2977f4c3e0a7507f8da0b3b8ad46c848b30c50b013a01f0b469956fc1a7d1d88",
+        "bytes": 4533
+      }
+    },
+    "raid_original_automated_gate_passed": false,
+    "raid_post_review_accepted": true,
+    "raid_precision_review_flag_retained": true,
+    "scope": "Use registered production64 saved estimates/intervals; no absolute-metric precision invariance or original automatic Gate pass claimed",
+    "raid_automatic_gate_replay": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.automatic-replay/raid_three-detectors_transfer-gate_20261118-094109-040681.json",
+      "sha256": "08374f83171480d157fddc61b3007b4fb9a3d03b72b9a2fbfaf19b848291e5ee",
+      "bytes": 2321
+    }
+  },
+  "outputs": [
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/paper/figures/detector_drop_contrasts_20261118-094654-963397.svg",
+      "sha256": "65ef8a5795355fd6de12b8e70d8131069af506647bfe2d160bf1e8f4dc500b5a",
+      "bytes": 41632
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/paper/figures/detector_drop_contrasts_20261118-094654-963397.pdf",
+      "sha256": "a8191d4b9865119ce146574316e40067c3ae380fdfecaaef663c2c85d6cd4e12",
+      "bytes": 18359
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/paper/figures/detector_drop_contrasts_20261118-094654-963397.png",
+      "sha256": "23ca31d33982baf2e8b4c67f56d78b34d79273d89e02c2b914070e205d5a044d",
+      "bytes": 217116
+    }
+  ],
+  "file_format_checks": {
+    "svg_root": "{http://www.w3.org/2000/svg}svg",
+    "pdf_media_box_points": [
+      0.0,
+      0.0,
+      504.0,
+      424.8
+    ],
+    "png_pixels": [
+      2100,
+      1770
+    ]
+  },
+  "visual_method": "Final PNG opened via view_image after each layout revision; inspected at rendered resolution",
+  "visual_checks": {
+    "complete24_contrasts_retained": true,
+    "same_symmetric_axis_both_studies": true,
+    "markers_inside_frame": true,
+    "no_label_or_legend_clipping": true,
+    "clear_abbreviations_and_sign": true,
+    "separate12_comparison_families_explicit": true,
+    "RAID_post_review_label_and_original_failed_Gate_explicit": true,
+    "no_numeric_or_CI_changes": true
+  },
+  "layout": {
+    "width_inches": 7,
+    "height_inches": 5.9,
+    "dpi": 300,
+    "width_basis": "Provisional draft; venue template textwidth not measured",
+    "shared_x_limits": [
+      -0.55,
+      0.55
+    ],
+    "x_units": "accuracy fraction difference",
+    "marker_size_points": 3,
+    "familywise_line_width_points": 1.2,
+    "pointwise_line_width_points": 2,
+    "unavoidable_resolution_limit": "Very narrow intervals can remain smaller than point symbols on the shared full-effect axis; numeric endpoints remain available unchanged in the source JSONs"
+  },
+  "sources": [
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/plot_paper.py",
+      "sha256": "b8776d1c1f8294d3a42802f40466bdee878af5421d0bf94508ddb7b72fb0fba2",
+      "bytes": 20026
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/scripts/figstyle.py",
+      "sha256": "e93232350a24a1b9f2a61345067bec61482aa0e2e3dc87f54481663cce30b308",
+      "bytes": 2138
+    },
+    {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/tests/test_paper_plots.py",
+      "sha256": "e25e5d0d125450e3fcb3b219a345ae822539f0f8268fe59971510df3b7f9600e",
+      "bytes": 5266
+    }
+  ],
+  "prior_renders": [
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-094336-676573.json",
+        "sha256": "d4e2252a8a2f68c4d0f6b2be218576ffaa3c8a240034013007fb3a877dcf8f1e",
+        "bytes": 54514
+      },
+      "retained_as_superseded": true,
+      "reason": "Leftmost marker too close to frame; lower caption crowded"
+    },
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-094427-536567.json",
+        "sha256": "985f9209934ea980ef40973c84e392b00ed643be7bb1a795f86f6f28087e81dc",
+        "bytes": 54832
+      },
+      "retained_as_superseded": true,
+      "reason": "Margins clear; root visual review requested smaller markers for narrow intervals"
+    },
+    {
+      "manifest": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/paper_figures_20261118-094553-426114.json",
+        "sha256": "29232a9cdef25ef5a5c288d4eddc3db19e562b5d0fcf2cfd148d650f76d852e5",
+        "bytes": 72100
+      },
+      "retained_as_superseded": true,
+      "reason": "Markers reduced3pt; final revision additionally thickens familywise interval lines and labels fraction units"
+    }
+  ],
+  "runtime_scope": "Matplotlib3.11.2/NumPy2.5.5 isolated under /private/tmp with process-local PYTHONPATH, project virtualenv unmodified; actual wheel URLs/hashes/versions are in the render manifest",
+  "test_scope": "Focused plotting tests; final full suite is owned by root",
+  "limitations": [
+    "No new estimate, threshold, interval or attack qualification is inferred",
+    "RAID original automated Gate remains failed; explicit post-review acceptance is separately bound",
+    "This figure compares two separately declared12-contrast families, not one combined confirmatory family",
+    "Point/CI scope remains quality-limited interventions and the frozen populations; see study limitations"
+  ],
+  "finished_at_utc": "2026-11-18T09:47:50.100815+00:00",
+  "wall_seconds": 0.04427779099205509
+}

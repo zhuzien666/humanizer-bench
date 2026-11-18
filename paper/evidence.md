@@ -2,7 +2,7 @@
 
 这是供后续写作核对的证据索引，不是最终论文，也不把计划或会话记录当成测量。所有下列数值在写本文件时重新从列明的源文件读取；展示值可四舍五入，阈值和配置以原 JSON 为准。JSON 定位使用零起始数组下标。
 
-**当前边界：四控制 P3 完整矩阵、Gate 与独立逐条归档核查已通过；12 项直接对比中 11 项家族校正区间不跨零。它仍是质量受限压力测试，现有候选并未因此通过 readable-humanizer 资格。RAID 的语料准备、长度审计和 0755 正式登记已完成，迁移运行中；本索引尚不引用其未完成的检测效果或 Gate。**
+**当前边界：四控制 P3 主矩阵及独立核查已通过，11/12 项家族区间不跨零。RAID 完整运行及独立核查已完成，经明确精度审定后另行接受；原自动 Gate 仍为 failed、原 precision 标记仍为 true，0.001 政策没有改。RAID 只有 3/12 项家族区间不跨零且全是 noise。两研究均为质量受限压力测试，不恢复 readable-humanizer 资格，也不因显著性差异就识别跨语料交互。**
 
 后续质量升级也尚未填补这一缺口。新探索配置、来源及逐条复核见
 [P3 升级报告](../docs/p3_upgrade_report.md)：更大回译仍有核心意义损坏；上下文
@@ -43,7 +43,13 @@
 | P3G | [hf-matched_three-detectors_p3-gate_20261118-074917-570166.json](../results/hf-matched_three-detectors_p3-gate_20261118-074917-570166.json) | `completed`, `gate_passed=true` | 与预登记绑定的归档和统计协议核验 |
 | P3V | [hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json](../results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json) | `completed`, `validation_passed=true` | 独立 stdlib 点值、rank AUROC、逐条状态/覆盖/精度重建 |
 | RPREP | [raid_source-paired_none_20261118-0549.json](../results/raid_source-paired_none_20261118-0549.json) | `completed` | 已冻结的 500 来源对；不是检测效果 |
-| RREG | [raid_source-paired_none_four-control-registration_20261118-0755.json](../results/raid_source-paired_none_four-control-registration_20261118-0755.json) | `frozen` | 在 P3 Gate 通过后冻结的 RAID 执行登记；效果待完成 |
+| RREG | [raid_source-paired_none_four-control-registration_20261118-0755.json](../results/raid_source-paired_none_four-control-registration_20261118-0755.json) | `frozen` | 在 P3 Gate 通过后冻结、已实际执行的 RAID 登记 |
+| RRAW | [raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json](../results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json) | `completed` | 15,000 分数、2,000 改写、500 来源对的完整迁移运行 |
+| RA | [raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json](../results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json) | `completed`, precision review=`true` | 全部 pooled/domain 指标与对比；保留原精度标记 |
+| RFAILED | [raid_three-detectors_transfer-gate_20261118-091939-412437.json](../results/raid_three-detectors_transfer-gate_20261118-091939-412437.json) | `failed`, `gate_passed=false` | 合法触发的原自动精度停点，未修改 |
+| RPREC | [raid_three-detectors_precision-review_20261118-092704-427875.json](../results/raid_three-detectors_precision-review_20261118-092704-427875.json) | `completed_pending_adjudication`, `validation_passed=true` | 独立边界/逐对损失诊断及 36 次 cell-drop 区间实测；此后另行审定 |
+| RACCEPT | [raid_three-detectors_post-review-acceptance_20261118-094109-022819.json](../results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json) | `completed`, post-review accepted=`true` | 审定后接受生产64，原自动 Gate 仍 false |
+| RFINAL | [raid_three-detectors_final-study-review_20261118-094556-212219.json](../results/raid_three-detectors_final-study-review_20261118-094556-212219.json) | `completed`, `validation_passed=true` | 全15k归档、36 cells、12 primary/24 descriptive contrasts、转移/覆盖/精度独立重建 |
 | JFLEG | [examples/nonnative_fpr.md](../examples/nonnative_fpr.md) | 已有测量说明，非本轮重跑 | C2 既有配对结果及 C3 历史机制说明 |
 
 P0R 的 `score_artifact`、`rewrite_artifact`，P1 的 `heldout_predictions_artifact`，MATCH 的 `corpus_artifact`，P2 的 `development_score_artifact` 与 `score_artifact`，QPILOT 的 `rewrite_artifact` 均指向相邻的逐条存档；路径、行数及 SHA256 以各自清单为准。除 JFLEG 旧说明外，重建环境和代码身份优先查源 JSON 的 `config`、`provenance`、`models`。
@@ -202,7 +208,7 @@ QREVIEW 当时的 `decision.main_p3_started`=`false`；`decision.readable_humani
 - P3 主表：使用已接受的 P3A/P3G/P3V 和第 13 节的完整 12 项对比；不能用 P0、质量 pilot 或计划表代替。
 - 攻击资格：保留 MT 语义损失和 synonym 覆盖结果；若改变攻击策略，先说明选择依据并重新记录质量检查，不按检测结果筛选。
 - C3：引用当前新审计的主 learner 结果；mixed-cohort 主要区间使用已完成的 C3V 来源块验证，保留历史环境缺口。
-- RAID：0755 登记后已启动；完整效果和独立 Gate 待完成，不提前写外部有效性或跨域稳健性结论。
+- RAID：完整效果、原失败、独立诊断和审定后接受分别引 RA/RFAILED/RPREC/RACCEPT/RFINAL；不得把接受写成原自动 Gate 通过，或把 noise 的证据扩大为保义人类化稳健性。
 - C2：继续引用现有说明并带完整范围限制；文档级 non-native 扩展尚不是本索引已有证据。
 - 每张表按使用的具体源文件和 JSON key 引用；不要用本文的四舍五入展示值替代原始存档。
 
@@ -232,7 +238,7 @@ MLX 累计进程分配峰值 4.974767152 GB，不是逐条独立峰值或系统�
 直接推导新的核心保义指标通过，更不是总体保证。该记录写作时尚未生成的 64 条
 输出后来按另行冻结的补充协议执行，见第 10 节；原资格失败不变，不能称为原两阶段
 协议通过。报告在 `docs/p3_instruct_report.md`，不是检测器效果证据。后来的质量受限
-P3 主矩阵见第 13 节；RAID 检测效果仍待完成。
+P3 主矩阵见第 13 节；完成的 RAID 迁移及审定边界见第 14 节。
 
 ## 10. 双口径补充确认：一次性确认已执行，不是原资格翻案
 
@@ -448,26 +454,203 @@ P3A `precision_audit.conditions[0..4]` 全部 complete、零 invalid reference�
 窗口内 BPE 长度依赖、题材、格式和改写内容仍未控制。主结果只支持这三个算法、
 冻结语料和四个质量受限干预的差异，不支持一般现实 humanizer 鲁棒性或全 RAID 外推。
 
-## 14. RAID：0755 正式登记已冻结，检测效果仍待完成
+## 14. RAID：完整迁移经精度审定后接受，原自动失败保留
 
-RREG 物理 SHA256 `5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb`，
-登记时间 `2026-11-18T07:55:20.972292+00:00`，`p3_reference` 绑定 P3G 的路径和 SHA。
-运行采用 `docs/raid_final_protocol.md` 与冻结四控制配置，不依主效应重选攻击/阈值。
-本索引只读取登记，不读取进行中 RAID score 或效果；15,000 分数、2,000 AI 改写、
-12 单元和 12 直接对比目前仍是等待完整运行/分析/Gate 核对的执行目标。
+0755 登记（RREG，SHA256
+`5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb`）
+先于推理，绑定已通过的 P3G。实际完整运行有 1,000 文本、500 来源对（两域各250）、
+15,000 分数、2,000 AI 改写、12 pooled cells 和24 domain cells。
+RA 的 `precision_audit.complete=true`、`review_required=true` 均保留；RFAILED 仍
+`status=failed`、`gate.gate_passed=false`。后来的 RACCEPT 单独记录
+`post_review_acceptance.accepted=true`、`original_automated_gate_passed=false`。
+**不能把这一事后明确数值审定写成原自动 Gate 通过，也没有改 .001 规则。**
 
-RPREP 已完成的语料是 500 来源对、news/reviews 各 250，并非待实现的采样目标。
-其来源连接不平衡长度，也不保证语义等价；499 个不同 title/domain 不等于 500 个
-独立 prompts。长度审计 `results/raid_source-paired_length_none_20261118-0603.json`
-的词长 stump accuracy 0.776，与 tokenizer 审计
-`results/raid_source-paired_tokenizers_none_20261118-0551.json` 的 human 168/500、
-AI 0/500 clean 文本超过 512-token 评分帽，均保留为已测局限，不是尚未完成的检测效果。
+| 源 | 物理 SHA256 |
+| --- | --- |
+| RRAW | `13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea` |
+| RA | `e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d` |
+| RFAILED | `d0e30ae3d381093e7b4553554359a65163ca1638e66775118b71b737ee63f40a` |
+| RPREC | `f567d59bfbd2b5d49ff859843da8c0bab13d4fc3ddc7db4a57a10c4d42a05e2f` |
+| RACCEPT | `ccb3143d0829f210fca318d7f37718f3c14664bdcfdf870679b9f5f7303fcd5a` |
+| RFINAL | `1bb4b791a30287893ac06111afcbefa655399389df10ed7834bce873be411e34` |
 
-RAID 将 source pair 作为块，在两域内独立各抽 250 对，保留两标签和全部条件；
-pooled primary family=12、20,000 次对比抽样、seed 0；domain cell/drop 为 1,000 次
-块区间，domain contrasts 只有描述性点值，不作领域交互显著性推断。必须等其完整
-analyzed 与独立 Gate 后再加入迁移结果，不以当前主研究的显著性预告复制成功。
+RFINAL 独立重建全15k分数的点估计、平均秩 AUROC、两类逐条 H/U/A 转移/IDs、
+覆盖和固定精度分支；`by_domain` 保存 pooled/news/reviews 全部36 cells，
+以及12 primary和24 descriptive contrasts。未重抽20k主对比 CI。
+RACCEPT 原样重演 RFAILED 停点、重建精度诊断并完成原Gate剩余全部检查，
+其 `validation_scope` 明确区分区间来源/方法/结构核验与新的抽样计算。
 
+### 完整生产64 pooled矩阵
+
+Fraction口径；accuracy/abstention分母1000、FPR分母500人类行。每次在news和reviews
+内独立抽250个sourcepair，保留两标签及全部条件。下列drop CI为1,000次seed0配对块抽样；
+其余acc/FPR/abstention区间在RA `matrix[i].ci_95`，AUROC仅描述点值。
+人类文本及分数逐条件精确不变，所以FPR相同是设计不变量，不是人类改写鲁棒性。
+
+| RA `matrix[i]` | detector × control | accuracy clean→attacked | FPR clean=attacked | abstention clean→attacked | drop / paired95%CI | AUROC clean→attacked |
+| --- | --- | --- | ---: | --- | --- | --- |
+| 0 | heuristic × sentence_merge | 0.665→0.651 | 0.198 | 0.004→0.005 | 0.014 / [-0.007, 0.037] | 0.697794→0.673196 |
+| 1 | heuristic × noise | 0.665→0.665 | 0.198 | 0.004→0.004 | 0 / [0, 0] | 0.697794→0.697394 |
+| 2 | heuristic × synonym | 0.665→0.665 | 0.198 | 0.004→0.004 | 0 / [0, 0] | 0.697794→0.697794 |
+| 3 | heuristic × instruct_paraphrase | 0.665→0.663 | 0.198 | 0.004→0.004 | 0.002 / [-0.013, 0.017] | 0.697794→0.70046 |
+| 4 | perplexity × sentence_merge | 0.68→0.648 | 0.63 | 0.001→0.001 | 0.032 / [0.022, 0.043] | 0.93848→0.832802 |
+| 5 | perplexity × noise | 0.68→0.187 | 0.63 | 0.001→0.001 | 0.493 / [0.488, 0.498] | 0.93848→0.012832 |
+| 6 | perplexity × synonym | 0.68→0.678 | 0.63 | 0.001→0.001 | 0.002 / [0, 0.005] | 0.93848→0.935116 |
+| 7 | perplexity × instruct_paraphrase | 0.68→0.651 | 0.63 | 0.001→0.001 | 0.029 / [0.019, 0.041] | 0.93848→0.832028 |
+| 8 | fast_detect_gpt × sentence_merge | 0.858→0.818 | 0.258 | 0.001→0.001 | 0.04 / [0.029, 0.052] | 0.975204→0.913964 |
+| 9 | fast_detect_gpt × noise | 0.858→0.405 | 0.258 | 0.001→0.001 | 0.453 / [0.441, 0.466] | 0.975204→0.172 |
+| 10 | fast_detect_gpt × synonym | 0.858→0.855 | 0.258 | 0.001→0.001 | 0.003 / [0, 0.007] | 0.975204→0.972908 |
+| 11 | fast_detect_gpt × instruct_paraphrase | 0.858→0.847 | 0.258 | 0.001→0.001 | 0.011 / [0.002, 0.02] | 0.975204→0.946612 |
+
+高AUROC不能代替固定阈值误报：PPL clean AUROC=0.93848，但FPR=0.63，
+CI[0.592,0.67]，即315/500人类被指控；accuracy=0.68、abstention=0.001。
+Fast对应accuracy/FPR/abstention=0.858/0.258/0.001，FPR CI[0.218,0.298]、
+AUROC=0.975204。Heuristic为0.665/0.198/0.004。不得在RAID重调边界来隐藏这些结果；
+也不能从该观察直接认定长度、截断或语言背景是误报的因果来源。
+
+### 全12主对比与跨研究解释边界
+
+RA `contrasts[0..11]` 的方向为前者drop−后者drop；family12、20,000次域内配对块抽样、
+seed0，分别报告pointwise95%及Bonferroni family95%（单对置信度`1−.05/12`）。
+
+| index | control | detector_a − detector_b | contrast | pointwise95%CI | familywise95%CI |
+| --- | --- | --- | ---: | --- | --- |
+| 0 | sentence_merge | heuristic − perplexity | -0.018 | [-0.042, 0.007] | [-0.054, 0.017] |
+| 1 | sentence_merge | heuristic − fast_detect_gpt | -0.026 | [-0.05, -0.002] | [-0.062, 0.009] |
+| 2 | sentence_merge | perplexity − fast_detect_gpt | -0.008 | [-0.023, 0.007] | [-0.03, 0.014] |
+| 3 | noise | heuristic − perplexity | -0.493 | [-0.498, -0.488] | [-0.499, -0.485] |
+| 4 | noise | heuristic − fast_detect_gpt | -0.453 | [-0.465, -0.44] | [-0.471, -0.433] |
+| 5 | noise | perplexity − fast_detect_gpt | 0.04 | [0.027, 0.054] | [0.021, 0.06] |
+| 6 | synonym | heuristic − perplexity | -0.002 | [-0.005, 0] | [-0.007, 0] |
+| 7 | synonym | heuristic − fast_detect_gpt | -0.003 | [-0.007, 0] | [-0.009, 0] |
+| 8 | synonym | perplexity − fast_detect_gpt | -0.001 | [-0.005, 0.003] | [-0.008, 0.005] |
+| 9 | instruct_paraphrase | heuristic − perplexity | -0.027 | [-0.046, -0.008] | [-0.055, 0] |
+| 10 | instruct_paraphrase | heuristic − fast_detect_gpt | -0.009 | [-0.026, 0.008] | [-0.033, 0.016] |
+| 11 | instruct_paraphrase | perplexity − fast_detect_gpt | 0.018 | [0.006, 0.031] | [0, 0.037] |
+
+6/12 pointwise、3/12 familywise区间不跨零；家族校正后全是noise。Qwen PPL−Fast
+点值0.018、pointwise[0.006,0.031]，但familywise[0,0.037]触零；H−P的Qwen
+familywise[-0.055,0]也触零。触零不能写成排除零，未分离也不证明相同或无效应。
+非noise没有familywise分离，因此不能宣称现实保义攻击下的差异已经校正后复制。
+
+noise PPL−Fast点方向由主实验−0.062变成RAID+0.04，RAID familywise[0.021,0.06]；
+可描述这两个受限研究的方向反转，不可当作预注册的跨语料交互检验，亦不是两family
+联合95%保证。11/12与3/12的显著性数量差异本身不是交互或“复制失败”的统计证明。
+这些条件性反例不许可一般检测器稳健排名；noise仍是破坏性、不现实humanizer对照。
+
+### 域内点值、转移和覆盖
+
+以下定位RA `by_domain[domain].matrix`；完整域cell/drop区间保留在该处，
+域detector-drop contrasts仅为描述性点值，不增加推断family或领域交互检验。
+
+| domain | detector | clean accuracy / FPR / abstention | clean AUROC | merge drop | noise drop | synonym drop | Qwen drop |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| news | heuristic | 0.618 / 0.3 / 0.002 | 0.61944 | 0.07 | 0 | 0 | 0.026 |
+| news | perplexity | 0.566 / 0.864 / 0.002 | 0.937856 | 0.022 | 0.498 | 0.002 | 0.004 |
+| news | fast_detect_gpt | 0.89 / 0.18 / 0.002 | 0.976256 | 0.072 | 0.468 | 0.006 | 0.018 |
+| reviews | heuristic | 0.712 / 0.096 / 0.006 | 0.773568 | -0.042 | 0 | 0 | -0.022 |
+| reviews | perplexity | 0.794 / 0.396 / 0 | 0.9652 | 0.042 | 0.488 | 0.002 | 0.054 |
+| reviews | fast_detect_gpt | 0.826 / 0.336 / 0 | 0.982608 | 0.008 | 0.438 | 0 | 0.004 |
+
+news PPL的FPR=0.864、CI[0.82,0.904]，accuracy=0.566、abstention=0.002，
+而clean AUROC仍为0.937856。reviews PPL的FPR=0.396、abstention=0，不能只给pooled值。
+heuristic merge的news drop=+0.07、次级CI[0.04,0.102]；reviews=-0.042、
+CI[-0.072,-0.012]，pooled=+0.014、CI[-0.007,0.037]。这是次级domain描述与抵消实例，
+不把两个cell区间/点值的区别当成领域间交互检验。
+
+RAID heuristic×merge有69个新主动A→H损失、55个H→A恢复，净损失14；
+0个原正确AI进入U。唯一新增U来自原已错误H→U，所以不是主实验401个A→U的构成。
+这说明主研究的操作分解不可充当普适失效机制；不进一步识别语言信号的因果过程。
+两种LM的新增AI损失均为主动A→H，单个AI弃权ID在全部四控制不变。
+精确两类状态矩阵、进入/退出ID及loss−gain记账见各 `transitions.by_label`，
+RFINAL `by_domain[domain].matrix_review` 已独立核对全部36cells。
+
+字符串changed数为merge499/500、noise500/500、synonym92/500、Qwen500/500；
+synonym有408恒等，heuristic的synonym分数完全不变。Qwen的数字multiset flags20、
+否定flags99只是自动诊断，不是语义错误率，也不证明无flag行保义。所有500条Qwen字符串
+改变不会推翻既定64条质量确认失败；不删除恒等、难例、损坏或漂移后再重算主结果。
+
+### 精度停点与明确审定，不改原Gate
+
+RPREC定位到human reviews row920：126输入tokens/125scored，z64=-0.3237931816695355，
+z32=-0.3233765661716461；固定c64=-0.3237347833091946，c32=-0.3235195726156235。
+它在两float32边界都从human变成AI，五条件重复的是同一个人类行，不是五个独立错误。
+pooled accuracy−0.001、FPR+0.002；reviews accuracy−0.002、FPR+0.004；
+max|AUROC差|=0.000052，abstention不变。所有ref有效，但原0.001 review触发正确，
+并非可忽略或自动通过；原failed与flag=true均未改。
+
+所有6,000 pair×detector×attack整数字差在生产64及两固定32分支逐项严格相同。
+原主对比函数的half-integer左右向量、domain顺序、seed/draw/confidence逐项相同，
+故12主对比的每次抽样及区间可确定性证明相同，未重跑20k。
+RPREC另外实测36次原函数cell-drop bootstrap（生产+两cf×4臂×pooled/news/reviews，
+1,000draw、seed0、原strata）：生产重算对原端点最大差0，cf对生产最大端点差也为0。
+这不推导绝对accuracy/FPR/AUROC或其CI不变。标量归档也不冒充新same-logit公式实验。
+
+窄范围判断记录在`docs/raid_precision_adjudication.md`，RACCEPT绑定该判断、RPREC、
+原失败、注册与原始输入，重演原精度停点并完成剩余原检查后单独接受生产64。
+它是明确事后审定，不是悄悄放宽门槛、换精度/模型/阈值/样本或重写历史。
+RFINAL再次逐条验证，结论仅覆盖本次固定语料和质量受限控制。
+
+第15节完整tokenizer审计表明human每条件168/500超过512、AI clean/merge/synonym
+为0、noise为26、Qwen为5。长度审计word-stump OOF accuracy=0.776及499个不同
+(domain,title)的依赖局限仍保留；source-pair连接不是语义等价、长度平衡或500独立主题。
+这些不能由高AUC、完整执行或审定后接受变成一般外部有效性或保义humanizer保证。
+
+## 15. RAID：独立全档检测器阅读窗口审计
+
+源文件为
+`results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json`，
+完整 SHA256 `fcac22fe7e83ff2e7e3e5a034b8d12e2496578c60ed98519fdadb2e8aeb4c3b7`；
+`status=completed`、`validation_passed=true`。本节没有读取 RAID score 或检测效果，
+不表示其矩阵分析或 Gate 已通过，也不是对生成器输入/输出上限的审计。
+
+来源绑定：冻结 config SHA256
+`a9bbea85e0805d333f8b48a338ac9aafded2033c35e076804eb27a520a4c8474`、
+RREG SHA256 `5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb`、
+0549 corpus SHA256 `849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071`；
+完整 0755 rewrite 档共 2,000 行、10,417,255 bytes，SHA256
+`ab5ba9c4618a776e6d0afd7e865f97639bb319405032236746907abd083dae48`。
+原始文件具体路径、大小、模型/tokenizer pin 与源码身份均在源 JSON `sources`、
+`config`、`provenance`、`workers` 中，不依赖正在更新的主运行摘要。
+
+两份新独立进程分别对 RAID 的 1,000 原例 × clean/四控制产生 5,000 行观察。
+AutoTokenizer 进程允许并记录其间接导入 torch，不把这项已知行为伪装成失败；
+Rust 进程未导入 torch/MLX。二者均不构建模型、加载权重或执行前向；使用
+`distilbert/distilgpt2@2290a62682d06624634c1f46a6ad5be0f47f38aa`，
+保留特殊 token 默认处理、原始文本及右截断规则，物理 LF 解析。
+`auto_tokenizer_equivalence.rows_compared=5000`、`all_rows_passed=true`：
+全部 RAID 行的身份、完整及截断 token-ID SHA256，以及所有保存元数据均相等。
+两个 `.auto.tokens.jsonl` / `.rust.tokens.jsonl` 的物理 SHA256 也相同：
+`3295f4eb017b3cda1ea4d820da36f105d7c16b46d6a0c380c0872ba0b2cfa94d`。
+这是 RAID 自己的新逐行证据，**不是**把第 12 节 P3 的 20,000 行验证复用作 RAID 验证；
+5,000 条条件观察亦不是 5,000 个独立来源。
+
+每个条件中人类/AI 各 500 行。以下 `>512` 为完整 token 数大于窗口，`=512`
+只表示达到窗口而未损失 token；两项不能用 `scored_tokens=511` 来推断。
+定位 `by_condition_and_label[condition][label]` 的 `over_512_count`、
+`exactly_512_count` 及 `retained_scored_position_fraction_position_weighted`。
+
+| 条件 | human >512 / =512 | AI >512 / =512 | human 潜在位置加权保留比例 | AI 潜在位置加权保留比例 |
+| --- | --- | --- | ---: | ---: |
+| clean | 168 / 1 | 0 / 10 | 0.805237685617218 | 1 |
+| sentence_merge | 168 / 1 | 0 / 0 | 0.805237685617218 | 1 |
+| noise | 168 / 1 | 26 / 0 | 0.805237685617218 | 0.9852368686489776 |
+| synonym | 168 / 1 | 0 / 10 | 0.805237685617218 | 1 |
+| instruct_paraphrase | 168 / 1 | 5 / 1 | 0.805237685617218 | 0.9997562189560076 |
+
+对完整 token 数 n，完整潜在预测位置为 `max(n-1,0)`，阅读窗口内潜在位置为
+`max(min(n,512)-1,0)`；上表为先各自求和再相除，按预测位置数加权。
+逐行比例分布另存 `retained_scored_position_fraction_per_row`，不是同一口径：
+例如人类逐行比例均值为 `0.9034208997585619`。少于两个 token 的逐行比例未定义。
+这些是潜在视野，不是模型实际判断/弃权覆盖；`shared_word_guard_pass_count`
+仅说明 ASCII 英文词门槛（各条件 human=500、AI=499），不能替代模型数值有效性判断。
+
+描述性领域分层在 `by_domain`：人类超过窗口的 news=72/250、reviews=96/250，
+五条件完全相同；不是五次独立发现。人类完整 token 最大 2,030；AI 的
+clean/merge/noise/synonym/Qwen 最大值分别为 512/507/626/512/529。
+RAID 因而存在不对称的前缀视野，以及 noise/Qwen 后新增的机器输入截断；不能称两类
+都按完整文档接受了模型评分。此观察不识别任何检测效果的成因，不修改队列、阈值或
+token cap，也不改变质量受限攻击的主张边界；heuristic 没有 GPT2 阅读窗口。
 
 ## Primary background references
 

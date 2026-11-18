@@ -1,11 +1,25 @@
 # A local audit of AI-text detector evaluation: length, abstention, and transformation quality
 
-*Working manuscript. The registered four-control stress experiment has passed
-its archive/point-metric Gate; RAID detector results are not yet available.*
-
 ## Abstract
 
-<!-- Complete from the archived main/RAID measurements and their Gate decisions. -->
+We audit corpus design, transformations and decision conventions for three local
+AI-text detectors. In an initial Alpaca/AG News sample, a word-length-only probe
+reaches 0.794 accuracy, exceeding the fixed perplexity detector's 0.716
+(abstention 0.069). We
+therefore evaluate a separate population of 2,000 texts per class jointly matched
+on word and character counts. Sentence merging reduces heuristic accuracy by
+7.25 percentage points, but also reduces perplexity and Fast-DetectGPT by 3.725
+and 2.55 points. A fixed Qwen rewrite costs the likelihood methods 8.65 and 6.10
+points. No readable transformation passes the fidelity screen, so these are
+quality-limited stress conditions. A 500-source-pair RAID transfer check retains
+the settings: perplexity has 0.93848 AUROC yet a 0.63 false-positive rate, with
+0.001 abstention. Only three of its twelve familywise detector-drop contrasts
+exclude zero, all under destructive noise. Separately, a current JFLEG audit
+finds 298/300 neutral heuristic outputs; changing how equality is classified
+moves the false-positive rate from zero to 0.9933 without changing abstention.
+Full rewrites and individual scores support archive-only reassessment. The
+measurements support conditional algorithm-by-intervention differences and
+identify limits on threshold transfer, semantic fidelity and authorship claims.
 
 ## 1. Introduction
 
@@ -162,7 +176,9 @@ equated by their nominal parameter values. Sources: Q64, MTF and REG4.
 ### 2.5 Paired comparisons and transfer
 
 Define accuracy drop as clean minus attacked accuracy. Its direct detector
-contrast is drop(A) − drop(B), positive when A loses more accuracy. The primary
+contrast is drop(A) − drop(B), positive when A loses more accuracy. Both
+populations have balanced classes and unchanged human predictions, so accuracy
+drop is half the decline in machine-text recall. The
 main-study family contains all three detector pairs across four controls:
 12 contrasts. Cell intervals use 1,000 resamples; direct contrasts use 20,000,
 seed 0, with pointwise 95% and Bonferroni familywise 95% percentile intervals.
@@ -338,7 +354,89 @@ The source link controls an aspect of context; it does not produce a length-
 balanced detection population. We retain this cohort and finding without
 threshold tuning or post-audit sample replacement. Sources: RP and RT.
 
-<!-- Insert archived RAID detector/attack transfer estimates after inference. -->
+A post-generation audit verifies both tokenizer backends on all 5,000
+row/condition observations. Human truncation remains 168/500 in every condition;
+machine truncation is zero for clean, merge and synonym, 26/500 for noise and
+5/500 for Qwen. Across human texts the cap retains 80.52% of potential
+next-token positions, weighted by the original number of positions. These are
+input-visibility measures; detector guards still determine whether scoring is
+valid. RAID likelihood results therefore concern asymmetric prefix visibility,
+not a comparison in which every complete document is read. Source: RST.
+
+The transfer run completes with 15,000 scores and 2,000 rewrites. Its automatic
+Gate correctly stops at the prespecified precision-review flag. One unchanged
+human review crosses both float32 diagnostic cutoffs in every condition: pooled
+FPR changes 0.258 to 0.260 (abstention 0.001), and reviews-domain FPR 0.336 to
+0.340 (abstention zero). Independent
+archive checks find identical integer losses for all 6,000 pair/detector/control
+combinations, proving identical inputs to all 12 primary contrast bootstraps.
+An actual rerun of 36 pooled/domain drop intervals finds maximum endpoint
+difference zero. A separately recorded adjudication retains registered
+production64 after completing every remaining validation check. The original
+failed Gate, precision flag and 0.001 review policy remain unchanged. Absolute
+metrics and their intervals are not declared precision invariant. Sources: RR
+and RV; this is retrospective reassessment, not automatic Gate passage.
+
+| Detector | Clean accuracy [95% CI] | FPR [95% CI] | Abstention [95% CI] | AUROC |
+| --- | --- | --- | --- | --- |
+| Heuristic | 0.66500 [0.63900, 0.69000] | 0.19800 [0.16800, 0.23400] | 0.00400 [0.00100, 0.00800] | 0.69779 |
+| Perplexity | 0.68000 [0.66000, 0.69900] | 0.63000 [0.59200, 0.67000] | 0.00100 [0.00000, 0.00300] | 0.93848 |
+| Fast | 0.85800 [0.83800, 0.88000] | 0.25800 [0.21800, 0.29800] | 0.00100 [0.00000, 0.00300] | 0.97520 |
+
+| Detector | Control | Attacked accuracy [95% CI] | Drop [paired 95% CI] | Attacked abstention [95% CI] | AUROC |
+| --- | --- | --- | --- | --- | --- |
+| Heuristic | Merge | 0.65100 [0.62200, 0.67600] | 0.01400 [-0.00700, 0.03700] | 0.00500 [0.00100, 0.01000] | 0.67320 |
+| Heuristic | Noise | 0.66500 [0.63900, 0.69000] | 0.00000 [0.00000, 0.00000] | 0.00400 [0.00100, 0.00800] | 0.69739 |
+| Heuristic | Synonym | 0.66500 [0.63900, 0.69000] | 0.00000 [0.00000, 0.00000] | 0.00400 [0.00100, 0.00800] | 0.69779 |
+| Heuristic | Qwen | 0.66300 [0.63500, 0.68900] | 0.00200 [-0.01300, 0.01700] | 0.00400 [0.00100, 0.00800] | 0.70046 |
+| Perplexity | Merge | 0.64800 [0.62700, 0.66900] | 0.03200 [0.02200, 0.04300] | 0.00100 [0.00000, 0.00300] | 0.83280 |
+| Perplexity | Noise | 0.18700 [0.16900, 0.20600] | 0.49300 [0.48800, 0.49800] | 0.00100 [0.00000, 0.00300] | 0.01283 |
+| Perplexity | Synonym | 0.67800 [0.65800, 0.69600] | 0.00200 [0.00000, 0.00500] | 0.00100 [0.00000, 0.00300] | 0.93512 |
+| Perplexity | Qwen | 0.65100 [0.62900, 0.67100] | 0.02900 [0.01900, 0.04100] | 0.00100 [0.00000, 0.00300] | 0.83203 |
+| Fast | Merge | 0.81800 [0.79600, 0.84200] | 0.04000 [0.02900, 0.05200] | 0.00100 [0.00000, 0.00300] | 0.91396 |
+| Fast | Noise | 0.40500 [0.38300, 0.42800] | 0.45300 [0.44100, 0.46600] | 0.00100 [0.00000, 0.00300] | 0.17200 |
+| Fast | Synonym | 0.85500 [0.83500, 0.87700] | 0.00300 [0.00000, 0.00700] | 0.00100 [0.00000, 0.00300] | 0.97291 |
+| Fast | Qwen | 0.84700 [0.82700, 0.86900] | 0.01100 [0.00200, 0.02000] | 0.00100 [0.00000, 0.00300] | 0.94661 |
+
+*Tables 3 and 4. RAID production64 fractions and 1,000-draw domain-stratified
+source-pair 95% intervals. Human invariance fixes attacked FPR to the clean value;
+AUROC is descriptive. Source:
+`results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json`,
+`matrix`. Post-review acceptance:
+`results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json`.*
+
+Perplexity's clean AUROC of 0.93848 coexists with FPR 0.630 and abstention 0.001.
+The frozen threshold flags 315/500 human texts. High ranking performance therefore
+does not imply a suitable fixed operating point. Fast's FPR is 0.258 with
+0.001 abstention. We retain these transferred settings rather than selecting a
+new threshold from RAID labels.
+
+All 12 primary contrasts appear in [Supplementary Table S2](/Users/zienzhu/Developer/humanizer-bench/paper/supplement.md).
+Only three familywise intervals exclude zero, all for noise. Under Qwen,
+perplexity-minus-Fast drop is 1.8 points, with familywise interval [0, 3.7],
+compared with 2.55 [0.85, 4.25] in the main population. This does not establish
+equal effects or a between-population interaction. Under noise the contrast
+changes sign: RAID perplexity loses 4.0 points more than Fast [2.1, 6.0], whereas
+main Fast loses 6.2 more. No global loss ranking follows.
+
+The mechanism also differs operationally. RAID heuristic merging produces 69
+new active errors and 55 corrected decisions; no newly incorrect text enters
+neutral. String-change coverage is 499/500 for merge, 500 for noise, 92 for
+synonym and 500 for Qwen. Coverage still does not establish fidelity. Domain
+contrasts are descriptive: heuristic merge drop is 0.070 in news and -0.042 in
+reviews. Source: RA, `contrasts`, `matrix[].transitions`, `rewrite_diagnostics`
+and `by_domain`.
+
+![All detector-pair accuracy-drop contrasts in the length-matched main and source-linked RAID studies.](/Users/zienzhu/Developer/humanizer-bench/paper/figures/detector_drop_contrasts_20261118-094654-963397.png)
+
+*Figure 2. The complete 12-comparison family in each study. Positive means the
+first detector loses more accuracy. Pointwise 95% and Bonferroni familywise 95%
+intervals use 20,000 paired draws, with separate families for the two studies.
+The shared horizontal scale is an accuracy fraction. RAID is accepted after
+explicit precision review; its original automatic Gate remains failed. Sources:
+P3 and RA, `contrasts`; rendering and acceptance bindings:
+`results/paper_figures_20261118-094654-963397.json`. Exact numerical intervals
+are also in Supplementary Tables S1 and S2.*
 
 ### 3.5 Neutral decisions and the human-only comparison
 
@@ -381,7 +479,8 @@ authorship evidence. Neutral coverage is therefore necessary to interpret FPR.
 The historical learner/correction study cannot establish the machine-text
 sensitivity absent from a human-only evaluation.
 
-Relative loss also depends on the intervention. Fast loses more than perplexity
+In the length-matched main study, relative loss depends on the intervention.
+Fast loses more than perplexity
 under noise, whereas perplexity loses more under Qwen; both direct contrasts
 exclude zero after the stated family correction. A single robustness ranking
 would hide that reversal. The result concerns their full transformations,
@@ -393,7 +492,14 @@ heuristic's accuracy falls while its AUROC increases from 0.607850125 to
 loss or establish improvement. Reporting both endpoints exposes the difference.
 Source: the accepted main analyzed file, `matrix` and `contrasts`.
 
-<!-- Add the accepted RAID transfer interpretation here. -->
+RAID makes the operating-point problem visible: perplexity retains high AUROC
+while its false-positive rate rises substantially under its frozen threshold.
+Its source links also retain measurable length and prefix-visibility differences.
+Contrast uncertainty varies across conditions, and the studies differ in cohort
+size and loss distributions. Differing significance counts alone cannot diagnose population interaction or replication
+failure. The opposite noise loss ordering is a concrete descriptive warning
+against general detector rankings. Meaning-preserving humanizer conclusions
+would require qualified rewrites and stronger population controls.
 
 The benchmark covers English and a few implementations whose likelihood
 methods share one small surrogate. Labels are inherited, and length matching
@@ -414,8 +520,8 @@ humanizers.
 
 The project evidence index, `paper/evidence.md`, supplies full filenames, JSON
 keys and scope limits. The following aliases identify the measured sources used
-above; transfer result identifiers will be added only after the separate
-validation completes.
+above. The RAID sources retain the original automatic failure and the separate
+post-review acceptance as different records.
 
 | Alias | Source |
 | --- | --- |
@@ -431,6 +537,10 @@ validation completes.
 | RT | `results/raid_source-paired_tokenizers_none_20261118-0551.json` |
 | C3 | `results/jfleg_heuristic_tiebreak-audit_20261117-2343.json` |
 | ST | `results/hf-matched_perplexity+fast_detect_gpt_scoring-token-audit_20261118-074028-652049.json` |
+| RST | `results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json` |
+| RA | `results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json` |
+| RR | `results/raid_three-detectors_precision-review_20261118-092704-427875.json` |
+| RV | `results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json` |
 
 ## References
 

@@ -5,7 +5,7 @@
 Every detector pair under every registered control is included. Values are
 fractions; a positive contrast means the first detector loses more accuracy.
 Pointwise 95% and Bonferroni familywise 95% percentile intervals use 20,000 paired
-length-block resamples, seed0, one family of12. They condition on fixed archived
+resamples of length blocks, seed 0, one family of 12. They condition on fixed archived
 models, calibration and transformations. Detector labels: Fast is the
 small-surrogate analytical Fast-DetectGPT variant, not published-model settings.
 
@@ -31,4 +31,31 @@ Main validation record:
 | Qwen | Heuristic − Fast | -0.06625 | [-0.07650, -0.05625] | [-0.08100, -0.05175] |
 | Qwen | Perplexity − Fast | 0.02550 | [0.01400, 0.03700] | [0.00850, 0.04250] |
 
-RAID contrasts will be appended only after its actual analysis and validation.
+
+
+## Table S2. Source-linked RAID transfer
+
+All 12 contrasts use 20,000 independent within-domain source-pair draws, seed 0,
+one separate family of 12. Positive means the first detector loses more accuracy.
+These are the registered production64 estimates. The original automatic Gate
+remains failed at a numerical-review trigger; the explicit archive-only
+post-review acceptance retains that flag and verifies every remaining check.
+Absolute metric sensitivity remains reported in the main paper and review.
+
+Source: `results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json`, `contrasts` (SHA256 `e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d`).
+Acceptance: `results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json`.
+
+| Control | Drop(A) − drop(B) | Estimate | Pointwise 95% CI | Familywise 95% CI |
+| --- | --- | --- | --- | --- |
+| Merge | Heuristic − Perplexity | -0.01800 | [-0.04200, 0.00700] | [-0.05400, 0.01700] |
+| Merge | Heuristic − Fast | -0.02600 | [-0.05000, -0.00200] | [-0.06200, 0.00900] |
+| Merge | Perplexity − Fast | -0.00800 | [-0.02300, 0.00700] | [-0.03000, 0.01400] |
+| Noise | Heuristic − Perplexity | -0.49300 | [-0.49800, -0.48800] | [-0.49900, -0.48500] |
+| Noise | Heuristic − Fast | -0.45300 | [-0.46500, -0.44000] | [-0.47100, -0.43300] |
+| Noise | Perplexity − Fast | 0.04000 | [0.02700, 0.05400] | [0.02100, 0.06000] |
+| Synonym | Heuristic − Perplexity | -0.00200 | [-0.00500, 0.00000] | [-0.00700, 0.00000] |
+| Synonym | Heuristic − Fast | -0.00300 | [-0.00700, 0.00000] | [-0.00900, 0.00000] |
+| Synonym | Perplexity − Fast | -0.00100 | [-0.00500, 0.00300] | [-0.00800, 0.00500] |
+| Qwen | Heuristic − Perplexity | -0.02700 | [-0.04600, -0.00800] | [-0.05500, 0.00000] |
+| Qwen | Heuristic − Fast | -0.00900 | [-0.02600, 0.00800] | [-0.03300, 0.01600] |
+| Qwen | Perplexity − Fast | 0.01800 | [0.00600, 0.03100] | [0.00000, 0.03700] |

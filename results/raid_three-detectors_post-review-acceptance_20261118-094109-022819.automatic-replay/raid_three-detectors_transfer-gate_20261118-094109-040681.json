@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "study": "RAID",
+  "status": "failed",
+  "gate": {
+    "gate_passed": false
+  },
+  "inputs": {
+    "registration": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_source-paired_none_four-control-registration_20261118-0755.json",
+      "sha256": "5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb"
+    },
+    "experiment": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json",
+      "sha256": "13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea"
+    },
+    "analysis": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json",
+      "sha256": "e8fbcd3e4d3da10ae5ee68e33389ef79bb969ed38e566058d0ba1c3b2fd4a71d"
+    }
+  },
+  "started_at_utc": "2026-11-18T09:41:09.040681Z",
+  "provenance": {
+    "script_sha256": "65a3493025ba3da49d71c466a17b8d4cee572a30caaa68d0df882e9cb5e1193b",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "interval_verification": "Points, drops, contrasts, transitions and precision reconstructed; frozen code, source-pair/domain method, seed/draw/family and legal nested CI structure checked; bootstrap CIs not independently redrawn.",
+  "registration_commit": {
+    "checked": true,
+    "registration_in_run_commit": "771adce1c53dacb242421210894217c130a67525",
+    "registered_source_ancestor": "749b0ac134b6a68d904f0809865ebf0eef28f36a"
+  },
+  "error": {
+    "type": "ValueError",
+    "message": "RAID precision audit is incomplete or requires review",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/validate_raid_gate.py\", line 174, in validate\n    audit._require(precision[\"complete\"] is True and precision[\"review_required\"] is False, \"RAID precision audit is incomplete or requires review\")\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/analyze_p1.py\", line 45, in _require\n    raise ValueError(message)\nValueError: RAID precision audit is incomplete or requires review\n"
+  },
+  "finished_at_utc": "2026-11-18T09:41:09.316744Z",
+  "wall_seconds": 0.27606808400014415
+}

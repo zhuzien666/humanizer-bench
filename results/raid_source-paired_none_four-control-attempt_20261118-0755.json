@@ -1,0 +1,183 @@
+{
+  "status": "completed_pending_archive_analysis_and_gate",
+  "started_at_utc": "2026-11-18T07:55:44.770726+00:00",
+  "provenance": {
+    "git_commit": "771adce1c53dacb242421210894217c130a67525",
+    "git_branch": "sprint",
+    "git_status": "?? results/hf-matched_three-detectors_p3-independent-review_20261118-075422-324998.json",
+    "runner_sha256": "f3ce11766b794a5d51144429abf951e192ceb12c04b9ed126ff9015f1572f80a",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "registration": {
+    "path": "results/raid_source-paired_none_four-control-registration_20261118-0755.json",
+    "sha256": "5e55a92c917cfd4cebc0dfcfd12e65d19dedb08326fb8b9c34c7d4f9c216e1cb"
+  },
+  "config": {
+    "dataset": {
+      "name": "raid-source-paired",
+      "params": {
+        "path": "results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+        "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": ".cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ],
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0
+  },
+  "corpus": {
+    "path": "results/raid_source-paired_none_20261118-0549.corpus.jsonl",
+    "sha256": "849a1e566a7355773d2aeb4e8116c5f299ec540f51cde62298ecf23877fd8071",
+    "n": 1000,
+    "counts_by_label": {
+      "0": 500,
+      "1": 500
+    },
+    "n_pairs": 500,
+    "preparation_manifest": {
+      "path": "results/raid_source-paired_none_20261118-0549.json",
+      "sha256": "5073b3fd003701de9f7a34b39c9a0f4c811caa09f22162a3547b1fce1be44b92"
+    }
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "precision": "same-forward float64 production/float32 diagnostic",
+      "criterion_threshold": -0.3237347833091946
+    },
+    {
+      "component": "instruct_paraphrase",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "weights_sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8"
+    }
+  ],
+  "execution": {
+    "python": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "torch_num_threads": 4,
+    "python_seed": 0,
+    "torch_seed": 0,
+    "mlx_generation_seed_per_text": 0,
+    "torch_default_dtype": "torch.float32",
+    "devices": "CPU torch detectors; localGPU MLX Qwen",
+    "network": "offline inference",
+    "retries": 0
+  },
+  "offline_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "scope": "Measured detector-algorithm by text-intervention differences on this frozen population, including intervention-specific content drift and coverage; not strict-equivalence humanizer robustness or a causal style mechanism.",
+  "actual_torch_threads": 4,
+  "experiment": {
+    "path": "results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json",
+    "sha256": "13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea"
+  },
+  "finished_at_utc": "2026-11-18T09:18:45.538999+00:00",
+  "wall_seconds": 4980.715648625017,
+  "artifacts": [
+    {
+      "path": "results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json",
+      "sha256": "13266cdfbbe221d4c2f15f1aad3badeff4f4b24a17f6440af150b281bbf613ea",
+      "bytes": 15613
+    },
+    {
+      "path": "results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.scores.jsonl",
+      "sha256": "955e9492ed724810339ac0d37dc7f0c1d75511bfa9c743ec176a933e004a5119",
+      "bytes": 30193274
+    },
+    {
+      "path": "results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl",
+      "sha256": "ab5ba9c4618a776e6d0afd7e865f97639bb319405032236746907abd083dae48",
+      "bytes": 10417255
+    },
+    {
+      "path": "results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrite-audit.json",
+      "sha256": "28a26d4dac8dd39bc32f4fb483bf496e82708385cd3be87045219f6ea72f6619",
+      "bytes": 2570906
+    }
+  ]
+}

@@ -73,3 +73,38 @@ def test_no_forest_without_both_measured_studies_logs_failure(tmp_path):
     assert record["status"] == "failed"
     assert record["config"]["bootstrap_resamples"] == 0
     assert not (tmp_path / "figures").exists()
+
+
+@pytest.mark.parametrize("change", [None, "wrong_analysis", "original_pass", "not_accepted"])
+def test_forest_acceptance_context_binds_both_analyses_and_retains_failed_gate(tmp_path, change):
+    def save(name, value):
+        path = tmp_path / name
+        path.write_text(json.dumps(value))
+        return {"path": str(path), "sha256": paper.file_info(path)["sha256"]}
+    p3 = save("p3.json", _analysis())
+    raid = save("raid.json", _analysis())
+    failed = save("failed.json", {"status": "failed", "gate": {"gate_passed": False},
+                                  "error": {"message": "RAID precision audit is incomplete or requires review"}})
+    p3_gate = save("p3-gate.json", {"status": "completed", "study": "P3", "gate": {"gate_passed": True},
+                                    "inputs": {"analysis": p3}})
+    accepted = {"status": "completed", "study": "RAID", "original_automated_gate_passed": False,
+                "post_review_acceptance": {"accepted": True, "original_gate_override": False},
+                "precision_review": {"review_required_retained": True},
+                "inputs": {"analysis": raid, "failed_gate": failed,
+                           "review": save("review.json", {"status": "completed_pending_adjudication"}),
+                           "adjudication": save("decision.json", {"production_precision": "production64"})}}
+    if change == "wrong_analysis":
+        accepted["inputs"]["analysis"] = save("other-analysis.json", {"other": True})
+    elif change == "original_pass":
+        accepted["original_automated_gate_passed"] = True
+    elif change == "not_accepted":
+        accepted["post_review_acceptance"]["accepted"] = False
+    raid_acceptance = save("accepted.json", accepted)
+    if change:
+        with pytest.raises(ValueError):
+            paper.load_contrast_acceptance(p3_gate["path"], raid_acceptance["path"], p3["path"], raid["path"])
+    else:
+        result = paper.load_contrast_acceptance(p3_gate["path"], raid_acceptance["path"], p3["path"], raid["path"])
+        assert result["raid_original_automated_gate_passed"] is False
+        assert result["raid_post_review_accepted"] is True
+        assert result["raid_precision_review_flag_retained"] is True

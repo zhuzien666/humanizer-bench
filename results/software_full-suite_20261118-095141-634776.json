@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "software_verification",
+  "status": "completed",
+  "started_at_utc": "2026-11-18T09:51:41.634776+00:00",
+  "command": {
+    "argv": [
+      "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "/Users/zienzhu/Developer/humanizer-bench",
+    "environment_overrides": {
+      "HF_HUB_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1"
+    }
+  },
+  "provenance": {
+    "git_commit": "22a0415116b0d347f81f3d2c9703ec2ad1acd7d9",
+    "git_branch": "sprint",
+    "git_status": "M docs/current_run.md\n M paper/evidence.md\n M paper/methods_notes.md\n M paper/paper.md\n M paper/supplement.md\n M scripts/plot_paper.py\n M tests/test_paper_plots.py\n?? docs/raid_transfer_report.md\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.png\n?? paper/figures/detector_drop_contrasts_20261118-094336-676573.svg\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.png\n?? paper/figures/detector_drop_contrasts_20261118-094427-536567.svg\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.png\n?? paper/figures/detector_drop_contrasts_20261118-094553-426114.svg\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.pdf\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.png\n?? paper/figures/detector_drop_contrasts_20261118-094654-963397.svg\n?? results/paper_figures_20261118-094336-676573.json\n?? results/paper_figures_20261118-094427-536567.json\n?? results/paper_figures_20261118-094553-426114.json\n?? results/paper_figures_20261118-094654-963397.json\n?? results/paper_figures_visual-audit_20261118-094750-056498.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrite-audit.json\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.rewrites.jsonl\n?? results/raid-source-paired_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+synonym+instruct_paraphrase_20261118-0755.scores.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.auto.tokens.jsonl\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.json\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.log\n?? results/raid-source-paired_perplexity+fast_detect_gpt_scoring-token-audit_20261118-090604-962288.rust.tokens.jsonl\n?? results/raid_source-paired_none_four-control-attempt_20261118-0755.json\n?? results/raid_three-detectors_declared-controls-analyzed_20261118-091851-758808.json\n?? results/raid_three-detectors_final-study-review_20261118-094556-212219.json\n?? results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.automatic-replay/\n?? results/raid_three-detectors_post-review-acceptance_20261118-094109-022819.json\n?? results/raid_three-detectors_transfer-gate_20261118-091939-412437.json",
+    "python": "3.12.15",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "numpy": "2.5.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2"
+    },
+    "source_sha256": {
+      "scripts/validate_raid_post_review.py": "1aff2dcf28ba40d0efbd5e2eba59c85f3b44271ec70735523a208d3f8a6d7c27",
+      "scripts/audit_raid_scoring_tokens.py": "8f1be03195497272e6474310cf1f37da04df3ac3ec4c285e914981cd2dc892a0",
+      "scripts/plot_paper.py": "b8776d1c1f8294d3a42802f40466bdee878af5421d0bf94508ddb7b72fb0fba2",
+      "scripts/run_experiment.py": "f3ce11766b794a5d51144429abf951e192ceb12c04b9ed126ff9015f1572f80a",
+      "tests/test_raid_post_review.py": "1a21927e940fb39ad36f03f7d35e941e4fce2743324340f413b2dc5c6f5749ab",
+      "tests/test_raid_scoring_tokens.py": "37485b2544f089b2eb340e6027dd3625af2e47cf96e457fe57f63d888e36691b",
+      "tests/test_paper_plots.py": "e25e5d0d125450e3fcb3b219a345ae822539f0f8268fe59971510df3b7f9600e"
+    }
+  },
+  "baseline_passed_count": 103,
+  "verification_passed": true,
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 58%]\n........................................................................ [ 78%]\n........................................................................ [ 98%]\n.......                                                                  [100%]\n367 passed in 22.88s\n",
+  "stderr": "",
+  "observed_final_line": "367 passed in 22.88s",
+  "passed_count": 367,
+  "finished_at_utc": "2026-11-18T09:52:05.751415+00:00",
+  "wall_seconds": 24.116389542003162
+}
