@@ -237,3 +237,20 @@ MT and wider contextual lexical candidates still introduce severe meaning
 changes; a very narrow lexical candidate has inadequate coverage. No upgraded
 candidate is currently qualified. Further attack direction is being discussed.
 P1 population/P2 threshold remain fixed and the main P3 matrix remains unrun.
+
+## 15. One dedicated paraphraser trial is a separate no-go result
+
+The maintainer authorized a single fixed dedicated-model trial after the MT
+upgrades. `docs/p3_paraphrase_trial_protocol.md` predates its outputs. Humarin
+T5 ordinary-beam generation passes implementation/length checks but fails the
+unchanged quality screen; it is not promoted to confirmation or selected as an
+MT replacement. The complete source/review/cost hashes and decision are in
+`results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.decision.json`.
+The result concerns that declared configuration, not every setting of the model.
+
+The maintainer then chose continuing the fidelity objective with one stronger
+local instruction-model trial, rather than silently narrowing C1. A read-only
+resource probe established that prior MPS unavailability was specific to
+restricted execution; approved local accelerator access is available on the
+M5/16-GiB machine. Use the separately fixed instruction-model protocol and keep
+all earlier trials, quality screens, P1/P2 settings and confirmation IDs intact.

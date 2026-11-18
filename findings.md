@@ -166,3 +166,30 @@ the 64 rows. Exact sources and limitations are in `docs/p3_upgrade_report.md` an
 the corresponding `results/*quality-pilot*.json`/reviews. The archive-only
 coverage sensitivity file explicitly distinguishes derived outputs from new
 inference. Software checks most recently measured `245 passed in 24.52s`.
+
+## Dedicated T5 paraphraser trial
+
+The authorized single Humarin T5-base ordinary-beam trial is complete and does
+not replace MT. Source stem:
+`results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300`.
+All 32 outputs change lexical tokens. The independent AI-assisted review finds
+12/32 meaning-preserved, 27/32 without readability degradation, and nine severe
+errors; root's disclosed-order review finds 14/32 preserved and eight severe.
+Both are far below the frozen 29/31/zero-severe screen. Predator -> prey and
+invented recipe units/ingredients make the no-go decision robust to borderline
+label disagreements. Separate labels and the decision are preserved, not merged
+into human consensus. No 64-row confirmation output was generated.
+
+Technical audit passes with no cap/blank/EOS failures. The pilot measured
+41.93431741700624 seconds; nonload transform mean 1.2253681614683956 seconds/text
+implies a conditional 2000-text projection of 40.84560538227985 minutes, not an
+executed full run or interval. No detector was scored. Full report:
+`docs/p3_paraphrase_report.md`. Software measured `254 passed in 23.92s`.
+
+The maintainer next authorized one stronger local instruction-model trial.
+`results/local_none_resource-probe_20261118-0314.json` corrects the earlier
+incomplete CPU-only premise: an M5/16-GiB machine supports MPS/MLX GPU access in
+approved expanded execution, while restricted execution reported unavailable.
+The tiny GPU arithmetic check passes; this is not a language-model result.
+The new fixed-model protocol is `docs/p3_instruct_trial_protocol.md`; P1/P2
+and the confirmation selection remain frozen.

@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-18T03:14:16.042066+00:00",
+  "provenance": {
+    "git_commit": "28989869bdfec0c5d8e6abf96d862459ce980741",
+    "git_branch": "sprint",
+    "git_status": "M docs/p3_upgrade_report.md\n?? references/instruct-paraphrase/\n?? references/paraphrase-pilot/\n?? results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.decision.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.independent-review.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.root-review.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.technical-audit.json",
+    "runner_sha256": "15eff0ae1229f7fcda1081fba0af256ca12880855832b16e95103a2c23cf2533",
+    "core_sha256": "e7aa2f1ad4ed26af90d7d24961520c0f4241c2d734de00e41d1c4b0a7f7b7bfc",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    }
+  },
+  "config": {
+    "dataset": null,
+    "detectors": [],
+    "attacks": [],
+    "seed": null,
+    "threshold": null,
+    "execution": "approved expanded local execution for accelerator access",
+    "scope": "Hardware readout and a three-element GPU arithmetic check, no language-model load or generation."
+  },
+  "earlier_restricted_probe": {
+    "torch_mps_available": false,
+    "torch_mps_built": true,
+    "source": "Observed tool output from this session before expanded access; not a hardware absence claim."
+  },
+  "hardware": {
+    "memory_bytes": 17179869184,
+    "cpu_count": 10,
+    "processor": "Apple M5",
+    "huggingface_cache_free_bytes": 52953419776
+  },
+  "torch": {
+    "mps_available": true,
+    "mps_built": true
+  },
+  "versions": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "mlx-metal": "0.32.4",
+    "protobuf": "7.36.2",
+    "transformers": "5.20.2",
+    "torch": "2.14.1"
+  },
+  "mlx": {
+    "default_device": "Device(gpu, 0)",
+    "device_info": {
+      "device_name": "Apple M5",
+      "max_recommended_working_set_size": 12713115648,
+      "memory_size": 17179869184,
+      "architecture": "applegpu_g17g",
+      "max_buffer_length": 9534832640,
+      "resource_limit": 499000
+    },
+    "tiny_arithmetic_result": 14.0,
+    "expected_result": 14.0,
+    "active_memory_bytes": 16,
+    "peak_memory_bytes": 28
+  },
+  "finished_at_utc": "2026-11-18T03:14:17.601414+00:00",
+  "wall_seconds": 1.5592498749902006
+}

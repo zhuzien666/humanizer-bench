@@ -1,0 +1,55 @@
+{
+  "status": "failed",
+  "started_at_utc": "2026-11-18T03:22:43.091415+00:00",
+  "provenance": {
+    "git_commit": "28989869bdfec0c5d8e6abf96d862459ce980741",
+    "git_branch": "sprint",
+    "git_status": "M docs/decisions.md\n M docs/p3_upgrade_report.md\n M findings.md\n M humanizer_bench/attacks/__init__.py\n M paper/evidence.md\n M pyproject.toml\n M scripts/run_experiment.py\n M tests/test_experiment_script.py\n?? docs/p3_instruct_trial_protocol.md\n?? docs/p3_paraphrase_report.md\n?? humanizer_bench/attacks/instruct_paraphrase.py\n?? references/instruct-paraphrase/\n?? references/paraphrase-pilot/\n?? results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.decision.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.independent-review.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.root-review.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.technical-audit.json\n?? results/local_none_resource-probe_20261118-0314.json\n?? scripts/configs/p3_quality_qwen3_instruct.json\n?? tests/test_instruct_paraphrase.py",
+    "runner_sha256": "68fe2ec9af1d61bbafd2093f7e7f65673833381b829c83d8d21353b10df54464",
+    "core_sha256": "25322b86284bfe08e440b9d91fbe540875b53e18f27677f8f7bc1995d4ac2d8f",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "config": {
+    "attack": "instruct_paraphrase",
+    "params": {
+      "model_name": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "max_new_tokens": 512
+    },
+    "seed": 0,
+    "threshold": null,
+    "detectors_evaluated": [],
+    "scope": "Tokenizer/chat-template-only full-prompt length preflight; no model weights, GPU forward, attack output or confirmation output."
+  },
+  "inputs": {
+    "config": {
+      "path": "scripts/configs/p3_quality_qwen3_instruct.json",
+      "sha256": "8a007f5faf56a0640eea8cfd7d1b3cef5c348891fed92192966116048109be41"
+    }
+  },
+  "groups": [],
+  "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+  "error": {
+    "type": "AssertionError",
+    "message": "",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/preflight_humanizer_instruct_tokens.py\", line 42, in <module>\n    assert encoded==tok.apply_chat_template(messages,tokenize=True,**options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "finished_at_utc": "2026-11-18T03:22:43.331869+00:00",
+  "wall_seconds": 0.2403459580091294
+}

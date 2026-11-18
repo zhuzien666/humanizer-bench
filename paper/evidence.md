@@ -10,6 +10,13 @@
 `results/` 文件；不得将这些质量筛查计数写成主矩阵结果。64 条确认攻击
 输出尚未生成，P1 测试集和 P2 阈值没有重选。
 
+新增的专用 T5 改写试验也未通过资格：源 stem 为
+`results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300`，
+包含 raw rewrites、两份逐条评审、技术/成本审计和 decision JSON。
+参见 [试验报告](../docs/p3_paraphrase_report.md)。质量计数是 AI 辅助开发集
+审查，耗时外推不是全量执行；均不能代替 P3 检测矩阵。后续更强指令模型
+试点的授权与硬件检查也不构成其改写质量已达标的证据。
+
 ## 1. 允许引用的文件及身份
 
 | 标识 | 实际文件 | 源状态 | 用途 |

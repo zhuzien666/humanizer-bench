@@ -1,0 +1,409 @@
+{
+  "status": "completed_not_qualified",
+  "started_at_utc": "2026-11-18T03:08:26.112156+00:00",
+  "provenance": {
+    "git_commit": "28989869bdfec0c5d8e6abf96d862459ce980741",
+    "git_branch": "sprint",
+    "git_status": "M docs/p3_upgrade_report.md\n?? references/paraphrase-pilot/\n?? results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.independent-review.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.rewrites.jsonl\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.root-review.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.technical-audit.json",
+    "runner_sha256": "15eff0ae1229f7fcda1081fba0af256ca12880855832b16e95103a2c23cf2533",
+    "core_sha256": "e7aa2f1ad4ed26af90d7d24961520c0f4241c2d734de00e41d1c4b0a7f7b7bfc",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    }
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "paraphrase",
+          "params": {
+            "model_name": "humarin/chatgpt_paraphraser_on_T5_base",
+            "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+            "input_prefix": "paraphrase: ",
+            "max_input_tokens": 512,
+            "max_new_tokens": 512,
+            "num_beams": 5
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "65bf04c0fcbe3f6e7ab62373ffed823ef297e10a7691877b2ed6e2e8e1468898",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": 0.5,
+    "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "torch_num_threads": 4,
+    "generation_seed": 0,
+    "detectors_evaluated": []
+  },
+  "models": [
+    {
+      "component": "paraphrase",
+      "attack_index": 0,
+      "role": "dedicated local seq2seq paraphraser",
+      "model_id": "humarin/chatgpt_paraphraser_on_T5_base",
+      "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+      "requested_revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+      "resolved_revision": null,
+      "input_prefix": "paraphrase: ",
+      "max_input_tokens": 512,
+      "tokenization": {
+        "truncation": false,
+        "add_special_tokens": true
+      },
+      "requested_model_dtype": "float32",
+      "trust_remote_code": false,
+      "generation_overrides": {
+        "max_new_tokens": 512,
+        "min_new_tokens": 0,
+        "num_beams": 5,
+        "early_stopping": true,
+        "do_sample": false,
+        "num_return_sequences": 1,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0
+      },
+      "generation_length_precedence": "explicit max_new_tokens governs; inherited max_length is not an additional output limit",
+      "effective_generation_config": {
+        "max_length": null,
+        "max_new_tokens": 512,
+        "min_length": null,
+        "min_new_tokens": 0,
+        "early_stopping": true,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 5,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": 1.0,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": 0,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": 1,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 0,
+        "bos_token_id": null,
+        "eos_token_id": 1,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 0,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": true,
+        "transformers_version": "5.20.2"
+      },
+      "loaded_in_current_run": true,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    }
+  ],
+  "corpus": {
+    "n": 32,
+    "counts_by_label": {
+      "1": 32
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 32
+    },
+    "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "inputs": {
+    "pilot": {
+      "path": "hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json",
+      "sha256": "92246e6a2a45f2a73977d790476f1fe4172c648fba379bfe9540c4f580703320"
+    },
+    "rewrites": {
+      "path": "hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.rewrites.jsonl",
+      "sha256": "5363c577e4b41ab9c0e3bc2905783317dc579b470bcc531f424afbb7a6c15ba3"
+    },
+    "root_review": {
+      "path": "hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.root-review.json",
+      "sha256": "b340e67089b9ed1c8e44146e8c095ff8ee056acaf0d235779f58e06986e2abf5"
+    },
+    "independent_review": {
+      "path": "hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.independent-review.json",
+      "sha256": "9cb8f702d7c2be7707b63a920df7a036fafbd3f5b0c867118707119689ac7028"
+    },
+    "technical_audit": {
+      "path": "hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.technical-audit.json",
+      "sha256": "158a011975cd2a7ac0d5c81acdbd4b102bd4bff62cf1de02cd0b6aa4c5f338c5"
+    }
+  },
+  "protocol": {
+    "path": "docs/p3_paraphrase_trial_protocol.md",
+    "sha256": "7faf522e969f8165736a8f6e9cce9cd5d5c2314c5df9c6caf726edbe7ae6259b"
+  },
+  "quality_screen": {
+    "n": 32,
+    "minimum_meaning_preserved": 29,
+    "minimum_no_readability_degradation": 31,
+    "minimum_effective_lexical_changed": 11,
+    "maximum_severe_errors": 0,
+    "maximum_new_broken": 0
+  },
+  "root_summary": {
+    "n": 32,
+    "meaning_counts": {
+      "changed": 17,
+      "preserved": 14,
+      "uncertain": 1
+    },
+    "readability_counts": {
+      "readable": 26,
+      "awkward": 6
+    },
+    "no_readability_degradation_count": 27,
+    "preserved_and_not_degraded": 14,
+    "severe_count": 8,
+    "new_broken_count": 0
+  },
+  "independent_summary": {
+    "n": 32,
+    "meaning_counts": {
+      "changed": 19,
+      "preserved": 12,
+      "uncertain": 1
+    },
+    "readability_counts": {
+      "readable": 24,
+      "awkward": 8
+    },
+    "readability_degraded_count": 5,
+    "no_readability_degradation_count": 27,
+    "new_failure_severity_counts": {
+      "severe": 9,
+      "minor": 12,
+      "none": 11
+    },
+    "preserved_and_not_degraded": 11,
+    "preserved_and_raw_readable": 9,
+    "quality_rates_defined": true
+  },
+  "review_disagreement": {
+    "meaning_preserved": [
+      14,
+      12
+    ],
+    "scope": "Separate AI-assisted judgments retained, not consensus or human annotation. Root detailed annotation construction followed a preliminary peer summary; see root review disclosure."
+  },
+  "cost": {
+    "measured_pilot_total_wall_seconds": 41.93431741700624,
+    "load_calls_sum_seconds": 1.9645202059764415,
+    "first_row_load_seconds": 1.9645082089991774,
+    "generation_calls_sum_seconds": 39.1952771229262,
+    "transform_calls_sum_seconds": 41.1763013729651,
+    "nonload_transform_sum_seconds": 39.21178116698866,
+    "runner_outside_transform_seconds": 0.7580160440411419,
+    "generation_seconds_per_row": {
+      "n": 32,
+      "sum": 39.1952771229262,
+      "mean": 1.2248524100914437,
+      "min": 0.40274758398300037,
+      "q1": 0.7047178647553665,
+      "median": 1.1799147289857501,
+      "q3": 1.6384088744889596,
+      "max": 3.3959925419767387,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "transform_seconds_per_row_including_load": {
+      "n": 32,
+      "sum": 41.1763013729651,
+      "mean": 1.2867594179051594,
+      "min": 0.4030321250029374,
+      "q1": 0.7050680417596595,
+      "median": 1.1803682704921812,
+      "q3": 1.6388891040041926,
+      "max": 5.362826957978541,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "nonload_transform_seconds_per_row": {
+      "n": 32,
+      "sum": 39.21178116698866,
+      "mean": 1.2253681614683956,
+      "min": 0.4030317080032546,
+      "q1": 0.7050676772632869,
+      "median": 1.180367937486153,
+      "q3": 1.6388887807552237,
+      "max": 3.3983187489793636,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "conditional_cpu_model_cost_projection": {
+      "target_text_count": 2000,
+      "basis_text_count": 32,
+      "formula": "2000 * mean(row.details.wall_seconds - row.details.load_seconds)",
+      "mean_nonload_seconds_per_text": 1.2253681614683956,
+      "projected_seconds": 2450.736322936791,
+      "projected_minutes": 40.84560538227985,
+      "full_run_executed": false,
+      "confidence_interval": null,
+      "excludes": [
+        "model load",
+        "detector inference",
+        "matrix/CI analysis",
+        "runner/archive I/O outside transform calls"
+      ],
+      "includes": [
+        "input tokenization",
+        "one model.generate per original complete text",
+        "output decode",
+        "per-transform metadata collection"
+      ],
+      "assumption": "Same CPU/thread/configuration, comparable length and generated-token distribution, no batching or contention change; no population uncertainty estimate."
+    }
+  },
+  "decision": {
+    "technical_validation_passed": true,
+    "exploration_quality_passed": false,
+    "open_confirmation": false,
+    "replace_back_translation": false,
+    "gate_p3": "not_run",
+    "detector_outcomes_inspected": false,
+    "reason": "Both quality reviews fall well below the frozen meaning/readability minima and find unambiguous severe changes; technical limits and feasible runtime do not remedy semantic failure.",
+    "further_model_or_prompt_search_authorized_by_this_trial": false,
+    "next_direction": "Discuss a stronger local instruction-model trial versus a quality-limited, narrower C1 study; no qualified synonym attack has been established."
+  },
+  "limitations": [
+    "Repeatedly used 32-row development exploration, not an independent population test.",
+    "AI-assisted quality labels are subjective and are not human verification.",
+    "Runtime projection assumes comparable inputs and contention; no 2000-text run was executed.",
+    "No 64-row confirmation output or attacked-text detector score was generated."
+  ],
+  "finished_at_utc": "2026-11-18T03:08:26.163832+00:00",
+  "wall_seconds": 0.051625958003569394,
+  "wall_seconds_scope": "Archive/hash/count aggregation only; excludes qualitative review and model inference."
+}

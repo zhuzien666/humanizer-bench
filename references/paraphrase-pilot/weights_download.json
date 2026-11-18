@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-18T02:54:59.750747+00:00",
+  "model_id": "humarin/chatgpt_paraphraser_on_T5_base",
+  "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+  "purpose": "One local dedicated paraphrase trial; no remote inference.",
+  "files": [
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/config.json",
+      "bytes": 1615,
+      "sha256": "e8a7b7c10942671837ad2290dccfc86233f571fa414aea9123b151938fa13b87"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/generation_config.json",
+      "bytes": 147,
+      "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/model.safetensors",
+      "bytes": 891644880,
+      "sha256": "0c4a0d30c593e107ff30cfb9ff8aad73cccfd5dc33243e3c3a8ebc45ebd3c185"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/special_tokens_map.json",
+      "bytes": 2201,
+      "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/spiece.model",
+      "bytes": 791656,
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/tokenizer.json",
+      "bytes": 2422348,
+      "sha256": "c1d035938584b0c26dcc42cec0ed51d67d4bb867ba3394ac8083f20170eeaffc"
+    },
+    {
+      "path": "/Users/zienzhu/.cache/huggingface/hub/models--humarin--chatgpt_paraphraser_on_T5_base/snapshots/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/tokenizer_config.json",
+      "bytes": 2319,
+      "sha256": "071a9565e9527c49700b744ffafa47cc6dd7ad88b3d23170700aeb065094dd00"
+    }
+  ],
+  "finished_at_utc": "2026-11-18T02:55:20.382511+00:00",
+  "wall_seconds": 20.63143912499072
+}

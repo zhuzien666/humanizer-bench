@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-18T02:52:13.203054Z",
+  "scope": "Primary small metadata only; no weights downloaded, no inference or benchmarking.",
+  "paths_relative_to": "repository root",
+  "files": [
+    {
+      "path": "references/paraphrase-pilot/humarin--chatgpt_paraphraser_on_T5_base/model_info.json",
+      "source_url": "https://huggingface.co/api/models/humarin/chatgpt_paraphraser_on_T5_base?blobs=true",
+      "resolved_url": "https://huggingface.co/api/models/humarin/chatgpt_paraphraser_on_T5_base?blobs=true",
+      "bytes": 5543,
+      "sha256": "e4ccaaafb3bd3f2306743e471cc9e27f38890c613ad7a3b399968a51db74ed41",
+      "retrieved_at_utc": "2026-11-18T02:52:13.202914Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/tuner007--pegasus_paraphrase/model_info.json",
+      "source_url": "https://huggingface.co/api/models/tuner007/pegasus_paraphrase?blobs=true",
+      "resolved_url": "https://huggingface.co/api/models/tuner007/pegasus_paraphrase?blobs=true",
+      "bytes": 4584,
+      "sha256": "ad7ea1def07f891feafbfdef2e5fcea9fa34377dde9ae1ffd89a1cf163b20e5c",
+      "retrieved_at_utc": "2026-11-18T02:52:13.174714Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/humarin--chatgpt_paraphraser_on_T5_base/README.md",
+      "source_url": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/resolve/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/humarin/chatgpt_paraphraser_on_T5_base/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/README.md?%2Fhumarin%2Fchatgpt_paraphraser_on_T5_base%2Fresolve%2Fd3ab1136f6c3d3d2f8031d07551d2054a5372a50%2FREADME.md=&etag=%22ccb07f42667218c51c8cbf7620f3f680ec1ada23%22",
+      "bytes": 4468,
+      "sha256": "8267d9ec7941b21033250ffa8e29b5eb3ecaa5a75e4c8bd0fd72adbc048acad3",
+      "retrieved_at_utc": "2026-11-18T02:52:28.014261Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/humarin--chatgpt_paraphraser_on_T5_base/config.json",
+      "source_url": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/resolve/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/humarin/chatgpt_paraphraser_on_T5_base/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/config.json?%2Fhumarin%2Fchatgpt_paraphraser_on_T5_base%2Fresolve%2Fd3ab1136f6c3d3d2f8031d07551d2054a5372a50%2Fconfig.json=&etag=%2293b606547e3e9698b7ebecc72b20287c07672301%22",
+      "bytes": 1615,
+      "sha256": "e8a7b7c10942671837ad2290dccfc86233f571fa414aea9123b151938fa13b87",
+      "retrieved_at_utc": "2026-11-18T02:52:28.031422Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/humarin--chatgpt_paraphraser_on_T5_base/generation_config.json",
+      "source_url": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/resolve/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/generation_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/humarin/chatgpt_paraphraser_on_T5_base/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/generation_config.json?%2Fhumarin%2Fchatgpt_paraphraser_on_T5_base%2Fresolve%2Fd3ab1136f6c3d3d2f8031d07551d2054a5372a50%2Fgeneration_config.json=&etag=%22d52815623b46b7db1c4b957b5a83a8ad30b0146a%22",
+      "bytes": 147,
+      "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a",
+      "retrieved_at_utc": "2026-11-18T02:52:27.925442Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/humarin--chatgpt_paraphraser_on_T5_base/tokenizer_config.json",
+      "source_url": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/resolve/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/humarin/chatgpt_paraphraser_on_T5_base/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/tokenizer_config.json?%2Fhumarin%2Fchatgpt_paraphraser_on_T5_base%2Fresolve%2Fd3ab1136f6c3d3d2f8031d07551d2054a5372a50%2Ftokenizer_config.json=&etag=%2227c603c82c96e82fa8292b3179b4bd65461e080d%22",
+      "bytes": 2319,
+      "sha256": "071a9565e9527c49700b744ffafa47cc6dd7ad88b3d23170700aeb065094dd00",
+      "retrieved_at_utc": "2026-11-18T02:52:27.924859Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/humarin--chatgpt_paraphraser_on_T5_base/special_tokens_map.json",
+      "source_url": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/resolve/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/special_tokens_map.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/humarin/chatgpt_paraphraser_on_T5_base/d3ab1136f6c3d3d2f8031d07551d2054a5372a50/special_tokens_map.json?%2Fhumarin%2Fchatgpt_paraphraser_on_T5_base%2Fresolve%2Fd3ab1136f6c3d3d2f8031d07551d2054a5372a50%2Fspecial_tokens_map.json=&etag=%222c19eb6e3b583f52d34b903b5978d3d30b6b7682%22",
+      "bytes": 2201,
+      "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+      "retrieved_at_utc": "2026-11-18T02:52:28.242333Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/tuner007--pegasus_paraphrase/README.md",
+      "source_url": "https://huggingface.co/tuner007/pegasus_paraphrase/resolve/0159e2949ca73657a2f1329898f51b7bb53b9ab2/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/tuner007/pegasus_paraphrase/0159e2949ca73657a2f1329898f51b7bb53b9ab2/README.md?%2Ftuner007%2Fpegasus_paraphrase%2Fresolve%2F0159e2949ca73657a2f1329898f51b7bb53b9ab2%2FREADME.md=&etag=%227ad119d07c05d0f2b8ea39180ce8590612eee9a7%22",
+      "bytes": 2132,
+      "sha256": "52f6a8992dc3575da15817b046dc3b5297ac110fb6fa8575337e434d4c070399",
+      "retrieved_at_utc": "2026-11-18T02:52:28.242640Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/tuner007--pegasus_paraphrase/config.json",
+      "source_url": "https://huggingface.co/tuner007/pegasus_paraphrase/resolve/0159e2949ca73657a2f1329898f51b7bb53b9ab2/config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/tuner007/pegasus_paraphrase/0159e2949ca73657a2f1329898f51b7bb53b9ab2/config.json?%2Ftuner007%2Fpegasus_paraphrase%2Fresolve%2F0159e2949ca73657a2f1329898f51b7bb53b9ab2%2Fconfig.json=&etag=%22ec4d6ca22579cf4d2f7df3a058575efec4b188b0%22",
+      "bytes": 1142,
+      "sha256": "4c546344ba93e12711b7dfcd2c0532a631b35aa290aa58e95606452f4b90055c",
+      "retrieved_at_utc": "2026-11-18T02:52:28.348908Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/tuner007--pegasus_paraphrase/tokenizer_config.json",
+      "source_url": "https://huggingface.co/tuner007/pegasus_paraphrase/resolve/0159e2949ca73657a2f1329898f51b7bb53b9ab2/tokenizer_config.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/tuner007/pegasus_paraphrase/0159e2949ca73657a2f1329898f51b7bb53b9ab2/tokenizer_config.json?%2Ftuner007%2Fpegasus_paraphrase%2Fresolve%2F0159e2949ca73657a2f1329898f51b7bb53b9ab2%2Ftokenizer_config.json=&etag=%2256d988b4d739ba168729bdb51745a011b44d7e32%22",
+      "bytes": 86,
+      "sha256": "6f7946a79f37e6d2ccb8399b532a3d07c3185891ecda261cb4e4276f6af90466",
+      "retrieved_at_utc": "2026-11-18T02:52:28.317101Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/tuner007--pegasus_paraphrase/special_tokens_map.json",
+      "source_url": "https://huggingface.co/tuner007/pegasus_paraphrase/resolve/0159e2949ca73657a2f1329898f51b7bb53b9ab2/special_tokens_map.json",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/tuner007/pegasus_paraphrase/0159e2949ca73657a2f1329898f51b7bb53b9ab2/special_tokens_map.json?%2Ftuner007%2Fpegasus_paraphrase%2Fresolve%2F0159e2949ca73657a2f1329898f51b7bb53b9ab2%2Fspecial_tokens_map.json=&etag=%226dc4d430ddbd24171268d73da061ce9f0b092911%22",
+      "bytes": 65,
+      "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4",
+      "retrieved_at_utc": "2026-11-18T02:52:28.505385Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/generation-compatibility/group_beam_model_info.json",
+      "source_url": "https://huggingface.co/api/models/transformers-community/group-beam-search",
+      "resolved_url": "https://huggingface.co/api/models/transformers-community/group-beam-search",
+      "bytes": 6043,
+      "sha256": "c8864682d7663d7b21a16c7a0e791bfa66d148e30ff920031fd539c14de329e8",
+      "retrieved_at_utc": "2026-11-18T02:54:36.974594Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/generation-compatibility/group_beam_README.md",
+      "source_url": "https://huggingface.co/transformers-community/group-beam-search/resolve/2feaa48c7b74a921ee82201feebea7d5d5e72391/README.md",
+      "resolved_url": "https://huggingface.co/api/resolve-cache/models/transformers-community/group-beam-search/2feaa48c7b74a921ee82201feebea7d5d5e72391/README.md?%2Ftransformers-community%2Fgroup-beam-search%2Fresolve%2F2feaa48c7b74a921ee82201feebea7d5d5e72391%2FREADME.md=&etag=%221819fa6637ddd16d28c163fb00791d8561415011%22",
+      "bytes": 2838,
+      "sha256": "00a96b53f3177133a4dab9dc33fed1ae1e3abfa4af1258704ed53e1334415677",
+      "retrieved_at_utc": "2026-11-18T02:54:37.450484Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/license-evidence/hub_docs_commit.json",
+      "source_url": "https://api.github.com/repos/huggingface/hub-docs/commits/main",
+      "resolved_url": "https://api.github.com/repos/huggingface/hub-docs/commits/main",
+      "bytes": 5622,
+      "sha256": "0d7c3d86ba9128b1993013cbf812d8d4248f6d2c672ad52c2bcce901e83b8767",
+      "retrieved_at_utc": "2026-11-18T02:54:37.740653Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/license-evidence/hub_repositories_licenses.md",
+      "source_url": "https://raw.githubusercontent.com/huggingface/hub-docs/a5a43999abbbe21efb3f0a369e2557ae68e8f590/docs/hub/repositories-licenses.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/hub-docs/a5a43999abbbe21efb3f0a369e2557ae68e8f590/docs/hub/repositories-licenses.md",
+      "bytes": 11962,
+      "sha256": "e4bd957c932364110c4f5a41c547f0541a3d08d9f76b63c223039ecb956dc444",
+      "retrieved_at_utc": "2026-11-18T02:54:37.988295Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/license-evidence/APACHE-2.0.txt",
+      "source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "resolved_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "retrieved_at_utc": "2026-11-18T02:54:38.122664Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/generation-compatibility/installed_source_audit.json",
+      "source": "Derived metadata from installed primary library source and pinned downloaded model configuration; no inference.",
+      "bytes": 11826,
+      "sha256": "8c3733d81658f3444ac8c71f6e4569e486b1e96d22b0b7e2eef887abc98258e5",
+      "created_at_utc": "2026-11-18T02:54:38.130597Z"
+    },
+    {
+      "path": "references/paraphrase-pilot/recommendation.md",
+      "source": "Local synthesis of archived primary metadata and source excerpts; no inference.",
+      "bytes": 7616,
+      "sha256": "294be4444399966f5d488b479fee7f4d39169271a29af6f0f6af5193a8c85e40",
+      "created_at_utc": "2026-11-18T02:55:52.390584Z"
+    }
+  ],
+  "models": {
+    "humarin/chatgpt_paraphraser_on_T5_base": {
+      "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+      "license_from_model_card": "openrail",
+      "safetensors": {
+        "parameters": {
+          "F32": 222903552
+        },
+        "total": 222903552
+      },
+      "available_files": [
+        {
+          "rfilename": ".gitattributes",
+          "blobId": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+          "size": 1477
+        },
+        {
+          "rfilename": "README.md",
+          "blobId": "ccb07f42667218c51c8cbf7620f3f680ec1ada23",
+          "size": 4468
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "93b606547e3e9698b7ebecc72b20287c07672301",
+          "size": 1615
+        },
+        {
+          "rfilename": "generation_config.json",
+          "blobId": "d52815623b46b7db1c4b957b5a83a8ad30b0146a",
+          "size": 147
+        },
+        {
+          "rfilename": "model.safetensors",
+          "blobId": "f631831ecb12c94ff0c528e4f475316bad242952",
+          "size": 891644880,
+          "lfs": {
+            "sha256": "0c4a0d30c593e107ff30cfb9ff8aad73cccfd5dc33243e3c3a8ebc45ebd3c185",
+            "size": 891644880,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "pytorch_model.bin",
+          "blobId": "c3d67ca5661520e042ea462e98a78bdbf997762a",
+          "size": 891702929,
+          "lfs": {
+            "sha256": "eef6efe0c2f76b54837f90df73c4dc5586e0ada4d8ed7c337a8c9b3021aed803",
+            "size": 891702929,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "2c19eb6e3b583f52d34b903b5978d3d30b6b7682",
+          "size": 2201
+        },
+        {
+          "rfilename": "spiece.model",
+          "blobId": "317a5ccbde45300f5d1d970d4d449af2108b147e",
+          "size": 791656,
+          "lfs": {
+            "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+            "size": 791656,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "tokenizer.json",
+          "blobId": "ef30c424b23db86ea23eb26cb73608b350ae9d56",
+          "size": 2422348
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "27c603c82c96e82fa8292b3179b4bd65461e080d",
+          "size": 2319
+        }
+      ],
+      "parameter_count": 222903552,
+      "parameter_count_source": "Hugging Face safetensors metadata",
+      "license_status": "Model card declares generic openrail family; repository has no LICENSE file, no exact RAIL variant identified. Do not substitute an arbitrary OpenRAIL variant."
+    },
+    "tuner007/pegasus_paraphrase": {
+      "revision": "0159e2949ca73657a2f1329898f51b7bb53b9ab2",
+      "license_from_model_card": "apache-2.0",
+      "safetensors": null,
+      "available_files": [
+        {
+          "rfilename": ".gitattributes",
+          "blobId": "dc08351d4dc0732d9c8af04070ced089b201ce2f",
+          "size": 345
+        },
+        {
+          "rfilename": "README.md",
+          "blobId": "7ad119d07c05d0f2b8ea39180ce8590612eee9a7",
+          "size": 2132
+        },
+        {
+          "rfilename": "config.json",
+          "blobId": "ec4d6ca22579cf4d2f7df3a058575efec4b188b0",
+          "size": 1142
+        },
+        {
+          "rfilename": "pytorch_model.bin",
+          "blobId": "8a811497390cfdaf4ff2f357e8afa8ab31c36786",
+          "size": 2275437102,
+          "lfs": {
+            "sha256": "73318308cac63b31bc1df8405626c1f31b24bfba52bafe5373e15d1f12df4ac0",
+            "size": 2275437102,
+            "pointerSize": 135
+          }
+        },
+        {
+          "rfilename": "special_tokens_map.json",
+          "blobId": "6dc4d430ddbd24171268d73da061ce9f0b092911",
+          "size": 65
+        },
+        {
+          "rfilename": "spiece.model",
+          "blobId": "5dba785a4a5acd022e91efdf53a9966f91d6e7d8",
+          "size": 1912529
+        },
+        {
+          "rfilename": "tokenizer_config.json",
+          "blobId": "56d988b4d739ba168729bdb51745a011b44d7e32",
+          "size": 86
+        }
+      ],
+      "parameter_count": 568822784,
+      "trainable_parameter_count": 568699904,
+      "parameter_count_source": "Configuration-only current-library meta-device graph; see installed_source_audit.json. No pretrained weights loaded or inference.",
+      "license_status": "Model card declares apache-2.0; no standalone LICENSE file; official Apache2.0 text archived."
+    }
+  },
+  "failures": [],
+  "group_beam_reference": {
+    "revision": "2feaa48c7b74a921ee82201feebea7d5d5e72391",
+    "readme_only": "Not an adopted implementation; no model/code weights downloaded or executed."
+  },
+  "hub_license_reference_revision": "a5a43999abbbe21efb3f0a369e2557ae68e8f590",
+  "finished_at_utc": "2026-11-18T02:54:38.130608Z",
+  "recommendation": {
+    "model_id": "humarin/chatgpt_paraphraser_on_T5_base",
+    "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+    "scope": "One candidate recommended for root pre-registration and 32-row development quality/speed pilot; no pilot run by scout.",
+    "proposed_generation_variant": "ordinary_beam_5_from_model_task_config_one_output",
+    "readme_diverse_beam_reproduced": false,
+    "reason": "Smaller parameter/weight footprint and broader saved tokenizer length than Pegasus; no measured quality/speed claim.",
+    "licensing_caveat": "Card declares generic OpenRAIL family only; exact variant/text not specified; no standalone LICENSE file.",
+    "weights_downloaded": false,
+    "inference_performed": false,
+    "notes_path": "references/paraphrase-pilot/recommendation.md"
+  },
+  "verified_at_utc": "2026-11-18T02:55:52.390770Z"
+}

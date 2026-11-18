@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from humanizer_bench.attacks import (  # noqa: E402
-    BackTranslationAttack, ContextualSynonymAttack, NoiseAttack, SentenceMergeAttack, Seq2SeqParaphraseAttack, WordNetSynonymAttack,
+    BackTranslationAttack, ContextualSynonymAttack, MlxInstructParaphraseAttack, NoiseAttack, SentenceMergeAttack, Seq2SeqParaphraseAttack, WordNetSynonymAttack,
 )
 from humanizer_bench.attacks.base import BaseAttack  # noqa: E402
 from humanizer_bench.datasets import NonNativeDataset, SavedCorpusDataset, load_hf_dataset  # noqa: E402
@@ -87,6 +87,7 @@ def _resolve_config(config):
             "synonym": WordNetSynonymAttack,
             "contextual_synonym": ContextualSynonymAttack,
             "paraphrase": Seq2SeqParaphraseAttack,
+            "instruct_paraphrase": MlxInstructParaphraseAttack,
         },
     }
     components = {}
@@ -106,7 +107,7 @@ def _git(*args):
 
 def _provenance():
     versions = {}
-    for package in ("torch", "transformers", "datasets", "huggingface-hub", "tokenizers", "nltk"):
+    for package in ("torch", "transformers", "datasets", "huggingface-hub", "tokenizers", "nltk", "mlx", "mlx-lm", "mlx-metal"):
         try:
             versions[package] = version(package)
         except PackageNotFoundError:
@@ -330,6 +331,9 @@ def _model_info(components):
                 )
             models.append(entry)
     for index, attack in enumerate(components.get("attacks", [])):
+        if isinstance(attack, MlxInstructParaphraseAttack):
+            models.append({"component": attack.name, "attack_index": index,
+                           "role": "single-candidate local instruction-model paraphraser", **attack.model_metadata()})
         if isinstance(attack, Seq2SeqParaphraseAttack):
             models.append({"component": attack.name, "attack_index": index,
                            "role": "dedicated local seq2seq paraphraser", **attack.model_metadata()})

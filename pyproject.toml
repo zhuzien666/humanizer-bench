@@ -31,7 +31,11 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=7", "pytest-cov"]
 # Phase 2: real detectors, attacks, and dataset loaders.
-models = ["torch", "transformers", "datasets", "sacremoses", "sentencepiece", "nltk>=3.10,<4"]
+models = [
+    "torch", "transformers", "datasets", "sacremoses", "sentencepiece", "nltk>=3.10,<4",
+    "mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+    "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+]
 
 [project.scripts]
 humanizer-bench = "humanizer_bench.cli:main"

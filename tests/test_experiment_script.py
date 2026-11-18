@@ -551,3 +551,23 @@ def test_paraphrase_factory_preserves_explicit_model_prefix_and_generation(confi
     assert metadata["generation_overrides"]["num_return_sequences"] == 1
     assert metadata["requested_model_dtype"] == "float32"
     assert not metadata["loaded_in_current_run"]
+
+
+def test_instruct_paraphrase_factory_metadata_and_runtime_versions(config):
+    config["attacks"] = [{"name": "instruct_paraphrase", "params": {
+        "model_name": "fixture/qwen-4bit", "revision": "immutable-mlx-revision",
+        "system_prompt": "Preserve all facts and return only the rewritten passage.",
+        "user_prefix": "Rewrite:\n",
+    }}]
+    resolved, components = experiment._resolve_config(config)
+    params = resolved["attacks"][0]["params"]
+    assert params["max_input_tokens"] == 4096 and params["max_new_tokens"] == 512
+    metadata = experiment._model_info(components)[0]
+    assert metadata["component"] == "instruct_paraphrase"
+    assert metadata["model_id"] == params["model_name"] and metadata["revision"] == params["revision"]
+    assert metadata["system_prompt"] == params["system_prompt"] and metadata["user_prefix"] == params["user_prefix"]
+    assert metadata["generation_settings"]["temperature"] == 0.0
+    assert metadata["generation_settings"]["seed"] == 0
+    assert metadata["chat_template_options"]["enable_thinking"] is False
+    assert not metadata["loaded_in_current_run"]
+    assert {"mlx", "mlx-lm", "mlx-metal"} <= set(experiment._provenance()["versions"])

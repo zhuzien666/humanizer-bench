@@ -1,0 +1,80 @@
+{
+  "scope": "Read-only installed primary-library source audit; no forward, generation, weights, or inference.",
+  "versions": {
+    "transformers": "5.20.2",
+    "torch": "2.14.1",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.2",
+    "huggingface_hub": "2.2.0"
+  },
+  "sources": [
+    {
+      "installed_path": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/generation/utils.py",
+      "sha256": "7944240ff1ee27a7b3acc16571b7a480cc14f16e7222aeb1a79d289ebc96e3ea",
+      "line_ranges": [
+        {
+          "start": 143,
+          "end": 155,
+          "text": "GENERATION_MODES_MAPPING = {\n    GenerationMode.SAMPLE: \"_sample\",\n    GenerationMode.GREEDY_SEARCH: \"_sample\",\n    GenerationMode.BEAM_SEARCH: \"_beam_search\",\n    GenerationMode.BEAM_SAMPLE: \"_beam_search\",\n    GenerationMode.ASSISTED_GENERATION: \"_assisted_decoding\",\n    # Deprecated methods\n    GenerationMode.DOLA_GENERATION: \"transformers-community/dola\",\n    GenerationMode.CONTRASTIVE_SEARCH: \"transformers-community/contrastive-search\",\n    GenerationMode.GROUP_BEAM_SEARCH: \"transformers-community/group-beam-search\",\n    GenerationMode.CONSTRAINED_BEAM_SEARCH: \"transformers-community/constrained-beam-search\",\n}\n"
+        },
+        {
+          "start": 2510,
+          "end": 2534,
+          "text": "\n    def _get_deprecated_gen_repo(\n        self,\n        generation_mode: GenerationMode,\n        trust_remote_code: bool,\n        custom_generate: str | None = None,\n    ) -> str | None:\n        \"\"\"\n        Returns the Hub repo for a deprecated generation mode, if any.\n        \"\"\"\n        if custom_generate is not None or \"/\" not in (repo := GENERATION_MODES_MAPPING[generation_mode]):\n            return None\n\n        logger.warning_once(\n            f\"{generation_mode.name.replace('_', ' ').title()} was moved to a `custom_generate` repo: https://hf.co/{repo}. \"\n            f\"To prevent loss of backward compatibility, add `custom_generate='{repo}'` \"\n            \"to your `generate` call before v4.62.0.\"\n        )\n        if not trust_remote_code:\n            raise ValueError(\n                f\"{generation_mode.name.replace('_', ' ').title()} requires `trust_remote_code=True` in your `generate` call, \"\n                f\"since it loads https://hf.co/{repo}.\"\n            )\n        return repo\n"
+        }
+      ]
+    },
+    {
+      "installed_path": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py",
+      "sha256": "90fe297384c13a66eaaaba398705fd372774d5bac77da8b69b90ac017256589f",
+      "line_ranges": [
+        {
+          "start": 540,
+          "end": 577,
+          "text": "        \"\"\"\n        Returns the generation mode triggered by the [`GenerationConfig`] instance.\n\n        Arg:\n            assistant_model (`PreTrainedModel`, *optional*):\n                The assistant model to be used for assisted generation. If set, the generation mode will be\n                assisted generation.\n\n        Returns:\n            `GenerationMode`: The generation mode triggered by the instance.\n        \"\"\"\n        # TODO joao: find out a way of not depending on external fields (e.g. `assistant_model`), then make this a\n        # property and part of the `__repr__`\n        if self.constraints is not None or self.force_words_ids is not None:\n            generation_mode = GenerationMode.CONSTRAINED_BEAM_SEARCH\n        elif self.num_beams is None or self.num_beams == 1:\n            if self.do_sample is not True:\n                if (\n                    self.top_k is not None\n                    and self.top_k > 1\n                    and self.penalty_alpha is not None\n                    and self.penalty_alpha > 0\n                ):\n                    generation_mode = GenerationMode.CONTRASTIVE_SEARCH\n                else:\n                    generation_mode = GenerationMode.GREEDY_SEARCH\n            else:\n                generation_mode = GenerationMode.SAMPLE\n        else:\n            if self.num_beam_groups is not None and self.num_beam_groups > 1:\n                generation_mode = GenerationMode.GROUP_BEAM_SEARCH\n            elif self.do_sample is True:\n                generation_mode = GenerationMode.BEAM_SAMPLE\n            else:\n                generation_mode = GenerationMode.BEAM_SEARCH\n\n        # Assisted generation may extend some generation modes\n        if ("
+        }
+      ]
+    },
+    {
+      "installed_path": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/pipelines/__init__.py",
+      "sha256": "5f469481e81e630cdb1cac546e5e7c5eeee6ea6171691ddf3ceea70361103370",
+      "line_ranges": [
+        {
+          "start": 293,
+          "end": 325,
+          "text": "}\n\nPIPELINE_REGISTRY = PipelineRegistry(supported_tasks=SUPPORTED_TASKS, task_aliases=TASK_ALIASES)\n\nREMOVED_TASKS = {\n    \"text2text-generation\": \"Use the `text-generation` pipeline with a chat model instead.\",\n    \"summarization\": \"Use the `text-generation` pipeline with a chat model instead.\",\n    \"translation\": \"Use the `text-generation` pipeline with a chat model instead.\",\n    \"question-answering\": \"Use the `text-generation` pipeline with a chat model instead.\",\n    \"visual-question-answering\": \"Use the `image-text-to-text` pipeline with a vision-language chat model instead.\",\n    \"vqa\": \"Use the `image-text-to-text` pipeline with a vision-language chat model instead.\",\n    \"image-to-image\": \"For image generation tasks, please use 🤗 Diffusers instead.\",\n}\n\n\ndef _resolve_deprecated_task(task: str) -> str:\n    \"\"\"\n    Redirects tasks listed in `DEPRECATED_TASKS` to their replacement and raises an explicit error for tasks listed\n    in `REMOVED_TASKS`.\n    \"\"\"\n    if task == \"image-to-text\":\n        logger.warning_once(\n            f\"The task `{task}` has been removed and has been replaced by `image-text-to-text`. The pipeline\"\n            f\" will be instantiated with the new task name.\",\n            UserWarning,\n        )\n        return \"image-text-to-text\"\n\n    # Parametrized translation tasks such as \"translation_en_to_fr\" were removed along with \"translation\"\n    removed_task = \"translation\" if task.startswith(\"translation_\") else task\n    if removed_task in REMOVED_TASKS:\n        raise KeyError(\n            f\"The task {task} has been removed from transformers. {REMOVED_TASKS[removed_task]} See the migration\""
+        }
+      ]
+    },
+    {
+      "installed_path": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/models/auto/modeling_auto.py",
+      "sha256": "34679e6b72ef7ae770c643314ca4cf879cbc16fbc15bbc3fb0461008d8221a8d",
+      "line_ranges": [
+        {
+          "start": 1365,
+          "end": 1401,
+          "text": "        # Model for Seq2Seq Causal LM mapping\n        (\"audioflamingo3\", \"AudioFlamingo3ForConditionalGeneration\"),\n        (\"bart\", \"BartForConditionalGeneration\"),\n        (\"bigbird_pegasus\", \"BigBirdPegasusForConditionalGeneration\"),\n        (\"blenderbot\", \"BlenderbotForConditionalGeneration\"),\n        (\"blenderbot-small\", \"BlenderbotSmallForConditionalGeneration\"),\n        (\"encoder-decoder\", \"EncoderDecoderModel\"),\n        (\"fsmt\", \"FSMTForConditionalGeneration\"),\n        (\"glmasr\", \"GlmAsrForConditionalGeneration\"),\n        (\"granite_speech\", \"GraniteSpeechForConditionalGeneration\"),\n        (\"granite_speech_plus\", \"GraniteSpeechPlusForConditionalGeneration\"),\n        (\"led\", \"LEDForConditionalGeneration\"),\n        (\"longt5\", \"LongT5ForConditionalGeneration\"),\n        (\"m2m_100\", \"M2M100ForConditionalGeneration\"),\n        (\"marian\", \"MarianMTModel\"),\n        (\"mbart\", \"MBartForConditionalGeneration\"),\n        (\"moss_transcribe_diarize\", \"MossTranscribeDiarizeForConditionalGeneration\"),\n        (\"mt5\", \"MT5ForConditionalGeneration\"),\n        (\"musicflamingo\", \"MusicFlamingoForConditionalGeneration\"),\n        (\"mvp\", \"MvpForConditionalGeneration\"),\n        (\"nllb-moe\", \"NllbMoeForConditionalGeneration\"),\n        (\"pegasus\", \"PegasusForConditionalGeneration\"),\n        (\"pegasus_x\", \"PegasusXForConditionalGeneration\"),\n        (\"plbart\", \"PLBartForConditionalGeneration\"),\n        (\"prophetnet\", \"ProphetNetForConditionalGeneration\"),\n        (\"qwen2_audio\", \"Qwen2AudioForConditionalGeneration\"),\n        (\"qwen3_asr\", \"Qwen3ASRForConditionalGeneration\"),\n        (\"seamless_m4t\", \"SeamlessM4TForTextToText\"),\n        (\"seamless_m4t_v2\", \"SeamlessM4Tv2ForTextToText\"),\n        (\"switch_transformers\", \"SwitchTransformersForConditionalGeneration\"),\n        (\"t5\", \"T5ForConditionalGeneration\"),\n        (\"t5gemma\", \"T5GemmaForConditionalGeneration\"),\n        (\"t5gemma2\", \"T5Gemma2ForConditionalGeneration\"),\n        (\"umt5\", \"UMT5ForConditionalGeneration\"),\n        (\"vibevoice_asr\", \"VibeVoiceAsrForConditionalGeneration\"),\n        (\"voxtral\", \"VoxtralForConditionalGeneration\"),\n        (\"voxtral_realtime\", \"VoxtralRealtimeForConditionalGeneration\"),"
+        }
+      ]
+    },
+    {
+      "installed_path": "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/models/pegasus/configuration_pegasus.py",
+      "sha256": "732a0c0847857ecfc163eb6ad8b47c57ed12a0cadeb892e91d1aad2b71558c85",
+      "line_ranges": [
+        {
+          "start": 32,
+          "end": 90,
+          "text": "    >>> configuration = PegasusConfig()\n\n    >>> # Initializing a model (with random weights) from the google/pegasus-large style configuration\n    >>> model = PegasusModel(configuration)\n\n    >>> # Accessing the model configuration\n    >>> configuration = model.config\n    ```\"\"\"\n\n    model_type = \"pegasus\"\n    keys_to_ignore_at_inference = [\"past_key_values\"]\n    attribute_map = {\n        \"num_attention_heads\": \"encoder_attention_heads\",\n        \"hidden_size\": \"d_model\",\n        \"num_hidden_layers\": \"encoder_layers\",\n    }\n\n    vocab_size: int = 50265\n    max_position_embeddings: int = 1024\n    encoder_layers: int = 12\n    encoder_ffn_dim: int = 4096\n    encoder_attention_heads: int = 16\n    decoder_layers: int = 12\n    decoder_ffn_dim: int = 4096\n    decoder_attention_heads: int = 16\n    encoder_layerdrop: float | int = 0.0\n    decoder_layerdrop: float | int = 0.0\n    use_cache: bool = True\n    is_encoder_decoder: bool = True\n    activation_function: str = \"gelu\"\n    d_model: int = 1024\n    dropout: float | int = 0.1\n    attention_dropout: float | int = 0.0\n    activation_dropout: float | int = 0.0\n    init_std: float = 0.02\n    decoder_start_token_id: int | None = 0\n    scale_embedding: bool = False\n    pad_token_id: int | None = 0\n    eos_token_id: int | list[int] | None = 1\n    forced_eos_token_id: int | list[int] | None = 1\n    is_decoder: bool = False\n    tie_word_embeddings: bool = True\n\n\n__all__ = [\"PegasusConfig\"]"
+        }
+      ]
+    }
+  ],
+  "pegasus_config_only_parameter_count": {
+    "all_parameters": 568822784,
+    "trainable_parameters": 568699904,
+    "nontrainable_sinusoidal_parameters": 122880,
+    "method": "Instantiate PegasusForConditionalGeneration(PegasusConfig.from_dict(pinned_config)) inside torch.device(meta), count model.parameters numel; no pretrained weights loaded, no CPU tensors initialized, no forward or generate. lm_head and model.shared weights tied.",
+    "pinned_config_sha256": "4c546344ba93e12711b7dfcd2c0532a631b35aa290aa58e95606452f4b90055c",
+    "resolved_decoder_start_token_id": 0
+  }
+}

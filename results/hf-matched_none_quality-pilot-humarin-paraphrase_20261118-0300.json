@@ -1,0 +1,263 @@
+{
+  "status": "completed_pending_quality_review",
+  "started_at_utc": "2026-11-18T03:00:41.765103Z",
+  "provenance": {
+    "git_commit": "28989869bdfec0c5d8e6abf96d862459ce980741",
+    "git_branch": "sprint",
+    "git_status": "M docs/p3_upgrade_report.md\n?? references/paraphrase-pilot/\n?? results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json",
+    "runner_sha256": "15eff0ae1229f7fcda1081fba0af256ca12880855832b16e95103a2c23cf2533",
+    "core_sha256": "e7aa2f1ad4ed26af90d7d24961520c0f4241c2d734de00e41d1c4b0a7f7b7bfc",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    },
+    "script_sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+  },
+  "config": {
+    "evaluation_config": {
+      "seed": 0,
+      "threshold": 0.5,
+      "with_ci": false,
+      "n_bootstrap": 1000,
+      "ci_seed": 0,
+      "dataset": {
+        "name": "hf-matched",
+        "params": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+          "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+        }
+      },
+      "detectors": [
+        {
+          "name": "heuristic",
+          "params": {}
+        },
+        {
+          "name": "perplexity",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+          }
+        },
+        {
+          "name": "fast_detect_gpt",
+          "params": {
+            "model_name": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "max_length": 512,
+            "criterion_threshold": -0.3237347833091946,
+            "precision_audit": true
+          }
+        }
+      ],
+      "attacks": [
+        {
+          "name": "paraphrase",
+          "params": {
+            "model_name": "humarin/chatgpt_paraphraser_on_T5_base",
+            "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+            "input_prefix": "paraphrase: ",
+            "max_input_tokens": 512,
+            "max_new_tokens": 512,
+            "num_beams": 5
+          }
+        }
+      ]
+    },
+    "evaluation_config_sha256": "65bf04c0fcbe3f6e7ab62373ffed823ef297e10a7691877b2ed6e2e8e1468898",
+    "quality_dataset": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    "split": "independent P2 development AI class only",
+    "seed": 29,
+    "threshold": 0.5,
+    "selection": "8 AI rows from each original full-development sorted word-length quartile; seed 29; exclude original 32 only for confirmation; return original row order",
+    "selection_artifact": {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73",
+      "group": "exploration"
+    },
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "torch_num_threads": 4,
+    "generation_seed": 0,
+    "detectors_evaluated": []
+  },
+  "results": [
+    {
+      "attack": "paraphrase",
+      "n": 32,
+      "changed": 32,
+      "changed_fraction": 1.0
+    }
+  ],
+  "scope": "Attack quality only: no detector is scored and no detector outcome selects attack settings.",
+  "corpus": {
+    "n": 32,
+    "counts_by_label": {
+      "1": 32
+    },
+    "counts_by_source": {
+      "tatsu-lab/alpaca": 32
+    },
+    "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false"
+  },
+  "rewrite_artifact": {
+    "path": "hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.rewrites.jsonl",
+    "row_count": 32,
+    "sha256": "5363c577e4b41ab9c0e3bc2905783317dc579b470bcc531f424afbb7a6c15ba3",
+    "complete": true
+  },
+  "models": [
+    {
+      "component": "paraphrase",
+      "attack_index": 0,
+      "role": "dedicated local seq2seq paraphraser",
+      "model_id": "humarin/chatgpt_paraphraser_on_T5_base",
+      "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+      "requested_revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+      "resolved_revision": null,
+      "input_prefix": "paraphrase: ",
+      "max_input_tokens": 512,
+      "tokenization": {
+        "truncation": false,
+        "add_special_tokens": true
+      },
+      "requested_model_dtype": "float32",
+      "trust_remote_code": false,
+      "generation_overrides": {
+        "max_new_tokens": 512,
+        "min_new_tokens": 0,
+        "num_beams": 5,
+        "early_stopping": true,
+        "do_sample": false,
+        "num_return_sequences": 1,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0
+      },
+      "generation_length_precedence": "explicit max_new_tokens governs; inherited max_length is not an additional output limit",
+      "effective_generation_config": {
+        "max_length": null,
+        "max_new_tokens": 512,
+        "min_length": null,
+        "min_new_tokens": 0,
+        "early_stopping": true,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 5,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": 1.0,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": 0,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": 1,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 0,
+        "bos_token_id": null,
+        "eos_token_id": 1,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 0,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": true,
+        "transformers_version": "5.20.2"
+      },
+      "loaded_in_current_run": true,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "torch_num_threads": 4
+    }
+  ],
+  "finished_at_utc": "2026-11-18T03:01:23.699605Z",
+  "wall_seconds": 41.93431741700624
+}

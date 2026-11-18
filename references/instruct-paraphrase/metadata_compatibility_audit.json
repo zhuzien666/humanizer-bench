@@ -1,0 +1,124 @@
+{
+  "scope": "Metadata-only compatibility checks; no tokenizer vocabulary, model, MLX import, weights, GPU, or inference.",
+  "chat_template_rendering": {
+    "mlx-community/Qwen3-8B-4bit": {
+      "template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "sample_message": "Keep the complete source.\nPreserve this newline.",
+      "rendered_false": "<|im_start|>user\nKeep the complete source.\nPreserve this newline.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "rendered_true": "<|im_start|>user\nKeep the complete source.\nPreserve this newline.<|im_end|>\n<|im_start|>assistant\n",
+      "false_contains_complete_message": true,
+      "has_enable_thinking_conditional": true,
+      "false_ends_empty_thinking_prefix": true,
+      "true_ends_plain_assistant_prefix": true
+    },
+    "mlx-community/Qwen2.5-7B-Instruct-4bit": {
+      "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "sample_message": "Keep the complete source.\nPreserve this newline.",
+      "rendered_false": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nKeep the complete source.\nPreserve this newline.<|im_end|>\n<|im_start|>assistant\n",
+      "rendered_true": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nKeep the complete source.\nPreserve this newline.<|im_end|>\n<|im_start|>assistant\n",
+      "false_contains_complete_message": true,
+      "has_enable_thinking_conditional": false,
+      "false_ends_empty_thinking_prefix": false,
+      "true_ends_plain_assistant_prefix": true
+    }
+  },
+  "declared_dependency_compatibility": {
+    "mlx_lm_version": "0.32.2",
+    "transformers_installed": "5.20.2",
+    "requires_transformers": ">=5.7.0",
+    "declared_constraint_satisfied": true
+  },
+  "models": {
+    "mlx-community/Qwen3-8B-4bit": {
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "weights": [
+        {
+          "path": "model.safetensors",
+          "bytes": 4607835174,
+          "lfs_sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8"
+        }
+      ],
+      "weight_bytes": 4607835174,
+      "weight_GiB": 4.291380917653441,
+      "kv_cache_estimate": {
+        "assumed_cache_element_bytes": 2,
+        "bytes_per_cached_token": 147456,
+        "GiB_at_4096_cached_tokens": 0.5625,
+        "formula": "2(K,V)*layers*KV_heads*head_dim*2-byte cache element; excludes workspace/prefill/allocator/other processes; not measured peak RAM"
+      },
+      "tokenizer_declared_model_max_length": 131072,
+      "config_max_position_embeddings": 40960
+    },
+    "mlx-community/Qwen2.5-7B-Instruct-4bit": {
+      "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "weights": [
+        {
+          "path": "model.safetensors",
+          "bytes": 4284346255,
+          "lfs_sha256": "86110f368236b53cf4c2336f991a85703b17bcc60bb75f292b4002ec0219f071"
+        }
+      ],
+      "weight_bytes": 4284346255,
+      "weight_GiB": 3.9901083847507834,
+      "kv_cache_estimate": {
+        "assumed_cache_element_bytes": 2,
+        "bytes_per_cached_token": 57344,
+        "GiB_at_4096_cached_tokens": 0.21875,
+        "formula": "2(K,V)*layers*KV_heads*head_dim*2-byte cache element; excludes workspace/prefill/allocator/other processes; not measured peak RAM"
+      },
+      "tokenizer_declared_model_max_length": 131072,
+      "config_max_position_embeddings": 32768
+    }
+  },
+  "root_resource_probe": {
+    "path": "results/local_none_resource-probe_20261118-0314.json",
+    "sha256": "a3bdb616e58eaaac29a5568401a446e10b1dfd0a10da3c5d36e9d899a96d3677",
+    "bytes": 2846,
+    "status": "completed",
+    "scope": "Root executed permitted hardware/GPU arithmetic probe; scout only read artifact. No language-model load or generation.",
+    "hardware": {
+      "memory_bytes": 17179869184,
+      "cpu_count": 10,
+      "processor": "Apple M5",
+      "huggingface_cache_free_bytes": 52953419776
+    },
+    "mlx": {
+      "default_device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "tiny_arithmetic_result": 14.0,
+      "expected_result": 14.0,
+      "active_memory_bytes": 16,
+      "peak_memory_bytes": 28
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4",
+      "protobuf": "7.36.2",
+      "transformers": "5.20.2",
+      "torch": "2.14.1"
+    }
+  },
+  "runtime_versions_after_root_install": {
+    "mlx": "0.32.4",
+    "mlx-metal": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.20.2",
+    "torch": "2.14.1"
+  }
+}

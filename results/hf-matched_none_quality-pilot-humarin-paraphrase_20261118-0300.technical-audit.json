@@ -1,0 +1,1693 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "technical_validation_passed": true,
+  "started_at_utc": "2026-11-18T03:05:45.387955Z",
+  "inputs": [
+    {
+      "path": "results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json",
+      "role": "completed exploration pilot summary",
+      "bytes": 8361,
+      "sha256": "92246e6a2a45f2a73977d790476f1fe4172c648fba379bfe9540c4f580703320"
+    },
+    {
+      "path": "results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.rewrites.jsonl",
+      "role": "all 32 archived exploration rewrites and diagnostics",
+      "bytes": 175155,
+      "sha256": "5363c577e4b41ab9c0e3bc2905783317dc579b470bcc531f424afbb7a6c15ba3"
+    },
+    {
+      "path": "results/hf-matched_none_quality-split_20261118-0156.json",
+      "role": "frozen selection metadata; exploration group only inspected",
+      "bytes": 4782,
+      "sha256": "f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73"
+    },
+    {
+      "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.corpus.jsonl",
+      "role": "frozen P2 development corpus identity and exploration selection reconstruction",
+      "bytes": 388456,
+      "sha256": "0c6d3eaffc2121b8bdd27b1f6983b5129c2e7a60a4ed50dff26f988cfa35e969"
+    },
+    {
+      "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.json",
+      "role": "passed P2 source of development manifest",
+      "bytes": 16613,
+      "sha256": "f690e9731974aeb883a174f089a935fcabb74c5df5d2e6ca7747416d42fb732b"
+    },
+    {
+      "path": "results/hf-matched_fast_detect_gpt_clean_20261117-2155.development.json",
+      "role": "P2 development manifest",
+      "bytes": 7352,
+      "sha256": "9a037bde08791b8a9a8f4251c1d814112c77dd95ba2ab6e262cbeef411f46e0c"
+    },
+    {
+      "path": "docs/p3_paraphrase_trial_protocol.md",
+      "role": "predeclared single-candidate complete-input protocol",
+      "bytes": 5244,
+      "sha256": "7faf522e969f8165736a8f6e9cce9cd5d5c2314c5df9c6caf726edbe7ae6259b"
+    },
+    {
+      "path": "scripts/configs/p3_quality_humarin_paraphrase.json",
+      "role": "pilot input configuration bytes",
+      "bytes": 1213,
+      "sha256": "65bf04c0fcbe3f6e7ab62373ffed823ef297e10a7691877b2ed6e2e8e1468898"
+    },
+    {
+      "path": "results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json",
+      "role": "previous tokenizer-only input length audit; exploration group inspected, no confirmation outputs",
+      "bytes": 345924,
+      "sha256": "c4d48e9060dec521b60a334d569fe2010e197d2940a6004c80e55b9aa7bfb893"
+    },
+    {
+      "path": "humanizer_bench/attacks/paraphrase.py",
+      "role": "audited implementation source, no execution",
+      "bytes": 8706,
+      "sha256": "06f0efd594a18c788d95fcdbf74a4cb2e73f7bac2303e940e84e8193ce0934cd"
+    },
+    {
+      "path": "scripts/pilot_attack_quality.py",
+      "role": "audited implementation source, no execution",
+      "bytes": 8103,
+      "sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+    },
+    {
+      "path": "scripts/run_experiment.py",
+      "role": "audited implementation source, no execution",
+      "bytes": 25951,
+      "sha256": "15eff0ae1229f7fcda1081fba0af256ca12880855832b16e95103a2c23cf2533"
+    }
+  ],
+  "checks": [
+    {
+      "name": "source_pilot_completed_pending_quality_review",
+      "passed": true
+    },
+    {
+      "name": "rewrite_archive_sha256",
+      "passed": true
+    },
+    {
+      "name": "rewrite_archive_complete_32",
+      "passed": true
+    },
+    {
+      "name": "selection_f2f_frozen_sha",
+      "passed": true
+    },
+    {
+      "name": "selection_group_exploration",
+      "passed": true
+    },
+    {
+      "name": "development_corpus_sha",
+      "passed": true
+    },
+    {
+      "name": "development_row_ids_sequential",
+      "passed": true
+    },
+    {
+      "name": "p2_source_passed",
+      "passed": true
+    },
+    {
+      "name": "p2_development_manifest_sha",
+      "passed": true
+    },
+    {
+      "name": "p2_development_archive_link",
+      "passed": true
+    },
+    {
+      "name": "all_32_ids_match_frozen_and_independent_quartile_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "selection_seed_and_strata",
+      "passed": true
+    },
+    {
+      "name": "selected_corpus_identity",
+      "passed": true,
+      "evidence": {
+        "n": 32,
+        "counts_by_label": {
+          "1": 32
+        },
+        "counts_by_source": {
+          "tatsu-lab/alpaca": 32
+        },
+        "sha256": "4888400f9e51a0d99ca82ff1898bfde0ee74bcc0ba2dc0a0cd3089d46209698a"
+      }
+    },
+    {
+      "name": "evaluation_config_file_sha",
+      "passed": true
+    },
+    {
+      "name": "no_detector_scoring_and_one_attack",
+      "passed": true
+    },
+    {
+      "name": "frozen_attack_configuration",
+      "passed": true
+    },
+    {
+      "name": "fixed_seed_and_threads",
+      "passed": true
+    },
+    {
+      "name": "preflight_exploration_covers_same_ids",
+      "passed": true
+    },
+    {
+      "name": "pilot_source_commit",
+      "passed": true
+    },
+    {
+      "name": "source_matches_pilot_commit:humanizer_bench/attacks/paraphrase.py",
+      "passed": true
+    },
+    {
+      "name": "source_matches_pilot_commit:scripts/pilot_attack_quality.py",
+      "passed": true
+    },
+    {
+      "name": "source_matches_pilot_commit:scripts/run_experiment.py",
+      "passed": true
+    },
+    {
+      "name": "pilot_script_hash_matches_summary",
+      "passed": true
+    },
+    {
+      "name": "runner_hash_matches_summary",
+      "passed": true
+    },
+    {
+      "name": "whole_core_hash_matches_pilot_summary",
+      "passed": true
+    },
+    {
+      "name": "static_one_generate_call_in_transform",
+      "passed": true
+    },
+    {
+      "name": "static_no_for_or_while_retry_or_chunk_loop_in_transform",
+      "passed": true
+    },
+    {
+      "name": "static_same_pin_and_no_remote_code_on_both_loaders",
+      "passed": true
+    },
+    {
+      "name": "row_7:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_7:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_7:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_7:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_7:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_7:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_31:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_31:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_31:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_31:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_31:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_31:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_95:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_95:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_95:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_95:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_95:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_95:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_101:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_101:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_101:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_101:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_101:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_101:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_147:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_147:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_147:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_147:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_147:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_147:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_193:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_193:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_193:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_193:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_193:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_193:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_249:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_249:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_249:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_249:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_249:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_249:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_295:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_295:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_295:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_295:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_295:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_295:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_343:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_343:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_343:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_343:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_343:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_343:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_355:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_355:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_355:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_355:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_355:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_355:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_361:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_361:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_361:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_361:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_361:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_361:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_397:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_397:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_397:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_397:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_397:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_397:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_401:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_401:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_401:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_401:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_401:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_401:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_423:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_423:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_423:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_423:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_423:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_423:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_479:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_479:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_479:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_479:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_479:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_479:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_487:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_487:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_487:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_487:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_487:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_487:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_509:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_509:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_509:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_509:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_509:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_509:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_573:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_573:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_573:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_573:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_573:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_573:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_601:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_601:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_601:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_601:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_601:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_601:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_637:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_637:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_637:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_637:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_637:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_637:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_661:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_661:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_661:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_661:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_661:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_661:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_683:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_683:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_683:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_683:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_683:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_683:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_695:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_695:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_695:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_695:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_695:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_695:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_705:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_705:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_705:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_705:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_705:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_705:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_713:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_713:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_713:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_713:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_713:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_713:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_715:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_715:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_715:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_715:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_715:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_715:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_727:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_727:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_727:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_727:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_727:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_727:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_739:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_739:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_739:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_739:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_739:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_739:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_753:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_753:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_753:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_753:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_753:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_753:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_781:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_781:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_781:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_781:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_781:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_781:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_797:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_797:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_797:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_797:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_797:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_797:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "row_799:identity_and_hashes",
+      "passed": true
+    },
+    {
+      "name": "row_799:complete_original_prefix_and_raw_decode",
+      "passed": true
+    },
+    {
+      "name": "row_799:token_counts_match_prior_tokenizer_archive",
+      "passed": true
+    },
+    {
+      "name": "row_799:complete_technical_state",
+      "passed": true
+    },
+    {
+      "name": "row_799:cpu_float32_pins_and_generation",
+      "passed": true
+    },
+    {
+      "name": "row_799:finite_nonnegative_timing",
+      "passed": true
+    },
+    {
+      "name": "summary_and_all_row_model_metadata_match",
+      "passed": true
+    },
+    {
+      "name": "serialized_row_wall_within_total_wall",
+      "passed": true
+    },
+    {
+      "name": "changed_summary_matches_archive",
+      "passed": true
+    }
+  ],
+  "scope": "Pure archive/source technical and CPU cost audit of the 32 exploration outputs; no semantic judgments, new model calls, downloads, detector scores or confirmation outputs.",
+  "provenance": {
+    "git_commit_at_audit": "28989869bdfec0c5d8e6abf96d862459ce980741",
+    "git_branch": "sprint",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3"
+    },
+    "producer_sha256": "3a1e7d96d9dda9c2a11d5f15228012e4653f81e33f60bef09cc90470d188faa5",
+    "producer_source": "\"\"\"Archive-only audit: no model imports, inference, downloads or semantic labels.\"\"\"\nfrom collections import Counter\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nimport ast\nimport hashlib\nimport importlib.metadata\nimport json\nimport math\nimport platform\nimport random\nimport subprocess\nimport time\nimport traceback\n\nROOT = Path('/Users/zienzhu/Developer/humanizer-bench')\nSUMMARY = ROOT / 'results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json'\nOUTPUT = SUMMARY.with_suffix('.technical-audit.json')\nREVISION = 'd3ab1136f6c3d3d2f8031d07551d2054a5372a50'\nSELECTION_SHA = 'f2f6e9fa9abe07cd39b5dcf180c211a72022404fca0b43399b9c5073566efa73'\nEXPECTED_OPTIONS = {'max_new_tokens': 512, 'min_new_tokens': 0, 'num_beams': 5,\n                    'early_stopping': True, 'do_sample': False, 'num_return_sequences': 1,\n                    'repetition_penalty': 1.0, 'no_repeat_ngram_size': 0}\nstarted, clock = datetime.now(timezone.utc), time.perf_counter()\nrecord = {'schema_version': 1, 'status': 'running', 'technical_validation_passed': False,\n          'started_at_utc': started.isoformat().replace('+00:00', 'Z'), 'inputs': [], 'checks': [],\n          'scope': 'Pure archive/source technical and CPU cost audit of the 32 exploration outputs; no semantic judgments, new model calls, downloads, detector scores or confirmation outputs.'}\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef resolve(path):\n    p = Path(path)\n    return p if p.is_absolute() else ROOT / p\n\ndef tracked(path, role):\n    p = resolve(path)\n    data = p.read_bytes()\n    record['inputs'].append({'path': str(p.relative_to(ROOT)), 'role': role,\n                             'bytes': len(data), 'sha256': sha(data)})\n    return data\n\ndef check(name, condition, evidence=None):\n    item = {'name': name, 'passed': bool(condition)}\n    if evidence is not None:\n        item['evidence'] = evidence\n    record['checks'].append(item)\n    if not condition:\n        raise ValueError(name)\n\ndef distribution(values):\n    values = sorted(values)\n    def q(frac):\n        position = (len(values) - 1) * frac\n        left = int(position)\n        return values[left] + (values[min(left + 1, len(values) - 1)] - values[left]) * (position - left)\n    return {'n': len(values), 'sum': sum(values), 'mean': sum(values) / len(values),\n            'min': values[0], 'q1': q(.25), 'median': q(.5), 'q3': q(.75), 'max': values[-1],\n            'quantile_method': 'linear interpolation at (n-1)*q'}\n\ndef corpus_info(rows):\n    digest = hashlib.sha256()\n    for row in rows:\n        ex = {key: row[key] for key in ('text', 'label', 'source')}\n        digest.update((json.dumps(ex, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\\n').encode())\n    return {'n': len(rows), 'counts_by_label': dict(Counter(str(r['label']) for r in rows)),\n            'counts_by_source': dict(Counter(r['source'] for r in rows)), 'sha256': digest.hexdigest()}\n\ndef git(*args):\n    return subprocess.check_output(['git', *args], cwd=ROOT).decode().strip()\n\nwith OUTPUT.open('x'):\n    pass\ntry:\n    script_data = Path(__file__).read_bytes()\n    record['provenance'] = {'git_commit_at_audit': git('rev-parse', 'HEAD'),\n                            'git_branch': git('branch', '--show-current'),\n                            'python': platform.python_version(), 'platform': platform.platform(),\n                            'versions': {p: importlib.metadata.version(p) for p in ('torch', 'transformers', 'datasets', 'huggingface-hub', 'tokenizers')},\n                            'producer_sha256': sha(script_data), 'producer_source': script_data.decode(),\n                            'model_imports_or_calls_performed': False, 'confirmation_output_files_opened': []}\n    summary_raw = tracked(SUMMARY, 'completed exploration pilot summary')\n    summary = json.loads(summary_raw)\n    check('source_pilot_completed_pending_quality_review', summary['status'] == 'completed_pending_quality_review')\n    config = summary['config']\n    artifact = summary['rewrite_artifact']\n    archive_raw = tracked(SUMMARY.parent / artifact['path'], 'all 32 archived exploration rewrites and diagnostics')\n    check('rewrite_archive_sha256', sha(archive_raw) == artifact['sha256'])\n    rows = [json.loads(line) for line in archive_raw.decode().splitlines()]\n    check('rewrite_archive_complete_32', artifact['complete'] is True and artifact['row_count'] == len(rows) == 32)\n    selection_spec = config['selection_artifact']\n    selection_raw = tracked(selection_spec['path'], 'frozen selection metadata; exploration group only inspected')\n    check('selection_f2f_frozen_sha', sha(selection_raw) == selection_spec['sha256'] == SELECTION_SHA)\n    selection = json.loads(selection_raw)\n    group = selection['groups']['exploration']\n    check('selection_group_exploration', selection_spec['group'] == 'exploration')\n    dev_raw = tracked(config['quality_dataset']['path'], 'frozen P2 development corpus identity and exploration selection reconstruction')\n    check('development_corpus_sha', sha(dev_raw) == config['quality_dataset']['sha256'] == selection['quality_dataset']['sha256'])\n    dev = [json.loads(line) for line in dev_raw.decode().splitlines()]\n    check('development_row_ids_sequential', all(row['row_id'] == i for i, row in enumerate(dev)))\n    p2_path = ROOT / 'results/hf-matched_fast_detect_gpt_clean_20261117-2155.json'\n    p2 = json.loads(tracked(p2_path, 'passed P2 source of development manifest'))\n    check('p2_source_passed', p2['status'] == 'completed' and p2['gate']['gate_passed'])\n    dev_manifest_raw = tracked(p2_path.parent / p2['development_corpus']['path'], 'P2 development manifest')\n    check('p2_development_manifest_sha', sha(dev_manifest_raw) == p2['development_corpus']['sha256'])\n    dev_manifest = json.loads(dev_manifest_raw)\n    check('p2_development_archive_link', dev_manifest['corpus_artifact']['sha256'] == sha(dev_raw))\n    candidates = sorted((i for i, row in enumerate(dev) if row['label'] == 1), key=lambda i: (len(dev[i]['text'].split()), i))\n    rng, reconstructed = random.Random(29), []\n    quartile_pools = [candidates[len(candidates)*q//4:len(candidates)*(q+1)//4] for q in range(4)]\n    for pool in quartile_pools:\n        reconstructed.extend(rng.sample(pool, 8))\n    reconstructed.sort()\n    ids = [row['row_id'] for row in rows]\n    check('all_32_ids_match_frozen_and_independent_quartile_reconstruction', ids == config['selected_development_row_ids'] == group['row_ids'] == reconstructed and len(set(ids)) == 32)\n    check('selection_seed_and_strata', config['seed'] == group['seed'] == 29 and [sum(i in pool for i in ids) for pool in quartile_pools] == [8]*4)\n    selected_corpus = corpus_info([dev[i] for i in ids])\n    check('selected_corpus_identity', all(summary['corpus'][k] == group['corpus'][k] == v for k, v in selected_corpus.items()), selected_corpus)\n    protocol_raw = tracked('docs/p3_paraphrase_trial_protocol.md', 'predeclared single-candidate complete-input protocol')\n    config_raw = tracked('scripts/configs/p3_quality_humarin_paraphrase.json', 'pilot input configuration bytes')\n    check('evaluation_config_file_sha', sha(config_raw) == config['evaluation_config_sha256'])\n    raw_config = json.loads(config_raw)\n    check('no_detector_scoring_and_one_attack', config['detectors_evaluated'] == [] and len(config['evaluation_config']['attacks']) == 1)\n    expected_attack = {'name': 'paraphrase', 'params': {'model_name': 'humarin/chatgpt_paraphraser_on_T5_base', 'revision': REVISION, 'input_prefix': 'paraphrase: ', 'max_input_tokens': 512, 'max_new_tokens': 512, 'num_beams': 5}}\n    check('frozen_attack_configuration', raw_config['attacks'] == config['evaluation_config']['attacks'] == [expected_attack])\n    check('fixed_seed_and_threads', config['torch_num_threads'] == 4 and config['generation_seed'] == raw_config['seed'] == 0)\n    preflight = json.loads(tracked('results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json', 'previous tokenizer-only input length audit; exploration group inspected, no confirmation outputs'))\n    token_rows = next(g for g in preflight['groups'] if g['name'] == 'exploration32')['rows']\n    tokens_by_id = {row['row_id']: row for row in token_rows}\n    check('preflight_exploration_covers_same_ids', preflight['status'] == 'completed' and set(tokens_by_id) == set(ids))\n    source_paths = ['humanizer_bench/attacks/paraphrase.py', 'scripts/pilot_attack_quality.py', 'scripts/run_experiment.py']\n    source_data = {p: tracked(p, 'audited implementation source, no execution') for p in source_paths}\n    pilot_commit = summary['provenance']['git_commit']\n    check('pilot_source_commit', pilot_commit == '28989869bdfec0c5d8e6abf96d862459ce980741')\n    for path, data in source_data.items():\n        committed = subprocess.check_output(['git', 'show', f'{pilot_commit}:{path}'], cwd=ROOT)\n        check('source_matches_pilot_commit:' + path, data == committed)\n    check('pilot_script_hash_matches_summary', sha(source_data[source_paths[1]]) == summary['provenance']['script_sha256'])\n    check('runner_hash_matches_summary', sha(source_data[source_paths[2]]) == summary['provenance']['runner_sha256'])\n    core = hashlib.sha256()\n    for path in sorted((ROOT/'humanizer_bench').rglob('*.py')):\n        core.update(path.relative_to(ROOT).as_posix().encode() + b'\\0' + path.read_bytes())\n    check('whole_core_hash_matches_pilot_summary', core.hexdigest() == summary['provenance']['core_sha256'])\n    tree = ast.parse(source_data[source_paths[0]])\n    transform = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == 'transform')\n    generate_calls = [node for node in ast.walk(transform) if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == 'generate']\n    check('static_one_generate_call_in_transform', len(generate_calls) == 1)\n    check('static_no_for_or_while_retry_or_chunk_loop_in_transform', not any(isinstance(node, (ast.For, ast.While, ast.AsyncFor)) for node in ast.walk(transform)))\n    load = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == '_load')\n    pretrained = [node for node in ast.walk(load) if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == 'from_pretrained']\n    check('static_same_pin_and_no_remote_code_on_both_loaders', len(pretrained) == 2 and all(any(k.arg == 'revision' and isinstance(k.value, ast.Attribute) and k.value.attr == 'revision' for k in node.keywords) and any(k.arg == 'trust_remote_code' and isinstance(k.value, ast.Constant) and k.value.value is False for k in node.keywords) for node in pretrained))\n    row_records = []\n    for position, row in enumerate(rows):\n        i, details = row['row_id'], row['details']\n        original, model = dev[i], details['model']\n        check(f'row_{i}:identity_and_hashes', row['pilot_position'] == position and row['attack'] == 'paraphrase' and row['attack_index'] == 0 and row['label'] == original['label'] == 1 and row['source'] == original['source'] and row['clean_text'] == original['text'] and sha(row['clean_text'].encode()) == row['clean_sha256'] == original['text_sha256'] and sha(row['text'].encode()) == row['text_sha256'])\n        check(f'row_{i}:complete_original_prefix_and_raw_decode', details['input_text'] == row['clean_text'] and details['model_input_text'] == 'paraphrase: ' + row['clean_text'] and row['text'] == details['raw_decoded_text'] == details['output_text'] and details['decoding'] == {'skip_special_tokens': True, 'clean_up_tokenization_spaces': False})\n        check(f'row_{i}:token_counts_match_prior_tokenizer_archive', details['input_tokens'] == tokens_by_id[i]['input_tokens'] and row['clean_sha256'] == tokens_by_id[i]['text_sha256'])\n        check(f'row_{i}:complete_technical_state', details['status'] == 'completed' and not details['blank_input_passthrough'] and details['returned_sequence_count'] == 1 and details['decoder_initial_tokens'] == 1 and details['returned_sequence_tokens'] == details['generated_new_tokens'] + 1 and details['decoder_start_token_id'] == details['observed_decoder_initial_token'] == 0 and details['eos_token_ids'] == [1] and details['eos_hit'] is True and details['forced_eos_token_id'] is None and details['input_tokens'] <= 512 and details['generated_new_tokens'] < 512 and all(details[k] is False for k in ('input_limit_hit','output_limit_hit','blank_output','possible_forced_eos_at_limit')) and bool(row['text'].strip()))\n        check(f'row_{i}:cpu_float32_pins_and_generation', model['model_id'] == expected_attack['params']['model_name'] and model['revision'] == model['requested_revision'] == REVISION and model['resolved_revision'] in (None, REVISION) and model['device'] == 'cpu' and model['dtype'] == 'torch.float32' and model['torch_num_threads'] == 4 and model['input_prefix'] == 'paraphrase: ' and model['max_input_tokens'] == 512 and model['tokenization'] == {'truncation': False, 'add_special_tokens': True} and model['trust_remote_code'] is False and model['generation_overrides'] == EXPECTED_OPTIONS and all(model['effective_generation_config'][k] == v for k,v in EXPECTED_OPTIONS.items()))\n        times = {key: details[key] for key in ('load_seconds','generation_seconds','wall_seconds')}\n        check(f'row_{i}:finite_nonnegative_timing', all(math.isfinite(t) and t >= 0 for t in times.values()) and times['wall_seconds'] + 1e-9 >= times['load_seconds'] + times['generation_seconds'])\n        row_records.append({'row_id':i, 'pilot_position':position, 'source':row['source'], 'clean_sha256':row['clean_sha256'], 'output_sha256':row['text_sha256'], 'input_tokens':details['input_tokens'], 'generated_new_tokens':details['generated_new_tokens'], 'returned_sequence_tokens':details['returned_sequence_tokens'], 'eos_hit':details['eos_hit'], **times, 'nonload_transform_seconds':times['wall_seconds']-times['load_seconds'], 'tokenization_decode_metadata_residual_seconds':times['wall_seconds']-times['load_seconds']-times['generation_seconds']})\n    record['rows'] = row_records\n    summary_model = summary['models'][0]\n    check('summary_and_all_row_model_metadata_match', len(summary['models']) == 1 and all({k:v for k,v in summary_model.items() if k not in ('component','attack_index','role')} == row['details']['model'] for row in rows))\n    load_sum = sum(row['load_seconds'] for row in row_records)\n    gen_sum = sum(row['generation_seconds'] for row in row_records)\n    row_wall = sum(row['wall_seconds'] for row in row_records)\n    nonload_sum = sum(row['nonload_transform_seconds'] for row in row_records)\n    check('serialized_row_wall_within_total_wall', row_wall <= summary['wall_seconds'])\n    changed = sum(row['clean_text'] != row['text'] for row in rows)\n    check('changed_summary_matches_archive', summary['results'] == [{'attack':'paraphrase','n':32,'changed':changed,'changed_fraction':changed/32}])\n    record['technical_summary'] = {'n':32, 'unique_ids':len(set(ids)), 'selected_development_row_ids':ids, 'quartile_counts':[8]*4, 'technical_failure_count':0, 'input_cap_hits':0, 'output_cap_hits':0, 'blank_outputs':0, 'eos_hit_count':32, 'changed_count':changed, 'changed_is_string_inequality_only':True, 'input_tokens':distribution([r['input_tokens'] for r in row_records]), 'generated_new_tokens':distribution([r['generated_new_tokens'] for r in row_records]), 'resolved_model_revision_null_count':sum(row['details']['model']['resolved_revision'] is None for row in rows)}\n    record['cost'] = {'measured_pilot_total_wall_seconds':summary['wall_seconds'], 'load_calls_sum_seconds':load_sum, 'first_row_load_seconds':row_records[0]['load_seconds'], 'generation_calls_sum_seconds':gen_sum, 'transform_calls_sum_seconds':row_wall, 'nonload_transform_sum_seconds':nonload_sum, 'runner_outside_transform_seconds':summary['wall_seconds']-row_wall, 'generation_seconds_per_row':distribution([r['generation_seconds'] for r in row_records]), 'transform_seconds_per_row_including_load':distribution([r['wall_seconds'] for r in row_records]), 'nonload_transform_seconds_per_row':distribution([r['nonload_transform_seconds'] for r in row_records]), 'conditional_cpu_model_cost_projection':{'target_text_count':2000, 'basis_text_count':32, 'formula':'2000 * mean(row.details.wall_seconds - row.details.load_seconds)', 'mean_nonload_seconds_per_text':nonload_sum/32, 'projected_seconds':2000*nonload_sum/32, 'projected_minutes':2000*nonload_sum/32/60, 'full_run_executed':False, 'confidence_interval':None, 'excludes':['model load','detector inference','matrix/CI analysis','runner/archive I/O outside transform calls'], 'includes':['input tokenization','one model.generate per original complete text','output decode','per-transform metadata collection'], 'assumption':'Same CPU/thread/configuration, comparable length and generated-token distribution, no batching or contention change; no population uncertainty estimate.'}}\n    record['method'] = {'selection_reconstruction':'400 development AI rows sorted by (whitespace word count, original row ID); original full-development rank quartiles; Random(29).sample eight each; sort selected IDs.', 'source_evidence':'Pinned source contains one generate call with no for/while chunk or retry loop; every archived row has one sequence and unmodified full original after literal prefix. No new generation occurred during audit.', 'raw_decode_check':'Exact equality of archived raw_decoded_text, output_text and rewrite text, including whitespace; decode options checked from row metadata and source. No model/tokenizer rerun.', 'timing_basis':'Archived monotonic per-transform timings; load time subtracted separately per row. generation_seconds covers only model.generate; nonload transform also includes tokenizer/decode/metadata work.', 'semantic_review_performed':False, 'confirmation_outputs_accessed':False}\n    record['limitations'] = ['This is a technical archive audit, not meaning/readability qualification or permission to run P3.', 'Raw sequence token IDs/logits and runtime generate-call counters are not archived. EOS/token counts and one-call behavior are supported by diagnostics plus source inspection, not independently decoded or replayed.', 'All model resolved_revision values are null; requested immutable revision, identical row metadata and pinned loader source are verified. Archive alone does not independently identify loaded checkpoint bytes or tokenizer resolution.', 'effective_generation_config retains null sentinels for unspecified library defaults. Explicit overrides are checked; unspecified default resolution relies on the archived Transformers version and source.', 'The conditional 2000-text projection uses only these 32 previously explored development inputs. It is not an executed full run, carries no CI, and need not transfer to longer text or different CPU load.', 'Warm-cache load timing and thread count are as archived; peak RAM, power, CPU utilization and separate model-download cost were not measured.', 'No 64-row confirmation output file was opened; no semantic judgment, detector score, new inference or existing result modification was performed.']\n    record['source_provenance'] = summary['provenance']\n    record['status'], record['technical_validation_passed'] = 'completed', True\nexcept BaseException as error:\n    record['status'] = 'failed'\n    record['error'] = {'type':type(error).__name__, 'message':str(error), 'traceback':traceback.format_exc()}\n    raise\nfinally:\n    record['finished_at_utc'] = datetime.now(timezone.utc).isoformat().replace('+00:00','Z')\n    record['audit_wall_seconds'] = time.perf_counter()-clock\n    OUTPUT.write_text(json.dumps(record,ensure_ascii=False,indent=2,allow_nan=False)+'\\n')\n    print(json.dumps({'output':str(OUTPUT),'status':record['status'],'technical_validation_passed':record['technical_validation_passed'],'checks':len(record['checks']),'sha256':sha(OUTPUT.read_bytes())},ensure_ascii=False))\n",
+    "model_imports_or_calls_performed": false,
+    "confirmation_output_files_opened": []
+  },
+  "rows": [
+    {
+      "row_id": 7,
+      "pilot_position": 0,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "8c010702f78491edde3673a3974aa57527305afa1536089028c39ded6b540648",
+      "output_sha256": "2a4f0ffe90564267102366e5c8eab95ebca405f0d879a20829d31bb16dfd205a",
+      "input_tokens": 37,
+      "generated_new_tokens": 29,
+      "returned_sequence_tokens": 30,
+      "eos_hit": true,
+      "load_seconds": 1.9645082089991774,
+      "generation_seconds": 3.3959925419767387,
+      "wall_seconds": 5.362826957978541,
+      "nonload_transform_seconds": 3.3983187489793636,
+      "tokenization_decode_metadata_residual_seconds": 0.0023262070026248693
+    },
+    {
+      "row_id": 31,
+      "pilot_position": 1,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "21e485c56ddce1493b0e9143d074342dadee69b087894193636009c5e7ff981d",
+      "output_sha256": "f857bde119640340b0bf848d603938e892160a6670e6e8afe6bbc9865f9817d7",
+      "input_tokens": 39,
+      "generated_new_tokens": 32,
+      "returned_sequence_tokens": 33,
+      "eos_hit": true,
+      "load_seconds": 1.0840012691915035e-06,
+      "generation_seconds": 0.6498193750157952,
+      "wall_seconds": 0.650343832996441,
+      "nonload_transform_seconds": 0.6503427489951719,
+      "tokenization_decode_metadata_residual_seconds": 0.000523373979376629
+    },
+    {
+      "row_id": 95,
+      "pilot_position": 2,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "b5370a46d1606cb76bfa8defab70cc77737503080138f0568d44cf79827ea4cf",
+      "output_sha256": "5a2f1be25305fd07c282e4f54f7d87f6d140a00689d85ca4ea699c35f29f82a3",
+      "input_tokens": 70,
+      "generated_new_tokens": 63,
+      "returned_sequence_tokens": 64,
+      "eos_hit": true,
+      "load_seconds": 3.329769242554903e-07,
+      "generation_seconds": 1.4857783750048839,
+      "wall_seconds": 1.4864539169939235,
+      "nonload_transform_seconds": 1.4864535840169992,
+      "tokenization_decode_metadata_residual_seconds": 0.0006752090121153742
+    },
+    {
+      "row_id": 101,
+      "pilot_position": 3,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "5e47716b586afb56f3cadf71804968e191cd753a571005a8a836462af00884d3",
+      "output_sha256": "2fd5469417bd519c6d0a3419d4da16b304621db4c0ec549efd3c6952bf3efe9a",
+      "input_tokens": 86,
+      "generated_new_tokens": 76,
+      "returned_sequence_tokens": 77,
+      "eos_hit": true,
+      "load_seconds": 1.0409858077764511e-06,
+      "generation_seconds": 1.692519167001592,
+      "wall_seconds": 1.6938020829984453,
+      "nonload_transform_seconds": 1.6938010420126375,
+      "tokenization_decode_metadata_residual_seconds": 0.0012818750110454857
+    },
+    {
+      "row_id": 147,
+      "pilot_position": 4,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "10c87cb57dd69bd2139df436740e4fd513a18b0a4d021521147ab24fab15dc24",
+      "output_sha256": "42190e5be8675c357cb04a1eb395363d218b23ec92dfbc3168ac534c871a3d49",
+      "input_tokens": 66,
+      "generated_new_tokens": 56,
+      "returned_sequence_tokens": 57,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 1.276352458022302,
+      "wall_seconds": 1.2768859999778215,
+      "nonload_transform_seconds": 1.2768856669717934,
+      "tokenization_decode_metadata_residual_seconds": 0.0005332089494913816
+    },
+    {
+      "row_id": 193,
+      "pilot_position": 5,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "47705b48ce04976916bdf605ec44f7c7aaa1655c7d347d17e91c0d699b4a3252",
+      "output_sha256": "077b68684a3222f551bd7d35d71f29a9597ea42fae29e9ccc02e710560852cd2",
+      "input_tokens": 66,
+      "generated_new_tokens": 53,
+      "returned_sequence_tokens": 54,
+      "eos_hit": true,
+      "load_seconds": 2.910092007368803e-07,
+      "generation_seconds": 1.142333249998046,
+      "wall_seconds": 1.142841374996351,
+      "nonload_transform_seconds": 1.1428410839871503,
+      "tokenization_decode_metadata_residual_seconds": 0.000507833989104256
+    },
+    {
+      "row_id": 249,
+      "pilot_position": 6,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "bf69103e91f55e987c4c5bad612eda1ed30d2ee73fb76cb3dab30f72409b2f15",
+      "output_sha256": "f31505b332909e1ca7d5f6a4e740cf42d94368d4bbf5f915816856488d94d18a",
+      "input_tokens": 42,
+      "generated_new_tokens": 42,
+      "returned_sequence_tokens": 43,
+      "eos_hit": true,
+      "load_seconds": 3.329769242554903e-07,
+      "generation_seconds": 0.8851199169876054,
+      "wall_seconds": 0.885481625009561,
+      "nonload_transform_seconds": 0.8854812920326367,
+      "tokenization_decode_metadata_residual_seconds": 0.00036137504503130913
+    },
+    {
+      "row_id": 295,
+      "pilot_position": 7,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "e5d446171530bf00911a513659ca79aeb1b49c2f1b6ad1d470afc3f595c91f2d",
+      "output_sha256": "3f3081c26ae7bc68d863f3688e8c328eeb5378adcf4416ba57db6a6f60d1b09b",
+      "input_tokens": 82,
+      "generated_new_tokens": 73,
+      "returned_sequence_tokens": 74,
+      "eos_hit": true,
+      "load_seconds": 2.910092007368803e-07,
+      "generation_seconds": 1.6734153750003316,
+      "wall_seconds": 1.6739256659930106,
+      "nonload_transform_seconds": 1.6739253749838099,
+      "tokenization_decode_metadata_residual_seconds": 0.0005099999834783375
+    },
+    {
+      "row_id": 343,
+      "pilot_position": 8,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "f42bdf03062dada52249ba14b7aa57ab12d1854dd5e7c4e1a14f687b602e3c11",
+      "output_sha256": "92f9d6bde555346d1936c2a6f3e358151bc7200d40f22492051de55f2de369fa",
+      "input_tokens": 34,
+      "generated_new_tokens": 32,
+      "returned_sequence_tokens": 33,
+      "eos_hit": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 0.637669542018557,
+      "wall_seconds": 0.6380031250009779,
+      "nonload_transform_seconds": 0.6380027499981225,
+      "tokenization_decode_metadata_residual_seconds": 0.0003332079795654863
+    },
+    {
+      "row_id": 355,
+      "pilot_position": 9,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "887351acb57e8911bbca0ff0294db6dd07623d80ac2f8fa469bde28921f66cdf",
+      "output_sha256": "0600aa0cb2436e3e4d91332a4e00c827de299c895bafe770c6e20a9a63ad4769",
+      "input_tokens": 54,
+      "generated_new_tokens": 46,
+      "returned_sequence_tokens": 47,
+      "eos_hit": true,
+      "load_seconds": 2.910092007368803e-07,
+      "generation_seconds": 0.9952996659849305,
+      "wall_seconds": 0.9957351670018397,
+      "nonload_transform_seconds": 0.995734875992639,
+      "tokenization_decode_metadata_residual_seconds": 0.0004352100077085197
+    },
+    {
+      "row_id": 361,
+      "pilot_position": 10,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "1fc6258304788141715bf79ff291d111fafb0842e23fb6c98bd8ebb02eaef10a",
+      "output_sha256": "1770467a6bdad1ba6ff0cf28af761ede8a8cdb6f94bafe2419808591f11e338e",
+      "input_tokens": 77,
+      "generated_new_tokens": 57,
+      "returned_sequence_tokens": 58,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 1.285840750002535,
+      "wall_seconds": 1.286427500017453,
+      "nonload_transform_seconds": 1.286427167011425,
+      "tokenization_decode_metadata_residual_seconds": 0.000586417008889839
+    },
+    {
+      "row_id": 397,
+      "pilot_position": 11,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "dfbbbb80c83658d908c663f1600bf1d70f95ae9769c52ce063015536a739d485",
+      "output_sha256": "4f13e03bbbdb7d8fe76a18116df108e321a328ba57f1f488219a72d9476760fa",
+      "input_tokens": 34,
+      "generated_new_tokens": 33,
+      "returned_sequence_tokens": 34,
+      "eos_hit": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 0.6580615410057362,
+      "wall_seconds": 0.6583952080109157,
+      "nonload_transform_seconds": 0.6583948330080602,
+      "tokenization_decode_metadata_residual_seconds": 0.0003332920023240149
+    },
+    {
+      "row_id": 401,
+      "pilot_position": 12,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "b982a32773056842e2a3caa609115ea7d502e6cc7fb16905625ef962b51d26f9",
+      "output_sha256": "9dc76d2f7cb62f3bfa4055b7b0e11ab8a26eade6216faa2b50fcb5eded31420b",
+      "input_tokens": 33,
+      "generated_new_tokens": 29,
+      "returned_sequence_tokens": 30,
+      "eos_hit": true,
+      "load_seconds": 2.500019036233425e-07,
+      "generation_seconds": 0.6348377079993952,
+      "wall_seconds": 0.6351815839880146,
+      "nonload_transform_seconds": 0.635181333986111,
+      "tokenization_decode_metadata_residual_seconds": 0.0003436259867157787
+    },
+    {
+      "row_id": 423,
+      "pilot_position": 13,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "cdf04b1df7d0a77008ae0c53077030e3bafdbfb93d1d91303d8bbbad3b52a722",
+      "output_sha256": "23724197fe928b6059a9c57c5c5592b5c21f898cd4c1cfa9bee0c0b39a2b38d4",
+      "input_tokens": 70,
+      "generated_new_tokens": 57,
+      "returned_sequence_tokens": 58,
+      "eos_hit": true,
+      "load_seconds": 4.169996827840805e-07,
+      "generation_seconds": 1.2523747079831082,
+      "wall_seconds": 1.2528155419859104,
+      "nonload_transform_seconds": 1.2528151249862276,
+      "tokenization_decode_metadata_residual_seconds": 0.0004404170031193644
+    },
+    {
+      "row_id": 479,
+      "pilot_position": 14,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "1c6646155ccd003e90b29fd3fcdade6ca29c5fd81e1edc3f8a68912b9ec6307e",
+      "output_sha256": "6299dfd734f58a8af13758ae0b3e55c55aa5f39c49ed06501e1ce762c41b6749",
+      "input_tokens": 39,
+      "generated_new_tokens": 32,
+      "returned_sequence_tokens": 33,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 0.637108666007407,
+      "wall_seconds": 0.6374478329962585,
+      "nonload_transform_seconds": 0.6374474999902304,
+      "tokenization_decode_metadata_residual_seconds": 0.0003388339828234166
+    },
+    {
+      "row_id": 487,
+      "pilot_position": 15,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "713287eee393d47341cf4e3056f263a2995a61e39045a0d9020091c9f10742a4",
+      "output_sha256": "ee5906807e57c73711158a514ea4c645910fc6a7054454888e3f414e800e0c60",
+      "input_tokens": 43,
+      "generated_new_tokens": 31,
+      "returned_sequence_tokens": 32,
+      "eos_hit": true,
+      "load_seconds": 3.329769242554903e-07,
+      "generation_seconds": 0.6912375829997472,
+      "wall_seconds": 0.6916056670015678,
+      "nonload_transform_seconds": 0.6916053340246435,
+      "tokenization_decode_metadata_residual_seconds": 0.000367751024896279
+    },
+    {
+      "row_id": 509,
+      "pilot_position": 16,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "a18ce545307ed8226799209161cb9a0865db95fa116283cb136b23e9edd46177",
+      "output_sha256": "b9d61b407876b4a9b57b55777447ec6e999d2b659f9a862c9a9f889a27605653",
+      "input_tokens": 47,
+      "generated_new_tokens": 39,
+      "returned_sequence_tokens": 40,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 0.860828999982914,
+      "wall_seconds": 0.861160458996892,
+      "nonload_transform_seconds": 0.8611601259908639,
+      "tokenization_decode_metadata_residual_seconds": 0.0003311260079499334
+    },
+    {
+      "row_id": 573,
+      "pilot_position": 17,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "7d1eb9516905fcbe82ef2118b280fc828ae102995f477e30cb625ff1be626093",
+      "output_sha256": "e02150150b814c071b714a726c96748ec43c893f3eaff62f902e5478ef077a77",
+      "input_tokens": 77,
+      "generated_new_tokens": 77,
+      "returned_sequence_tokens": 78,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 1.7064454579958692,
+      "wall_seconds": 1.706983708019834,
+      "nonload_transform_seconds": 1.706983375013806,
+      "tokenization_decode_metadata_residual_seconds": 0.0005379170179367065
+    },
+    {
+      "row_id": 601,
+      "pilot_position": 18,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "9e01f944836c97ada7b4e155d999d2a472dcce03f6dffca61aaa49a99d3046d5",
+      "output_sha256": "3fc74f7f9caef28dbe4e17f9015a066f4bdede6bec433915f39a2ad7e0b42c07",
+      "input_tokens": 60,
+      "generated_new_tokens": 53,
+      "returned_sequence_tokens": 54,
+      "eos_hit": true,
+      "load_seconds": 3.33995558321476e-07,
+      "generation_seconds": 1.1310906670114491,
+      "wall_seconds": 1.1315389579976909,
+      "nonload_transform_seconds": 1.1315386240021326,
+      "tokenization_decode_metadata_residual_seconds": 0.0004479569906834513
+    },
+    {
+      "row_id": 637,
+      "pilot_position": 19,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "fb135985b6e0fd12abe50fee0f6c2f801df33555e0fc4ee56984a052ba1c742f",
+      "output_sha256": "71abd982bc5a48fb50ee1a6df6020a39f040dd678ff780b6f73a12d8d993512b",
+      "input_tokens": 55,
+      "generated_new_tokens": 52,
+      "returned_sequence_tokens": 53,
+      "eos_hit": true,
+      "load_seconds": 3.33995558321476e-07,
+      "generation_seconds": 1.236424790986348,
+      "wall_seconds": 1.2367852499883156,
+      "nonload_transform_seconds": 1.2367849159927573,
+      "tokenization_decode_metadata_residual_seconds": 0.00036012500640936196
+    },
+    {
+      "row_id": 661,
+      "pilot_position": 20,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "1ef170322edf153d5e5d8e4850ccb47343499ea1a028c1bec9077d35eaf43a4f",
+      "output_sha256": "8eaa9934686bb71538cb7da61ec940a5daa820403a3890fa367ce1484acff777",
+      "input_tokens": 68,
+      "generated_new_tokens": 90,
+      "returned_sequence_tokens": 91,
+      "eos_hit": true,
+      "load_seconds": 2.500019036233425e-07,
+      "generation_seconds": 1.9672258329810575,
+      "wall_seconds": 1.9676732910156716,
+      "nonload_transform_seconds": 1.967673041013768,
+      "tokenization_decode_metadata_residual_seconds": 0.0004472080327104777
+    },
+    {
+      "row_id": 683,
+      "pilot_position": 21,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "56e0fea27b661bd6730a28897c9fb7f03e5a9f894bf4dbd2d3980247fc12e5a2",
+      "output_sha256": "1c389ef0cea9d6ffa2a2228a41b56e5579ab8ab4d23b8e1167284ba82bb212bd",
+      "input_tokens": 57,
+      "generated_new_tokens": 54,
+      "returned_sequence_tokens": 55,
+      "eos_hit": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 1.2174962079734541,
+      "wall_seconds": 1.2178951659880113,
+      "nonload_transform_seconds": 1.2178947909851559,
+      "tokenization_decode_metadata_residual_seconds": 0.00039858301170170307
+    },
+    {
+      "row_id": 695,
+      "pilot_position": 22,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "d27f3ba693a7a12bf908d86f27371806c742bc4b5e7fb944a78c89db4901fadf",
+      "output_sha256": "dc034a949319bb34b11f76b68ac9f7d640a00442adb9bfecce26c63c1fbda1ee",
+      "input_tokens": 85,
+      "generated_new_tokens": 71,
+      "returned_sequence_tokens": 72,
+      "eos_hit": true,
+      "load_seconds": 3.33995558321476e-07,
+      "generation_seconds": 1.626740040985169,
+      "wall_seconds": 1.62721025000792,
+      "nonload_transform_seconds": 1.6272099160123616,
+      "tokenization_decode_metadata_residual_seconds": 0.00046987502719275653
+    },
+    {
+      "row_id": 705,
+      "pilot_position": 23,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "a9db547d909c40c3d01922e7fee09aab8f3e10cb9396a17d99f4284ee7ab9c57",
+      "output_sha256": "c3130a4ba578a5ab9b587089fc337cba326f89792b5047f4a0243b56abea8803",
+      "input_tokens": 114,
+      "generated_new_tokens": 81,
+      "returned_sequence_tokens": 82,
+      "eos_hit": true,
+      "load_seconds": 4.5797787606716156e-07,
+      "generation_seconds": 2.074710207991302,
+      "wall_seconds": 2.0752951669855975,
+      "nonload_transform_seconds": 2.0752947090077214,
+      "tokenization_decode_metadata_residual_seconds": 0.0005845010164193809
+    },
+    {
+      "row_id": 713,
+      "pilot_position": 24,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "951e3d964bef43240c0cead191b146a86430d8e883061f4ce453930ff5df1727",
+      "output_sha256": "d39b1abc08840cdbe69b7d4fc35bb1d05dfca7ae3a8b8564dbab2d166509a4b7",
+      "input_tokens": 34,
+      "generated_new_tokens": 32,
+      "returned_sequence_tokens": 33,
+      "eos_hit": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 0.7141404169960879,
+      "wall_seconds": 0.7144312500022352,
+      "nonload_transform_seconds": 0.7144308749993797,
+      "tokenization_decode_metadata_residual_seconds": 0.0002904580032918602
+    },
+    {
+      "row_id": 715,
+      "pilot_position": 25,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "780d876ec68b0a2a9a6b20299d97b657d394a5dfdc70f6bf12d11f46e0229735",
+      "output_sha256": "eda2432f9ee6195873d4396ae14bd96bbba8ac6c05d068482abd89bc8baa098a",
+      "input_tokens": 97,
+      "generated_new_tokens": 90,
+      "returned_sequence_tokens": 91,
+      "eos_hit": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 2.054427583992947,
+      "wall_seconds": 2.055027082999004,
+      "nonload_transform_seconds": 2.055026791000273,
+      "tokenization_decode_metadata_residual_seconds": 0.0005992070073261857
+    },
+    {
+      "row_id": 727,
+      "pilot_position": 26,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "6ca854de324e72a293a3f187177b854258d9eeb7801e4cbb037c0ef074e0dcbf",
+      "output_sha256": "14302eb07d42cc08fd81263abd192e7d805f4f9e354a65673bbc4d2168e281d3",
+      "input_tokens": 36,
+      "generated_new_tokens": 15,
+      "returned_sequence_tokens": 16,
+      "eos_hit": true,
+      "load_seconds": 4.169996827840805e-07,
+      "generation_seconds": 0.40274758398300037,
+      "wall_seconds": 0.4030321250029374,
+      "nonload_transform_seconds": 0.4030317080032546,
+      "tokenization_decode_metadata_residual_seconds": 0.00028412402025423944
+    },
+    {
+      "row_id": 739,
+      "pilot_position": 27,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "777b87bd9d98fc0ee47959a069c5e7c32a9fd4fd90b7534e2370d7ab6f76ff62",
+      "output_sha256": "4c294cb8e4ed361e1bbd86278e72d2732dbcb2345e4b685020362dd5038a076f",
+      "input_tokens": 57,
+      "generated_new_tokens": 58,
+      "returned_sequence_tokens": 59,
+      "eos_hit": true,
+      "load_seconds": 2.9199873097240925e-07,
+      "generation_seconds": 1.2364102920109872,
+      "wall_seconds": 1.2367736670130398,
+      "nonload_transform_seconds": 1.2367733750143088,
+      "tokenization_decode_metadata_residual_seconds": 0.00036308300332166255
+    },
+    {
+      "row_id": 753,
+      "pilot_position": 28,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "38ed7187c3049e089fc1da2a6451e29cf7fe972c68a373d0c158d84b446dc3c9",
+      "output_sha256": "b48514d109794fb1e1e7e50b8f0179e3f67b3b283f09412baadb6a9b11fe3160",
+      "input_tokens": 29,
+      "generated_new_tokens": 26,
+      "returned_sequence_tokens": 27,
+      "eos_hit": true,
+      "load_seconds": 4.1601015254855156e-07,
+      "generation_seconds": 0.5600355420028791,
+      "wall_seconds": 0.560341917007463,
+      "nonload_transform_seconds": 0.5603415009973105,
+      "tokenization_decode_metadata_residual_seconds": 0.00030595899443142116
+    },
+    {
+      "row_id": 781,
+      "pilot_position": 29,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "88c959ec8d2ce5fc4961655c4cdb498aecad90050f1ac788c87fb66cb61431c5",
+      "output_sha256": "61f308e0e37138b3541e65c1e6b9d925695feadfd59e7ea808678a63c63573c7",
+      "input_tokens": 85,
+      "generated_new_tokens": 79,
+      "returned_sequence_tokens": 80,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 1.7307267500145826,
+      "wall_seconds": 1.7311812079860829,
+      "nonload_transform_seconds": 1.7311808749800548,
+      "tokenization_decode_metadata_residual_seconds": 0.00045412496547214687
+    },
+    {
+      "row_id": 797,
+      "pilot_position": 30,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "262b6fc0629ee5b2b82b65c5eac461ae1c9fa57d83c0bf727f018567e91973b0",
+      "output_sha256": "e64f1672b95cf4ece2df407d20833648f9ffcd256bf6c530447ca5d651ec830c",
+      "input_tokens": 45,
+      "generated_new_tokens": 46,
+      "returned_sequence_tokens": 47,
+      "eos_hit": true,
+      "load_seconds": 3.3300602808594704e-07,
+      "generation_seconds": 0.9728548330022022,
+      "wall_seconds": 0.9732432909950148,
+      "nonload_transform_seconds": 0.9732429579889867,
+      "tokenization_decode_metadata_residual_seconds": 0.00038812498678453267
+    },
+    {
+      "row_id": 799,
+      "pilot_position": 31,
+      "source": "tatsu-lab/alpaca",
+      "clean_sha256": "88146056f587f2a343d164681788f27ee5ab4e2271fcc358dc8d9607b22114b0",
+      "output_sha256": "6218a2df5f51abe139269239f25518275f0fdbd5c750063a1c6069744b23ca8f",
+      "input_tokens": 38,
+      "generated_new_tokens": 31,
+      "returned_sequence_tokens": 32,
+      "eos_hit": true,
+      "load_seconds": 3.7500285543501377e-07,
+      "generation_seconds": 0.7092112920072395,
+      "wall_seconds": 0.7095555000123568,
+      "nonload_transform_seconds": 0.7095551250095014,
+      "tokenization_decode_metadata_residual_seconds": 0.00034383300226181746
+    }
+  ],
+  "technical_summary": {
+    "n": 32,
+    "unique_ids": 32,
+    "selected_development_row_ids": [
+      7,
+      31,
+      95,
+      101,
+      147,
+      193,
+      249,
+      295,
+      343,
+      355,
+      361,
+      397,
+      401,
+      423,
+      479,
+      487,
+      509,
+      573,
+      601,
+      637,
+      661,
+      683,
+      695,
+      705,
+      713,
+      715,
+      727,
+      739,
+      753,
+      781,
+      797,
+      799
+    ],
+    "quartile_counts": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "technical_failure_count": 0,
+    "input_cap_hits": 0,
+    "output_cap_hits": 0,
+    "blank_outputs": 0,
+    "eos_hit_count": 32,
+    "changed_count": 32,
+    "changed_is_string_inequality_only": true,
+    "input_tokens": {
+      "n": 32,
+      "sum": 1856,
+      "mean": 58.0,
+      "min": 29,
+      "q1": 38.75,
+      "median": 56.0,
+      "q3": 71.75,
+      "max": 114,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "generated_new_tokens": {
+      "n": 32,
+      "sum": 1635,
+      "mean": 51.09375,
+      "min": 15,
+      "q1": 32.0,
+      "median": 52.5,
+      "q3": 65.0,
+      "max": 90,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "resolved_model_revision_null_count": 32
+  },
+  "cost": {
+    "measured_pilot_total_wall_seconds": 41.93431741700624,
+    "load_calls_sum_seconds": 1.9645202059764415,
+    "first_row_load_seconds": 1.9645082089991774,
+    "generation_calls_sum_seconds": 39.1952771229262,
+    "transform_calls_sum_seconds": 41.1763013729651,
+    "nonload_transform_sum_seconds": 39.21178116698866,
+    "runner_outside_transform_seconds": 0.7580160440411419,
+    "generation_seconds_per_row": {
+      "n": 32,
+      "sum": 39.1952771229262,
+      "mean": 1.2248524100914437,
+      "min": 0.40274758398300037,
+      "q1": 0.7047178647553665,
+      "median": 1.1799147289857501,
+      "q3": 1.6384088744889596,
+      "max": 3.3959925419767387,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "transform_seconds_per_row_including_load": {
+      "n": 32,
+      "sum": 41.1763013729651,
+      "mean": 1.2867594179051594,
+      "min": 0.4030321250029374,
+      "q1": 0.7050680417596595,
+      "median": 1.1803682704921812,
+      "q3": 1.6388891040041926,
+      "max": 5.362826957978541,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "nonload_transform_seconds_per_row": {
+      "n": 32,
+      "sum": 39.21178116698866,
+      "mean": 1.2253681614683956,
+      "min": 0.4030317080032546,
+      "q1": 0.7050676772632869,
+      "median": 1.180367937486153,
+      "q3": 1.6388887807552237,
+      "max": 3.3983187489793636,
+      "quantile_method": "linear interpolation at (n-1)*q"
+    },
+    "conditional_cpu_model_cost_projection": {
+      "target_text_count": 2000,
+      "basis_text_count": 32,
+      "formula": "2000 * mean(row.details.wall_seconds - row.details.load_seconds)",
+      "mean_nonload_seconds_per_text": 1.2253681614683956,
+      "projected_seconds": 2450.736322936791,
+      "projected_minutes": 40.84560538227985,
+      "full_run_executed": false,
+      "confidence_interval": null,
+      "excludes": [
+        "model load",
+        "detector inference",
+        "matrix/CI analysis",
+        "runner/archive I/O outside transform calls"
+      ],
+      "includes": [
+        "input tokenization",
+        "one model.generate per original complete text",
+        "output decode",
+        "per-transform metadata collection"
+      ],
+      "assumption": "Same CPU/thread/configuration, comparable length and generated-token distribution, no batching or contention change; no population uncertainty estimate."
+    }
+  },
+  "method": {
+    "selection_reconstruction": "400 development AI rows sorted by (whitespace word count, original row ID); original full-development rank quartiles; Random(29).sample eight each; sort selected IDs.",
+    "source_evidence": "Pinned source contains one generate call with no for/while chunk or retry loop; every archived row has one sequence and unmodified full original after literal prefix. No new generation occurred during audit.",
+    "raw_decode_check": "Exact equality of archived raw_decoded_text, output_text and rewrite text, including whitespace; decode options checked from row metadata and source. No model/tokenizer rerun.",
+    "timing_basis": "Archived monotonic per-transform timings; load time subtracted separately per row. generation_seconds covers only model.generate; nonload transform also includes tokenizer/decode/metadata work.",
+    "semantic_review_performed": false,
+    "confirmation_outputs_accessed": false
+  },
+  "limitations": [
+    "This is a technical archive audit, not meaning/readability qualification or permission to run P3.",
+    "Raw sequence token IDs/logits and runtime generate-call counters are not archived. EOS/token counts and one-call behavior are supported by diagnostics plus source inspection, not independently decoded or replayed.",
+    "All model resolved_revision values are null; requested immutable revision, identical row metadata and pinned loader source are verified. Archive alone does not independently identify loaded checkpoint bytes or tokenizer resolution.",
+    "effective_generation_config retains null sentinels for unspecified library defaults. Explicit overrides are checked; unspecified default resolution relies on the archived Transformers version and source.",
+    "The conditional 2000-text projection uses only these 32 previously explored development inputs. It is not an executed full run, carries no CI, and need not transfer to longer text or different CPU load.",
+    "Warm-cache load timing and thread count are as archived; peak RAM, power, CPU utilization and separate model-download cost were not measured.",
+    "No 64-row confirmation output file was opened; no semantic judgment, detector score, new inference or existing result modification was performed."
+  ],
+  "source_provenance": {
+    "git_commit": "28989869bdfec0c5d8e6abf96d862459ce980741",
+    "git_branch": "sprint",
+    "git_status": "M docs/p3_upgrade_report.md\n?? references/paraphrase-pilot/\n?? results/hf-matched_none_paraphrase-token-preflight_20261118-0256.json\n?? results/hf-matched_none_quality-pilot-humarin-paraphrase_20261118-0300.json",
+    "runner_sha256": "15eff0ae1229f7fcda1081fba0af256ca12880855832b16e95103a2c23cf2533",
+    "core_sha256": "e7aa2f1ad4ed26af90d7d24961520c0f4241c2d734de00e41d1c4b0a7f7b7bfc",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4"
+    },
+    "script_sha256": "4e85d0979a6ce6c928dc06aecf9e1cca626ed0e0c779b13fd0f029777f2bdb40"
+  },
+  "finished_at_utc": "2026-11-18T03:05:45.468011Z",
+  "audit_wall_seconds": 0.0798654580139555
+}

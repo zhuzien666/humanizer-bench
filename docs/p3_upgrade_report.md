@@ -62,7 +62,8 @@ still changes the comparative/superlative distinction and attributes a moth
 feature to butterflies. Its all-output meaning count is 20 preserved, 11 changed,
 1 uncertain; no-readability-degradation is 27/32. These fall below the fixed
 screen of at least 29 meaning-preserved and 31 non-degraded, with zero severe
-errors, at this sample size. The pilot took 144.6898719589808 seconds. Quality,+rather than compute alone, prevents promotion to the confirmation study.
+errors, at this sample size. The pilot took 144.6898719589808 seconds. Quality,
+rather than compute alone, prevents promotion to the confirmation study.
 
 Both MT arms completed all 182 translation legs without truncation, output-cap,
 blank or missing-EOS flags. Passing these technical checks does not establish
