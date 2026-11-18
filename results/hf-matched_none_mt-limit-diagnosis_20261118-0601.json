@@ -1,0 +1,467 @@
+{
+  "status": "completed_diagnosis_main_run_stopped",
+  "started_at_utc": "2026-11-18T06:01:31.063837+00:00",
+  "run_type": "archive-only diagnosis of Marian forward decoder limit failure",
+  "provenance": {
+    "git_commit": "58645988a086b6ef7ce90db96e32a82ef39086ce",
+    "git_branch": "sprint",
+    "git_status": "M tests/test_raid_analysis.py\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.json\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.rewrites.jsonl\n?? results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.scores.jsonl\n?? results/hf-matched_none_limited-attempt_20261118-0557.json\n?? scripts/analyze_raid.py\n?? tests/test_raid_lengths.py",
+    "runner_sha256": "a973c5c3d875387e59a9f56d516a022a4d23ca752dd9317ef2c636862cc0250f",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "hf-matched",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "back_translation",
+        "params": {
+          "pivot": "fr",
+          "max_length": 512,
+          "forward_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+          "backward_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+          "strict_limits": true,
+          "forward_model_name": null,
+          "backward_model_name": null,
+          "num_beams": 1,
+          "model_dtype": null
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": "/Users/zienzhu/Developer/humanizer-bench/.cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ]
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "requested_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "sampling_model_id": "distilbert/distilgpt2",
+      "sampling_model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "max_input_tokens": 512,
+      "minimum_english_words": 5,
+      "criterion_threshold": -0.3237347833091946,
+      "precision_audit": true,
+      "conditional_moments_dtype": "torch.float64",
+      "score_mapping": "uncalibrated sigmoid(raw_discrepancy - criterion_threshold); valid ties nudged away from reserved 0.5"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "attack_index": 2,
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "requested_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "resolved_revision": null,
+      "requested_model_dtype": null,
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 1,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            59513
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 0,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 59513,
+        "bos_token_id": 0,
+        "eos_token_id": 0,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 59513,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-fr-en",
+      "attack_index": 2,
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      "requested_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      "resolved_revision": null,
+      "requested_model_dtype": null,
+      "loaded_in_current_run": true,
+      "strict_limits": true,
+      "max_input_tokens": 512,
+      "generation_overrides": {
+        "max_length": 512,
+        "num_beams": 1,
+        "do_sample": false
+      },
+      "effective_generation_config": {
+        "max_length": 512,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": [
+          [
+            59513
+          ]
+        ],
+        "renormalize_logits": true,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": 0,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 59513,
+        "bos_token_id": 0,
+        "eos_token_id": 0,
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": 59513,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 4,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": null,
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 1024,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": null,
+      "quantization": null,
+      "device": null,
+      "device_info": null,
+      "runtime_versions": null,
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": false
+    }
+  ],
+  "corpus": {
+    "n": 4000,
+    "counts_by_label": {
+      "0": 2000,
+      "1": 2000
+    },
+    "counts_by_source": {
+      "fancyzhx/ag_news": 2000,
+      "tatsu-lab/alpaca": 2000
+    },
+    "sha256": "08a820ad991b3f9ace4f147b356b8a39d0ab946b234bd7cff04de38f8429820e",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+    "input_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+      "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+    }
+  },
+  "inputs": [
+    {
+      "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.json",
+      "sha256": "7aa267532c6ae4af5773656f99f4014bb970e2443c6ce4097c1a0a129758042c"
+    },
+    {
+      "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.rewrites.jsonl",
+      "sha256": "43fc07a4511d26341748624aeb73bfb0400a41f71b9829ce45f863b3b1ee0eba"
+    },
+    {
+      "path": "results/hf-matched_none_limited-registration_20261118-0557.json",
+      "sha256": "6ba31c0ac8542b021283dae976bee30020adbd4ecbb5d0527ee0ed7954071df5"
+    }
+  ],
+  "actual_failed_run_wall_seconds": 12.567220333992736,
+  "observations": {
+    "failed_attack": "back_translation",
+    "failed_row_id": 29,
+    "ai_position_1_based": 15,
+    "clean_text": "| Product    | Price | Quantity |\n|------------|-------|----------|\n| Chocolate  | $3.50 | 5        |\n| Bananas    | $2.00 | 10       |\n| Cupcakes   | $4.00 | 12       |",
+    "forward": {
+      "leg": "forward",
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "requested_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "requested_model_dtype": null,
+      "resolved_revision": null,
+      "input_text": "| Product    | Price | Quantity |\n|------------|-------|----------|\n| Chocolate  | $3.50 | 5        |\n| Bananas    | $2.00 | 10       |\n| Cupcakes   | $4.00 | 12       |",
+      "input_tokens_before": 69,
+      "input_tokens_used": 69,
+      "input_truncated": false,
+      "generated_tokens": 512,
+      "eos_hit": true,
+      "output_limit_hit": true,
+      "blank_output": false,
+      "output_text": ",----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+      "eos_token_ids": [
+        0
+      ],
+      "forced_eos_token_id": 0,
+      "possible_forced_eos_at_limit": true
+    },
+    "output_char_counts": {
+      ",": 1,
+      "-": 508
+    },
+    "complete_rewrite_rows_by_attack": {
+      "sentence_merge": 2000,
+      "noise": 2000,
+      "back_translation": 14
+    },
+    "score_rows": 0,
+    "qwen_calls": 0,
+    "input_truncated": false,
+    "output_cap_hit": true,
+    "possible_forced_eos_at_limit": true
+  },
+  "diagnosis": {
+    "supported": "A short Markdown table causes the pinned Marian forward decoder to emit degenerate repeated punctuation until its output ceiling. This is a genuine incomplete-output validation failure, not input truncation, permissions, download or memory failure.",
+    "not_established": "No inference was rerun at a larger cap; no evidence that increasing the bound would restore meaningful output.",
+    "technical_validation_passed": false,
+    "retry_performed": false,
+    "main_progression_stopped": true
+  },
+  "next_direction_proposal": {
+    "recommended": "Keep this attempted MT condition as a documented technical failure; complete a newly registered four-condition stress matrix with merge/noise/synonym/Qwen, preserving all old records.",
+    "rationale": "No detector score has been produced, so the reduced design is not selected on detector effects. It retains3detectors and4completed-control targets, while reporting inability to complete the fifth implementation.",
+    "alternative": "Retain MT only after a separately specified structured-text handling design and new registration.",
+    "maintainer_decision_pending": true
+  },
+  "limitations": [
+    "This is one failed table in the first15 AI inputs, not an estimated corpus-wide failure rate.",
+    "Failed MT cannot receive a fabricated main-matrix metric or CI.",
+    "Existing semantic quality failures remain; reduced matrix would still be quality-limited controls."
+  ],
+  "finished_at_utc": "2026-11-18T06:01:31.133835+00:00",
+  "wall_seconds": 0.07000816700747237,
+  "wall_seconds_scope": "Archive inspection/hash/count construction only; no model, detector or new attack inference."
+}

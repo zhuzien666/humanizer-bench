@@ -264,3 +264,21 @@ severe1；severe与主评同为341。两评保守交集45/64<58，全部争议�
 strict/core联合计数为40/44；有效改写的61条中为38/42。必须连同有效覆盖和独立
 评审范围报告，不能把恒等/格式输出当作完整改写的保真证据。漂移分级一致57/64，
 严格meaning标签一致60/64；这些是描述性一致数量，不是独立人类一致性统计。
+
+## 11. 首次主矩阵尝试：回译技术失败，尚无检测器结果
+
+原始结果：
+`results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.json`。
+`status=failed`，`score_artifact.row_count=0`，`wall_seconds=12.567220333992736`。
+不得将该文件当作完成矩阵或赋予不存在的accuracy/drop/CI。
+
+归档诊断`results/hf-matched_none_mt-limit-diagnosis_20261118-0601.json`
+`observations`：failed_row_id29、AI位置15；Marian前向input69/used69、无截断，
+generated_tokens512、output_limit_hit=true、possible_forced_eos_at_limit=true。
+解码字符仅一个逗号与508个连字符。complete_rewrite_rows_by_attack为merge2000、
+noise2000、MT14；Qwen未执行。诊断没有重跑模型，也没有试更大MT上限。
+
+这证明所声明实现至少在一个结构化输入上不能完成严格输出验证，不估计全语料失败率，
+也不概括所有Marian配置。长度匹配不能保证每条输入适合面向普通句子的变换。
+若以后另行登记四控制条件，须同时引用这次五条件尝试的失败；不能把未完成MT藏掉，
+或宣称原五条件Gate通过。说明见`docs/p3_mt_failure_report.md`。

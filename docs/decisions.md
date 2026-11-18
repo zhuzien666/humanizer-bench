@@ -381,3 +381,44 @@ Scoring caps and P2 cutoff stay fixed. New technical hits still stop progression
 The unexecuted0544 registration remains in the record and is superseded by a new
 preflight/registration with the repaired code hashes and the explicit1024 bound.
 Do not execute or amend the old registration in place.
+
+## 21. Stop the five-condition attempt on an actual MT output-cap failure
+
+The frozen main attempt (`5864598`, registration0557) stops before all detector
+scoring. The15th AI input is a69-token Markdown price table; original pinned
+Marian forward decoding yields one comma and508 hyphens, reaching512 decoder
+tokens with possibly forced EOS. Complete rewrites are merge2000/noise2000/MT14;
+Qwen has not run and score rows are zero. The actual failure, complete partial
+archives and12.567220333992736-second duration are preserved.
+
+Archive-only diagnosis is
+`results/hf-matched_none_mt-limit-diagnosis_20261118-0601.json`. This is a strict
+validation stop, not a code regression, environmental failure, completed attack
+or a reason to loosen the cap automatically. No model was rerun for diagnosis.
+
+The maintainer is being asked whether to document MT as an uncompleted failed
+condition and separately register the remaining four controls, or first design
+new structured-text handling. No detector effect has been seen or used for arm
+selection. Preserve the five-condition failure regardless of the next decision.
+
+## 22. Complete the four remaining controls without repairing failed MT
+
+The maintainer explicitly selected completion of the remaining four controls,
+with MT retained in the paper as an uncompleted technical failure and no further
+MT repair. New `p3_four_controls.json` removes only MT from the failed design;
+all other parameters/data/detectors remain unchanged. No detector score was
+available for this choice. The former five-condition attempt remains failed.
+
+The explicit amendment is `docs/p3_four_control_protocol.md`. New targets are
+60,000 score rows,8,000 rewrites,12 cells/primary contrasts; keep20,000 contrast
+draws and1,000 cell draws, with the corrected12-member Bonferroni family.
+RAID later transfers the same four controls, not a new effect-selected subset.
+The observed RAID length confound is measured and retained, not removed by
+reselecting data. A new registration must be committed before any resumed model
+inference; unchanged and low-quality outputs remain in the new denominators.
+
+The initial four-control verifier0606 retained an obsolete positional WordNet
+lookup and raised KeyError before inference. Its failed JSON is preserved.
+Selecting components by name corrects only that verifier; corrected0607 passes
+all8,011 identity/configuration/tokenizer checks. No model/data/threshold setting
+was changed by this correction. Full tests most recently measured318 passed in30.12s.

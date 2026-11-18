@@ -259,3 +259,21 @@ The pre- and post-work software checks are `275 passed in 24.37s` and
 `275 passed in 24.12s`. No detector outcome was inspected and no full P3/RAID
 inference occurred. Detailed cases, scope and decision sources are in
 `docs/p3_instruct_dual_confirmation_report.md`.
+
+## First main stress-matrix attempt stops before scoring
+
+The five-condition design was registered before inference in local commit5864598.
+The attempted main result is
+`results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.json`.
+Status is failed, not a measured robustness matrix. Original Marian forward
+decoding on AI row29 (15th AI input), a69-token Markdown price table, reaches
+512 tokens and produces a comma plus508 hyphens. Input is untruncated; EOS may
+be forced at the cap. Complete rows are merge2000/noise2000/MT14, zero detector
+scores, and no Qwen calls. Wall time12.567220333992736s.
+
+The strict validation stop and unchanged partial artifacts are retained.
+Diagnosis is archive-only, with no retry or cap relaxation:
+`results/hf-matched_none_mt-limit-diagnosis_20261118-0601.json`.
+The potential revised four-condition route is a pending direction choice,
+not a successful Gate or removal of an unfavorable measured detector effect.
+See `docs/p3_mt_failure_report.md`.

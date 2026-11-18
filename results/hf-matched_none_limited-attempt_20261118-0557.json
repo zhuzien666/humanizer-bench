@@ -1,0 +1,194 @@
+{
+  "status": "failed",
+  "started_at_utc": "2026-11-18T05:57:52.356414+00:00",
+  "provenance": {
+    "git_commit": "58645988a086b6ef7ce90db96e32a82ef39086ce",
+    "git_branch": "sprint",
+    "git_status": "",
+    "runner_sha256": "a973c5c3d875387e59a9f56d516a022a4d23ca752dd9317ef2c636862cc0250f",
+    "core_sha256": "bbb359618c85ab9cd9ff16b56085db057bf3ebddf0da4827fa19515b66754ced",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "registration": {
+    "path": "results/hf-matched_none_limited-registration_20261118-0557.json",
+    "sha256": "6ba31c0ac8542b021283dae976bee30020adbd4ecbb5d0527ee0ed7954071df5"
+  },
+  "config": {
+    "dataset": {
+      "name": "hf-matched",
+      "params": {
+        "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+        "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f"
+      }
+    },
+    "detectors": [
+      {
+        "name": "heuristic",
+        "params": {}
+      },
+      {
+        "name": "perplexity",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+        }
+      },
+      {
+        "name": "fast_detect_gpt",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "noise",
+        "params": {
+          "rate": 0.05,
+          "seed": 0
+        }
+      },
+      {
+        "name": "back_translation",
+        "params": {
+          "pivot": "fr",
+          "max_length": 512,
+          "forward_revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+          "backward_revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+          "strict_limits": true
+        }
+      },
+      {
+        "name": "synonym",
+        "params": {
+          "rate": 0.1,
+          "seed": 0,
+          "wordnet_path": ".cache/corpora/wordnet.zip",
+          "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      }
+    ],
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 1000,
+    "ci_seed": 0
+  },
+  "corpus": {
+    "path": "results/hf-matched_length_none_20261117-2100.corpus.jsonl",
+    "sha256": "fd95845cf0c1062069642cefcd9e9d2afce391fbbd78fa86880aab5b5c2e2f1f",
+    "n": 4000,
+    "counts_by_label": {
+      "0": 2000,
+      "1": 2000
+    },
+    "n_pairs": 2000,
+    "preparation_manifest": {
+      "path": "results/hf-matched_length_none_20261117-2100.json",
+      "sha256": "48d659f5e138935ab63632e42917491bdcd722933e15682f42f5661e06fe3b0a"
+    }
+  },
+  "models": [
+    {
+      "component": "perplexity",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+    },
+    {
+      "component": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "precision": "same-forward float64 production/float32 diagnostic",
+      "criterion_threshold": -0.3237347833091946
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18"
+    },
+    {
+      "component": "back_translation",
+      "model_id": "Helsinki-NLP/opus-mt-fr-en",
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02"
+    },
+    {
+      "component": "instruct_paraphrase",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "weights_sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8"
+    }
+  ],
+  "execution": {
+    "python": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "torch_num_threads": 4,
+    "python_seed": 0,
+    "torch_seed": 0,
+    "mlx_generation_seed_per_text": 0,
+    "torch_default_dtype": "torch.float32",
+    "devices": "CPU torch detectors/Marian; localGPU MLX Qwen",
+    "network": "offline inference",
+    "retries": 0
+  },
+  "scope": "Measured detector-algorithm by text-intervention differences on this frozen population, including intervention-specific content drift and coverage; not strict-equivalence humanizer robustness or a causal style mechanism.",
+  "actual_torch_threads": 4,
+  "error": {
+    "type": "ValueError",
+    "message": "Back translation forward: output reached 512 tokens with EOS (possibly forced)",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/run_humanizer_p3_limited.py\", line 34, in <module>\n    output=run_experiment(cfg,results_dir=ROOT/'results')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/run_experiment.py\", line 468, in run_experiment\n    matrix = run_matrix(\n             ^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/runner.py\", line 107, in run_matrix\n    [attack(ex.text) if ex.label == 1 else ex.text for ex in examples]\n     ^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/attacks/base.py\", line 25, in __call__\n    return self.transform(text)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/scripts/run_experiment.py\", line 221, in transform\n    transformed = self.attack(text)\n                  ^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/attacks/base.py\", line 25, in __call__\n    return self.transform(text)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/attacks/back_translation.py\", line 213, in transform\n    output.append(self._round_trip(sentence, audit=audit))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/attacks/back_translation.py\", line 183, in _round_trip\n    pivoted = self._translate(text, forward_tokenizer, forward_model, audit=audit[\"forward\"])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/attacks/back_translation.py\", line 172, in _translate\n    raise ValueError(f\"Back translation {leg}: output reached {self.max_length} tokens{ending}\")\nValueError: Back translation forward: output reached 512 tokens with EOS (possibly forced)\n"
+  },
+  "finished_at_utc": "2026-11-18T05:58:05.550571+00:00",
+  "wall_seconds": 13.194032792001963,
+  "artifacts": [
+    {
+      "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.json",
+      "sha256": "7aa267532c6ae4af5773656f99f4014bb970e2443c6ce4097c1a0a129758042c",
+      "bytes": 20869
+    },
+    {
+      "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.scores.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/hf-matched_heuristic+perplexity+fast_detect_gpt_sentence_merge+noise+back_translation+synonym+instruct_paraphrase_20261118-0557.rewrites.jsonl",
+      "sha256": "43fc07a4511d26341748624aeb73bfb0400a41f71b9829ce45f863b3b1ee0eba",
+      "bytes": 3260675
+    }
+  ]
+}
