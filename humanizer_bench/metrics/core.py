@@ -56,6 +56,21 @@ def abstention_rate(y_scores: Sequence[float], neutral: float = 0.5) -> float:
     return sum(1 for s in y_scores if s == neutral) / len(y_scores)
 
 
+def attack_success_rate(y_true: Sequence[int], clean_pred: Sequence[int], attacked_pred: Sequence[int]) -> float | None:
+    """Fraction of clean-detected AI texts no longer detected after an attack.
+
+    Inputs are hard labels under the caller's frozen decision rule. Human rows
+    and AI already missed before the attack do not enter the denominator. Return
+    None when no AI was initially detected. Report the eligible count and split
+    abstentions from other misses separately when score archives are available.
+    """
+    if not len(y_true) == len(clean_pred) == len(attacked_pred):
+        raise ValueError("Attack-success vectors must have equal lengths")
+    eligible = [(clean, attacked) for label, clean, attacked in zip(y_true, clean_pred, attacked_pred)
+                if label == 1 and clean == 1]
+    return sum(attacked == 0 for _, attacked in eligible) / len(eligible) if eligible else None
+
+
 def _confusion_counts(
     y_true: Sequence[int], y_pred: Sequence[int]
 ) -> Tuple[int, int, int]:

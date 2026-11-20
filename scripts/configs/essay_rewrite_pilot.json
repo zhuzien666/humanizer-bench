@@ -1,0 +1,11 @@
+{
+  "registration": "results/registrations/essay_rewrite_pilot_v1.json",
+  "rewrite": {
+    "model_name": "mlx-community/Qwen3-8B-4bit",
+    "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+    "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+    "user_prefix": "Paraphrase this passage:\n\n",
+    "max_input_tokens": 4096,
+    "max_new_tokens": 2048
+  }
+}

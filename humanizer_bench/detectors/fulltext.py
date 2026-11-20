@@ -55,7 +55,11 @@ class FullTextDetector(BaseDetector):
         self.last_details = None
 
     def model_metadata(self):
-        underlying = getattr(self.detector, "model_metadata", lambda: {"name": self.detector.name})()
+        underlying = dict(getattr(self.detector, "model_metadata", lambda: {"name": self.detector.name})())
+        for target, attribute in (("model_id", "model_name"), ("revision", "revision"),
+                                  ("criterion_threshold", "criterion_threshold"), ("max_input_tokens", "max_length")):
+            if target not in underlying and hasattr(self.detector, attribute):
+                underlying[target] = getattr(self.detector, attribute)
         return {"underlying": underlying, "adaptation": "fulltext_charmean_v1",
                 "max_tokens": self.max_tokens, "overlap": 0,
                 "aggregation": "character-weighted arithmetic mean, neutral scores included",

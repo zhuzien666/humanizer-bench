@@ -11,6 +11,8 @@ import pytest
 from humanizer_bench.datasets import Example
 from humanizer_bench.metrics import abstention_rate, accuracy, false_positive_rate, roc_auc
 from scripts import run_experiment as experiment
+from humanizer_bench.datasets.saved import SavedCorpusDataset
+from humanizer_bench.detectors.base import BaseDetector
 
 
 @pytest.fixture
@@ -35,6 +37,39 @@ def examples():
         Example("Hello there. My family spends many long evenings by the river.", 0, "human-corpus"),
         Example("This human example has just one sentence.", 0, "human-corpus"),
     ]
+
+
+def test_python_api_accepts_local_components_and_keeps_their_evidence(tmp_path, examples):
+    class ExternalDetector(BaseDetector):
+        name = "external_detector"
+
+        def score(self, text):
+            return 0.7
+
+        def model_metadata(self):
+            return {"model_id": "fixture/classifier", "revision": "fixed"}
+
+    corpus = tmp_path / "corpus.jsonl"
+    corpus.write_text("".join(json.dumps({"row_id": i, "text": ex.text, "label": ex.label,
+                                        "source": ex.source,
+                                        "text_sha256": hashlib.sha256(ex.text.encode()).hexdigest()}) + "\n"
+                              for i, ex in enumerate(examples)))
+    config = {"dataset": {"name": "task-corpus", "params": {"path": str(corpus), "sha256": hashlib.sha256(corpus.read_bytes()).hexdigest()}},
+              "detectors": [{"name": "external-detector", "params": {}}],
+              "attacks": [{"name": "sentence_merge", "params": {}}]}
+    study = {"generator": {"model_id": "fixture/generator", "revision": "fixed"}}
+    path = experiment.run_experiment(config, results_dir=tmp_path / "run",
+                                    component_factories={"dataset": {"task-corpus": SavedCorpusDataset},
+                                                         "detectors": {"external-detector": ExternalDetector}},
+                                    study_metadata=study)
+    record = json.loads(path.read_text())
+    assert record["status"] == "completed"
+    assert record["study"] == study
+    assert "RAID" not in record["protocol"]["scope"]
+    assert any(model.get("model_id") == "fixture/classifier" for model in record["models"])
+    assert record["component_factory_sources"]["detectors"]["external-detector"]["source_sha256"]
+    with pytest.raises(KeyError):
+        experiment._resolve_config(config)  # injection must not mutate a global registry
 
 
 def test_experiment_records_effective_config_and_actual_corpus(

@@ -2,6 +2,7 @@
 
 from .core import (
     abstention_rate,
+    attack_success_rate,
     accuracy,
     bootstrap_ci,
     bootstrap_ci_diff,
@@ -14,6 +15,7 @@ from .core import (
 
 __all__ = [
     "abstention_rate",
+    "attack_success_rate",
     "accuracy",
     "bootstrap_ci",
     "bootstrap_ci_diff",

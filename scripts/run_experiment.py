@@ -62,7 +62,7 @@ def _resolve_spec(spec, factories, seed=None):
     return {"name": spec["name"], "params": dict(bound.arguments)}, factory
 
 
-def _resolve_config(config):
+def _resolve_config(config, component_factories=None):
     defaults = dict(seed=0, threshold=0.5, with_ci=False, n_bootstrap=1000, ci_seed=0)
     if set(config) - (set(defaults) | {"dataset", "detectors", "attacks", "reuse_rewrites_from"}):
         raise ValueError("Unknown experiment options")
@@ -92,6 +92,12 @@ def _resolve_config(config):
             "instruct_paraphrase": MlxInstructParaphraseAttack,
         },
     }
+    for kind, additions in (component_factories or {}).items():
+        if kind not in factories:
+            raise ValueError(f"Unknown component kind: {kind}")
+        if not all(callable(factory) for factory in additions.values()):
+            raise ValueError("Component factories must be callable")
+        factories[kind].update(additions)
     components = {}
     for kind, choices in factories.items():
         specs = [effective[kind]] if kind == "dataset" else effective[kind]
@@ -299,6 +305,9 @@ def _load_rewrite_cache(spec, config, corpus, examples):
 def _model_info(components):
     models = []
     for detector in components.get("detectors", []):
+        metadata = getattr(detector, "model_metadata", None)
+        if callable(metadata) and not isinstance(detector, (PerplexityDetector, FastDetectGPTDetector)):
+            models.append({"component": detector.name, **metadata()})
         if isinstance(detector, PerplexityDetector):
             requested = getattr(detector, "revision", None)
             entry = {"component": detector.name, "model_id": detector.model_name,
@@ -387,7 +396,12 @@ def _write(path, record):
     temporary.replace(path)
 
 
-def run_experiment(config, *, results_dir=ROOT / "results"):
+def run_experiment(config, *, results_dir=ROOT / "results", component_factories=None, study_metadata=None):
+    """Run through the Python API, optionally using call-local component factories.
+
+    User-supplied components need no CLI/registry edits. Their source files and
+    declared model metadata are recorded alongside JSON-compatible study context.
+    """
     started = datetime.now(timezone.utc)
     clock = time.perf_counter()
     parts = [config["dataset"]["name"]]
@@ -419,6 +433,18 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         "corpus": None, "models": [], "results": [],
         "score_artifact": None, "rewrite_artifact": None,
     }
+    if study_metadata is not None:
+        record["study"] = json.loads(json.dumps(study_metadata, allow_nan=False))
+    if component_factories:
+        sources = {}
+        for kind, factories in component_factories.items():
+            sources[kind] = {}
+            for name, factory in factories.items():
+                source = inspect.getsourcefile(factory)
+                sources[kind][name] = {"module": factory.__module__, "qualified_name": factory.__qualname__,
+                                       "source_path": source,
+                                       "source_sha256": hashlib.sha256(Path(source).read_bytes()).hexdigest() if source else None}
+        record["component_factory_sources"] = sources
     _write(output, record)
     components = {}
     score_artifact = None
@@ -429,16 +455,20 @@ def run_experiment(config, *, results_dir=ROOT / "results"):
         record["score_artifact"] = score_artifact.manifest()
         rewrite_artifact = _ScoreArtifact(output.with_suffix(".rewrites.jsonl"))
         record["rewrite_artifact"] = rewrite_artifact.manifest()
-        effective, components = _resolve_config(config)
+        effective, components = (_resolve_config(config, component_factories=component_factories)
+                                 if component_factories else _resolve_config(config))
         record["config"] = effective
         saved_dataset = isinstance(components["dataset"][0], SavedCorpusDataset)
         if saved_dataset:
             if effective["dataset"]["name"] == "hf-matched":
                 record["protocol"]["sampling"] = "all rows of the hash-verified local matched archive, in saved row_id order; no shuffle"
                 record["protocol"]["scope"] = "fixed corpus prepared in P1; matching method and remaining confounds are recorded in the corpus preparation manifest"
-            else:
+            elif effective["dataset"]["name"] == "raid-source-paired":
                 record["protocol"]["sampling"] = "all rows of the hash-verified local RAID source-paired archive, in saved row_id order; no shuffle"
                 record["protocol"]["scope"] = "fixed RAID source-paired corpus; pairs share source title/domain context without length matching or semantic equivalence; source identities are recorded in the corpus preparation manifest"
+            else:
+                record["protocol"]["sampling"] = "all rows of the hash-verified supplied archive, in saved row_id order; no shuffle"
+                record["protocol"]["scope"] = "supplied frozen corpus; task/generator scope is in study context and preparation manifest; no length or semantic pairing is inferred"
         random.seed(effective["seed"])
         print("Loading corpus", flush=True)
         examples = list(components["dataset"][0])

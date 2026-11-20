@@ -58,3 +58,16 @@ def test_opposing_judged_chunks_do_not_manufacture_an_abstention():
     assert score != 0.5
     assert not score > 0.5
     assert detector.last_details["neutral_character_fraction"] == 0
+
+
+def test_metadata_keeps_model_identity_even_without_custom_metadata_method():
+    class Detector:
+        name = "external"
+        model_name = "fixture/model"
+        revision = "pinned"
+        criterion_threshold = -0.3
+
+    metadata = FullTextDetector(Detector(), len).model_metadata()["underlying"]
+    assert metadata["model_id"] == "fixture/model"
+    assert metadata["revision"] == "pinned"
+    assert metadata["criterion_threshold"] == -0.3
