@@ -22,8 +22,8 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run_one(key):
-    config_path = ROOT / "scripts/configs/essay_demo_pilot.json"
+def run_one(key, config_path=None):
+    config_path = ROOT / (config_path or "scripts/configs/essay_demo_pilot.json")
     config = json.loads(config_path.read_text())
     registration_path = ROOT / config["registration"]
     registration = json.loads(registration_path.read_text())
@@ -36,18 +36,22 @@ def run_one(key):
     if hashlib.sha256(task_data).hexdigest() != config["tasks_sha256"]:
         raise ValueError("Task archive differs")
     tasks = [WritingTask(**json.loads(line)) for line in task_data.decode().split("\n") if line]
-    tasks = [task for task in tasks if task.task_id == config["development_task_id"]]
-    if len(tasks) != 1 or tasks[0].provenance["split"] != "development":
-        raise ValueError("Pilot must contain the one frozen development task")
+    task_id = config.get("task_id", config.get("development_task_id"))
+    split = config.get("split", "development")
+    tasks = [task for task in tasks if task.task_id == task_id]
+    if len(tasks) != 1 or tasks[0].provenance["split"] != split:
+        raise ValueError("Generation must contain the one registered task and split")
+    expected = len(config["seeds"])
+    tag = config.get("archive_tag", "generation-pilot-v1")
     now = datetime.now(timezone.utc)
     started = time.perf_counter()
-    archive = ROOT / f"results/asap2-text_{key}_generation-pilot-v1.generations.jsonl"
-    summary = ROOT / f"results/asap2-text_{key}_generation-pilot_{now.strftime('%Y%m%d-%H%M%S')}.json"
-    report = {"kind": "registered_development_generation", "status": "running", "utc_timestamp": now.isoformat(),
+    archive = ROOT / f"results/asap2-text_{key}_{tag}.generations.jsonl"
+    summary = ROOT / f"results/asap2-text_{key}_{tag.rsplit('-v', 1)[0]}_{now.strftime('%Y%m%d-%H%M%S-%f')}.json"
+    report = {"kind": "registered_" + split + "_generation", "status": "running", "utc_timestamp": now.isoformat(),
               "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "source_registration": str(registration_path.relative_to(ROOT)), "registration_sha256": sha(registration_path),
-              "model": config["models"][key], "dataset": "ASAP 2.0 text-only", "split": "development",
-              "task_ids": [task.task_id for task in tasks], "seeds": config["seeds"], "expected_corpus_size": 4,
+              "model": config["models"][key], "dataset": "ASAP 2.0 text-only", "split": split,
+              "task_ids": [task.task_id for task in tasks], "seeds": config["seeds"], "expected_corpus_size": expected,
               "actual_corpus_size": 0, "detectors": [], "attacks": [], "threshold": None,
               "library_versions": {k: importlib.metadata.version(k) for k in ("torch", "transformers", "datasets", "mlx", "mlx-lm")},
               "archive": str(archive.relative_to(ROOT))}
@@ -56,8 +60,8 @@ def run_one(key):
         generate_to_archive(tasks, MlxTaskGenerator(config["models"][key]), archive,
                             model=config["models"][key], seeds=config["seeds"])
         rows = load_generations(archive)
-        if len(rows) != 4 or any(row["status"] != "completed" for row in rows):
-            raise ValueError("Pilot archive is incomplete")
+        if len(rows) != expected or any(row["status"] != "completed" for row in rows):
+            raise ValueError("Generation archive is incomplete")
         report.update(status="completed", actual_corpus_size=len(rows),
                       unique_outputs=len({hashlib.sha256(r["output"]["text"].encode()).hexdigest() for r in rows}),
                       generated_tokens=[len(r["output"]["details"]["generated_token_ids"]) for r in rows])
@@ -75,4 +79,6 @@ def run_one(key):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("model", choices=["qwen", "mistral"])
-    raise SystemExit(run_one(parser.parse_args().model))
+    parser.add_argument("--config")
+    args = parser.parse_args()
+    raise SystemExit(run_one(args.model, config_path=args.config))
