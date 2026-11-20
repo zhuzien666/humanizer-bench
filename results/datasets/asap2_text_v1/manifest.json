@@ -1,0 +1,54 @@
+{
+  "kind": "text_only_essay_preparation",
+  "status": "prepared_not_scored",
+  "utc_timestamp": "2026-11-20T00:07:37.232878+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "dataset": "ASAP 2.0",
+  "revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "actual_corpus_size": 40,
+  "tasks": 2,
+  "seed": 0,
+  "threshold": null,
+  "models": [],
+  "detectors": [],
+  "attacks": [],
+  "split": "one development task / one test task",
+  "pools": [
+    {
+      "task_id": "asap2:23337",
+      "split": "development",
+      "original": 2046,
+      "eligible": 1795,
+      "rejected": {
+        "missing_assignment": 0,
+        "anonymization_marker": 251,
+        "blank": 0,
+        "duplicate_text": 0
+      }
+    },
+    {
+      "task_id": "asap2:23349",
+      "split": "test",
+      "original": 1959,
+      "eligible": 1949,
+      "rejected": {
+        "missing_assignment": 4,
+        "anonymization_marker": 6,
+        "blank": 0,
+        "duplicate_text": 0
+      }
+    }
+  ],
+  "selection": "hash rank of seed/task/original essay ID; no score or quality-rating selection",
+  "scope": "Excludes explicit missing assignments and publisher anonymization markers; no length filter; author isolation unverified",
+  "files": {
+    "tasks.jsonl": "210b92d7d896bef052423bc59c36948cf569dd06834fa5322b7b2119dee37ebc",
+    "humans.jsonl": "82b911a7e1e3a2aee7964e6fd60c46f66cbe9398fe5eab60fbfbed283b21aafe"
+  },
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "wall_clock_seconds": 0.7997992079472169
+}

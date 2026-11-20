@@ -1,0 +1,30 @@
+{
+  "study": "asap2-text-only-software-demo-v1",
+  "stage": "development-generation-pilot",
+  "tasks_path": "results/datasets/asap2_text_v1/tasks.jsonl",
+  "tasks_sha256": "210b92d7d896bef052423bc59c36948cf569dd06834fa5322b7b2119dee37ebc",
+  "development_task_id": "asap2:23337",
+  "test_task_id": "asap2:23349",
+  "seeds": [0, 1, 2, 3],
+  "models": {
+    "qwen": {
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_input_tokens": 8192,
+      "max_new_tokens": 1536
+    },
+    "mistral": {
+      "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_input_tokens": 8192,
+      "max_new_tokens": 1536
+    }
+  },
+  "detectors": [],
+  "attacks": [],
+  "registration": "results/registrations/essay_text_pilot_v1.json"
+}
