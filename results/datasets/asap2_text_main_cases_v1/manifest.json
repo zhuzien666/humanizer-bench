@@ -1,0 +1,67 @@
+{
+  "kind": "frozen_essay_case_preparation",
+  "utc_timestamp": "2026-11-20T05:50:44.223923+00:00",
+  "status": "completed",
+  "git_commit": "94a56ba6c658cb67ffaa7ba3f2207531637fc645",
+  "dataset": "ASAP 2.0 text-only task23349",
+  "split": "held-out test",
+  "seed": 0,
+  "threshold": null,
+  "detectors": [],
+  "attacks": [],
+  "cases": {
+    "qwen": {
+      "path": "results/datasets/asap2_text_main_cases_v1/qwen.jsonl",
+      "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52",
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30
+    },
+    "mistral": {
+      "path": "results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+      "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269",
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30
+    }
+  },
+  "sources": {
+    "humans": {
+      "path": "results/datasets/asap2_text_v1/humans.jsonl",
+      "sha256": "82b911a7e1e3a2aee7964e6fd60c46f66cbe9398fe5eab60fbfbed283b21aafe"
+    },
+    "qwen": {
+      "path": "results/asap2-text_qwen_generation-main-v1.generations.jsonl",
+      "sha256": "174100aef37ff72bdb0a5d122ee0836d0683d15a0a0438db7b3ae1bad6b4da2f",
+      "model": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "mistral": {
+      "path": "results/asap2-text_mistral_generation-main-v1.generations.jsonl",
+      "sha256": "1d6efc5224b24d7ec9430df7dec72d971f5017ab351754ea6cfa0932351e1393",
+      "model": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    }
+  },
+  "actual_corpus_size": 90,
+  "unique_text_hashes": 90,
+  "source_policy": "Same humans reused, counted once; no index-pairing of human and generated texts; no quality or length filtering",
+  "wall_clock_seconds": 0.10964308294933289,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  }
+}

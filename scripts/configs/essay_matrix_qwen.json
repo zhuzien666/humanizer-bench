@@ -1,0 +1,53 @@
+{
+  "dataset": {
+    "name": "essay-task",
+    "params": {
+      "path": "results/datasets/asap2_text_main_cases_v1/qwen.jsonl",
+      "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+    }
+  },
+  "detectors": [
+    {
+      "name": "fast_detect_gpt_fulltext_charmean",
+      "params": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "criterion_threshold": -0.3237347833091946,
+        "max_tokens": 512,
+        "precision_audit": true
+      }
+    },
+    {
+      "name": "hc3_roberta_fulltext_charmean",
+      "params": {
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "max_tokens": 512
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "name": "sentence_merge",
+      "params": {
+        "rate": 1.0,
+        "seed": 0
+      }
+    },
+    {
+      "name": "instruct_paraphrase",
+      "params": {
+        "model_name": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+        "user_prefix": "Paraphrase this passage:\n\n",
+        "max_input_tokens": 4096,
+        "max_new_tokens": 2048
+      }
+    }
+  ],
+  "seed": 0,
+  "threshold": 0.5,
+  "with_ci": false,
+  "n_bootstrap": 4000,
+  "ci_seed": 0
+}

@@ -483,3 +483,103 @@ broader claim. The manuscript, supplement, exports and verification remain local
 README, CLI and registry match the initial sprint handover baseline f1a5c41.
 README already differed from main074af86 before the experiment-runner work;
 do not undo that pre-existing change.
+
+## 26. Keep software extensible; focus the next main study on English essays
+
+On 2026-11-19 the maintainer challenged the main corpus design and specified:
+“我觉得这个软件本身可以测试多领域写作的语料库，但是论文主要覆盖英文作文即可”.
+Use independently written human and freshly generated model essays for the same
+recoverable tasks and necessary source materials as the next main-study direction.
+Software support for other writing domains does not imply paper evidence for them.
+English essays are not automatically restricted to English learners; the actual
+population, corpus, models, sample size and new protocol remain to be determined.
+
+Preserve the completed first-stage audit, every historical result and failure.
+Do not relabel length matching or RAID title/domain links as full task matching.
+`docs/essay_task_scope.md` records this new scope and the candidate-source inspection.
+The fixed training-file inspection finds that ELLIPSE's prompt field is a short
+topic label; ASAP 2.0 supplies assignment fields and a separate source-PDF archive,
+but neither has yet passed a complete original-task/source alignment audit.
+These are readiness findings, not detector results or a selected cohort.
+
+Build any task/generation preparation layer before the existing stable evaluation
+interfaces. Freeze outputs once and reuse them across detectors and later analyses.
+No external model inference, new study generation or detector scoring has occurred.
+Resolve source readiness and freeze the prospective protocol before the new study;
+discuss uncertain direction choices under the maintainer's policy.
+
+## 27. Target JOSS with reusable evaluation software and a bounded essay example
+
+On 2026-11-19 the maintainer defined the core motivation as a quantitative system
+for evaluating human–AI text detection, with user-selected corpora, generation
+models, detectors and humanizers. Use existing open-source detectors; training
+better detectors is not the objective. The target is JOSS. Establish the software
+paper using a small real controlled application before extending every proposed
+scientific question. General non-native effects, generator rankings and causal
+detector/attack mechanisms are possible future studies, not acceptance gates for
+this first software-paper demonstration.
+
+`docs/joss_scope.md` records priorities, existing capabilities and open gaps.
+`paper/joss_draft.md` starts a separate, explicitly unfinished software manuscript;
+the completed empirical audit stays unchanged. The new essay cohort, generators
+and protocol remain unselected. Preserve prospective quality checks and failed
+outputs; the software focus does not turn unqualified attacks into successes.
+
+Official policies and fixed related-project README snapshots are retained under
+`references/joss_scope/20261119-205417/`. MGTBench, RAID and especially MGTEval
+overlap the concept. Check a common workflow before claiming a distinct advantage;
+README silence is not evidence of a missing feature. Current JOSS policy requires
+more than six months of public active development. Local history starts on
+2026-06-20 and does not establish public availability, so submission readiness
+is not claimed. No push, PR, gh, remote message or submission occurs.
+
+## 28. Use text-only tasks and explicit full-document chunk adaptations
+
+On 2026-11-19 the maintainer selected the verified text-only subset, then
+full-text chunk scoring/aggregation with an explicit adaptation label. The
+two-task source has exact PDF/corpus instruction-word matches and no OCR.
+Hash order makes Electoral College23337 development and Car-Free Cities23349
+held out. The pilot shrinks to8 outputs; the planned held-out example has30
+human and30/model,90 unique texts. No short-text selection is introduced.
+Missing assignments, publisher PROPER_NAME markers and exact duplicates are
+excluded before sampling, with counts and original metadata preserved.
+
+Source7c26275 and the prospective registration precede all8 pilot outputs.
+All8 naturally terminate below the fixed cap. The saved single AI-assisted
+review finds2 clear material misreadings,2 less explicit positions and8
+placeholder-bearing letters. These are not human annotations or a clean-content
+certificate. Retain all genuine outputs without repair, re-generation or prompt
+tuning: identical task/material does not mean equally correct content or a pure
+style comparison. This serves the bounded software example while limiting claims.
+
+Proceed to a separately registered main-generation protocol with unchanged
+models/parameters and independent seeds100–129. No detector result has been
+viewed for study text. Subsequent attack/scoring settings require their own
+prospective record. Historical humanizer-quality failures remain unchanged.
+Sources: `docs/essay_text_pilot_protocol.md`,
+`docs/essay_text_main_generation_protocol.md`, and
+`results/asap2-text_two-generators_pilot-review_20261120-002243.json`.
+
+## 29. Freeze the bounded essay matrix without requalifying its controls
+
+All60 main generations complete naturally with no technical failure; two balanced
+views contain90 unique source instances/texts, sharing30 humans. Prespecified20
+score-blind source reviews retain content/format issues without output filtering.
+All8 development merge and8 instruction rewrites also complete naturally. The
+single AI-assisted review finds aggressive comma-splice/initial damage under
+merge, and citation-title changes, a malformed phrase, unit/quantity comparison
+and qualification changes under Qwen. This confirms quality limits rather than
+reversing historical fidelity failures. Keep both conditions as the already
+authorized structural/quality-limited controls, with no practical preserving-
+humanizer or pure-style claim. No detector feedback selected the components.
+
+Before new rewrites, the output safety bound was prospectively2048 (inputs now
+full essays with1536 generation ceiling); prompt/model/greedy decoding unchanged.
+The complete pilot and retained review are
+`results/asap2-text_two-controls_rewrite-pilot-review_20261120.json`.
+The fixed matrix/uncertainty/quality-review plan is `docs/essay_matrix_protocol.md`.
+Native detector settings are transported, no test-label calibration. Fulltext
+adaptations are explicitly named, preserve every character, and archive chunks.
+Independent archive checks permit1e-12 arithmetic reconstruction only when exact
+decisions/abstention agree; this does not revise any historical numerical gate.
+Latest measured full suite:404 passed in96.04s. Local only, no remote publication.

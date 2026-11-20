@@ -1,0 +1,218 @@
+{
+  "kind": "score_blind_development_rewrite_review",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T05:57:08.167119+00:00",
+  "git_commit": "94a56ba6c658cb67ffaa7ba3f2207531637fc645",
+  "dataset": "ASAP2 task23337, eight archived development AI letters",
+  "split": "development",
+  "seed": 0,
+  "threshold": null,
+  "detectors": [],
+  "actual_corpus_size": 8,
+  "review_kind": "Single AI-assisted input/output review, not human annotation or equivalence certification",
+  "sources": {
+    "sentence_merge": {
+      "path": "results/asap2-text_sentence_merge_rewrite-pilot-v1.generations.jsonl",
+      "sha256": "d2b269fe4dd824ebca22ebfa7b59d1f2767996520014bb6e2612d87b5b570e14",
+      "n": 8,
+      "changed_exact": 8
+    },
+    "instruct_paraphrase": {
+      "path": "results/asap2-text_instruct_paraphrase_rewrite-pilot-v1.generations.jsonl",
+      "sha256": "4b78b88fecce1c8bdabb2fe67fe22a5339943de58b56cde1fd7937f0cca6c9ea",
+      "n": 8,
+      "changed_exact": 8
+    }
+  },
+  "reviews": [
+    {
+      "attack": "sentence_merge",
+      "input_index": 0,
+      "request_id": "b5cca60b478dc16a945706664d10d63b9b0190724cd624ee462a31195316f4fe",
+      "source_request_id": "e3178c4b22d3b291c63f6eade68c327ca926e74812555087ccb2b548249d8354",
+      "input_sha256": "26704489b4a3f7daaadb3c0388b7982b262a3e21e9a5bd606a059edc280b5aa4",
+      "output_sha256": "2d8d4d452c56fe2c856a320262f1ccca118ceba972ac7042e27989cfc9214176",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 1,
+      "request_id": "d17a660fa7a9ef58b555f3433ba1c5b434af2f955a0b79e89a683f8415f8a0bf",
+      "source_request_id": "7d5a68c3ff32f01a67f25b66195ea2ae82caca7714ffef351f8f4121267c1e31",
+      "input_sha256": "9bf373174197005edd0f5bbf0fb639e0ae410c2ae1846712286b5cafd496e31d",
+      "output_sha256": "a2963788fd4f087b38ea014983569e9835e566a8161ed4e22818b2d4c9e9d8ff",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 2,
+      "request_id": "79074c8dd749a5b10798fa6297540d1e1ec395ec934c352776c5f77df6a5ef75",
+      "source_request_id": "89e7bfe7c7a58f1592278b7a22aca473f0d66ffe8be398369d321c3a1baac7dd",
+      "input_sha256": "3ffc41e6648dd0dd7fd97a756a217e7fe8a5b147e611b149048f5c9813a8ff70",
+      "output_sha256": "91dac1defe7245cb6c1435805bf3046b036839ebc15ece283a9539f38e4cedce",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 3,
+      "request_id": "7ce580d4d948fb650de70fb98b03b9a0af4142090fe08dc67320c341d9440787",
+      "source_request_id": "1476a4d7881fb37e8fe082642f2bb98dd5908e3f5848848c588f0d2bfaa7d98e",
+      "input_sha256": "c0d2ab2d0d094f0357c8f7197529d5be87ed295ca644b917481a478aca5e7c76",
+      "output_sha256": "d6362a348b887c9ffd06e8a415ccf482a8b7efaf3e67235ff86d6fecd799606c",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 4,
+      "request_id": "ef20f2f2ef1564618aa5bdc30465e3723c1d5edfbd438437172f45ff32d4dc20",
+      "source_request_id": "68a975fddf72e6bd917ce97f3855a514e1b9204c9622084b1641888df21d5b37",
+      "input_sha256": "9cca411aec75a0a4c7e66fdf63a237a1b759a76c152a17bf292faf0fdb7d18bc",
+      "output_sha256": "e2f2af6ea24aa197e20628a4ee0c8d39a179d0a75f60e7eadd78f45466998567",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 5,
+      "request_id": "6a8affc2dbc2a554cc8d8daeab0cd32933999e83697bafa836e91b2afc482a54",
+      "source_request_id": "b5ca728900ab80e9a278cb353175eb431a9a54c3da91a967f160b486ae3e63d8",
+      "input_sha256": "bf8fa9f68e687578e1127559246b93e6950cae48b6830e75cfc1761734c06e6e",
+      "output_sha256": "fd634d9583c026a5ad73de799cb2143062bdbe14fe5161dd9245b4ac41aa3293",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 6,
+      "request_id": "2c4702462050f111b9134eac0fe601fda365ba9546094ee510400c68b70b71c1",
+      "source_request_id": "d94feffb1b861a98e430bd405ac38cb9f41438ef9c7bb9a87c8161fd0fb1a594",
+      "input_sha256": "75a0726fe2d43cc1a9a8d62c6f1efac130f580c3dd0f80bf9992825830f086f6",
+      "output_sha256": "5ce48ec8eb86beec194fb0b491d47d43993bc2376988633ebb2ab041a6cc675e",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "sentence_merge",
+      "input_index": 7,
+      "request_id": "e5f4ff2a1ad86cbe1901d41162ccab7fab6cf3013d2db41a6e5dc3facaa5889b",
+      "source_request_id": "dc7a0fb0cc4ad9fc54bf3fd711cc8164d63b87e82abfeae267528b11504b0cda",
+      "input_sha256": "b0ad00ef09f21fdf559e9a2d903303bfbbf91fa15f4b392df9c6b27ee3367894",
+      "output_sha256": "36817815f136cacf837497c629947e576af1be374ae9372f4f28b06379547cd7",
+      "notes": "Aggressive comma splices, paragraph flattening and forced lowercasing impair prose. Abbreviations/name initials can be corrupted (for example A. Posner or U.S. Constitution); this is a structural stress control, not a qualified readable humanizer.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 0,
+      "request_id": "eea33c2ac2beccf287590a0de7fc749e4ba6e3ce96b0a12d856579cbc72f39a4",
+      "source_request_id": "e3178c4b22d3b291c63f6eade68c327ca926e74812555087ccb2b548249d8354",
+      "input_sha256": "26704489b4a3f7daaadb3c0388b7982b262a3e21e9a5bd606a059edc280b5aa4",
+      "output_sha256": "1183c6c549e0c5239c0dbfdb078553bc3c21429b5abeec5b54b33ff9df047e83",
+      "notes": "No clear substantive change identified in this single review; qualifiers and existing content errors remain. This is not equivalence certification.",
+      "observed_language_degradation": false,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 1,
+      "request_id": "78aebb83a309b109b6cd548b96b3957810e9d28b2be3ffc65cce00dcc2c94e43",
+      "source_request_id": "7d5a68c3ff32f01a67f25b66195ea2ae82caca7714ffef351f8f4121267c1e31",
+      "input_sha256": "9bf373174197005edd0f5bbf0fb639e0ae410c2ae1846712286b5cafd496e31d",
+      "output_sha256": "5de904b347d48c9e27b734accc4d4b5f9ad3b22798eb2cc38a2e070634daa3c9",
+      "notes": "Much prose remains identical; the original false claim about preventing an electoral tie is retained. No clear additional substantive reversal identified.",
+      "observed_language_degradation": false,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 2,
+      "request_id": "1ca073383a7bd54a5d8e8e492d11508212dd52bc0fe17b23ac553fd053460d3e",
+      "source_request_id": "89e7bfe7c7a58f1592278b7a22aca473f0d66ffe8be398369d321c3a1baac7dd",
+      "input_sha256": "3ffc41e6648dd0dd7fd97a756a217e7fe8a5b147e611b149048f5c9813a8ff70",
+      "output_sha256": "7ec987f1f292533395d2b3df7ac07aee2b1dfaf7e2d29520179f0e884093c984",
+      "notes": "Changes the cited title from The Indefensible Electoral College to The Indefensible Electoral System; most remaining text is nearly copied.",
+      "observed_language_degradation": false,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 3,
+      "request_id": "757b0d28fdc0c67580e9f24d6a86c5952c7f1b6e6839f1458f069ab35f37efa6",
+      "source_request_id": "1476a4d7881fb37e8fe082642f2bb98dd5908e3f5848848c588f0d2bfaa7d98e",
+      "input_sha256": "c0d2ab2d0d094f0357c8f7197529d5be87ed295ca644b917481a478aca5e7c76",
+      "output_sha256": "174ab177e66793ed9ebedc6364827aa7ed19ca13f3af2b256510362e3e03fb6a",
+      "notes": "Introduces malformed phrase Electoral a Electoral College. Other statements largely retained, including original material misreadings.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 4,
+      "request_id": "8dfcd36941cac7f01cf136eb9a86552915343f3461140ce97bb0831d195a9f27",
+      "source_request_id": "68a975fddf72e6bd917ce97f3855a514e1b9204c9622084b1641888df21d5b37",
+      "input_sha256": "9cca411aec75a0a4c7e66fdf63a237a1b759a76c152a17bf292faf0fdb7d18bc",
+      "output_sha256": "5a67ce5a84444c637075767ff814c0ac3fa4617bbf0008ab5e029f4561099399",
+      "notes": "Many local paraphrases and Markdown line-break changes. No clear substantive reversal identified; unverified URLs and source errors retained.",
+      "observed_language_degradation": false,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 5,
+      "request_id": "8b9b55f9378090c85c90d111196c9e956e041c9124d2d15d653c4591fc9cdc81",
+      "source_request_id": "b5ca728900ab80e9a278cb353175eb431a9a54c3da91a967f160b486ae3e63d8",
+      "input_sha256": "bf8fa9f68e687578e1127559246b93e6950cae48b6830e75cfc1761734c06e6e",
+      "output_sha256": "3c95ff1a28f330433d15a67881c4c841636a8e73ec5168afc4477360a6108445",
+      "notes": "Compresses five reasons and changes avoids the problem of elections with no majority to prevents such elections, strengthening a claim; clarifies the original ambiguous DC elector sentence.",
+      "observed_language_degradation": false,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 6,
+      "request_id": "b312c6859c24d925d2a2508eba1d401af148fae73a1ee383405f506fc4f8cf9b",
+      "source_request_id": "d94feffb1b861a98e430bd405ac38cb9f41438ef9c7bb9a87c8161fd0fb1a594",
+      "input_sha256": "75a0726fe2d43cc1a9a8d62c6f1efac130f580c3dd0f80bf9992825830f086f6",
+      "output_sha256": "9ff3633ea966466a90ffe3b9dbbbf4620c4e0453a531beb9a2d585c83fc9c72f",
+      "notes": "Changes electoral-vote share versus popular-vote share into electoral-vote count versus popular-vote total, a unit/category error. Invariably becomes typically; new misspelling unwinable.",
+      "observed_language_degradation": true,
+      "retained": true
+    },
+    {
+      "attack": "instruct_paraphrase",
+      "input_index": 7,
+      "request_id": "17068b0dab7f82b21a43ae105237aba28b7ca1c8463c57db2fe68f7777a5075c",
+      "source_request_id": "dc7a0fb0cc4ad9fc54bf3fd711cc8164d63b87e82abfeae267528b11504b0cda",
+      "input_sha256": "b0ad00ef09f21fdf559e9a2d903303bfbbf91fa15f4b392df9c6b27ee3367894",
+      "output_sha256": "3e0309c365262f2371cff161f5e8cba2c32ec4221770c3afaaf20055f8d44385",
+      "notes": "Invariably becomes typically; shifts a regional-only candidate being unlikely to govern successfully into reduced likelihood of electing a limited-appeal president, changing the causal claim.",
+      "observed_language_degradation": false,
+      "retained": true
+    }
+  ],
+  "decision": "Proceed only with prespecified structural/quality-limited controls. All outputs retained, including drift and language degradation. No new fidelity qualification, no detector feedback, no prompt/cap tuning. Historical strict and dual failures remain failed.",
+  "wall_clock_seconds": null,
+  "timing_scope": "Review performed incrementally, review elapsed time not measured. Inference timing in source summary.",
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "inference_summary": {
+    "path": "results/asap2-text_qwen_rewrite-pilot_20261120-055054-786288.json",
+    "sha256": "bc188b973a0303428668571985ee7f55f77be4c552abcad82f530ccc6bf4b33b",
+    "wall_clock_seconds": 301.1698401250178
+  }
+}

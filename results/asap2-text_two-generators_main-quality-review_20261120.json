@@ -1,0 +1,55 @@
+{
+  "kind": "prespecified_main_generation_review",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T05:49:38.374576+00:00",
+  "git_commit": "e8a1e361d195f837c1a1ca25cd5e2f0974aab853",
+  "dataset": "ASAP2 task23349",
+  "split": "held-out test",
+  "seed": null,
+  "threshold": null,
+  "detectors": [],
+  "attacks": [],
+  "actual_corpus_size": 20,
+  "scope": "Single AI-assisted, score-blind source/format review; not human annotation or full factual certification. Remaining40 outputs unreviewed. All outputs retained; quality is not an inclusion rule.",
+  "source": {
+    "path": "results/asap2-text_main-generation-v1.quality-review.jsonl",
+    "sha256": "02730c2112e16f31cf9c245bb1d5dc9f04a359f6c58eacbfb2f6b692f02ab016"
+  },
+  "by_generator": {
+    "qwen": {
+      "n": 10,
+      "readable": 10,
+      "explanatory": 10,
+      "multi_source_observed": 10,
+      "multi_source_uncertain": 0,
+      "markdown_heading": 10,
+      "unverified_generated_url": 0,
+      "material_issue_levels": {
+        "minor_or_unsupported": 7,
+        "material_contradiction": 2,
+        "uncertain": 1
+      }
+    },
+    "mistral": {
+      "n": 10,
+      "readable": 10,
+      "explanatory": 10,
+      "multi_source_observed": 8,
+      "multi_source_uncertain": 2,
+      "markdown_heading": 0,
+      "unverified_generated_url": 2,
+      "material_issue_levels": {
+        "task_evidence_uncertain": 2,
+        "minor_or_unsupported": 7,
+        "material_contradiction": 1
+      }
+    }
+  },
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "wall_clock_seconds": null,
+  "timing_scope": "Review conducted incrementally while generation ran; elapsed review time not measured."
+}

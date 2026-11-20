@@ -47,6 +47,11 @@ before either case executes. Use separate output directories to avoid naming
 collisions. One GPU worker at a time; separate processes release model memory.
 Prespecified20 source-output reviews remain a single AI-assisted sample,
 not human annotation or a certificate for the remaining40 outputs.
+Additionally review the held-out instruction rewrites for generation seeds
+100,109,118,127 in each model (eight pairs), against their clean input. Freeze
+this sample before main rewrites, remain blind to detector scores until the
+review notes are saved, and do not filter or repair outputs. This is descriptive
+single AI-assisted quality evidence, not a new fidelity pass/fail qualification.
 
 ## Archive-only analysis
 

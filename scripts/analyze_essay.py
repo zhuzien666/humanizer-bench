@@ -132,10 +132,33 @@ def _load(path):
                 or details["neutral_character_fraction"] != neutral_characters/len(row["text"])):
             raise ValueError("Saved aggregate or neutral-character fraction differs from reconstructed chunks")
         groups[row["detector_index"], row["attack_index"]].append(row)
+    config = summary["config"]
+    if "detectors" in config and "attacks" in config:
+        expected = {(d, a) for d in range(len(config["detectors"]))
+                    for a in [None, *range(len(config["attacks"]))]}
+        if set(groups) != expected:
+            raise ValueError("Declared detector/condition coverage is incomplete")
     for group in groups.values():
         group.sort(key=lambda row: row["row_id"])
         if [r["row_id"] for r in group] != list(range(summary["corpus"]["n"])):
             raise ValueError("Missing or duplicate scored examples")
+    source = summary["corpus"].get("input_artifact")
+    if source:
+        corpus_path = Path(source["path"])
+        if not corpus_path.is_absolute():
+            corpus_path = ROOT/corpus_path
+        if _sha(corpus_path) != source["sha256"]:
+            raise ValueError("Saved frozen input archive hash differs")
+        original = list(iter_jsonl(corpus_path.read_bytes()))
+        if len(original) != summary["corpus"]["n"]:
+            raise ValueError("Saved frozen input archive size differs")
+        for (_, attack_index), group in groups.items():
+            for row, actual in zip(group, original):
+                if ((row["row_id"], row["source"], row["label"])
+                        != (actual["row_id"], actual["source"], actual["label"])):
+                    raise ValueError("Score identity/label differs from frozen input")
+                if (attack_index is None or actual["label"] == 0) and row["text_sha256"] != actual["text_sha256"]:
+                    raise ValueError("Clean/human text differs from frozen input")
     return summary, groups
 
 

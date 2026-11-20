@@ -88,3 +88,32 @@ def test_analysis_reconstructs_aggregate_from_saved_chunks(tmp_path):
     path.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="aggregate"):
         analyze_essay._load(path)
+
+
+def test_analysis_rejects_a_missing_declared_condition(tmp_path):
+    path = _case(tmp_path/"case", "a")
+    record = json.loads(path.read_text())
+    record["config"].update(detectors=[{"name": "fixture"}], attacks=[{"name": "merge"}, {"name": "rewrite"}])
+    archive = path.parent/"scores.jsonl"
+    rows = [json.loads(x) for x in archive.read_text().split("\n") if x]
+    data = "".join(json.dumps(r)+"\n" for r in rows if r["attack_index"] != 1).encode()
+    archive.write_bytes(data)
+    record["score_artifact"].update(sha256=hashlib.sha256(data).hexdigest(), row_count=8)
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="Declared detector/condition"):
+        analyze_essay._load(path)
+
+
+def test_analysis_checks_labels_against_frozen_input_archive(tmp_path):
+    path = _case(tmp_path/"case", "a")
+    record = json.loads(path.read_text())
+    rows = [json.loads(x) for x in (path.parent/"scores.jsonl").read_text().split("\n") if x]
+    original = [dict(r) for r in rows if r["attack_index"] is None]
+    original[0]["label"] = 1
+    payload = "".join(json.dumps(r)+"\n" for r in original).encode()
+    corpus = path.parent/"input.jsonl"
+    corpus.write_bytes(payload)
+    record["corpus"]["input_artifact"] = {"path": str(corpus), "sha256": hashlib.sha256(payload).hexdigest()}
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="frozen input"):
+        analyze_essay._load(path)
