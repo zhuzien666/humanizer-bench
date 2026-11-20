@@ -1,4 +1,53 @@
-# Current checkpoint: first JOSS essay demonstration complete
+# Current checkpoint: portable example verified; real user trial pending
+
+2026-11-20 UTC (2026-11-20 user-provided session date). Correct workspace
+`/Users/zienzhu/Developer/humanizer-bench`, local branch `sprint`. User selected a
+portable example and independent-user trial before expanding science, then specified
+a Python-familiar macOS/Linux tester. No new inference or scientific scope change.
+
+## Ready-to-hand-off local bundle
+
+`results/portable/20261120-092456-755617/humanizer-essay-demo.zip` (1,808,910 bytes),
+SHA256 `001983ca5e8620131988ad03d3099b0ef1bf219234c40aa449ebad40a206ae7d`.
+Start with its `START_HERE.md`; install the core wheel offline into `installed/`,
+then run `python3 -I -S trial.py`. Original summaries/input/scores/rewrites remain
+byte-identical. New explicit artifact locations retain original digest validation;
+Git is optional and current analyzer hash is recorded. Original README/CLI/registry
+and earlier empirical paper remain unchanged.
+
+Build: `results/software_portable-bundle-build_20261120-092456-755617.json`.
+Actual relocation/install/replay:
+`results/software_portable-relocation_20261120-092504-086854.json`.
+The checker installed into a fresh non-repository directory with spaces/Unicode,
+ran from unrelated cwd with site packages disabled, blocked original-repo reads,
+socket operations and model/optional imports:0 attempts each. All630 numerical
+values (including interval endpoints) match exactly, maximum difference0.
+90 unique sources/720 scores/120 rewrites,12cells/8paired drops/2contrasts retained.
+Intentional input corruption exits1 with a saved hash-mismatch failure receipt;
+copied bytes are restored. Final archive is unmodified. This is author-side macOS
+verification, not a second machine or actual independent-human feedback.
+
+Full suite before changes:409 passed in39.22s, record091021.
+Final measured suite: **420 passed in35.87s**, exit0:
+`results/software_full-suite_20261120-092450.json`. Three relocation regressions and
+eight portable-path/integrity/comparison tests were added; expected red checks and
+one corrected mistyped test path are logged in portability-development-checks092425.
+No scientific result is inferred from a unit-test count.
+
+## Next action: actual human trial, not another automated review
+
+Complete protocol: `docs/portable_essay_demo.md`. The ready bundle includes
+`TRYOUT.md` and a **blank** `feedback.template.json`. An actual tester should follow
+START_HERE, return filled `feedback.json` plus a new `trial_receipt.json`, and disclose
+author/AI assistance. No tester has been contacted; nothing has been sent remotely.
+Do not fill in human feedback or claim external adoption. The maintainer can share
+the concrete bundle manually. Preserve their first attempt, errors and documentation
+feedback, then make targeted fixes/retry. Linux/Windows and other Python versions
+remain untested. JOSS author metadata, real human review, public development history
+and eventual release/submission remain maintainer work. Do not expand corpus/model
+experiments or upload anything without a new direction.
+
+# Historical checkpoint: first JOSS essay demonstration complete
 
 2026-11-20 UTC /2026-11-19 local. Workspace
 `/Users/zienzhu/Developer/humanizer-bench`, branch`sprint`. No model, pytest or plot
@@ -81,12 +130,11 @@ All finalraw archives under`results/essay-demo-offline-v2/{qwen,mistral}/`.
 - DrClawexamples read only; followed evidence→claim→manuscript tracking, retained
   nulls/failures and separate package validation. No externaltracker/syncwrites.
 
-## Next direction awaiting maintainer choice
+## Historical direction choice (now resolved above)
 
-A nonblocking question was sent: prioritize a portable example bundle/independent
-user trial (recommended forJOSS) versus more held-out tasks. Do not start another
-corpus/model experiment or choose a new scientific scope without the answer.
-Archive tools currently use registered local paths; relocation needs validation.
+A nonblocking question offered a portable example/independent user trial versus
+more held-out tasks. The user selected portability; the current checkpoint above
+supersedes this former wait. Do not expand scientific scope as part of that choice.
 Independentuserfeedback, author/affiliation/funding and realhumanreview, public
 active-development eligibility remain unverified. JOSSdraft is not submissionready;
 no remotepublication or fabricatedcommunityhistory. All core localdemo work isdone.

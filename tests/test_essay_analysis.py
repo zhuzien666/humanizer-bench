@@ -7,6 +7,7 @@ import importlib.metadata
 import json
 from pathlib import Path
 import pytest
+import shutil
 from scripts import analyze_essay
 
 
@@ -117,3 +118,47 @@ def test_analysis_checks_labels_against_frozen_input_archive(tmp_path):
     path.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="frozen input"):
         analyze_essay._load(path)
+
+
+def _relocated_case(tmp_path):
+    original = _case(tmp_path/"original", "a")
+    summary = json.loads(original.read_text())
+    score_bytes = (original.parent/"scores.jsonl").read_bytes()
+    clean = [r for r in (json.loads(x) for x in score_bytes.decode().split("\n") if x)
+             if r["attack_index"] is None]
+    corpus_bytes = "".join(json.dumps(r)+"\n" for r in clean).encode()
+    old_input = original.parent/"input.jsonl"
+    summary["corpus"]["input_artifact"] = {"path": str(old_input), "sha256": hashlib.sha256(corpus_bytes).hexdigest()}
+    original.write_text(json.dumps(summary))
+    destination = tmp_path/"moved 档案 with spaces"
+    destination.mkdir()
+    (destination/"summary.json").write_bytes(original.read_bytes())
+    (destination/"short-scores.jsonl").write_bytes(score_bytes)
+    (destination/"short-input.jsonl").write_bytes(corpus_bytes)
+    shutil.rmtree(original.parent)
+    return destination/"summary.json", {"scores": destination/"short-scores.jsonl", "input": destination/"short-input.jsonl"}
+
+
+def test_relocated_artifacts_keep_original_metadata_and_validation(tmp_path):
+    path, artifacts = _relocated_case(tmp_path)
+    before = path.read_bytes()
+    summary, groups = analyze_essay._load(path, artifacts=artifacts)
+    assert len(groups) == 3 and len(groups[0, None]) == summary["corpus"]["n"]
+    assert path.read_bytes() == before
+    assert not Path(summary["corpus"]["input_artifact"]["path"]).exists()
+
+
+def test_relocation_never_loosens_original_content_hash(tmp_path):
+    path, artifacts = _relocated_case(tmp_path)
+    artifacts["input"].write_bytes(b'changed corpus\n')
+    with pytest.raises(ValueError, match="frozen input archive hash"):
+        analyze_essay._load(path, artifacts=artifacts)
+
+
+def test_archive_analysis_does_not_require_a_git_checkout(tmp_path, monkeypatch):
+    a, b = _case(tmp_path/"a", "a"), _case(tmp_path/"b", "b")
+    monkeypatch.setattr(analyze_essay, "ROOT", tmp_path)
+    out = analyze_essay.analyze({"a": a, "b": b}, results_dir=tmp_path/"reports", n_bootstrap=40)
+    record = json.loads(out.read_text())
+    assert record["status"] == "completed" and record["git_commit"] is None
+    assert record["analysis_source_sha256"] == hashlib.sha256(Path(analyze_essay.__file__).read_bytes()).hexdigest()

@@ -71,3 +71,17 @@ The detailed Chinese interpretation is `docs/essay_matrix_report.md`; Python
 usage is `docs/python_workflow.md`. `paper/joss_draft.md` is the software manuscript.
 Author review,public-development eligibility and external usability remain open;
 no submission or remote project update was performed.
+
+## Portable example checkpoint
+
+- BUNDLE_BUILD: `results/software_portable-bundle-build_20261120-092456-755617.json`.
+- PORTABLE_REPLAY: `results/software_portable-relocation_20261120-092504-086854.json`.
+  Actual offline wheel install, unrelated cwd, Unicode/spaces path, no source-root
+  access/site packages/models/network. All630 checked numbers and interval endpoints
+  exactly reproduce the unchanged archived analysis. Deliberate corruption rejected.
+- FULL_SUITE: `results/software_full-suite_20261120-092450.json`,420 passed in35.87s.
+- GUIDE: `docs/portable_essay_demo.md`; ready local zip and SHA sidecar under
+  `results/portable/20261120-092456-755617/`.
+
+This is author-side macOS automation. Independent-human feedback and another
+machine/OS remain pending. Blank templates are not evidence of actual use.

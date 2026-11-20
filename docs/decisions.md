@@ -639,3 +639,31 @@ were viewed; same-figure SVG/PDF exports have saved hashes. Current Python sourc
 fingerprints match the409-test run. Original README/CLI/registry and empirical
 paper remain unchanged. Continue only after a maintainer direction choice for
 the next phase; no additional model/corpus is needed to rescue these outcomes.
+
+## 32. Prioritize portable replay and a real user's trial before more science
+
+The maintainer chose a portable example and independent-user trial, targeting a
+Python-familiar macOS/Linux user. Keep original README/CLI/registry intact. Add a
+separate offline wheel-and-evidence bundle with concise installation, blank feedback
+and a manual human-trial protocol. No tester is contacted or feedback fabricated.
+
+Artifact relocation supplies explicit score/input locations but retains original
+summary bytes and expected SHA256s. New reports record resolved files and analyzer
+hash; Git commit is null when unavailable. The statistical algorithms and frozen
+thresholds/seeds/models/data remain unchanged. The original registered code Gate
+is retained as historical evidence, not asserted to pass on modified source.
+
+The final bundle is `results/portable/20261120-092456-755617/humanizer-essay-demo.zip`.
+Build record092456 and guarded relocation092504 reproduce630 numerical values,
+including all interval endpoints, with maximum difference0. Actual wheel install
+and replay ran outside the repository, from unrelated cwd and a spaces/Unicode
+path, with site packages disabled; model imports/network/original-root reads each
+have0 attempts. Deliberately appended input bytes correctly produce a failed
+hash-check receipt before analysis. Both successful and intentional-failure evidence
+are saved. Final full suite:420 passed in35.87s (baseline409 passed in39.22s).
+
+This closes author-side macOS portability verification, not an actual second-machine
+or human-usability claim. Hand off the concrete bundle; record the user's first
+attempt and assistance, make feedback-driven fixes and preserve the original
+feedback. Broader experiments, public history, author review and release remain
+separate pending work. No remote publication or additional model run occurred.

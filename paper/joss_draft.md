@@ -191,6 +191,20 @@ analysis ran from the built package core with site packages disabled and no mode
 imports. This demonstrates later analysis reuse on actual evidence. Acceptance is
 recorded in `results/asap2-text_two-generators_acceptance_20261120-065815.json`.
 
+A local portable example includes the core wheel, byte-preserved input/score/
+transformation archives and an isolated replay entry point. Explicit artifact
+locations decouple historical provenance paths from the new filesystem while
+retaining the original hashes. A fresh offline wheel installation in a directory
+with spaces and Unicode, outside the repository and without site packages,
+reproduced all 630 checked numerical values including interval endpoints exactly.
+Guards recorded no model imports, network attempts or original-repository reads;
+deliberately altered evidence was rejected. This author-side macOS check supports
+archive portability, rather than external usability, cross-platform validation or
+regeneration of model outputs. Build instructions and trial protocol are in
+`docs/portable_essay_demo.md`, with measured evidence in
+`results/software_portable-relocation_20261120-092504-086854.json`;
+independent human feedback remains pending.
+
 ## AI usage disclosure
 
 Generative AI assistants, including OpenAI Codex, have assisted with software
@@ -210,8 +224,8 @@ AI-assisted outputs have already received human review.
   the present check is not a complete installed-platform comparison.
 - Obtain an independent user's installation/tutorial feedback. The wheel isolation
   check does not establish external usability or adoption.
-- Verify archive relocation on another filesystem layout and prepare a portable
-  tutorial bundle; current study tools use registered local paths.
+- Check the prepared portable tutorial on an actual second machine/operating
+  system; the completed guarded relocation ran on the author's macOS machine.
 - Replace draft-status passages with verified facts; finalize author metadata,
   citations, acknowledgements and the AI disclosure with the human authors.
 - Verify actual public-development history, release and archival readiness under

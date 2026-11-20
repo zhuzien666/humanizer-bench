@@ -1,0 +1,41 @@
+{
+  "kind": "prespecified_score_blind_main_rewrite_review",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:53:56.696369+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "dataset": "ASAP2 task23349",
+  "split": "held-out",
+  "seed_selection": [
+    100,
+    109,
+    118,
+    127
+  ],
+  "threshold": null,
+  "detector_results_inspected": false,
+  "actual_corpus_size": 8,
+  "source": {
+    "path": "results/asap2-text_main-rewrites-v1.quality-review.jsonl",
+    "sha256": "fb453b5755d6bd4174eb87cb910efb619642e9917470a89faf56d7cd44630267"
+  },
+  "review_kind": "Single AI-assisted input/output review; no independent human annotation, strict-equivalence certification or new quality gate",
+  "by_generator": {
+    "qwen": {
+      "n": 4,
+      "overall_readable": 4
+    },
+    "mistral": {
+      "n": 4,
+      "overall_readable": 4
+    }
+  },
+  "observations": [
+    "Qwen109 and127 differ only in Markdown emphasis/whitespace;100 has few word changes and118 rephrases early paragraphs.",
+    "Mistral100 and109 broadly rephrase wording;100 narrows community/city language to neighborhoods.",
+    "Mistral118 mostly changes paragraph transitions. Mistral127 broadly rephrases and softens prohibitive costs to a burden.",
+    "Original source errors and unverified references remain. Keep all outputs and historical fidelity failures; do not infer successful practical preserving-humanizer effects."
+  ],
+  "retained_without_filtering": true,
+  "wall_clock_seconds": null,
+  "timing_scope": "Reviews performed incrementally; elapsed review time not measured."
+}

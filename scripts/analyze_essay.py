@@ -87,12 +87,35 @@ def _sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def _load(path):
+def _artifact_paths(path, summary, artifacts=None):
+    overrides = artifacts or {}
+    if set(overrides) - {"scores", "input"}:
+        raise ValueError("Unknown artifact location role")
+    paths = {"scores": Path(overrides.get("scores", Path(path).parent / summary["score_artifact"]["path"]))}
+    source = summary["corpus"].get("input_artifact")
+    if source:
+        original = Path(source["path"])
+        paths["input"] = Path(overrides.get("input", original if original.is_absolute() else ROOT/original))
+    elif "input" in overrides:
+        raise ValueError("Input override requires an original frozen input digest")
+    return paths
+
+
+def _git_commit():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                       text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _load(path, *, artifacts=None):
     path = Path(path)
     summary = json.loads(path.read_text(encoding="utf-8"))
     if summary["status"] != "completed" or not summary["score_artifact"]["complete"]:
         raise ValueError("Only complete experiments can be analyzed")
-    artifact = path.parent / summary["score_artifact"]["path"]
+    locations = _artifact_paths(path, summary, artifacts)
+    artifact = locations["scores"]
     if _sha(artifact) != summary["score_artifact"]["sha256"]:
         raise ValueError("Score archive hash differs")
     rows = list(iter_jsonl(artifact.read_bytes()))
@@ -144,9 +167,7 @@ def _load(path):
             raise ValueError("Missing or duplicate scored examples")
     source = summary["corpus"].get("input_artifact")
     if source:
-        corpus_path = Path(source["path"])
-        if not corpus_path.is_absolute():
-            corpus_path = ROOT/corpus_path
+        corpus_path = locations["input"]
         if _sha(corpus_path) != source["sha256"]:
             raise ValueError("Saved frozen input archive hash differs")
         original = list(iter_jsonl(corpus_path.read_bytes()))
@@ -170,16 +191,22 @@ def _human_map(rows):
     return mapping
 
 
-def _analyze(cases, *, results_dir=ROOT/"results", n_bootstrap=4000, seed=0):
+def _analyze(cases, *, results_dir=ROOT/"results", n_bootstrap=4000, seed=0, artifacts=None):
     """Analyze two recorded model cases; no detector, tokenizer or model is loaded."""
     started, clock = datetime.now(timezone.utc), time.perf_counter()
-    loaded = {name: _load(path) for name, path in cases.items()}
+    artifacts = artifacts or {}
+    if set(artifacts) - set(cases):
+        raise ValueError("Artifact locations reference an unknown case")
+    loaded = {name: _load(path, artifacts=artifacts.get(name)) for name, path in cases.items()}
     if len(loaded) != 2:
         raise ValueError("The declared example compares exactly two generators")
     cells, drops, source_refs = [], [], {}
     for name, (summary, groups) in loaded.items():
         source_refs[name] = {"path": str(cases[name]), "sha256": _sha(cases[name]), "score_artifact": summary["score_artifact"],
                              "effective_config": summary["config"], "study": summary.get("study"), "models": summary.get("models", [])}
+        source_refs[name]["resolved_artifacts"] = {
+            role: {"path": str(location.resolve()), "sha256": _sha(location)}
+            for role, location in _artifact_paths(cases[name], summary, artifacts.get(name)).items()}
         threshold = summary["config"]["threshold"]
         for (detector_index, attack_index), rows in sorted(groups.items(), key=lambda item: (item[0][0], -1 if item[0][1] is None else item[0][1])):
             clean = groups[detector_index, None]
@@ -235,7 +262,7 @@ def _analyze(cases, *, results_dir=ROOT/"results", n_bootstrap=4000, seed=0):
     sample_ids = {(r["label"], r["source"]) for _, groups in loaded.values() for key, rows in groups.items()
                   if key[1] is None for r in rows}
     report = {"kind": "archive_only_essay_demonstration_analysis", "utc_timestamp": started.isoformat(),
-              "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+              "git_commit": _git_commit(), "analysis_source_sha256": _sha(__file__),
               "status": "completed", "sources": source_refs, "cells": cells, "paired_drops": drops,
               "actual_corpus_size": len(sample_ids), "dataset": "declared frozen essay corpora in source records",
               "split": "held-out, one fixed task", "threshold": first[0]["config"]["threshold"],
@@ -252,17 +279,20 @@ def _analyze(cases, *, results_dir=ROOT/"results", n_bootstrap=4000, seed=0):
     return out
 
 
-def analyze(cases, *, results_dir=ROOT/"results", n_bootstrap=4000, seed=0):
+def analyze(cases, *, results_dir=ROOT/"results", n_bootstrap=4000, seed=0, artifacts=None):
     """Analyze archived evidence, keeping a self-describing failure on validation errors."""
     start, clock = datetime.now(timezone.utc), time.perf_counter()
     try:
-        return _analyze(cases, results_dir=results_dir, n_bootstrap=n_bootstrap, seed=seed)
+        return _analyze(cases, results_dir=results_dir, n_bootstrap=n_bootstrap, seed=seed, artifacts=artifacts)
     except BaseException as error:
         out = Path(results_dir)/start.strftime("asap2-text_two-generators_analysis-failure_%Y%m%d-%H%M%S-%f.json")
         out.parent.mkdir(parents=True, exist_ok=True)
         record = {"kind": "archive_only_essay_demonstration_analysis", "status": "failed", "utc_timestamp": start.isoformat(),
+                  "git_commit": _git_commit(), "analysis_source_sha256": _sha(__file__),
                   "sources": {name: {"path": str(path), "sha256": _sha(path) if Path(path).is_file() else None} for name, path in cases.items()},
                   "n_bootstrap": n_bootstrap, "seed": seed, "library_versions": _versions(),
+                  "artifact_locations": {name: {role: str(p) for role, p in locations.items()}
+                                         for name, locations in (artifacts or {}).items()},
                   "error": {"type": type(error).__name__, "message": str(error), "traceback": traceback.format_exc()},
                   "wall_clock_seconds": time.perf_counter()-clock}
         out.write_text(json.dumps(record, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

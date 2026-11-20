@@ -1,0 +1,1484 @@
+{
+  "kind": "archive_only_essay_demonstration_analysis",
+  "utc_timestamp": "2026-11-20T09:22:15.735427+00:00",
+  "git_commit": null,
+  "analysis_source_sha256": "f880def2bbe8255266288506ab82546c3b494d1194ef52ede6b4804204735376",
+  "status": "completed",
+  "sources": {
+    "qwen": {
+      "path": "/private/tmp/humanizer-portable-trial-xm23bbq5/moved 档案 with spaces/humanizer-essay-demo/data/qwen/summary.json",
+      "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33",
+      "score_artifact": {
+        "schema_version": 1,
+        "path": "essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.scores.jsonl",
+        "row_count": 360,
+        "expected_rows": 360,
+        "complete": true,
+        "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+      },
+      "effective_config": {
+        "seed": 0,
+        "threshold": 0.5,
+        "with_ci": false,
+        "n_bootstrap": 4000,
+        "ci_seed": 0,
+        "dataset": {
+          "name": "essay-task",
+          "params": {
+            "path": "/Users/zienzhu/Developer/humanizer-bench/results/datasets/asap2_text_main_cases_v1/qwen.jsonl",
+            "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+          }
+        },
+        "detectors": [
+          {
+            "name": "fast_detect_gpt_fulltext_charmean",
+            "params": {
+              "model_name": "distilbert/distilgpt2",
+              "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+              "criterion_threshold": -0.3237347833091946,
+              "max_tokens": 512,
+              "precision_audit": true
+            }
+          },
+          {
+            "name": "hc3_roberta_fulltext_charmean",
+            "params": {
+              "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+              "max_tokens": 512
+            }
+          }
+        ],
+        "attacks": [
+          {
+            "name": "sentence_merge",
+            "params": {
+              "rate": 1.0,
+              "seed": 0
+            }
+          },
+          {
+            "name": "instruct_paraphrase",
+            "params": {
+              "model_name": "mlx-community/Qwen3-8B-4bit",
+              "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+              "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+              "user_prefix": "Paraphrase this passage:\n\n",
+              "max_input_tokens": 4096,
+              "max_new_tokens": 2048
+            }
+          }
+        ],
+        "reuse_rewrites_from": {
+          "path": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.interrupted-recovered.json",
+          "sha256": "796f017e66804db6d7cdbffeabb4332fe23714ee531d17e10d3126198f54ba1c"
+        }
+      },
+      "study": {
+        "generator": "qwen",
+        "registration": {
+          "path": "results/registrations/essay_matrix_offline_v2.json",
+          "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+        },
+        "source_preparation": {
+          "path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+          "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9"
+        },
+        "rewrite_pilot_review": {
+          "path": "results/asap2-text_two-controls_rewrite-pilot-review_20261120.json",
+          "sha256": "8ca633b2505606e354ef002ba2559d6b4124b101bae0f182daef9d8d67ea769b"
+        },
+        "execution_environment": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "DISABLE_SAFETENSORS_CONVERSION": "1",
+          "HF_HUB_DISABLE_TELEMETRY": "1"
+        },
+        "protocol": "docs/essay_matrix_protocol.md"
+      },
+      "models": [
+        {
+          "component": "fast_detect_gpt_fulltext_charmean",
+          "underlying": {
+            "name": "fast_detect_gpt",
+            "model_id": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "criterion_threshold": -0.3237347833091946,
+            "max_input_tokens": 512
+          },
+          "adaptation": "fulltext_charmean_v1",
+          "max_tokens": 512,
+          "overlap": 0,
+          "aggregation": "character-weighted arithmetic mean, neutral scores included",
+          "scope": "Adapted ranking score; not a calibrated document authorship probability"
+        },
+        {
+          "component": "hc3_roberta_fulltext_charmean",
+          "underlying": {
+            "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+            "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+            "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+            "trust_remote_code": false,
+            "max_tokens": 512,
+            "truncation": false,
+            "score_class": "ChatGPT",
+            "ai_class_index": 1,
+            "training": "Published HC3 checkpoint; no additional training",
+            "device": "cpu",
+            "threshold": 0.5,
+            "threshold_rule": "strict >; fixed before test",
+            "empty_input_policy": "neutral 0.5 without inference"
+          },
+          "adaptation": "fulltext_charmean_v1",
+          "max_tokens": 512,
+          "overlap": 0,
+          "aggregation": "character-weighted arithmetic mean, neutral scores included",
+          "scope": "Adapted ranking score; not a calibrated document authorship probability"
+        },
+        {
+          "component": "instruct_paraphrase",
+          "attack_index": 1,
+          "role": "single-candidate local instruction-model paraphraser",
+          "model_id": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "trust_remote_code": false,
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "tokenization": {
+            "add_special_tokens": false,
+            "truncation": false
+          },
+          "chat_template_options": {
+            "tokenize": false,
+            "add_generation_prompt": true,
+            "enable_thinking": false
+          },
+          "chat_template_sha256": null,
+          "generation_settings": {
+            "temperature": 0.0,
+            "sampler": "argmax",
+            "seed": 0,
+            "max_tokens": 2048,
+            "num_return_sequences": 1,
+            "draft_model": null,
+            "logits_processors": null,
+            "prompt_cache": null,
+            "max_kv_size": null,
+            "kv_bits": null,
+            "prefill_step_size": 2048
+          },
+          "model_config": null,
+          "quantization": null,
+          "device": null,
+          "device_info": null,
+          "runtime_versions": null,
+          "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+          "loaded_in_current_run": false
+        }
+      ],
+      "resolved_artifacts": {
+        "scores": {
+          "path": "/private/tmp/humanizer-portable-trial-xm23bbq5/moved 档案 with spaces/humanizer-essay-demo/data/qwen/scores.jsonl",
+          "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+        },
+        "input": {
+          "path": "/private/tmp/humanizer-portable-trial-xm23bbq5/moved 档案 with spaces/humanizer-essay-demo/data/qwen/input.jsonl",
+          "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+        }
+      }
+    },
+    "mistral": {
+      "path": "/private/tmp/humanizer-portable-trial-xm23bbq5/moved 档案 with spaces/humanizer-essay-demo/data/mistral/summary.json",
+      "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e",
+      "score_artifact": {
+        "schema_version": 1,
+        "path": "essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.scores.jsonl",
+        "row_count": 360,
+        "expected_rows": 360,
+        "complete": true,
+        "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+      },
+      "effective_config": {
+        "seed": 0,
+        "threshold": 0.5,
+        "with_ci": false,
+        "n_bootstrap": 4000,
+        "ci_seed": 0,
+        "dataset": {
+          "name": "essay-task",
+          "params": {
+            "path": "/Users/zienzhu/Developer/humanizer-bench/results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+            "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+          }
+        },
+        "detectors": [
+          {
+            "name": "fast_detect_gpt_fulltext_charmean",
+            "params": {
+              "model_name": "distilbert/distilgpt2",
+              "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+              "criterion_threshold": -0.3237347833091946,
+              "max_tokens": 512,
+              "precision_audit": true
+            }
+          },
+          {
+            "name": "hc3_roberta_fulltext_charmean",
+            "params": {
+              "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+              "max_tokens": 512
+            }
+          }
+        ],
+        "attacks": [
+          {
+            "name": "sentence_merge",
+            "params": {
+              "rate": 1.0,
+              "seed": 0
+            }
+          },
+          {
+            "name": "instruct_paraphrase",
+            "params": {
+              "model_name": "mlx-community/Qwen3-8B-4bit",
+              "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+              "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+              "user_prefix": "Paraphrase this passage:\n\n",
+              "max_input_tokens": 4096,
+              "max_new_tokens": 2048
+            }
+          }
+        ]
+      },
+      "study": {
+        "generator": "mistral",
+        "registration": {
+          "path": "results/registrations/essay_matrix_offline_v2.json",
+          "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+        },
+        "source_preparation": {
+          "path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+          "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9"
+        },
+        "rewrite_pilot_review": {
+          "path": "results/asap2-text_two-controls_rewrite-pilot-review_20261120.json",
+          "sha256": "8ca633b2505606e354ef002ba2559d6b4124b101bae0f182daef9d8d67ea769b"
+        },
+        "execution_environment": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "DISABLE_SAFETENSORS_CONVERSION": "1",
+          "HF_HUB_DISABLE_TELEMETRY": "1"
+        },
+        "protocol": "docs/essay_matrix_protocol.md"
+      },
+      "models": [
+        {
+          "component": "fast_detect_gpt_fulltext_charmean",
+          "underlying": {
+            "name": "fast_detect_gpt",
+            "model_id": "distilbert/distilgpt2",
+            "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+            "criterion_threshold": -0.3237347833091946,
+            "max_input_tokens": 512
+          },
+          "adaptation": "fulltext_charmean_v1",
+          "max_tokens": 512,
+          "overlap": 0,
+          "aggregation": "character-weighted arithmetic mean, neutral scores included",
+          "scope": "Adapted ranking score; not a calibrated document authorship probability"
+        },
+        {
+          "component": "hc3_roberta_fulltext_charmean",
+          "underlying": {
+            "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+            "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+            "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+            "trust_remote_code": false,
+            "max_tokens": 512,
+            "truncation": false,
+            "score_class": "ChatGPT",
+            "ai_class_index": 1,
+            "training": "Published HC3 checkpoint; no additional training",
+            "device": "cpu",
+            "threshold": 0.5,
+            "threshold_rule": "strict >; fixed before test",
+            "empty_input_policy": "neutral 0.5 without inference"
+          },
+          "adaptation": "fulltext_charmean_v1",
+          "max_tokens": 512,
+          "overlap": 0,
+          "aggregation": "character-weighted arithmetic mean, neutral scores included",
+          "scope": "Adapted ranking score; not a calibrated document authorship probability"
+        },
+        {
+          "component": "instruct_paraphrase",
+          "attack_index": 1,
+          "role": "single-candidate local instruction-model paraphraser",
+          "model_id": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "trust_remote_code": false,
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "tokenization": {
+            "add_special_tokens": false,
+            "truncation": false
+          },
+          "chat_template_options": {
+            "tokenize": false,
+            "add_generation_prompt": true,
+            "enable_thinking": false
+          },
+          "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+          "generation_settings": {
+            "temperature": 0.0,
+            "sampler": "argmax",
+            "seed": 0,
+            "max_tokens": 2048,
+            "num_return_sequences": 1,
+            "draft_model": null,
+            "logits_processors": null,
+            "prompt_cache": null,
+            "max_kv_size": null,
+            "kv_bits": null,
+            "prefill_step_size": 2048
+          },
+          "model_config": {
+            "architectures": [
+              "Qwen3ForCausalLM"
+            ],
+            "attention_bias": false,
+            "attention_dropout": 0.0,
+            "bos_token_id": 151643,
+            "eos_token_id": 151645,
+            "head_dim": 128,
+            "hidden_act": "silu",
+            "hidden_size": 4096,
+            "initializer_range": 0.02,
+            "intermediate_size": 12288,
+            "max_position_embeddings": 40960,
+            "max_window_layers": 36,
+            "model_type": "qwen3",
+            "num_attention_heads": 32,
+            "num_hidden_layers": 36,
+            "num_key_value_heads": 8,
+            "quantization": {
+              "group_size": 64,
+              "bits": 4
+            },
+            "quantization_config": {
+              "group_size": 64,
+              "bits": 4
+            },
+            "rms_norm_eps": 1e-06,
+            "rope_scaling": null,
+            "rope_theta": 1000000,
+            "sliding_window": null,
+            "tie_word_embeddings": false,
+            "torch_dtype": "bfloat16",
+            "transformers_version": "4.51.0",
+            "use_cache": true,
+            "use_sliding_window": false,
+            "vocab_size": 151936
+          },
+          "quantization": {
+            "group_size": 64,
+            "bits": 4
+          },
+          "device": "Device(gpu, 0)",
+          "device_info": {
+            "device_name": "Apple M5",
+            "max_recommended_working_set_size": 12713115648,
+            "memory_size": 17179869184,
+            "architecture": "applegpu_g17g",
+            "max_buffer_length": 9534832640,
+            "resource_limit": 499000
+          },
+          "runtime_versions": {
+            "mlx": "0.32.4",
+            "mlx-lm": "0.32.2",
+            "mlx-metal": "0.32.4",
+            "transformers": "5.20.2",
+            "tokenizers": "0.23.3"
+          },
+          "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+          "loaded_in_current_run": true
+        }
+      ],
+      "resolved_artifacts": {
+        "scores": {
+          "path": "/private/tmp/humanizer-portable-trial-xm23bbq5/moved 档案 with spaces/humanizer-essay-demo/data/mistral/scores.jsonl",
+          "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+        },
+        "input": {
+          "path": "/private/tmp/humanizer-portable-trial-xm23bbq5/moved 档案 with spaces/humanizer-essay-demo/data/mistral/input.jsonl",
+          "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.13333333333333333,
+      "tpr": 1.0,
+      "precision": 0.8823529411764706,
+      "f1": 0.9375,
+      "auc": 0.9966666666666667,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.053096554840547455,
+        0.2968132668203629
+      ],
+      "tpr_wilson_95": [
+        0.8864866068260314,
+        1.0
+      ],
+      "accuracy_bootstrap_95": [
+        0.8666666666666667,
+        0.9833333333333333
+      ],
+      "auc_bootstrap_95": [
+        0.9866666666666667,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 454,
+            "q1": 511.0,
+            "median": 547.5,
+            "q3": 576.25,
+            "max": 633
+          },
+          "characters": {
+            "n": 30,
+            "min": 3025,
+            "q1": 3378.0,
+            "median": 3682.0,
+            "q3": 3837.75,
+            "max": 4247
+          }
+        },
+        "word_histogram_overlap_width100": 0.43333333333333335,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.85,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.9,
+      "fpr": 0.13333333333333333,
+      "tpr": 0.9333333333333333,
+      "precision": 0.875,
+      "f1": 0.9032258064516129,
+      "auc": 0.9333333333333333,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.053096554840547455,
+        0.2968132668203629
+      ],
+      "tpr_wilson_95": [
+        0.7867654163738309,
+        0.9815229762087296
+      ],
+      "accuracy_bootstrap_95": [
+        0.8166666666666667,
+        0.9666666666666667
+      ],
+      "auc_bootstrap_95": [
+        0.8455555555555555,
+        0.9955555555555555
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 454,
+            "q1": 511.0,
+            "median": 547.5,
+            "q3": 576.25,
+            "max": 633
+          },
+          "characters": {
+            "n": 30,
+            "min": 3020,
+            "q1": 3374.0,
+            "median": 3677.0,
+            "q3": 3832.75,
+            "max": 4242
+          }
+        },
+        "word_histogram_overlap_width100": 0.43333333333333335,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.85,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.13333333333333333,
+      "tpr": 1.0,
+      "precision": 0.8823529411764706,
+      "f1": 0.9375,
+      "auc": 0.9955555555555555,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.053096554840547455,
+        0.2968132668203629
+      ],
+      "tpr_wilson_95": [
+        0.8864866068260314,
+        1.0
+      ],
+      "accuracy_bootstrap_95": [
+        0.8666666666666667,
+        0.9833333333333333
+      ],
+      "auc_bootstrap_95": [
+        0.9822222222222222,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 454,
+            "q1": 508.0,
+            "median": 547.5,
+            "q3": 576.25,
+            "max": 633
+          },
+          "characters": {
+            "n": 30,
+            "min": 3021,
+            "q1": 3364.5,
+            "median": 3684.5,
+            "q3": 3833.75,
+            "max": 4243
+          }
+        },
+        "word_histogram_overlap_width100": 0.43333333333333335,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.85,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.5166666666666667,
+      "fpr": 0.0,
+      "tpr": 0.03333333333333333,
+      "precision": 1.0,
+      "f1": 0.06451612903225806,
+      "auc": 1.0,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "tpr_wilson_95": [
+        0.005908590381612441,
+        0.16670390991409167
+      ],
+      "accuracy_bootstrap_95": [
+        0.5,
+        0.55
+      ],
+      "auc_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 454,
+            "q1": 511.0,
+            "median": 547.5,
+            "q3": 576.25,
+            "max": 633
+          },
+          "characters": {
+            "n": 30,
+            "min": 3025,
+            "q1": 3378.0,
+            "median": 3682.0,
+            "q3": 3837.75,
+            "max": 4247
+          }
+        },
+        "word_histogram_overlap_width100": 0.43333333333333335,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.85,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.5,
+      "fpr": 0.0,
+      "tpr": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "auc": 0.9888888888888889,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "tpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "accuracy_bootstrap_95": [
+        0.5,
+        0.5
+      ],
+      "auc_bootstrap_95": [
+        0.96,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 454,
+            "q1": 511.0,
+            "median": 547.5,
+            "q3": 576.25,
+            "max": 633
+          },
+          "characters": {
+            "n": 30,
+            "min": 3020,
+            "q1": 3374.0,
+            "median": 3677.0,
+            "q3": 3832.75,
+            "max": 4242
+          }
+        },
+        "word_histogram_overlap_width100": 0.43333333333333335,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.85,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.5333333333333333,
+      "fpr": 0.0,
+      "tpr": 0.06666666666666667,
+      "precision": 1.0,
+      "f1": 0.125,
+      "auc": 1.0,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "tpr_wilson_95": [
+        0.018477023791270406,
+        0.21323458362616915
+      ],
+      "accuracy_bootstrap_95": [
+        0.5,
+        0.5833333333333334
+      ],
+      "auc_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 454,
+            "q1": 508.0,
+            "median": 547.5,
+            "q3": 576.25,
+            "max": 633
+          },
+          "characters": {
+            "n": 30,
+            "min": 3021,
+            "q1": 3364.5,
+            "median": 3684.5,
+            "q3": 3833.75,
+            "max": 4243
+          }
+        },
+        "word_histogram_overlap_width100": 0.43333333333333335,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.85,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.13333333333333333,
+      "tpr": 1.0,
+      "precision": 0.8823529411764706,
+      "f1": 0.9375,
+      "auc": 0.9933333333333333,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.053096554840547455,
+        0.2968132668203629
+      ],
+      "tpr_wilson_95": [
+        0.8864866068260314,
+        1.0
+      ],
+      "accuracy_bootstrap_95": [
+        0.8666666666666667,
+        0.9833333333333333
+      ],
+      "auc_bootstrap_95": [
+        0.9766666666666667,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 349,
+            "q1": 402.5,
+            "median": 459.0,
+            "q3": 527.75,
+            "max": 584
+          },
+          "characters": {
+            "n": 30,
+            "min": 2309,
+            "q1": 2653.75,
+            "median": 2994.0,
+            "q3": 3401.5,
+            "max": 3966
+          }
+        },
+        "word_histogram_overlap_width100": 0.5333333333333333,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.7,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.85,
+      "fpr": 0.13333333333333333,
+      "tpr": 0.8333333333333334,
+      "precision": 0.8620689655172413,
+      "f1": 0.847457627118644,
+      "auc": 0.9277777777777778,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.053096554840547455,
+        0.2968132668203629
+      ],
+      "tpr_wilson_95": [
+        0.6643564949358398,
+        0.9266345762815145
+      ],
+      "accuracy_bootstrap_95": [
+        0.75,
+        0.9333333333333333
+      ],
+      "auc_bootstrap_95": [
+        0.8466666666666667,
+        0.99
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 349,
+            "q1": 402.5,
+            "median": 459.0,
+            "q3": 527.75,
+            "max": 584
+          },
+          "characters": {
+            "n": 30,
+            "min": 2305,
+            "q1": 2648.75,
+            "median": 2988.5,
+            "q3": 3396.5,
+            "max": 3960
+          }
+        },
+        "word_histogram_overlap_width100": 0.5333333333333333,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.7,
+      "mean_neutral_character_fraction": 0.00013913043478260868
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.9166666666666666,
+      "fpr": 0.13333333333333333,
+      "tpr": 0.9666666666666667,
+      "precision": 0.8787878787878788,
+      "f1": 0.9206349206349207,
+      "auc": 0.9711111111111111,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.053096554840547455,
+        0.2968132668203629
+      ],
+      "tpr_wilson_95": [
+        0.8332960900859084,
+        0.9940914096183876
+      ],
+      "accuracy_bootstrap_95": [
+        0.85,
+        0.9833333333333333
+      ],
+      "auc_bootstrap_95": [
+        0.92,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 317,
+            "q1": 398.5,
+            "median": 443.0,
+            "q3": 499.5,
+            "max": 566
+          },
+          "characters": {
+            "n": 30,
+            "min": 2163,
+            "q1": 2611.5,
+            "median": 2950.5,
+            "q3": 3314.25,
+            "max": 3905
+          }
+        },
+        "word_histogram_overlap_width100": 0.5666666666666667,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.6833333333333333,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.7333333333333333,
+      "fpr": 0.0,
+      "tpr": 0.4666666666666667,
+      "precision": 1.0,
+      "f1": 0.6363636363636364,
+      "auc": 0.9955555555555555,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "tpr_wilson_95": [
+        0.3023238890769976,
+        0.638577003801267
+      ],
+      "accuracy_bootstrap_95": [
+        0.65,
+        0.8166666666666667
+      ],
+      "auc_bootstrap_95": [
+        0.9822222222222222,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 349,
+            "q1": 402.5,
+            "median": 459.0,
+            "q3": 527.75,
+            "max": 584
+          },
+          "characters": {
+            "n": 30,
+            "min": 2309,
+            "q1": 2653.75,
+            "median": 2994.0,
+            "q3": 3401.5,
+            "max": 3966
+          }
+        },
+        "word_histogram_overlap_width100": 0.5333333333333333,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.7,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.6166666666666667,
+      "fpr": 0.0,
+      "tpr": 0.23333333333333334,
+      "precision": 1.0,
+      "f1": 0.37837837837837834,
+      "auc": 0.9811111111111112,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "tpr_wilson_95": [
+        0.11792388144489505,
+        0.40928326158122164
+      ],
+      "accuracy_bootstrap_95": [
+        0.55,
+        0.7
+      ],
+      "auc_bootstrap_95": [
+        0.9477777777777778,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 349,
+            "q1": 402.5,
+            "median": 459.0,
+            "q3": 527.75,
+            "max": 584
+          },
+          "characters": {
+            "n": 30,
+            "min": 2305,
+            "q1": 2648.75,
+            "median": 2988.5,
+            "q3": 3396.5,
+            "max": 3960
+          }
+        },
+        "word_histogram_overlap_width100": 0.5333333333333333,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.7,
+      "mean_neutral_character_fraction": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "accuracy": 0.7,
+      "fpr": 0.0,
+      "tpr": 0.4,
+      "precision": 1.0,
+      "f1": 0.5714285714285715,
+      "auc": 0.9888888888888889,
+      "abstention_rate": 0.0,
+      "fpr_wilson_95": [
+        0.0,
+        0.11351339317396869
+      ],
+      "tpr_wilson_95": [
+        0.24590628116801858,
+        0.5767963974667751
+      ],
+      "accuracy_bootstrap_95": [
+        0.6166666666666667,
+        0.7833333333333333
+      ],
+      "auc_bootstrap_95": [
+        0.96,
+        1.0
+      ],
+      "length": {
+        "human": {
+          "words": {
+            "n": 30,
+            "min": 285,
+            "q1": 378.75,
+            "median": 499.0,
+            "q3": 658.5,
+            "max": 1268
+          },
+          "characters": {
+            "n": 30,
+            "min": 1580,
+            "q1": 2165.0,
+            "median": 2840.5,
+            "q3": 3803.0,
+            "max": 6980
+          }
+        },
+        "ai": {
+          "words": {
+            "n": 30,
+            "min": 317,
+            "q1": 398.5,
+            "median": 443.0,
+            "q3": 499.5,
+            "max": 566
+          },
+          "characters": {
+            "n": 30,
+            "min": 2163,
+            "q1": 2611.5,
+            "median": 2950.5,
+            "q3": 3314.25,
+            "max": 3905
+          }
+        },
+        "word_histogram_overlap_width100": 0.5666666666666667,
+        "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+      },
+      "multi_chunk_fraction": 0.6833333333333333,
+      "mean_neutral_character_fraction": 0.0
+    }
+  ],
+  "paired_drops": [
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "attack": "sentence_merge",
+      "accuracy_drop": 0.033333333333333326,
+      "paired_bootstrap_95": [
+        0.0,
+        0.08333333333333337
+      ],
+      "conditional_asr": 0.06666666666666667,
+      "clean_detected_ai": 30,
+      "to_abstention": 0,
+      "to_judged_human": 2
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "attack": "instruct_paraphrase",
+      "accuracy_drop": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "conditional_asr": 0.0,
+      "clean_detected_ai": 30,
+      "to_abstention": 0,
+      "to_judged_human": 0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "attack": "sentence_merge",
+      "accuracy_drop": 0.01666666666666672,
+      "paired_bootstrap_95": [
+        0.0,
+        0.050000000000000044
+      ],
+      "conditional_asr": 1.0,
+      "clean_detected_ai": 1,
+      "to_abstention": 0,
+      "to_judged_human": 1
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "attack": "instruct_paraphrase",
+      "accuracy_drop": -0.016666666666666607,
+      "paired_bootstrap_95": [
+        -0.050000000000000044,
+        0.0
+      ],
+      "conditional_asr": 0.0,
+      "clean_detected_ai": 1,
+      "to_abstention": 0,
+      "to_judged_human": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "attack": "sentence_merge",
+      "accuracy_drop": 0.08333333333333337,
+      "paired_bootstrap_95": [
+        0.01666666666666672,
+        0.15000000000000002
+      ],
+      "conditional_asr": 0.16666666666666666,
+      "clean_detected_ai": 30,
+      "to_abstention": 0,
+      "to_judged_human": 5
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "attack": "instruct_paraphrase",
+      "accuracy_drop": 0.01666666666666672,
+      "paired_bootstrap_95": [
+        0.0,
+        0.050000000000000044
+      ],
+      "conditional_asr": 0.03333333333333333,
+      "clean_detected_ai": 30,
+      "to_abstention": 0,
+      "to_judged_human": 1
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "attack": "sentence_merge",
+      "accuracy_drop": 0.11666666666666659,
+      "paired_bootstrap_95": [
+        0.04999999999999993,
+        0.19999999999999996
+      ],
+      "conditional_asr": 0.5,
+      "clean_detected_ai": 14,
+      "to_abstention": 0,
+      "to_judged_human": 7
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "attack": "instruct_paraphrase",
+      "accuracy_drop": 0.033333333333333326,
+      "paired_bootstrap_95": [
+        -0.04999999999999993,
+        0.1166666666666667
+      ],
+      "conditional_asr": 0.2857142857142857,
+      "clean_detected_ai": 14,
+      "to_abstention": 0,
+      "to_judged_human": 4
+    }
+  ],
+  "actual_corpus_size": 90,
+  "dataset": "declared frozen essay corpora in source records",
+  "split": "held-out, one fixed task",
+  "threshold": 0.5,
+  "clean_generator_contrasts": [
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "direction": "qwen minus mistral",
+      "metric": "clean AI recall",
+      "difference": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_unit": "independent AI outputs within each generator; fixed task",
+      "n_bootstrap": 4000,
+      "seed": 0
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "direction": "qwen minus mistral",
+      "metric": "clean AI recall",
+      "difference": -0.43333333333333335,
+      "ci_95": [
+        -0.6333333333333333,
+        -0.23333333333333334
+      ],
+      "bootstrap_unit": "independent AI outputs within each generator; fixed task",
+      "n_bootstrap": 4000,
+      "seed": 0
+    }
+  ],
+  "seed": 0,
+  "n_bootstrap": 4000,
+  "uncertainty_scope": "One fixed task; exchangeable text rows within class. Label-stratified bootstrap; paired condition differences, independent generator AI draws. Wilson FPR/TPR intervals retain boundary uncertainty. Pointwise95%, not simultaneous or evidence of task-population generalization.",
+  "aggregate_validation": "abs+rel tolerance1e-12 for reconstructed bounded score; decision and abstention state must match exactly; neutral character fraction matches exactly",
+  "library_versions": {
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "wall_clock_seconds": 1.8560557090095244
+}

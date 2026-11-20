@@ -164,5 +164,34 @@ condition-specific scoreJSONLs (120 rows each, retaining both detectors) are
 listed in `results/essay-demo-exports/20261120-065815/manifest.json`. Original
 combined archives remain canonical. No generation or scoring is needed to filter
 these saved rows or recompute classification metrics. New detectors or changed
-input text still require scoring. Current study helpers use registered local
-paths; archive relocation and an independent user's tutorial run remain to verify.
+input text still require scoring.
+
+### Portable archive replay
+
+The local portable example bundles the core wheel, original input/score/rewrite
+archives, unchanged reference results, two existing figures and an isolated replay
+entry point. No model extra is installed. On macOS/Linux with Python3.10+ and pip,
+extract the bundle, enter its `humanizer-essay-demo` directory and follow
+`START_HERE.md`: install the local wheel with `--no-index --no-deps --target installed`,
+then run `python3 -I -S trial.py`. Each attempt writes a new receipt and complete
+analysis under `outputs/`, including failures. Nothing is uploaded.
+
+For Python API use with relocated files, supply **locations**, preserving the
+original experiment JSON bytes and its expected artifact hashes:
+
+```python
+analyze(cases, artifacts={
+    "qwen": {"scores": moved_qwen_scores, "input": moved_qwen_input},
+    "mistral": {"scores": moved_mistral_scores, "input": moved_mistral_input},
+}, results_dir=output_directory, n_bootstrap=4000, seed=0)
+```
+
+The new analysis records actual resolved artifact paths and hashes, plus the
+analyzer's source hash. Outside a Git checkout its `git_commit` is null. Original
+model/seed/threshold/version provenance remains in the unchanged source summaries.
+Relocation never overrides expected content hashes. `trial.py` also checks shared
+rewrites, installed-core hashes and every archived estimate/interval endpoint.
+It replays evidence, rather than rerunning inference or the historical registered
+source Gate. See `docs/portable_essay_demo.md` for the local build/check evidence
+and independent-user protocol. Another person's actual trial remains pending;
+author-side isolation does not establish external adoption or Linux/Windows use.

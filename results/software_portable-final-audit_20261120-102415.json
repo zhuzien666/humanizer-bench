@@ -1,0 +1,41 @@
+{
+  "kind": "portable_example_final_source_and_artifact_audit",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T10:24:15.542717+00:00",
+  "git_commit": "6ccd001c39eaef69f0033ac2b667a4d3bbee136d",
+  "full_suite_record": {
+    "path": "results/software_full-suite_20261120-092450.json",
+    "sha256": "d60677993e74ee1dce34c2f4bc8a0c57307956335c3d6421e07123e78f2c8ff3",
+    "last_line": "420 passed in 35.87s"
+  },
+  "python_files_matching_test_run": 109,
+  "protected_files_unchanged": {
+    "README.md": "d810db094f7fc2430bfefc3f4ea13f8a6a0d0919286ade542de73d45d4db6412",
+    "humanizer_bench/cli.py": "835f318418db0decff54d0cf4f25c974e019f40960f38264277f709ea2c80878",
+    "humanizer_bench/registry.py": "9e8b19031dead0b57aba663da67f510802b44e1aac7bd2c2bea999e0d3003515",
+    "paper/paper.md": "cce4dad853171ea54c8609d58e47cd2790270211dd9580216193284159b6de1c"
+  },
+  "archive": {
+    "path": "results/portable/20261120-092456-755617/humanizer-essay-demo.zip",
+    "sha256": "001983ca5e8620131988ad03d3099b0ef1bf219234c40aa449ebad40a206ae7d",
+    "bytes": 1808910
+  },
+  "manifest_sha256": "9b545ffbb02d20d73b835e0f46fe01e92718b57de8b08da44bb83098b7ae5db0",
+  "all_bundled_source_files_still_match": true,
+  "all_extracted_and_zipped_files_match": true,
+  "longest_zip_entry_characters": 66,
+  "final_relocation_record": {
+    "path": "results/software_portable-relocation_20261120-092504-086854.json",
+    "sha256": "a6be11ab924e45d523b845bee66e63904a2686af9e098a12cede7b9adffd04f5"
+  },
+  "documentation_sha256": {
+    "docs/current_run.md": "b2f6bc338602a37096344f65613ed0464f829f0ae8aac06979a87d3cd8965556",
+    "docs/decisions.md": "aa86252ae3313fc99fd7c039f2a102e0433c025e16f20cd6cbbbd2617723d5a3",
+    "docs/python_workflow.md": "48cc24459e503e50cb9b3333fcdb911e66dec81d2e9ec4ea0e34029680bb247f",
+    "docs/portable_essay_demo.md": "2174b1285a7d7002bc4e597a02eb71a20ae37c2d5a39541b3d76a665430d0c20",
+    "paper/joss_draft.md": "645ed023083836ff77ff76c4d1aba70b5d4fb58f93ab1916a6174be9a969d1be",
+    "paper/essay_evidence.md": "1c2df01492f7453847d9dad63eeb604fe2499ece43b7c4928cc36de31c494e7f"
+  },
+  "independent_human_trial_completed": false,
+  "remote_actions": []
+}
