@@ -583,3 +583,28 @@ adaptations are explicitly named, preserve every character, and archive chunks.
 Independent archive checks permit1e-12 arithmetic reconstruction only when exact
 decisions/abstention agree; this does not revise any historical numerical gate.
 Latest measured full suite:404 passed in96.04s. Local only, no remote publication.
+
+## 30. Interrupt the optional-conversion worker and require offline replay
+
+The v1 Qwen view is stopped after complete60 rewrites and186 partial scores;
+no effect values were inspected. Transformers5.20.2 can start a background
+conversion service/remotePR path for .bin weights. None of the worker's offline
+flags were set. Pause then kill prevents further background work; preserve the
+original incomplete summary, raw files and separate recovered rewrite manifest.
+Public metadata shows only the2023 conversion PR, whose parent matches current
+head; no newly created PR is observed. This does not assert a full traffic audit.
+
+Use a separately registered v2 worker with process-local Hub offline, conversion
+disabled and telemetry disabled before model imports. Cached original HC3 weight
+SHA and a guarded actual technical-fixture forward pass with0 external attempts
+must precede resumed study output. A preflight's outdated is_offline_mode import
+fails before models; use the actual pinned library's public huggingface_hub API.
+Tests check both fresh offline imports and rejection of stale online imports.
+No global configuration, weights, thresholds or semantic settings are changed.
+
+The exact recovery/success policy is `docs/essay_matrix_offline_amendment.md`.
+Replay all60 Qwen rewrites without executing the humanizer; compare the186-score
+overlap, preserving original data and requiring exact discrete decisions plus
+1e-12 bounded-score agreement. Then complete unchanged Mistral in offline GPU
+mode. The new accepted matrix still has90 sources/720scores/120rewrites; the
+interrupted run remains incomplete and contributes no extra independent samples.

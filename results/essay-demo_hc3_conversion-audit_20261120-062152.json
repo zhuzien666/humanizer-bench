@@ -1,0 +1,29 @@
+{
+  "kind": "read_only_unintended_conversion_audit",
+  "utc_timestamp": "2026-11-20T06:21:52.726520+00:00",
+  "status": "completed",
+  "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+  "operation": "Read public model-repository discussion metadata with token=False; no write or conversion call",
+  "items": [
+    {
+      "num": 2,
+      "title": "Adding `safetensors` variant of this model",
+      "author": "SFconvertbot",
+      "created_at": "2023-03-16T15:44:09+00:00",
+      "status": "open",
+      "url": "https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta/discussions/2",
+      "git_reference": "refs/pr/2"
+    }
+  ],
+  "wall_clock_seconds": 0.6562225000234321,
+  "head_check": {
+    "utc_timestamp": "2026-11-20T06:23:34.409426+00:00",
+    "current_head": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+    "conversion_pr_first_two_commits": [
+      "c9badc6bd5c617034ab2eda64bb00b395399e557",
+      "d2b342c61775d5dd0221808a79983ed3b86ffd86"
+    ],
+    "existing_pr_matches_library_reuse_condition": true,
+    "observation": "Only the2023 conversion PR is listed; no newly created conversion PR observed. This is metadata/source-path evidence, not a complete network traffic log."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "external_locality_policy_interruption",
+  "status": "interrupted",
+  "utc_timestamp": "2026-11-20T06:24:51.332431+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "process_id": 75243,
+  "exit_code": 137,
+  "original_summary": {
+    "path": "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.json",
+    "sha256": "92ecd5f2621cb9323fb625fe573b7994b6afef633f70b1177796f13a44103f4c"
+  },
+  "recovered_summary": {
+    "path": "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.interrupted-recovered.json",
+    "sha256": "796f017e66804db6d7cdbffeabb4332fe23714ee531d17e10d3126198f54ba1c"
+  },
+  "actual_corpus_size": 60,
+  "complete_rewrites": 60,
+  "partial_score_rows": 186,
+  "partial_scores_by_detector_index": {
+    "0": 180,
+    "1": 6
+  },
+  "detector_outcomes_inspected": false,
+  "public_conversion_audit": "results/essay-demo_hc3_conversion-audit_20261120-062152.json",
+  "reason": "Cached .bin load can spawn optional remote safetensors conversion, including PR creation when no suitable PR exists. Existing public conversion PR is from2023 and meets reuse condition; no new conversion PR observed. Source-path/metadata evidence is not a complete traffic log.",
+  "next_requirement": "New prospectively recorded offline environment, cached weight proof and matching source/config registration; reuse all saved rewrites, retain interrupted run."
+}

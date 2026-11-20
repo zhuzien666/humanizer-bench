@@ -1,0 +1,27 @@
+{
+  "kind": "offline_native_weight_fixture_preflight",
+  "status": "failed",
+  "utc_timestamp": "2026-11-20T06:26:12.884575+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "process_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "DISABLE_SAFETENSORS_CONVERSION": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+  "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+  "scope": "Technical synthetic fixture only; no study scores. Python external socket/DNS hooks blocked, no global configuration changes.",
+  "error": {
+    "type": "ImportError",
+    "message": "cannot import name 'is_offline_mode' from 'transformers.utils' (/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/utils/__init__.py)",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 24, in <module>\nImportError: cannot import name 'is_offline_mode' from 'transformers.utils' (/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/utils/__init__.py)\n"
+  },
+  "network_attempts": [],
+  "wall_clock_seconds": 1.63722554204287,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  }
+}

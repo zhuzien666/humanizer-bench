@@ -1,0 +1,62 @@
+{
+  "kind": "offline_native_weight_fixture_preflight",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T06:29:19.018238+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "process_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "DISABLE_SAFETENSORS_CONVERSION": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+  "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+  "scope": "Technical synthetic fixture only; no study scores. Python external socket/DNS hooks blocked; no global configuration changes.",
+  "previous_failure": {
+    "path": "results/essay-demo_hc3_offline-preflight_20261120-062612.json",
+    "diagnosis": "Preflight used an outdated public-import location for is_offline_mode; actual pinned library imports the public function from huggingface_hub. Original stopped before model load with zero network attempts."
+  },
+  "fixture_text": "This is a technical software fixture. It checks local weight loading and complete token handling. It is not a research sample.",
+  "score": 0.013172055594623089,
+  "native_details": {
+    "status": "completed",
+    "input_tokens": 26,
+    "input_limit_hit": false,
+    "blank_input": false,
+    "score": 0.013172055594623089,
+    "logits": [
+      [
+        2.1989917755126953,
+        -2.1174063682556152
+      ]
+    ],
+    "wall_clock_seconds": 4.044607333024032
+  },
+  "model": {
+    "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+    "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+    "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+    "trust_remote_code": false,
+    "max_tokens": 512,
+    "truncation": false,
+    "score_class": "ChatGPT",
+    "ai_class_index": 1,
+    "training": "Published HC3 checkpoint; no additional training",
+    "device": "cpu",
+    "threshold": 0.5,
+    "threshold_rule": "strict >; fixed before test",
+    "empty_input_policy": "neutral 0.5 without inference"
+  },
+  "cached_binary": {
+    "path": "/Users/zienzhu/.cache/huggingface/hub/models--Hello-SimpleAI--chatgpt-detector-roberta/snapshots/d2b342c61775d5dd0221808a79983ed3b86ffd86/pytorch_model.bin",
+    "sha256": "de2c7f8f590b0acd7866b18d5561b9d27e82d31a3dc24a8909658d2a8149ed94"
+  },
+  "offline_constants_confirmed": true,
+  "network_attempts": [],
+  "wall_clock_seconds": 4.51923724997323,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  }
+}
