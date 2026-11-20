@@ -1,0 +1,15 @@
+{
+  "kind": "local_mlx_resource_probe",
+  "utc_timestamp": "2026-11-19T23:31:40.947668+00:00",
+  "command": [
+    "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "-c",
+    "import json,mlx.core as mx; print(json.dumps({\"gpu_available\":mx.is_available(mx.gpu)})); print(mx.device_info(mx.gpu) if mx.is_available(mx.gpu) else \"No available GPU\")"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: [metal::load_device] No Metal device available. This typically occurs in headless, sandboxed, or virtualized macOS sessions where the GPU is not accessible.\n",
+  "model_loaded": false,
+  "inference_performed": false,
+  "wall_clock_seconds": 0.0986024999874644
+}

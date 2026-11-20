@@ -1,0 +1,81 @@
+{
+  "kind": "fixed_related_software_source_download",
+  "utc_timestamp": "2026-11-20T05:58:45.677199+00:00",
+  "source_commit": "91cd8d492b7243a5855cccec37e461bfdc1e9d7e",
+  "entries": [
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/eval/evaluator.py",
+      "upstream_path": "src/eval/evaluator.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/evaluator.py",
+      "sha256": "b473d2ea46a60ea2855f9d893fecb936cf4c4eeaf2575d8e8c14d594064c1521",
+      "bytes": 78594
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/eval/_metrics_basic.py",
+      "upstream_path": "src/eval/_metrics_basic.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/_metrics_basic.py",
+      "sha256": "b8f5f013d3f3049d828885efa8b07ec4ffc16f0e5975d432eacefc788543eb43",
+      "bytes": 2497
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/eval/_asr.py",
+      "upstream_path": "src/eval/_asr.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/_asr.py",
+      "sha256": "ea1956a797a2b5f03c3c06968330b8757be0e0bedf74111f178c5488762fb19d",
+      "bytes": 36934
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/eval/_utils_loader.py",
+      "upstream_path": "src/eval/_utils_loader.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/_utils_loader.py",
+      "sha256": "e5ebce1c05ef2cdf0675b5448c64755c99287ee2a77868f31ae63298e8c45bf9",
+      "bytes": 3498
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/eval/__init__.py",
+      "upstream_path": "src/eval/__init__.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/__init__.py",
+      "sha256": "c29883f1775e410e48a6c662497eae27ad43206f5137b9192ad769911c1dbf08",
+      "bytes": 74
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/mgt_eval.py",
+      "upstream_path": "src/mgt_eval.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/mgt_eval.py",
+      "sha256": "43b7589345b5c6c5354cda7695e92a5bd5195c89dfa8b98b592eeb5a14ea66cb",
+      "bytes": 197
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/dataset_builder/attacks/base.py",
+      "upstream_path": "src/dataset_builder/attacks/base.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/dataset_builder/attacks/base.py",
+      "sha256": "a1efdf2751836af203edb573ef383772e86f7f7831b901baee70e3c35ce97f6f",
+      "bytes": 518
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/src/dataset_builder/quality_metrics.py",
+      "upstream_path": "src/dataset_builder/quality_metrics.py",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/dataset_builder/quality_metrics.py",
+      "sha256": "37b2b9f840633c2c311f3656875241c07160f56967eb88edce3e4dc39781be5c",
+      "bytes": 16811
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/requirements.txt",
+      "upstream_path": "requirements.txt",
+      "status": "completed",
+      "path": "references/joss_scope/mgteval-source-91cd8d4/requirements.txt",
+      "sha256": "d7c53ee70e73e379f1848d1559e86c43797f7ec02dfa4c6d90cd128084b54453",
+      "bytes": 3610
+    }
+  ],
+  "wall_clock_seconds": 2.333795959013514,
+  "scope": "Read-only source inspection; no imported upstream code or model inference"
+}

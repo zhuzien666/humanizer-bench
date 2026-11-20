@@ -1,0 +1,39 @@
+{
+  "kind": "fulltext_chunk_plan_preflight",
+  "utc_timestamp": "2026-11-20T00:14:01.248660+00:00",
+  "dataset": "ASAP 2.0 text-only selected human reference",
+  "actual_corpus_size": 40,
+  "split": "development and held-out text validation only; no scoring",
+  "seed": 0,
+  "threshold": null,
+  "models": [
+    {
+      "detector": "fast_detect_gpt",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "rows": 40,
+      "chunk_count": 71,
+      "max_chunks_per_text": 4,
+      "all_characters_covered": true
+    },
+    {
+      "detector": "hc3_roberta",
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "rows": 40,
+      "chunk_count": 71,
+      "max_chunks_per_text": 4,
+      "all_characters_covered": true
+    }
+  ],
+  "detectors_scored": false,
+  "archive": "results/asap2-text_two-tokenizers_chunk-preflight_20261120-001401.jsonl",
+  "archive_sha256": "84a925780739a148c85f457e1c7d07acb046f4d181f480f7310bd5c211c7f5d6",
+  "status": "passed",
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "wall_clock_seconds": 1.5808273750008084
+}

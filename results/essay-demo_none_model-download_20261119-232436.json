@@ -1,0 +1,106 @@
+{
+  "kind": "pinned_model_download",
+  "utc_timestamp": "2026-11-19T23:24:36.859469+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "status": "completed",
+  "models": [
+    {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "snapshot": "/Users/zienzhu/.cache/huggingface/hub/models--Hello-SimpleAI--chatgpt-detector-roberta/snapshots/d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 1325,
+          "sha256": "cfe39d6909fc28e5b052f246aee702dfaf5537130ad8a939d5b88f76319aafa9"
+        },
+        {
+          "name": "config.json",
+          "bytes": 858,
+          "sha256": "b741814a2ba813ebc8a2c0bcc884fd75ef1090b3f9579d00f6a626aa2db8d200"
+        },
+        {
+          "name": "merges.txt",
+          "bytes": 456356,
+          "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862"
+        },
+        {
+          "name": "pytorch_model.bin",
+          "bytes": 498657517,
+          "sha256": "de2c7f8f590b0acd7866b18d5561b9d27e82d31a3dc24a8909658d2a8149ed94"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 280,
+          "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 2108689,
+          "sha256": "c0357d1e8e452c9889186ea0fb8556b467b27831f4fece84de608e17a42b0c2a"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 391,
+          "sha256": "3fa134526146aaf592251cf5efeef0d10f01e1dde948108ea576b37410d477db"
+        },
+        {
+          "name": "vocab.json",
+          "bytes": 798293,
+          "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+        }
+      ],
+      "status": "downloaded"
+    },
+    {
+      "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "snapshot": "/Users/zienzhu/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 612,
+          "sha256": "22112370a61fd1cb3b22946979100f3b74fd3d45f6c445393ebd7a8d744f70d6"
+        },
+        {
+          "name": "config.json",
+          "bytes": 721,
+          "sha256": "efc145d2f53d6d6ef2639be0556b4ecf6faac6cf8a7199ad2b7bb5ebcf443bdd"
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 4077480215,
+          "sha256": "d7182d886f93a9efa73d6d556ee33ffe839a4e09e15965eeef46f295ab5b503d"
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 52381,
+          "sha256": "525940738b16d210fdfd692a24752d050c15a50cbe208dd82b06204d640d687b"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 414,
+          "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 1961548,
+          "sha256": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49"
+        },
+        {
+          "name": "tokenizer.model",
+          "bytes": 587404,
+          "sha256": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 138039,
+          "sha256": "e8fbcfef34d855dba2c7f1d91a2c5470cf493d00ecfd06488ce21e45325bc8ae"
+        }
+      ],
+      "status": "downloaded"
+    }
+  ],
+  "inference_performed": false,
+  "wall_clock_seconds": 162.03310337499715
+}

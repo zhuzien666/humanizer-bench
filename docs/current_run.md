@@ -1,4 +1,97 @@
-# Completed local research checkpoint
+# Current checkpoint: first JOSS essay demonstration complete
+
+2026-11-20 UTC /2026-11-19 local. Workspace
+`/Users/zienzhu/Developer/humanizer-bench`, branch`sprint`. No model, pytest or plot
+worker remains active. No push,projectPR or gh. README/CLI/registry unchanged from
+f1a5c41; earlier empirical paper unchanged from419276a. User approved the verified
+text-only subset and full-document chunk adaptations. Do not restart inference
+for another analysis angle. Preserve every earlier audit and quality failure.
+
+## Accepted source and outcomes
+
+Generation sourcee8a1e36; scoring/analysis sourcea4f8761 with offline amendment,
+registration `results/registrations/essay_matrix_offline_v2.json`.
+Frozen case manifest `results/datasets/asap2_text_main_cases_v1/manifest.json`:
+30 shared human essays+30Qwen+30Mistral,90 unique original texts, task23349.
+All60 generations naturally terminate; complete raw archives and models/settings
+are retained. No quality or length filtering after sampling.
+
+Acceptance: `results/asap2-text_two-generators_acceptance_20261120-065815.json`.
+Analysis: `results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json`.
+Gate: `results/asap2-text_two-generators_matrix-validation_20261120-065609-783648.json`.
+Actual totals720scores/120rewrites/12cells/8paired drops/2generator recall contrasts.
+Independent point/AUROC recount difference0. Site-disabled built-wheel analysis
+imports NO torch/transformers/datasets/mlx/numpy:
+`results/asap2-text_two-generators_analysis-isolation_20261120-065606.json`.
+Native core byte hashes match built wheel. This is local isolation, not cross-
+machine relocation or an independent user's adoption.
+
+CleanFast(fulltext) accuracy.9333,TPR1.0,FPR.1333,abstention0 for bothgenerators.
+HC3(fulltext): FPR0,abstention0, QwenTPR1/30/AUC1.0/accuracy.5167;
+MistralTPR14/30/AUC.9956/accuracy.7333. Native thresholds were frozen, not retuned.
+HC3human max.006353<AIQwen min.022110, butQwenAI median.270449<.5.
+This is ranking versus transported operating point (also chunk-adaptation scope),
+not proof of no signal or universal model rankings. WilsonFPR0/30 upper.1135.
+Perfect empirical bootstrap boundaries are not population certainty.
+
+Mainrewrite8/8 prespecified score-blind notes complete:
+`results/asap2-text_two-generators_main-rewrite-quality_20261120.json` andjournal.
+Source-output20 reviews also saved. SingleAI-assisted, not human annotation or
+strict-equivalence certification. Historical strict/dual failures stay failed.
+Full rewrite profile `results/asap2-text_two-generators_rewrite-change-profile_20261120-065815.json`:
+Qwen20/30 onlywhitespace/**emphasis changes under declaredrule; Mistral4/30exactly
+unchanged. Do not infer strong-humanizer resistance from weak edits. HC3Mistral
+rewrite four losses+two recoveries; show ASRdenominator andnetdrop separately.
+Allwhole-doc abstention0; tiny neutralchunk fraction is separate. Lengthprofile
+`results/asap2-text_two-generators_clean-lengths_20261120-061330.json`.
+
+## Recovery is evidence, not an accepted v1 run
+
+V1Qwen PID75243/session4374 was stopped137 after60rewrites/186scores on discovery
+of optionalTransformer .bin backgroundconversion/PRroute. Originalrunning summary
+andindex remain historical incomplete snapshots; separate recovered manifest is
+under`results/essay-demo-main/qwen/*.interrupted-recovered.json`. Publicread-only
+metadata sees only2023botPR,parentmatcheshead; not a complete trafficlog.
+V2workers set fourprocess-local offline/conversion/telemetry flags beforeimports,
+assert actualHuboffline state. No globalconfiguration/dependency/weightchange.
+Corrected HC3offlineweight/socketguard preflight062919 passes0externalattempts;
+earlier062612 import-location failure retained. Replayproof
+`results/essay-demo_qwen_offline-replay-validation_20261120-063655.json`:
+all186 overlap scores identical,maxdifference0, no decisions/abstention changes,
+all60rewrites identical,humanizer_loaded=False. Original186 are not extra samples.
+All finalraw archives under`results/essay-demo-offline-v2/{qwen,mistral}/`.
+
+## Deliverables and verification
+
+- Chinese fullreport:`docs/essay_matrix_report.md`.
+- JOSSlocaldraft:`paper/joss_draft.md` (~1738whitespacewords including draftnotes).
+- Evidenceindex:`paper/essay_evidence.md`; Python guide:`docs/python_workflow.md`.
+- SixscoreJSONLexports,120rows perfile (2detectors×60texts):
+  `results/essay-demo-exports/20261120-065815/manifest.json`, exact720-row replay.
+- Rates andlengthfigures:`paper/figures/essay_{rates,lengths}_20261120-065858-563404`
+  PNG/SVG/PDF. Manifest065858 andvisualQA070424 inresults. BothPNGs actuallyviewed,
+  no clipping/overlap; PDF/SVGsamefigureexports, not separatelyrasterreviewed.
+  Nonfatalfontcachepermissionwarnings retained inQA; no globalpermissionchange.
+- Latestpytest **409 passed in60.80s(0:01:00)**:
+  `results/software_full-suite_20261120-063048.json`. NoPython source changedsince;
+  exactfingerprintaudit`results/software_final-source-audit_20261120-070424.json`.
+  Do not claim another suiteexecution. Source/nativecore unchanged whiledocsfinalized.
+- FixedMGTEvalsourcecomponentcomparison+methodreferences retained; no modularity/
+  bootstrap/ASR/prediction-archive uniqueness claim. Fullplatformcomparison notrun.
+- DrClawexamples read only; followed evidence→claim→manuscript tracking, retained
+  nulls/failures and separate package validation. No externaltracker/syncwrites.
+
+## Next direction awaiting maintainer choice
+
+A nonblocking question was sent: prioritize a portable example bundle/independent
+user trial (recommended forJOSS) versus more held-out tasks. Do not start another
+corpus/model experiment or choose a new scientific scope without the answer.
+Archive tools currently use registered local paths; relocation needs validation.
+Independentuserfeedback, author/affiliation/funding and realhumanreview, public
+active-development eligibility remain unverified. JOSSdraft is not submissionready;
+no remotepublication or fabricatedcommunityhistory. All core localdemo work isdone.
+
+# Completed first-stage local research checkpoint
 
 The authorized sequence is complete: the amended four-control P3 matrix, fixed
 RAID transfer, numerical reassessment, independent reviews and finished paper.

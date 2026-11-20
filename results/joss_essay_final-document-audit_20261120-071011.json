@@ -1,0 +1,31 @@
+{
+  "kind": "final_local_document_audit",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T07:10:11.257433+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "documents": [
+    {
+      "path": "paper/joss_draft.md",
+      "sha256": "43b03bc761d5b5ce475faae4bd848fd06c468892372276fdc04043f1b9b43ae9",
+      "whitespace_words": 1739
+    },
+    {
+      "path": "paper/essay_evidence.md",
+      "sha256": "acdd4b479776efddf72853955933afd470e3987dcd7c6fe81ad861e47f17ef58",
+      "whitespace_words": 707
+    },
+    {
+      "path": "docs/essay_matrix_report.md",
+      "sha256": "76cadcc5376ce39f9360d30356b2cfa7ea87aa3ff37becc639e2ea9d372ad861",
+      "whitespace_words": 910
+    },
+    {
+      "path": "docs/python_workflow.md",
+      "sha256": "06547c9923e676e630ad5da8595fed302a614862ef829d7cfc5582c285aafaae",
+      "whitespace_words": 1080
+    }
+  ],
+  "concrete_local_paths_checked": 62,
+  "missing": [],
+  "scope": "Concrete local source/image links and exact document hashes. No external-user adoption, human author review, rendered journal PDF or submission readiness asserted."
+}

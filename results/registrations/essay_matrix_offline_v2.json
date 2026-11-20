@@ -1,0 +1,94 @@
+{
+  "kind": "prospective_offline_essay_matrix_registration_v2",
+  "utc_timestamp": "2026-11-20T06:33:42.505239+00:00",
+  "source_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "files": {
+    "scripts/run_essay_matrix.py": "4d9cc87e7ed2d1fad384fbaa8ed33cfe6b21803fda3928ec4a0a4803ed4b1d31",
+    "scripts/run_experiment.py": "f56590e9dae6e493e58eb198edab2237db570b04272591c5880126d01f39e42a",
+    "scripts/essay_components.py": "d3c7a57b9c53b73e4c54757acb8057a7c518bab7fb2517899d54089c3da6e68d",
+    "scripts/analyze_essay.py": "4b51aea184b9d98719c695d843fcc94fca631e34232c6b6cb8f563c6ed445892",
+    "scripts/configs/essay_matrix_qwen.json": "4f599a4f1c6fc2e31b885323611face83ecf4fb73889b037d3b035f78cbc18bf",
+    "scripts/configs/essay_matrix_mistral.json": "3cb3989c4923f0b60e4945eb5469bcb728dc39d6bf7cc78f751a979d8666819c",
+    "docs/essay_matrix_protocol.md": "ca9954bbe91eb1da0ddc32af8c111a2f43455bbb0d7d578edbec47ba00f4cf60",
+    "humanizer_bench/runner.py": "c82d33c187fbc760abb6f3a180b338447c16df1939204d12b1acb615e1d479d5",
+    "humanizer_bench/detectors/fulltext.py": "9df58dc54a1b9da74cca469638d4f8d0615c81b70ee05397f14ea54081f20615",
+    "humanizer_bench/detectors/hc3_roberta.py": "4fa7784da7a1e7cf48216b56509fbd3a6b3174c28324d8f970c50508ac8c9472",
+    "humanizer_bench/detectors/fast_detect_gpt.py": "5c3fd13a002bb4faf88cdb6997b12496ee6b5a926061e974e604944e6588d93c",
+    "humanizer_bench/attacks/instruct_paraphrase.py": "667a15b656831a8643cfc0528bc7421f40559f4a312fc932d0be75dfc4993d09",
+    "humanizer_bench/attacks/sentence_merge.py": "74de079b76aad7fe35410ea1a719b7f90433fa84c6cf120e3c8c69766b052727",
+    "humanizer_bench/datasets/saved.py": "a6756482e28fbca91b2e5e5497e5e91c53992cc65c80f6c316e8eb3bfb5fd328",
+    "humanizer_bench/metrics/core.py": "249ad85ee8c5d72bb995c462eada90c862df34bcc417737cd8bbe598f9643dc4",
+    "results/datasets/asap2_text_main_cases_v1/qwen.jsonl": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52",
+    "results/datasets/asap2_text_main_cases_v1/mistral.jsonl": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269",
+    "results/datasets/asap2_text_main_cases_v1/manifest.json": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9",
+    "results/asap2-text_qwen_generation-main-v1.generations.jsonl": "174100aef37ff72bdb0a5d122ee0836d0683d15a0a0438db7b3ae1bad6b4da2f",
+    "results/asap2-text_mistral_generation-main-v1.generations.jsonl": "1d6efc5224b24d7ec9430df7dec72d971f5017ab351754ea6cfa0932351e1393",
+    "results/asap2-text_two-controls_rewrite-pilot-review_20261120.json": "8ca633b2505606e354ef002ba2559d6b4124b101bae0f182daef9d8d67ea769b",
+    "results/asap2-text_two-generators_main-quality-review_20261120.json": "eb87b6b5ae9e05e9897a326f76fe2a7a706700340906b0fd602a502a5cd62715",
+    "results/asap2-text_main-generation-v1.quality-review.jsonl": "02730c2112e16f31cf9c245bb1d5dc9f04a359f6c58eacbfb2f6b692f02ab016",
+    "results/essay_matrix_v1.tokenizer-preflight.json": "e56544a0c13c558705e222cce20234668491df177f6d991bfcd48181135c23de",
+    "results/software_full-suite_20261120-055434.json": "83a8229902cb88d0f2ef778ad17800428da4cf1aab3180a5212a1b195a1416f6",
+    "docs/essay_matrix_offline_amendment.md": "a598fe25deb79bd7f741dcecbbbb7abc242188541bc67e7f5547eb1dc3ab9c29",
+    "scripts/configs/essay_matrix_qwen_offline_v2.json": "a535668902f0dd14e8b695e80bed2e3283ac16bd07b15a9514a6b5bf8e19a169",
+    "tests/test_essay_offline_policy.py": "4de58eaf08773c852f660d94c27269c214e4eb3fa8ee8f0f5f761b2332c58e71",
+    "results/essay-demo_hc3_offline-preflight_20261120-062919.json": "3cd50a3192eb353318884b1c2d1edd8ecce0b474b251450e10d38acbec6c03b6",
+    "results/essay-demo_hc3_conversion-audit_20261120-062152.json": "b83c3814a7713d2edd807a49b7bcf9c55ee94bc77c9430c966101b72f02a9ec4",
+    "results/essay-demo_qwen_matrix-interruption_20261120-062451.json": "fdef3771e80a927403ea02b0ad1e956a597e44c95f0924eb13dbdc0ab516d898",
+    "results/software_full-suite_20261120-063048.json": "95861e48bc3e8feaf256e0e3509bfb12fb5eb266fb5ca425675f0fa45352cf6c",
+    "results/registrations/essay_matrix_v1.json": "2c4e1dd9b3a7b925c053154643cbcace887177121bcf2a6b1febd6058d51a420",
+    "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.interrupted-recovered.json": "796f017e66804db6d7cdbffeabb4332fe23714ee531d17e10d3126198f54ba1c",
+    "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.rewrites.jsonl": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5",
+    "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.scores.jsonl": "b27ac66adfdf2e70153f0b5a535808768f4d6dd339777cb16067a4275eef00a2"
+  },
+  "preflight_passed": true,
+  "case_configs": {
+    "qwen": "scripts/configs/essay_matrix_qwen_offline_v2.json",
+    "mistral": "scripts/configs/essay_matrix_mistral.json"
+  },
+  "source_preparation": {
+    "path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+    "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9"
+  },
+  "rewrite_pilot_review": {
+    "path": "results/asap2-text_two-controls_rewrite-pilot-review_20261120.json",
+    "sha256": "8ca633b2505606e354ef002ba2559d6b4124b101bae0f182daef9d8d67ea769b"
+  },
+  "base_registration": {
+    "path": "results/registrations/essay_matrix_v1.json",
+    "sha256": "2c4e1dd9b3a7b925c053154643cbcace887177121bcf2a6b1febd6058d51a420"
+  },
+  "offline_preflight": {
+    "path": "results/essay-demo_hc3_offline-preflight_20261120-062919.json",
+    "sha256": "3cd50a3192eb353318884b1c2d1edd8ecce0b474b251450e10d38acbec6c03b6"
+  },
+  "interruption": {
+    "path": "results/essay-demo_qwen_matrix-interruption_20261120-062451.json",
+    "sha256": "fdef3771e80a927403ea02b0ad1e956a597e44c95f0924eb13dbdc0ab516d898"
+  },
+  "execution_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "DISABLE_SAFETENSORS_CONVERSION": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "replay_requirements": {
+    "source_summary": {
+      "path": "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.interrupted-recovered.json",
+      "sha256": "796f017e66804db6d7cdbffeabb4332fe23714ee531d17e10d3126198f54ba1c"
+    },
+    "preserved_partial_scores": 186,
+    "score_tolerance": 1e-12,
+    "exact_decisions_and_abstention": true,
+    "no_humanizer_execution_on_qwen_replay": true
+  },
+  "actual_unique_corpus_size": 90,
+  "expected_score_rows": 720,
+  "expected_rewrite_rows": 120,
+  "expected_cells": 12,
+  "expected_paired_differences": 8,
+  "expected_generator_contrasts": 2,
+  "seed": 0,
+  "n_bootstrap": 4000,
+  "threshold": 0.5,
+  "scope": "Execution-locality amendment only. Native models, scoring, thresholds, corpus, attack prompts/settings and statistical plan unchanged. V1 remains incomplete; no effect values inspected."
+}

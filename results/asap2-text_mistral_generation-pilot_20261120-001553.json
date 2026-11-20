@@ -1,0 +1,50 @@
+{
+  "kind": "registered_development_generation",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T00:15:53.474984+00:00",
+  "git_commit": "7c26275c7005048885eb8dbd82d5b952e2ab4f1a",
+  "source_registration": "results/registrations/essay_text_pilot_v1.json",
+  "registration_sha256": "676c5ebfefc89cd82707792fae37166ba82d97552cd2348c3f5162fd11161578",
+  "model": {
+    "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+    "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1536
+  },
+  "dataset": "ASAP 2.0 text-only",
+  "split": "development",
+  "task_ids": [
+    "asap2:23337"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "expected_corpus_size": 4,
+  "actual_corpus_size": 4,
+  "detectors": [],
+  "attacks": [],
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "archive": "results/asap2-text_mistral_generation-pilot-v1.generations.jsonl",
+  "unique_outputs": 4,
+  "generated_tokens": [
+    819,
+    733,
+    542,
+    724
+  ],
+  "archive_sha256": "6bcf763da2477abf85a0591336441ff0ba9048c4adfccd2f6898d945117fd839",
+  "archive_bytes": 344553,
+  "wall_clock_seconds": 193.90179804101354
+}

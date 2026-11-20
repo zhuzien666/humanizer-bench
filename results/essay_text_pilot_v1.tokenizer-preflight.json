@@ -1,0 +1,48 @@
+{
+  "kind": "tokenizer_only_pilot_preflight",
+  "utc_timestamp": "2026-11-20T00:11:26.440290+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "checks": [
+    {
+      "key": "qwen",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "input_tokens": 3474,
+      "prompt_sha256": "0b6365c6ae6d56670aa3dea299c7ef1df89d8e107d5083a41e00b8b72c02eda0",
+      "template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "template_type": "str",
+      "input_within_limit": true
+    },
+    {
+      "key": "mistral",
+      "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "input_tokens": 3824,
+      "prompt_sha256": "88c5b122ca93a1e81e9d5de0518efee4ea9f27a7911f279830791de5e52e44c7",
+      "template_sha256": "823ad254a68aa136083ae933fbe9dc7058c9354dd15c81fb2c473c57cc33f393",
+      "template_type": "dict",
+      "input_within_limit": true
+    }
+  ],
+  "model_inference_performed": false,
+  "status": "passed",
+  "dataset": "ASAP 2.0 text-only",
+  "actual_corpus_size": 1,
+  "split": "development",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "threshold": null,
+  "detectors": [],
+  "attacks": [],
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "retained_failure": "results/essay_text_pilot_v1.tokenizer-preflight-failure.json",
+  "wall_clock_seconds": 0.5650822499883361
+}

@@ -608,3 +608,34 @@ overlap, preserving original data and requiring exact discrete decisions plus
 1e-12 bounded-score agreement. Then complete unchanged Mistral in offline GPU
 mode. The new accepted matrix still has90 sources/720scores/120rewrites; the
 interrupted run remains incomplete and contributes no extra independent samples.
+
+## 31. Accept the bounded software example and keep ranking/quality limits
+
+The offline v2 matrix and archive-only Gate pass:90 distinct original texts,
+720 accepted score rows,120 shared rewrites,12 cells,8 paired drops and2 generator
+recall contrasts. Independent point/AUROC recount difference0; all186 interrupted
+overlaps exactly match and no humanizer was loaded for replay. A built-wheel core
+with site packages disabled performs the actual analysis without model imports.
+Acceptance is `results/asap2-text_two-generators_acceptance_20261120-065815.json`.
+
+At fixed settings, Fast fulltext catches30/30 per generator but flags4/30 human
+references. HC3 has0/30 false positives, yet catches1/30 Qwen and14/30 Mistral,
+with AUROC1.0000 and0.9956 respectively. Report ranking separately from the
+transported decision point; do not retune on these labels. Bootstrap boundaries
+of[1,1] or[0,0] are empirical, not proof of population certainty. Keep Wilson
+boundary uncertainty and the single-task/source/unknown-author limits.
+
+The posthoc retained-text profile finds20/30 Qwen instruction outputs differ
+only under the explicit whitespace/emphasis rule;4/30 Mistral outputs are exactly
+unchanged. Do not call low attack success strong-humanizer resistance. All8
+prespecified rewrite reviews remain single AI-assisted notes with no new fidelity
+qualification. HC3×Mistral instruction has four losses and two recoveries, so
+conditional ASR and net accuracy change must both be shown.
+
+Complete Chinese results: `docs/essay_matrix_report.md`; evidence bridge:
+`paper/essay_evidence.md`; software manuscript:`paper/joss_draft.md`. All6 per-
+condition score exports exactly reproduce720 canonical rows. Both figure PNGs
+were viewed; same-figure SVG/PDF exports have saved hashes. Current Python source
+fingerprints match the409-test run. Original README/CLI/registry and empirical
+paper remain unchanged. Continue only after a maintainer direction choice for
+the next phase; no additional model/corpus is needed to rescue these outcomes.

@@ -1,0 +1,9 @@
+{
+  "kind": "source_tokenizer_preflight",
+  "status": "failed",
+  "utc_timestamp": "2026-11-19T23:31:16.409922+00:00",
+  "error_type": "LocalEntryNotFoundError",
+  "diagnosis": "The exploratory driver requested the unqualified main alias with local_files_only=True. The HC3 checkpoint was downloaded by pinned revision, so a main ref was not cached. This was not a missing weight download or a measured detector failure.",
+  "scoring_or_generation_performed": false,
+  "remedy": "Use the already downloaded explicit HC3 revision; do not change global cache/network settings."
+}

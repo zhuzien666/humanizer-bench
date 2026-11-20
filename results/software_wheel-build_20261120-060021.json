@@ -1,0 +1,29 @@
+{
+  "kind": "isolated_wheel_build",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:00:21.027928+00:00",
+  "command": [
+    "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "-m",
+    "pip",
+    "wheel",
+    "--no-deps",
+    "--no-build-isolation",
+    "/private/tmp/humanizer-wheel-check-niz80wbb/source",
+    "--wheel-dir",
+    "/private/tmp/humanizer-wheel-check-niz80wbb/dist"
+  ],
+  "exit_code": 0,
+  "stdout": "Processing /private/tmp/humanizer-wheel-check-niz80wbb/source\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: humanizer-bench\n  Building wheel for humanizer-bench (pyproject.toml): started\n  Building wheel for humanizer-bench (pyproject.toml): finished with status 'done'\n  Created wheel for humanizer-bench: filename=humanizer_bench-0.0.1-py3-none-any.whl size=61099 sha256=7b6887917c792b33ec89d918559499b6bdce161eaa28dd7e36f941e46615bfc3\n  Stored in directory: /private/var/folders/nv/zmjlgxhd23z9qk0d7yy68v1w0000gn/T/pip-ephem-wheel-cache-kzi29bti/wheels/a2/52/ea/eb19002a8ac34d43b32228c64bbe1a03b528b6edf7accd4b20\nSuccessfully built humanizer-bench\n",
+  "stderr": "WARNING: The directory '/Users/zienzhu/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n\n[notice] A new release of pip is available: 26.2.2 -> 26.3\n[notice] To update, run: /Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pip install --upgrade pip\n",
+  "temporary_directory": "/private/tmp/humanizer-wheel-check-niz80wbb",
+  "wall_clock_seconds": 6.2432283330126666,
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "scope": "Build copied package source without optional dependencies or changes to model environment. Not a fresh model installation.",
+  "wheels": [
+    {
+      "path": "/private/tmp/humanizer-wheel-check-niz80wbb/dist/humanizer_bench-0.0.1-py3-none-any.whl",
+      "sha256": "7b6887917c792b33ec89d918559499b6bdce161eaa28dd7e36f941e46615bfc3"
+    }
+  ]
+}

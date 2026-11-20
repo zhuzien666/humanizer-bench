@@ -1,0 +1,35 @@
+{
+  "kind": "software_full_suite",
+  "utc_timestamp": "2026-11-20T00:10:22.716403+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "command": [
+    "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 18%]\n........................................................................ [ 37%]\n........................................................................ [ 55%]\n........................................................................ [ 74%]\n........................................................................ [ 93%]\n...........................                                              [100%]\n387 passed in 57.54s\n",
+  "last_line": "387 passed in 57.54s",
+  "producer_hashes": {
+    "humanizer_bench/generation.py": "3fe89193c18d83b19130eab979e5aa5212b7a77922e1541849293cd3082b0764",
+    "humanizer_bench/mlx_generation.py": "e5caf2e6eef2ad4c1879d5ebcbcaca64d7a4c5a349de101a2638ec62ca10040d",
+    "humanizer_bench/detectors/fulltext.py": "da7b0b45f16baad26f814c7066b535b053d20a59c14d3fae481a952e029baa34",
+    "humanizer_bench/detectors/hc3_roberta.py": "4fa7784da7a1e7cf48216b56509fbd3a6b3174c28324d8f970c50508ac8c9472",
+    "scripts/prepare_essay_demo.py": "6430d7e8b3b0619ac8941a0aa2322af98ea066eb0362c4a3859d34f8398119b8",
+    "scripts/run_essay_pilot.py": "634f7e7f39377c69e253d609ffda0e3c32a9a2b7ec6e6105758704c2dcf02549"
+  },
+  "before_changes_baseline": "377 passed in 61.42s (0:01:01)",
+  "red_checks": [
+    "Missing fulltext and MLX generation modules: two collection errors before implementation",
+    "Partial failure output regression: missing failure_details before fix",
+    "Opposing judged chunks: fabricated neutral score before tie handling fix"
+  ],
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "pytest": "9.1.1"
+  },
+  "wall_clock_seconds": 59.98636220797198
+}

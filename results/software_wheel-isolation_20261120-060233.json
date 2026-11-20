@@ -1,0 +1,25 @@
+{
+  "kind": "isolated_built_wheel_api_smoke",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:02:33.272707+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "wheel": {
+    "path": "/private/tmp/humanizer-wheel-check-niz80wbb/dist/humanizer_bench-0.0.1-py3-none-any.whl",
+    "sha256": "7b6887917c792b33ec89d918559499b6bdce161eaa28dd7e36f941e46615bfc3"
+  },
+  "interpreter": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+  "flags": [
+    "-I",
+    "-S"
+  ],
+  "scope": "Built wheel unpacked into a temporary install directory; site packages and environment paths disabled. No optional model imports, inference or new dependency installation. This is an isolation smoke check, not a full pip-fresh-environment test.",
+  "verification_program": "import sys,json,tempfile\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nimport humanizer_bench\nfrom humanizer_bench.datasets.base import Example\nfrom humanizer_bench.attacks.sentence_merge import SentenceMergeAttack\nfrom humanizer_bench.detectors.heuristic import HeuristicDetector\nfrom humanizer_bench.detectors.fulltext import FullTextDetector\nfrom humanizer_bench.detectors.hc3_roberta import HC3RobertaDetector\nfrom humanizer_bench.generation import WritingTask,generate_to_archive,load_generations\nfrom humanizer_bench.runner import run_matrix\nfrom humanizer_bench.metrics import attack_success_rate\nitems=[Example(\"A short sentence. A somewhat longer sentence follows here.\",0,\"fixture:human\"),Example(\"First sentence. Second one. Third sentence. Fourth one.\",1,\"fixture:ai\")]\nmatrix=run_matrix([HeuristicDetector()],[SentenceMergeAttack(rate=1,seed=0)],dataset=items)\nassert len(matrix)==1\nwork=Path(tempfile.mkdtemp(prefix=\"isolated-archive-\"))\ntask=WritingTask(\"fixture:task\",\"Write a summary.\",\"A supplied fixture passage.\",{\"kind\":\"technical fixture\"})\ncalls=[]\ndef provider(request):\n calls.append(request)\n return {\"text\":\"A fixed technical fixture response.\"}\narchive=work/\"outputs.jsonl\"\ngenerate_to_archive([task],provider,archive,model={\"model_id\":\"fixture\",\"revision\":\"v1\"},seeds=[0])\ngenerate_to_archive([task],provider,archive,model={\"model_id\":\"fixture\",\"revision\":\"v1\"},seeds=[0])\nassert len(calls)==1 and len(load_generations(archive))==1\nHC3RobertaDetector(revision=\"d2b342c61775d5dd0221808a79983ed3b86ffd86\")\nadapted=FullTextDetector(HeuristicDetector(),lambda s:len(s),max_tokens=30)\nscore=adapted.score(items[1].text)\nassert adapted.last_details[\"covered_characters\"]==len(items[1].text)\nassert attack_success_rate([0,1,1],[1,1,0],[0,0,0])==1\nheavy=[name for name in (\"torch\",\"transformers\",\"datasets\",\"mlx\",\"numpy\") if name in sys.modules]\nassert not heavy,heavy\nprint(json.dumps({\"package_file\":humanizer_bench.__file__,\"site_disabled\":sys.flags.no_site,\"isolated\":sys.flags.isolated,\"optional_modules_imported\":heavy,\"matrix_cells\":len(matrix),\"verified_archive_replay_provider_calls\":len(calls),\"fulltext_chunks\":len(adapted.last_details[\"chunks\"]),\"source_checkout_on_path\":any(p==sys.argv[2] for p in sys.path)}))\n",
+  "exit_code": 0,
+  "stdout": "{\"package_file\": \"/private/tmp/humanizer-wheel-check-niz80wbb/installed/humanizer_bench/__init__.py\", \"site_disabled\": 1, \"isolated\": 1, \"optional_modules_imported\": [], \"matrix_cells\": 1, \"verified_archive_replay_provider_calls\": 1, \"fulltext_chunks\": 2, \"source_checkout_on_path\": false}\n",
+  "stderr": "",
+  "wall_clock_seconds": 0.8125128749525174,
+  "previous_failure": {
+    "path": "results/software_wheel-isolation_20261120-060214.json",
+    "diagnosis": "Smoke fixture omitted mandatory pinned HC3 revision. The constructor correctly rejected it before loading anything. Supply existing study revision; no package code or model environment changed."
+  }
+}

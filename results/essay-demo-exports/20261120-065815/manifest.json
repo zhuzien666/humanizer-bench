@@ -1,0 +1,114 @@
+{
+  "kind": "condition_score_exports",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:58:15.104713+00:00",
+  "acceptance": {
+    "path": "results/asap2-text_two-generators_acceptance_20261120-065815.json",
+    "sha256": "f145a09207bb4edcbf6510ad7d695159531e7102838c8ecc8d72c788d2c22e03"
+  },
+  "selection": "One complete file per generator and condition; all detector rows retained with text,label,source,chunk details. JSON reserialization only, no value transformation.",
+  "files": [
+    {
+      "path": "results/essay-demo-exports/20261120-065815/qwen.clean.scores.jsonl",
+      "sha256": "b180d1ff83d3340605fb39aaf68b9de1053182265403d1c7f21b094f0a98522f",
+      "generator": "qwen",
+      "condition": "clean",
+      "row_count": 120,
+      "detectors": [
+        "fast_detect_gpt_fulltext_charmean",
+        "hc3_roberta_fulltext_charmean"
+      ],
+      "label_counts": {
+        "0": 60,
+        "1": 60
+      }
+    },
+    {
+      "path": "results/essay-demo-exports/20261120-065815/qwen.sentence_merge.scores.jsonl",
+      "sha256": "5d6b6b13bef1ec9fc102fa322911a0499db9b613ab2cc3b88cc61fb1e2e737c2",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "row_count": 120,
+      "detectors": [
+        "fast_detect_gpt_fulltext_charmean",
+        "hc3_roberta_fulltext_charmean"
+      ],
+      "label_counts": {
+        "0": 60,
+        "1": 60
+      }
+    },
+    {
+      "path": "results/essay-demo-exports/20261120-065815/qwen.instruct_paraphrase.scores.jsonl",
+      "sha256": "ef66566690443a816de6fd42c026461853ae9ba0abf279ddc32137c6fdb30eb1",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase",
+      "row_count": 120,
+      "detectors": [
+        "fast_detect_gpt_fulltext_charmean",
+        "hc3_roberta_fulltext_charmean"
+      ],
+      "label_counts": {
+        "0": 60,
+        "1": 60
+      }
+    },
+    {
+      "path": "results/essay-demo-exports/20261120-065815/mistral.clean.scores.jsonl",
+      "sha256": "2fe8444836c59c96891622dcdab15a2de6d0aaa645b02d9513e8239544d237ff",
+      "generator": "mistral",
+      "condition": "clean",
+      "row_count": 120,
+      "detectors": [
+        "fast_detect_gpt_fulltext_charmean",
+        "hc3_roberta_fulltext_charmean"
+      ],
+      "label_counts": {
+        "0": 60,
+        "1": 60
+      }
+    },
+    {
+      "path": "results/essay-demo-exports/20261120-065815/mistral.sentence_merge.scores.jsonl",
+      "sha256": "8c9cbde29fa38e256f48eaaaab090141375ac863b3361ba5f41b54a2f3dc9160",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "row_count": 120,
+      "detectors": [
+        "fast_detect_gpt_fulltext_charmean",
+        "hc3_roberta_fulltext_charmean"
+      ],
+      "label_counts": {
+        "0": 60,
+        "1": 60
+      }
+    },
+    {
+      "path": "results/essay-demo-exports/20261120-065815/mistral.instruct_paraphrase.scores.jsonl",
+      "sha256": "65d23d774f75f608566b99f56123ac2f1dff736319fd36ad04d447f4e646b041",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase",
+      "row_count": 120,
+      "detectors": [
+        "fast_detect_gpt_fulltext_charmean",
+        "hc3_roberta_fulltext_charmean"
+      ],
+      "label_counts": {
+        "0": 60,
+        "1": 60
+      }
+    }
+  ],
+  "sources": {
+    "qwen": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.scores.jsonl",
+      "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+    },
+    "mistral": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.scores.jsonl",
+      "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+    }
+  },
+  "expected_total_rows": 720,
+  "actual_total_rows": 720
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "software_full_suite",
+  "utc_timestamp": "2026-11-20T00:25:11.664884+00:00",
+  "git_commit": "7c26275c7005048885eb8dbd82d5b952e2ab4f1a",
+  "command": [
+    "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 18%]\n........................................................................ [ 37%]\n........................................................................ [ 55%]\n........................................................................ [ 74%]\n........................................................................ [ 92%]\n............................                                             [100%]\n388 passed in 56.70s\n",
+  "last_line": "388 passed in 56.70s",
+  "producer_hashes": {
+    "scripts/run_essay_pilot.py": "2e1cd6d5e90dc7b85689a6b408fa47dd5be6fd1e695c31d57260237df89c0678",
+    "humanizer_bench/generation.py": "3fe89193c18d83b19130eab979e5aa5212b7a77922e1541849293cd3082b0764",
+    "humanizer_bench/mlx_generation.py": "e5caf2e6eef2ad4c1879d5ebcbcaca64d7a4c5a349de101a2638ec62ca10040d",
+    "humanizer_bench/detectors/fulltext.py": "da7b0b45f16baad26f814c7066b535b053d20a59c14d3fae481a952e029baa34",
+    "humanizer_bench/detectors/hc3_roberta.py": "4fa7784da7a1e7cf48216b56509fbd3a6b3174c28324d8f970c50508ac8c9472",
+    "tests/test_essay_generation_driver.py": "eedb743f7de740680d18950ba78c80f79d321d9f9042132d1d4788e32cea1125"
+  },
+  "red_check": "Registered non-pilot task/seed-count regression first failed with unsupported config_path; then passed after generalized driver",
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "pytest": "9.1.1"
+  },
+  "wall_clock_seconds": 59.006992875016294
+}

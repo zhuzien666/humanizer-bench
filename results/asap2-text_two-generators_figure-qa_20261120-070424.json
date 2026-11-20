@@ -1,0 +1,43 @@
+{
+  "kind": "figure_visual_review",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T07:04:24.337935+00:00",
+  "review_kind": "Single assistant visual inspection of both rendered PNGs, not external human review",
+  "source_manifest": {
+    "path": "results/asap2-text_two-generators_figures_20261120-065858-563404.json",
+    "sha256": "2ffefba1381dc22a7cef5948940e0e5125f9a46bc84a4a5adee3b692dc1ba1ca"
+  },
+  "observed": [
+    "Rate panels show the two detectors, separate AI generators and a once-counted shared human FPR; Wilson intervals, labels and legend are visible without overlap or clipping.",
+    "Length ECDF shows30 per source, with the human tail extending beyond both generator ranges; line styles/legend distinguish sources.",
+    "PNG visual inspection performed; SVG/PDF are exports of the same figures with saved hashes, not separately raster-rendered for inspection."
+  ],
+  "render_note": "Fontconfig emitted nonfatal warnings because its default cache locations are not writable. Rendering completed and bundled-font text is legible. No global permission or configuration was changed; no rerender required.",
+  "paper_width_scope": "Draft7-inch figures, not a final JOSS page-layout certification.",
+  "outputs": [
+    {
+      "path": "paper/figures/essay_rates_20261120-065858-563404.svg",
+      "sha256": "100c74124504b1bb98b3177eda0b05feb360996c2a2e5041611cf50c49923404"
+    },
+    {
+      "path": "paper/figures/essay_rates_20261120-065858-563404.pdf",
+      "sha256": "58e838496a8fcb6a03433c65f1163bd3b65da9c5788759d318a62731cafa109f"
+    },
+    {
+      "path": "paper/figures/essay_rates_20261120-065858-563404.png",
+      "sha256": "ecf5f19a84516c4f9f334d15cd829feec946f403c6a160612ec3873251b89fdd"
+    },
+    {
+      "path": "paper/figures/essay_lengths_20261120-065858-563404.svg",
+      "sha256": "914093ee87ca915cbb0f71efea6d18da0162d436814ea095d0f7f7d0b5ba3d21"
+    },
+    {
+      "path": "paper/figures/essay_lengths_20261120-065858-563404.pdf",
+      "sha256": "64a84068dc67362197bdfdd83dc9e109d7a1c3240bc5886c7863df70e9f43a82"
+    },
+    {
+      "path": "paper/figures/essay_lengths_20261120-065858-563404.png",
+      "sha256": "6dfad89a568981410dda8cf99a57ed29400bf33aa1ebc1024895c8a93f6fd861"
+    }
+  ]
+}

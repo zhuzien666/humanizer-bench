@@ -1,0 +1,269 @@
+{
+  "kind": "asap_task_source_and_token_visibility_audit",
+  "utc_timestamp": "2026-11-19T23:31:16.409922+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "dataset": "ASAP 2.0 publisher train",
+  "revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "source_sha256": "aec01e98eb16cc3bc3828010ca053a09daecc2821dd2105f8a7333089271beb4",
+  "actual_corpus_size": 17307,
+  "split": "source audit only; no study selection",
+  "seed": null,
+  "threshold": null,
+  "tokenizer_metadata": {
+    "distilgpt2": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": null,
+      "add_special_tokens": true,
+      "truncation": false
+    },
+    "hc3_roberta": {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "add_special_tokens": true,
+      "truncation": false
+    }
+  },
+  "task_counts": [
+    {
+      "prompt_name": "\"A Cowboy Who Rode the Waves\"",
+      "rows": 1648,
+      "missing_assignment_rows": 0,
+      "nonmissing_assignment_sha256": [
+        "17e7577e8359ca55e3083663a93b3b931853390a5621b5c6d047f8df6d04741b"
+      ],
+      "proper_name_rows": 7,
+      "over_512_tokens": {
+        "distilgpt2": 200,
+        "hc3_roberta": 203
+      }
+    },
+    {
+      "prompt_name": "Car-free cities",
+      "rows": 1959,
+      "missing_assignment_rows": 4,
+      "nonmissing_assignment_sha256": [
+        "5092004d0108d852f0b9cb68869c19e6b773bd0223ae9844504980a265df3447"
+      ],
+      "proper_name_rows": 6,
+      "over_512_tokens": {
+        "distilgpt2": 1093,
+        "hc3_roberta": 1104
+      }
+    },
+    {
+      "prompt_name": "Does the electoral college work?",
+      "rows": 2046,
+      "missing_assignment_rows": 0,
+      "nonmissing_assignment_sha256": [
+        "822ff16421fc2f13137c895cf9eba93d3004e8d333d3b740cdeec837dd5ebbae"
+      ],
+      "proper_name_rows": 251,
+      "over_512_tokens": {
+        "distilgpt2": 820,
+        "hc3_roberta": 831
+      }
+    },
+    {
+      "prompt_name": "Driverless cars",
+      "rows": 3500,
+      "missing_assignment_rows": 2,
+      "nonmissing_assignment_sha256": [
+        "9ea33be04ea971d810d6fc83a72da826dee942f1b752df45043487d0faa629a3"
+      ],
+      "proper_name_rows": 2,
+      "over_512_tokens": {
+        "distilgpt2": 1295,
+        "hc3_roberta": 1307
+      }
+    },
+    {
+      "prompt_name": "Exploring Venus",
+      "rows": 3017,
+      "missing_assignment_rows": 4,
+      "nonmissing_assignment_sha256": [
+        "ed98d4d3b7d4b4770c7938988195588cbf4c65208ad490955babe5fc91972421"
+      ],
+      "proper_name_rows": 2,
+      "over_512_tokens": {
+        "distilgpt2": 779,
+        "hc3_roberta": 792
+      }
+    },
+    {
+      "prompt_name": "Facial action coding system",
+      "rows": 3043,
+      "missing_assignment_rows": 3,
+      "nonmissing_assignment_sha256": [
+        "503599e9c22ffd8940489c20738f46358f70edf20eab5a47d90ee14bbf95d006"
+      ],
+      "proper_name_rows": 5,
+      "over_512_tokens": {
+        "distilgpt2": 802,
+        "hc3_roberta": 811
+      }
+    },
+    {
+      "prompt_name": "The Face on Mars",
+      "rows": 2094,
+      "missing_assignment_rows": 5,
+      "nonmissing_assignment_sha256": [
+        "2288605bc60149352d2b3f35f7d25ebc9c29da09da26d9f80cb7f358eb221538"
+      ],
+      "proper_name_rows": 6,
+      "over_512_tokens": {
+        "distilgpt2": 475,
+        "hc3_roberta": 483
+      }
+    }
+  ],
+  "pdfs": [
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/FL1_does_the_electoral_college_work.pdf",
+      "sha256": "854e80945aff097131f93cfdb541a30d3cd7f65a504af37cd2a10f1ff65b2e8c",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image       1    10  rgb     3   8  jpeg   no        36  0 0.106    96  673B 2243%\n   1     1 smask       1    10  gray    1   8  image  no        36  0 0.106    96   18B 180%\n   1     2 image       1    10  rgb     3   8  jpeg   no        38  0 0.106    96  673B 2243%\n   1     3 smask       1    10  gray    1   8  image  no        38  0 0.106    96   18B 180%\n   1     4 image      10     1  rgb     3   8  jpeg   no        40  0    96 0.132  669B 2230%\n   1     5 smask      10     1  gray    1   8  image  no        40  0    96 0.132   18B 180%\n   1     6 image      10     1  rgb     3   8  jpeg   no        42  0    96 0.132  664B 2213%\n   1     7 smask      10     1  gray    1   8  image  no        42  0    96 0.132   18B 180%\n   1     8 image      10    10  rgb     3   8  jpeg   no        44  0    96    96  703B 234%\n   1     9 smask      10    10  gray    1   8  image  no        44  0    96    96   97B  97%\n   1    10 image      10    10  rgb     3   8  jpeg   no        46  0    96    96  683B 228%\n   1    11 smask      10    10  gray    1   8  image  no        46  0    96    96   97B  97%\n   1    12 image      10    10  rgb     3   8  jpeg   no        48  0    96    96  664B 221%\n   1    13 smask      10    10  gray    1   8  image  no        48  0    96    96   99B  99%\n   1    14 image      10    10  rgb     3   8  jpeg   no        50  0    96    96  680B 227%\n   1    15 smask      10    10  gray    1   8  image  no        50  0    96    96   99B  99%\n   7    16 image       1     6  rgb     3   8  jpeg   no       171  0 0.112    96  631B 3506%\n   7    17 smask       1     6  gray    1   8  image  no       171  0 0.112    96   14B 233%\n   7    18 image       1     6  rgb     3   8  jpeg   no       189  0 0.112    96  631B 3506%\n   7    19 smask       1     6  gray    1   8  image  no       189  0 0.112    96   14B 233%\n   7    20 image       6     1  rgb     3   8  jpeg   no       209  0    96 0.477  631B 3506%\n   7    21 smask       6     1  gray    1   8  image  no       209  0    96 0.477   14B 233%\n   7    22 image       6     1  rgb     3   8  jpeg   no       227  0    96 0.477  631B 3506%\n   7    23 smask       6     1  gray    1   8  image  no       227  0    96 0.477   14B 233%\n   7    24 image       6     6  rgb     3   8  jpeg   no       247  0    96    96  631B 584%\n   7    25 smask       6     6  gray    1   8  image  no       247  0    96    96   39B 108%\n   7    26 image       6     6  rgb     3   8  jpeg   no       267  0    96    96  631B 584%\n   7    27 smask       6     6  gray    1   8  image  no       267  0    96    96   41B 114%\n   7    28 image       6     6  rgb     3   8  jpeg   no       269  0    96    96  631B 584%\n   7    29 smask       6     6  gray    1   8  image  no       269  0    96    96   38B 106%\n   7    30 image       6     6  rgb     3   8  jpeg   no       271  0    96    96  631B 584%\n   7    31 smask       6     6  gray    1   8  image  no       271  0    96    96   40B 111%\n   7    32 image       1     6  rgb     3   8  jpeg   no       273  0 0.923    96  645B 3583%\n   7    33 smask       1     6  gray    1   8  image  no       273  0 0.923    96   14B 233%\n   7    34 image       1     6  rgb     3   8  jpeg   no       275  0 0.923    96  647B 3594%\n   7    35 smask       1     6  gray    1   8  image  no       275  0 0.923    96   14B 233%\n   7    36 image       6     1  rgb     3   8  jpeg   no       277  0    96     6  643B 3572%\n   7    37 smask       6     1  gray    1   8  image  no       277  0    96     6   14B 233%\n   7    38 image       6     1  rgb     3   8  jpeg   no       279  0    96     6  649B 3606%\n   7    39 smask       6     1  gray    1   8  image  no       279  0    96     6   14B 233%\n   7    40 image       6     6  rgb     3   8  jpeg   no       281  0    96    96  682B 631%\n   7    41 smask       6     6  gray    1   8  image  no       281  0    96    96   44B 122%\n   7    42 image       6     6  rgb     3   8  jpeg   no       283  0    96    96  689B 638%\n   7    43 smask       6     6  gray    1   8  image  no       283  0    96    96   42B 117%\n   7    44 image       6     6  rgb     3   8  jpeg   no       285  0    96    96  684B 633%\n   7    45 smask       6     6  gray    1   8  image  no       285  0    96    96   44B 122%\n   7    46 image       6     6  rgb     3   8  jpeg   no       287  0    96    96  684B 633%\n   7    47 smask       6     6  gray    1   8  image  no       287  0    96    96   42B 117%\n   7    48 image      16    16  rgb     3   8  jpeg   no       289  0    96    96  858B 112%\n   7    49 smask      16    16  gray    1   8  image  no       289  0    96    96  123B  48%\n   7    50 image      16    16  rgb     3   8  jpeg   no       291  0    96    96  868B 113%\n   7    51 smask      16    16  gray    1   8  image  no       291  0    96    96  106B  41%\n   7    52 image      16    16  rgb     3   8  jpeg   no       293  0    96    96  834B 109%\n   7    53 smask      16    16  gray    1   8  image  no       293  0    96    96  107B  42%\n   7    54 image      16    16  rgb     3   8  jpeg   no       295  0    96    96  869B 113%\n   7    55 smask      16    16  gray    1   8  image  no       295  0    96    96  161B  63%\n   7    56 image       1     6  rgb     3   8  jpeg   no       173  0 0.935    96  645B 3583%\n   7    57 smask       1     6  gray    1   8  image  no       173  0 0.935    96   14B 233%\n   7    58 image       1     6  rgb     3   8  jpeg   no       175  0 0.935    96  647B 3594%\n   7    59 smask       1     6  gray    1   8  image  no       175  0 0.935    96   14B 233%\n   7    60 image       6     1  rgb     3   8  jpeg   no       177  0    96     6  643B 3572%\n   7    61 smask       6     1  gray    1   8  image  no       177  0    96     6   14B 233%\n   7    62 image       6     1  rgb     3   8  jpeg   no       179  0    96     6  649B 3606%\n   7    63 smask       6     1  gray    1   8  image  no       179  0    96     6   14B 233%\n   7    64 image       6     6  rgb     3   8  jpeg   no       181  0    96    96  682B 631%\n   7    65 smask       6     6  gray    1   8  image  no       181  0    96    96   44B 122%\n   7    66 image       6     6  rgb     3   8  jpeg   no       183  0    96    96  689B 638%\n   7    67 smask       6     6  gray    1   8  image  no       183  0    96    96   42B 117%\n   7    68 image       6     6  rgb     3   8  jpeg   no       185  0    96    96  684B 633%\n   7    69 smask       6     6  gray    1   8  image  no       185  0    96    96   44B 122%\n   7    70 image       6     6  rgb     3   8  jpeg   no       187  0    96    96  684B 633%\n   7    71 smask       6     6  gray    1   8  image  no       187  0    96    96   42B 117%\n   7    72 image      16    16  rgb     3   8  jpeg   no       191  0    96    96  881B 115%\n   7    73 smask      16    16  gray    1   8  image  no       191  0    96    96   80B  31%\n   7    74 image      16    16  rgb     3   8  jpeg   no       193  0    96    96  863B 112%\n   7    75 smask      16    16  gray    1   8  image  no       193  0    96    96   64B  25%\n   7    76 image      16    16  rgb     3   8  jpeg   no       195  0    96    96  867B 113%\n   7    77 smask      16    16  gray    1   8  image  no       195  0    96    96   97B  38%\n   7    78 image       1     6  rgb     3   8  jpeg   no       197  0 0.735    96  645B 3583%\n   7    79 smask       1     6  gray    1   8  image  no       197  0 0.735    96   14B 233%\n   7    80 image       1     6  rgb     3   8  jpeg   no       199  0 0.735    96  647B 3594%\n   7    81 smask       1     6  gray    1   8  image  no       199  0 0.735    96   14B 233%\n   7    82 image       6     1  rgb     3   8  jpeg   no       201  0    96     6  643B 3572%\n   7    83 smask       6     1  gray    1   8  image  no       201  0    96     6   14B 233%\n   7    84 image       6     1  rgb     3   8  jpeg   no       203  0    96     6  649B 3606%\n   7    85 smask       6     1  gray    1   8  image  no       203  0    96     6   14B 233%\n   7    86 image       6     6  rgb     3   8  jpeg   no       205  0    96    96  682B 631%\n   7    87 smask       6     6  gray    1   8  image  no       205  0    96    96   44B 122%\n   7    88 image       6     6  rgb     3   8  jpeg   no       207  0    96    96  689B 638%\n   7    89 smask       6     6  gray    1   8  image  no       207  0    96    96   42B 117%\n   7    90 image       6     6  rgb     3   8  jpeg   no       211  0    96    96  684B 633%\n   7    91 smask       6     6  gray    1   8  image  no       211  0    96    96   44B 122%\n   7    92 image       6     6  rgb     3   8  jpeg   no       213  0    96    96  684B 633%\n   7    93 smask       6     6  gray    1   8  image  no       213  0    96    96   42B 117%\n   7    94 image       1     6  rgb     3   8  jpeg   no       215  0     5    96  645B 3583%\n   7    95 smask       1     6  gray    1   8  image  no       215  0     5    96   14B 233%\n   7    96 image       1     6  rgb     3   8  jpeg   no       217  0     5    96  647B 3594%\n   7    97 smask       1     6  gray    1   8  image  no       217  0     5    96   14B 233%\n   7    98 image       6     1  rgb     3   8  jpeg   no       219  0    96     6  643B 3572%\n   7    99 smask       6     1  gray    1   8  image  no       219  0    96     6   14B 233%\n   7   100 image       6     1  rgb     3   8  jpeg   no       221  0    96     6  649B 3606%\n   7   101 smask       6     1  gray    1   8  image  no       221  0    96     6   14B 233%\n   7   102 image       6     6  rgb     3   8  jpeg   no       223  0    96    96  682B 631%\n   7   103 smask       6     6  gray    1   8  image  no       223  0    96    96   44B 122%\n   7   104 image       6     6  rgb     3   8  jpeg   no       225  0    96    96  689B 638%\n   7   105 smask       6     6  gray    1   8  image  no       225  0    96    96   42B 117%\n   7   106 image       6     6  rgb     3   8  jpeg   no       229  0    96    96  684B 633%\n   7   107 smask       6     6  gray    1   8  image  no       229  0    96    96   44B 122%\n   7   108 image       6     6  rgb     3   8  jpeg   no       231  0    96    96  684B 633%\n   7   109 smask       6     6  gray    1   8  image  no       231  0    96    96   42B 117%\n   7   110 image      16    14  rgb     3   8  jpeg   no       233  0    96    96  848B 126%\n   7   111 mask       16    14  -       1   1  image  no       233  0    96    96   39B 139%\n   7   112 image       1     6  rgb     3   8  jpeg   no       235  0     5    96  645B 3583%\n   7   113 smask       1     6  gray    1   8  image  no       235  0     5    96   14B 233%\n   7   114 image       1     6  rgb     3   8  jpeg   no       237  0     5    96  647B 3594%\n   7   115 smask       1     6  gray    1   8  image  no       237  0     5    96   14B 233%\n   7   116 image       6     1  rgb     3   8  jpeg   no       239  0    96     6  643B 3572%\n   7   117 smask       6     1  gray    1   8  image  no       239  0    96     6   14B 233%\n   7   118 image       6     1  rgb     3   8  jpeg   no       241  0    96     6  649B 3606%\n   7   119 smask       6     1  gray    1   8  image  no       241  0    96     6   14B 233%\n   7   120 image       6     6  rgb     3   8  jpeg   no       243  0    96    96  682B 631%\n   7   121 smask       6     6  gray    1   8  image  no       243  0    96    96   44B 122%\n   7   122 image       6     6  rgb     3   8  jpeg   no       245  0    96    96  689B 638%\n   7   123 smask       6     6  gray    1   8  image  no       245  0    96    96   42B 117%\n   7   124 image       6     6  rgb     3   8  jpeg   no       249  0    96    96  684B 633%\n   7   125 smask       6     6  gray    1   8  image  no       249  0    96    96   44B 122%\n   7   126 image       6     6  rgb     3   8  jpeg   no       251  0    96    96  684B 633%\n   7   127 smask       6     6  gray    1   8  image  no       251  0    96    96   42B 117%\n   7   128 image      16    16  rgb     3   8  jpeg   no       253  0    96    96  880B 115%\n   7   129 smask      16    16  gray    1   8  image  no       253  0    96    96  202B  79%\n   7   130 image      14    14  rgb     3   8  jpeg   no       255  0    72    72  825B 140%\n   7   131 smask      14    14  gray    1   8  image  no       255  0    72    72   67B  34%\n   7   132 image      14    14  rgb     3   8  jpeg   no       257  0    72    72  862B 147%\n   7   133 smask      14    14  gray    1   8  image  no       257  0    72    72  123B  63%\n   7   134 image      14    14  rgb     3   8  jpeg   no       259  0    72    72  857B 146%\n   7   135 smask      14    14  gray    1   8  image  no       259  0    72    72   48B  24%\n   7   136 image      14    14  rgb     3   8  jpeg   no       261  0    72    72  855B 145%\n   7   137 smask      14    14  gray    1   8  image  no       261  0    72    72   79B  40%\n   7   138 image      14    14  rgb     3   8  jpeg   no       263  0    72    72  810B 138%\n   7   139 smask      14    14  gray    1   8  image  no       263  0    72    72   74B  38%\n   7   140 image      14    14  rgb     3   8  jpeg   no       265  0    72    72  820B 139%\n   7   141 smask      14    14  gray    1   8  image  no       265  0    72    72   69B  35%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/FL1_does_the_electoral_college_work.txt",
+          "sha256": "e72d18d2b6fc6eb08a1e1ffdd9a2e3fc30c437e7ec6230499232d0993fadeccf",
+          "word_count": 2402
+        }
+      ]
+    },
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/FL2_car-free_cities.pdf",
+      "sha256": "f0ebe24a85e52385b67fdb90d7715ceae43e05b68323647f855cfbd9121728af",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image       1    10  rgb     3   8  jpeg   no        36  0 0.106    96  673B 2243%\n   1     1 smask       1    10  gray    1   8  image  no        36  0 0.106    96   18B 180%\n   1     2 image       1    10  rgb     3   8  jpeg   no        38  0 0.106    96  673B 2243%\n   1     3 smask       1    10  gray    1   8  image  no        38  0 0.106    96   18B 180%\n   1     4 image      10     1  rgb     3   8  jpeg   no        40  0    96 0.132  669B 2230%\n   1     5 smask      10     1  gray    1   8  image  no        40  0    96 0.132   18B 180%\n   1     6 image      10     1  rgb     3   8  jpeg   no        42  0    96 0.132  664B 2213%\n   1     7 smask      10     1  gray    1   8  image  no        42  0    96 0.132   18B 180%\n   1     8 image      10    10  rgb     3   8  jpeg   no        44  0    96    96  703B 234%\n   1     9 smask      10    10  gray    1   8  image  no        44  0    96    96   97B  97%\n   1    10 image      10    10  rgb     3   8  jpeg   no        46  0    96    96  683B 228%\n   1    11 smask      10    10  gray    1   8  image  no        46  0    96    96   97B  97%\n   1    12 image      10    10  rgb     3   8  jpeg   no        48  0    96    96  664B 221%\n   1    13 smask      10    10  gray    1   8  image  no        48  0    96    96   99B  99%\n   1    14 image      10    10  rgb     3   8  jpeg   no        50  0    96    96  680B 227%\n   1    15 smask      10    10  gray    1   8  image  no        50  0    96    96   99B  99%\n   8    16 image       1     6  rgb     3   8  jpeg   no       177  0 0.112    96  631B 3506%\n   8    17 smask       1     6  gray    1   8  image  no       177  0 0.112    96   14B 233%\n   8    18 image       1     6  rgb     3   8  jpeg   no       195  0 0.112    96  631B 3506%\n   8    19 smask       1     6  gray    1   8  image  no       195  0 0.112    96   14B 233%\n   8    20 image       6     1  rgb     3   8  jpeg   no       215  0    96 0.480  631B 3506%\n   8    21 smask       6     1  gray    1   8  image  no       215  0    96 0.480   14B 233%\n   8    22 image       6     1  rgb     3   8  jpeg   no       233  0    96 0.480  631B 3506%\n   8    23 smask       6     1  gray    1   8  image  no       233  0    96 0.480   14B 233%\n   8    24 image       6     6  rgb     3   8  jpeg   no       253  0    96    96  631B 584%\n   8    25 smask       6     6  gray    1   8  image  no       253  0    96    96   39B 108%\n   8    26 image       6     6  rgb     3   8  jpeg   no       273  0    96    96  631B 584%\n   8    27 smask       6     6  gray    1   8  image  no       273  0    96    96   41B 114%\n   8    28 image       6     6  rgb     3   8  jpeg   no       275  0    96    96  631B 584%\n   8    29 smask       6     6  gray    1   8  image  no       275  0    96    96   38B 106%\n   8    30 image       6     6  rgb     3   8  jpeg   no       277  0    96    96  631B 584%\n   8    31 smask       6     6  gray    1   8  image  no       277  0    96    96   40B 111%\n   8    32 image       1     6  rgb     3   8  jpeg   no       279  0 0.923    96  645B 3583%\n   8    33 smask       1     6  gray    1   8  image  no       279  0 0.923    96   14B 233%\n   8    34 image       1     6  rgb     3   8  jpeg   no       281  0 0.923    96  647B 3594%\n   8    35 smask       1     6  gray    1   8  image  no       281  0 0.923    96   14B 233%\n   8    36 image       6     1  rgb     3   8  jpeg   no       283  0    96     5  643B 3572%\n   8    37 smask       6     1  gray    1   8  image  no       283  0    96     5   14B 233%\n   8    38 image       6     1  rgb     3   8  jpeg   no       285  0    96     5  649B 3606%\n   8    39 smask       6     1  gray    1   8  image  no       285  0    96     5   14B 233%\n   8    40 image       6     6  rgb     3   8  jpeg   no       287  0    96    96  682B 631%\n   8    41 smask       6     6  gray    1   8  image  no       287  0    96    96   44B 122%\n   8    42 image       6     6  rgb     3   8  jpeg   no       289  0    96    96  689B 638%\n   8    43 smask       6     6  gray    1   8  image  no       289  0    96    96   42B 117%\n   8    44 image       6     6  rgb     3   8  jpeg   no       291  0    96    96  684B 633%\n   8    45 smask       6     6  gray    1   8  image  no       291  0    96    96   44B 122%\n   8    46 image       6     6  rgb     3   8  jpeg   no       293  0    96    96  684B 633%\n   8    47 smask       6     6  gray    1   8  image  no       293  0    96    96   42B 117%\n   8    48 image      16    16  rgb     3   8  jpeg   no       295  0    96    96  858B 112%\n   8    49 smask      16    16  gray    1   8  image  no       295  0    96    96  123B  48%\n   8    50 image      16    16  rgb     3   8  jpeg   no       297  0    96    96  868B 113%\n   8    51 smask      16    16  gray    1   8  image  no       297  0    96    96  106B  41%\n   8    52 image      16    16  rgb     3   8  jpeg   no       299  0    96    96  834B 109%\n   8    53 smask      16    16  gray    1   8  image  no       299  0    96    96  107B  42%\n   8    54 image      16    16  rgb     3   8  jpeg   no       301  0    96    96  869B 113%\n   8    55 smask      16    16  gray    1   8  image  no       301  0    96    96  161B  63%\n   8    56 image       1     6  rgb     3   8  jpeg   no       179  0 0.935    96  645B 3583%\n   8    57 smask       1     6  gray    1   8  image  no       179  0 0.935    96   14B 233%\n   8    58 image       1     6  rgb     3   8  jpeg   no       181  0 0.935    96  647B 3594%\n   8    59 smask       1     6  gray    1   8  image  no       181  0 0.935    96   14B 233%\n   8    60 image       6     1  rgb     3   8  jpeg   no       183  0    96     5  643B 3572%\n   8    61 smask       6     1  gray    1   8  image  no       183  0    96     5   14B 233%\n   8    62 image       6     1  rgb     3   8  jpeg   no       185  0    96     5  649B 3606%\n   8    63 smask       6     1  gray    1   8  image  no       185  0    96     5   14B 233%\n   8    64 image       6     6  rgb     3   8  jpeg   no       187  0    96    96  682B 631%\n   8    65 smask       6     6  gray    1   8  image  no       187  0    96    96   44B 122%\n   8    66 image       6     6  rgb     3   8  jpeg   no       189  0    96    96  689B 638%\n   8    67 smask       6     6  gray    1   8  image  no       189  0    96    96   42B 117%\n   8    68 image       6     6  rgb     3   8  jpeg   no       191  0    96    96  684B 633%\n   8    69 smask       6     6  gray    1   8  image  no       191  0    96    96   44B 122%\n   8    70 image       6     6  rgb     3   8  jpeg   no       193  0    96    96  684B 633%\n   8    71 smask       6     6  gray    1   8  image  no       193  0    96    96   42B 117%\n   8    72 image      16    16  rgb     3   8  jpeg   no       197  0    96    96  881B 115%\n   8    73 smask      16    16  gray    1   8  image  no       197  0    96    96   80B  31%\n   8    74 image      16    16  rgb     3   8  jpeg   no       199  0    96    96  863B 112%\n   8    75 smask      16    16  gray    1   8  image  no       199  0    96    96   64B  25%\n   8    76 image      16    16  rgb     3   8  jpeg   no       201  0    96    96  867B 113%\n   8    77 smask      16    16  gray    1   8  image  no       201  0    96    96   97B  38%\n   8    78 image       1     6  rgb     3   8  jpeg   no       203  0 0.735    96  645B 3583%\n   8    79 smask       1     6  gray    1   8  image  no       203  0 0.735    96   14B 233%\n   8    80 image       1     6  rgb     3   8  jpeg   no       205  0 0.735    96  647B 3594%\n   8    81 smask       1     6  gray    1   8  image  no       205  0 0.735    96   14B 233%\n   8    82 image       6     1  rgb     3   8  jpeg   no       207  0    96     5  643B 3572%\n   8    83 smask       6     1  gray    1   8  image  no       207  0    96     5   14B 233%\n   8    84 image       6     1  rgb     3   8  jpeg   no       209  0    96     5  649B 3606%\n   8    85 smask       6     1  gray    1   8  image  no       209  0    96     5   14B 233%\n   8    86 image       6     6  rgb     3   8  jpeg   no       211  0    96    96  682B 631%\n   8    87 smask       6     6  gray    1   8  image  no       211  0    96    96   44B 122%\n   8    88 image       6     6  rgb     3   8  jpeg   no       213  0    96    96  689B 638%\n   8    89 smask       6     6  gray    1   8  image  no       213  0    96    96   42B 117%\n   8    90 image       6     6  rgb     3   8  jpeg   no       217  0    96    96  684B 633%\n   8    91 smask       6     6  gray    1   8  image  no       217  0    96    96   44B 122%\n   8    92 image       6     6  rgb     3   8  jpeg   no       219  0    96    96  684B 633%\n   8    93 smask       6     6  gray    1   8  image  no       219  0    96    96   42B 117%\n   8    94 image       1     6  rgb     3   8  jpeg   no       221  0     5    96  645B 3583%\n   8    95 smask       1     6  gray    1   8  image  no       221  0     5    96   14B 233%\n   8    96 image       1     6  rgb     3   8  jpeg   no       223  0     5    96  647B 3594%\n   8    97 smask       1     6  gray    1   8  image  no       223  0     5    96   14B 233%\n   8    98 image       6     1  rgb     3   8  jpeg   no       225  0    96     5  643B 3572%\n   8    99 smask       6     1  gray    1   8  image  no       225  0    96     5   14B 233%\n   8   100 image       6     1  rgb     3   8  jpeg   no       227  0    96     5  649B 3606%\n   8   101 smask       6     1  gray    1   8  image  no       227  0    96     5   14B 233%\n   8   102 image       6     6  rgb     3   8  jpeg   no       229  0    96    96  682B 631%\n   8   103 smask       6     6  gray    1   8  image  no       229  0    96    96   44B 122%\n   8   104 image       6     6  rgb     3   8  jpeg   no       231  0    96    96  689B 638%\n   8   105 smask       6     6  gray    1   8  image  no       231  0    96    96   42B 117%\n   8   106 image       6     6  rgb     3   8  jpeg   no       235  0    96    96  684B 633%\n   8   107 smask       6     6  gray    1   8  image  no       235  0    96    96   44B 122%\n   8   108 image       6     6  rgb     3   8  jpeg   no       237  0    96    96  684B 633%\n   8   109 smask       6     6  gray    1   8  image  no       237  0    96    96   42B 117%\n   8   110 image      16    14  rgb     3   8  jpeg   no       239  0    96    96  848B 126%\n   8   111 mask       16    14  -       1   1  image  no       239  0    96    96   39B 139%\n   8   112 image       1     6  rgb     3   8  jpeg   no       241  0     5    96  645B 3583%\n   8   113 smask       1     6  gray    1   8  image  no       241  0     5    96   14B 233%\n   8   114 image       1     6  rgb     3   8  jpeg   no       243  0     5    96  647B 3594%\n   8   115 smask       1     6  gray    1   8  image  no       243  0     5    96   14B 233%\n   8   116 image       6     1  rgb     3   8  jpeg   no       245  0    96     5  643B 3572%\n   8   117 smask       6     1  gray    1   8  image  no       245  0    96     5   14B 233%\n   8   118 image       6     1  rgb     3   8  jpeg   no       247  0    96     5  649B 3606%\n   8   119 smask       6     1  gray    1   8  image  no       247  0    96     5   14B 233%\n   8   120 image       6     6  rgb     3   8  jpeg   no       249  0    96    96  682B 631%\n   8   121 smask       6     6  gray    1   8  image  no       249  0    96    96   44B 122%\n   8   122 image       6     6  rgb     3   8  jpeg   no       251  0    96    96  689B 638%\n   8   123 smask       6     6  gray    1   8  image  no       251  0    96    96   42B 117%\n   8   124 image       6     6  rgb     3   8  jpeg   no       255  0    96    96  684B 633%\n   8   125 smask       6     6  gray    1   8  image  no       255  0    96    96   44B 122%\n   8   126 image       6     6  rgb     3   8  jpeg   no       257  0    96    96  684B 633%\n   8   127 smask       6     6  gray    1   8  image  no       257  0    96    96   42B 117%\n   8   128 image      16    16  rgb     3   8  jpeg   no       259  0    96    96  880B 115%\n   8   129 smask      16    16  gray    1   8  image  no       259  0    96    96  202B  79%\n   8   130 image      14    14  rgb     3   8  jpeg   no       261  0    72    72  875B 149%\n   8   131 smask      14    14  gray    1   8  image  no       261  0    72    72   67B  34%\n   8   132 image      14    14  rgb     3   8  jpeg   no       263  0    72    72  865B 147%\n   8   133 smask      14    14  gray    1   8  image  no       263  0    72    72  130B  66%\n   8   134 image      14    14  rgb     3   8  jpeg   no       265  0    72    72  858B 146%\n   8   135 smask      14    14  gray    1   8  image  no       265  0    72    72   49B  25%\n   8   136 image      14    14  rgb     3   8  jpeg   no       267  0    72    72  858B 146%\n   8   137 smask      14    14  gray    1   8  image  no       267  0    72    72   85B  43%\n   8   138 image      14    14  rgb     3   8  jpeg   no       269  0    72    72  828B 141%\n   8   139 smask      14    14  gray    1   8  image  no       269  0    72    72   81B  41%\n   8   140 image      14    14  rgb     3   8  jpeg   no       271  0    72    72  828B 141%\n   8   141 smask      14    14  gray    1   8  image  no       271  0    72    72   73B  37%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/FL2_car-free_cities.txt",
+          "sha256": "4cb004e0c87e6f3975efedfd24cff04e6605202b8630c2a9e3848c860b3431be",
+          "word_count": 2316
+        }
+      ]
+    },
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system.pdf",
+      "sha256": "1c855ec182f2693fd35321910c7dde867819fd042a285df2b07c811150aba984",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image     550  2694  rgb     3   8  image  no         3  0   264   264  460K  11%\n   1     1 smask     550  2694  gray    1   8  image  no         3  0   264   264 1458B 0.1%\n   2     2 image     550   422  rgb     3   8  image  no         8  0    55    55 20.7K 3.0%\n   2     3 smask     550   422  gray    1   8  image  no         8  0    55    55  248B 0.1%\n   3     4 image     550   312  rgb     3   8  image  no        12  0    52    52 23.7K 4.7%\n   3     5 smask     550   312  gray    1   8  image  no        12  0    52    52  189B 0.1%\n   4     6 image    1170   547  rgb     3   8  image  no        16  0   111   111  175K 9.3%\n   4     7 smask    1170   547  gray    1   8  image  no        16  0   111   111  643B 0.1%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system.txt",
+          "sha256": "cf2ae9614582bc01a7232a453db2c4075e3d19cce47d7f458314821133598a91",
+          "word_count": 13
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system.ocr.txt",
+          "sha256": "6471747b346c81e7958cdd4e861a2ede49f5e9da1e0dc6a0b0fab3ccae200821",
+          "word_count": 1131
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system.ocr300.txt",
+          "sha256": "15d76527e4ad1ad41d096b110457a38ba7ccc739444c69cee37c7a21920b1949",
+          "word_count": 1162
+        }
+      ]
+    },
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars.pdf",
+      "sha256": "7c9684f4430f012daad05a58827475bf2e83156feb485b919cb719c6086a4163",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image     550  2670  rgb     3   8  image  no         3  0   261   261  361K 8.4%\n   1     1 smask     550  2670  gray    1   8  image  no         3  0   261   261 1445B 0.1%\n   2     2 image     550   423  rgb     3   8  image  no         8  0    55    55 20.9K 3.1%\n   2     3 smask     550   423  gray    1   8  image  no         8  0    55    55  248B 0.1%\n   3     4 image     550   312  rgb     3   8  image  no        12  0    52    52 23.7K 4.7%\n   3     5 smask     550   312  gray    1   8  image  no        12  0    52    52  189B 0.1%\n   4     6 image    1170   547  rgb     3   8  image  no        16  0   111   111 88.8K 4.7%\n   4     7 smask    1170   547  gray    1   8  image  no        16  0   111   111  643B 0.1%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars.txt",
+          "sha256": "e9a3a6e661ec45743fd2290d5ae7959efcb0403cf9d39d7519958781e71fe317",
+          "word_count": 13
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars.ocr.txt",
+          "sha256": "c9bde024de332c58fd81310ed2448a43105c14ddf861c307e1f4851d0b42a9d7",
+          "word_count": 1459
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars.ocr300.txt",
+          "sha256": "5c3adddc96d9248d22ced065469adf3e5b0e5630db14dec955a99791a79a9d5c",
+          "word_count": 1491
+        }
+      ]
+    },
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus.pdf",
+      "sha256": "7810b59fc22e5a2b46da468087cbc32ea74f34e548c1ba470b9870863d8f2c8c",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image     550  2212  rgb     3   8  image  no         3  0   216   216  315K 8.8%\n   1     1 smask     550  2212  gray    1   8  image  no         3  0   216   216 1202B 0.1%\n   2     2 image     550   422  rgb     3   8  image  no         8  0    55    55 20.7K 3.0%\n   2     3 smask     550   422  gray    1   8  image  no         8  0    55    55  248B 0.1%\n   3     4 image     550   312  rgb     3   8  image  no        12  0    52    52 23.7K 4.7%\n   3     5 smask     550   312  gray    1   8  image  no        12  0    52    52  189B 0.1%\n   4     6 image    1170   547  rgb     3   8  image  no        16  0   111   111 92.3K 4.9%\n   4     7 smask    1170   547  gray    1   8  image  no        16  0   111   111  643B 0.1%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus.txt",
+          "sha256": "b765a08917aaf72b3ec36dad56a572ad1672688d75442a11506078c16b58a107",
+          "word_count": 13
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus.ocr.txt",
+          "sha256": "9b382414646ff3ff944b8235a2aadb6a8ca7d8c2f64c18a114eebcd7ba85a88b",
+          "word_count": 1355
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus.ocr300.txt",
+          "sha256": "1783822035e71c3c3b9cd4b431d57264dbd93ab1e1990d476d685f4e1c850c28",
+          "word_count": 1353
+        }
+      ]
+    },
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN5_a_cowboy_who_rode_the_waves.pdf",
+      "sha256": "a374f5ff36cea02763227cdf94764ce63820a522f1f678839f8c63a043095005",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image    1170  2388  rgb     3   8  image  no        41  0   234   234  142K 1.7%\n   1     1 smask    1170  2388  gray    1   8  image  no        41  0   234   234 2730B 0.1%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN5_a_cowboy_who_rode_the_waves.txt",
+          "sha256": "b9606ce5ba4ad18cdcd257f829379a4557fa6e0c6ab3b7b650feb5dc64f7fb50",
+          "word_count": 1
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN5_a_cowboy_who_rode_the_waves.ocr.txt",
+          "sha256": "7b867c03cdd2cf334fe274a43d7a4494b2053ec521363e164f36fc83dc22b92d",
+          "word_count": 855
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN5_a_cowboy_who_rode_the_waves.ocr300.txt",
+          "sha256": "0671e0cd6e86ef272540052c0feca7650a75326fb847d597c042d5e9084e807c",
+          "word_count": 885
+        }
+      ]
+    },
+    {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN6_the_face_on_mars.pdf",
+      "sha256": "aa2b48654a68d4f28d96226245d3c97e1fc3be956b7473b585cc6677250a8922",
+      "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image    1170  3146  rgb     3   8  image  no        24  0   308   308  396K 3.7%\n   1     1 smask    1170  3146  gray    1   8  image  no        24  0   308   308 3590B 0.1%\n",
+      "text_artifacts": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN6_the_face_on_mars.txt",
+          "sha256": "b5bc7b9579e88025718250f59e7c280ceff4cf9209fdd7599f76e7e17cfa68ac",
+          "word_count": 1
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN6_the_face_on_mars.ocr.txt",
+          "sha256": "342b15207e8ada64062ae6f0d64003878de751f856a0c36fedddfb25fd3b2563",
+          "word_count": 817
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN6_the_face_on_mars.ocr300.txt",
+          "sha256": "da3cfa6482c4ce2b794619e5f4f552b1416b70136f648f16aa3beba01d26f665",
+          "word_count": 971
+        }
+      ]
+    }
+  ],
+  "status": "pending_material_modality_decision_and_text_verification",
+  "retained_failure": "results/asap2_none_source-tokenizer-failure_20261119-233116.json",
+  "warnings": [
+    "Source PDFs include photographs; model visual input differs.",
+    "Low-resolution OCR was poor; improved OCR still needs corrections and verification.",
+    "Essay collection year is not established by the 2025 preprint.",
+    "No study generation or detector score performed."
+  ],
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "wall_clock_seconds": 6.316588666988537
+}

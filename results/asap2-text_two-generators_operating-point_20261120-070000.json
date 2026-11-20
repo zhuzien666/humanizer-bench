@@ -1,0 +1,111 @@
+{
+  "kind": "posthoc_operating_point_diagnostic",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T07:00:00.028201+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "analysis": {
+    "path": "results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json",
+    "sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2"
+  },
+  "dataset": "ASAP2 task23349",
+  "split": "held-out",
+  "actual_corpus_size": 90,
+  "threshold": 0.5,
+  "seed": null,
+  "diagnostics": [
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "human_scores": {
+        "n": 30,
+        "min": 0.003655978989469316,
+        "q1": 0.06466713799862239,
+        "median": 0.18768456295813596,
+        "q3": 0.3183802335795755,
+        "max": 0.8871816609464181
+      },
+      "ai_scores": {
+        "n": 30,
+        "min": 0.8316474316389112,
+        "q1": 0.926196557297144,
+        "median": 0.9540376580381804,
+        "q3": 0.9612423445518061,
+        "max": 0.9757090686370989
+      },
+      "human_above_threshold": 4,
+      "ai_above_threshold": 30,
+      "all_ai_scores_above_all_human_scores": false
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "human_scores": {
+        "n": 30,
+        "min": 0.0002520811976864934,
+        "q1": 0.0003085003554588184,
+        "median": 0.00036732623493590305,
+        "q3": 0.001034588411036428,
+        "max": 0.0063532266677615535
+      },
+      "ai_scores": {
+        "n": 30,
+        "min": 0.02211039147075655,
+        "q1": 0.21879150238854078,
+        "median": 0.27044936094643435,
+        "q3": 0.310921573067666,
+        "max": 0.9780102516942264
+      },
+      "human_above_threshold": 0,
+      "ai_above_threshold": 1,
+      "all_ai_scores_above_all_human_scores": true
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "human_scores": {
+        "n": 30,
+        "min": 0.003655978989469316,
+        "q1": 0.06466713799862239,
+        "median": 0.18768456295813596,
+        "q3": 0.3183802335795755,
+        "max": 0.8871816609464181
+      },
+      "ai_scores": {
+        "n": 30,
+        "min": 0.7618595461462078,
+        "q1": 0.9017743648826433,
+        "median": 0.9300452168350097,
+        "q3": 0.966066477828411,
+        "max": 0.9876346642470599
+      },
+      "human_above_threshold": 4,
+      "ai_above_threshold": 30,
+      "all_ai_scores_above_all_human_scores": false
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "human_scores": {
+        "n": 30,
+        "min": 0.0002520811976864934,
+        "q1": 0.0003085003554588184,
+        "median": 0.00036732623493590305,
+        "q3": 0.001034588411036428,
+        "max": 0.0063532266677615535
+      },
+      "ai_scores": {
+        "n": 30,
+        "min": 0.0018340175287216807,
+        "q1": 0.1568184339759447,
+        "median": 0.34590985324915724,
+        "q3": 0.9937288885660096,
+        "max": 0.9992311000823975
+      },
+      "human_above_threshold": 0,
+      "ai_above_threshold": 14,
+      "all_ai_scores_above_all_human_scores": false
+    }
+  ],
+  "scope": "Describes frozen scores at the unchanged threshold. No new cutoff is selected or evaluated as calibrated performance; ranges are in-sample and scores are not calibrated probabilities.",
+  "wall_clock_seconds": 0.05801145901205018
+}

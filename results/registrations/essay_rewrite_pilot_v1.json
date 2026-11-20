@@ -1,0 +1,23 @@
+{
+  "kind": "prospective_score_blind_rewrite_pilot",
+  "utc_timestamp": "2026-11-20T05:50:40.720692+00:00",
+  "source_commit": "94a56ba6c658cb67ffaa7ba3f2207531637fc645",
+  "files": {
+    "scripts/run_essay_rewrite_pilot.py": "a43d3434815b04645b41f6274a34379609854fb9d6e7bc1b727da3e20e6c343b",
+    "scripts/configs/essay_rewrite_pilot.json": "e96add1a968a2f2f811334f41543a7df36075e46ed5fa413bc0d40ca96b0d04b",
+    "docs/essay_rewrite_pilot_protocol.md": "0959a56ff9cbabebf6f541ca0511755d15e422e6811272f790e0d7fbb3b8a578",
+    "humanizer_bench/generation.py": "3fe89193c18d83b19130eab979e5aa5212b7a77922e1541849293cd3082b0764",
+    "humanizer_bench/attacks/instruct_paraphrase.py": "667a15b656831a8643cfc0528bc7421f40559f4a312fc932d0be75dfc4993d09",
+    "humanizer_bench/attacks/sentence_merge.py": "74de079b76aad7fe35410ea1a719b7f90433fa84c6cf120e3c8c69766b052727",
+    "results/asap2-text_qwen_generation-pilot-v1.generations.jsonl": "44e2673cc3f0bb5ac7ad0339e1d5d83cb771e666a728b0747fc2c43b9ad3f1c2",
+    "results/asap2-text_mistral_generation-pilot-v1.generations.jsonl": "6bcf763da2477abf85a0591336441ff0ba9048c4adfccd2f6898d945117fd839",
+    "results/essay_rewrite_pilot_v1.tokenizer-preflight.json": "1a31feb814d35e6a45b1682ab59ccb5c0e37d42687448e1ba809f8f2cabd0dc2",
+    "results/software_full-suite_20261120-054718.json": "5976bb933e8ec6a3824cc8ff0695cfe9efd387226802800fe5af3e904054c476"
+  },
+  "preflight_passed": true,
+  "actual_corpus_size": 8,
+  "detectors": [],
+  "threshold": null,
+  "split": "development",
+  "scope": "Technical/qualitative pilot only; historical fidelity failures unchanged"
+}

@@ -14,7 +14,7 @@ rather than a change to the framework.
   ② Attack   ──▶  rewritten text            (applied to AI-labeled texts only)
                       │
                       ▼
-  ③ Detector ──▶  P(text is AI) ∈ [0, 1]
+  ③ Detector ──▶  machine-oriented bounded score ∈ [0, 1]
                       │
                       ▼
   ④ Metrics  ──▶  accuracy, FPR, attack-induced drop
@@ -25,8 +25,8 @@ rather than a change to the framework.
 | Part | Base class | Implement | Contract |
 |------|-----------|-----------|----------|
 | Dataset | `BaseDataset` | `__iter__()` | Yields `Example`s. Must be **repeatable**: iterating twice yields the same data. |
-| Attack | `BaseAttack` | `transform(text) -> str` | Returns a rewritten string. Should preserve meaning; may be stochastic, but must accept a `seed` for reproducibility. |
-| Detector | `BaseDetector` | `score(text) -> float` | Returns `P(AI)` in `[0, 1]`. **Higher = more likely machine-generated.** `predict()` and `score_batch()` come from the base class. |
+| Attack | `BaseAttack` | `transform(text) -> str` | Returns a transformed string. Intended humanizers need separate meaning/readability checks; a control may fail those checks. Stochastic implementations must expose reproducible settings. |
+| Detector | `BaseDetector` | `score(text) -> float` | Returns a bounded machine-oriented score in `[0, 1]`, not necessarily a calibrated probability. `predict()` and `score_batch()` come from the base class. |
 | Metrics | — (plain functions) | — | `metrics/core.py`; take `(y_true, y_pred)` sequences. |
 
 Two conventions that are easy to miss:
@@ -59,8 +59,10 @@ re-run per detector.
 `registry.py` maps short names to classes (`"heuristic"` → `HeuristicDetector`). The CLI
 resolves `--detector`/`--attack`/`--dataset` names through it, so a registered component
 is immediately available from the command line and in `humanizer-bench --list`. A new
-component is not "done" until it is both exported from its package `__init__.py` and
-listed in the registry.
+component can be supplied directly to the Python API. The companion experiment
+runner also accepts call-local constructor mappings, without a registry edit.
+The teaching CLI/registry remain a separate existing entry point; they do not
+define the research workflow or require every research component to be registered.
 
 `--json` emits the same results as a machine-readable object instead of a text table, so
 downstream analysis (the eventual heatmap figure) does not have to parse the aligned
@@ -77,9 +79,37 @@ message. See [CONTRIBUTING.md](../CONTRIBUTING.md#model-backed-components).
 
 ## Why this shape
 
-The benchmark's central claim is that **robustness is attack × detector specific** — an
-attack degrades only the detectors that depend on the signal it destroys. Character-level
-noise wrecks a perplexity detector while leaving a sentence-rhythm detector untouched;
-sentence restructuring does the reverse. Measuring that requires running every detector
-against every attack on identical data, which is exactly what the matrix loop and the
-four interchangeable contracts exist to make cheap.
+The software measures how detector performance changes across corpora, generators
+and interventions. Running every detector on identical clean/transformed inputs
+supports controlled comparisons; it does not establish which signal caused an
+effect. Score changes, abstention and transformation quality are separate evidence.
+The framework uses existing detectors and metrics, without requiring detector training.
+
+## Preparation and evidence outside the four contracts
+
+`WritingTask` and `generate_to_archive` freeze task/material requests and actual
+provider outputs before dataset iteration. Request/config/output hashes, exclusive
+writes, verified replay and retained failed requests prevent a change of detector
+from regenerating the corpus. This preparation layer currently requires source
+material and does not certify response correctness or human authorship.
+
+`scripts/run_experiment.py` records effective settings and provenance, then saves
+original/transformed text and every detector/condition/example score incrementally.
+Complete rewrite archives can be replayed without loading attack models. Failed
+runs keep their partial artifacts with a failure status. Study-specific analyses
+verify archives and reconstruct comparisons without inference. Companion scripts
+are used from the source checkout; the installed package supplies the core API.
+
+`FullTextDetector` is an explicitly named adaptation of bounded-input detectors.
+It splits under each native tokenizer, covers every character without overlap,
+and averages chunk scores by character count, retaining neutral chunks. Archives
+include spans,text,token counts,native details and neutral-character fraction.
+Cross-chunk context is not available to the native model; these adapted scores
+are not claimed to be its published native document-level method.
+
+Paired condition differences use shared bootstrap indices. Corpus-specific
+strata can preserve their original group sizes; independent generator responses
+are not semantic pairs. Conditional attack success excludes human examples and
+machine examples already missed before transformation. The resampling unit,
+threshold, operational abstention and transformation-quality limits must accompany
+each study. See `docs/python_workflow.md` and the frozen study protocols.

@@ -80,6 +80,14 @@ result_path = run_experiment(
 )
 ```
 
+For a fully local model run, download the pinned models separately, then set
+`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`,
+`DISABLE_SAFETENSORS_CONVERSION=1` and `HF_HUB_DISABLE_TELEMETRY=1` in the
+fresh inference process before importing model libraries. The registered essay
+entry point enforces this policy and rejects an already imported online Hub.
+This also disables the model library's optional background conversion service.
+These flags apply only to that process; they do not change global configuration.
+
 Call-local factories map dataset/detector/attack names to constructors, so a
 new component does not require a registry edit. The runner records effective
 constructor defaults, factory source hashes, study metadata, git state, model
@@ -95,7 +103,10 @@ human controls. These are90 unique source instances, not120 independent texts.
 The prepared files and original generation references are listed in
 `results/datasets/asap2_text_main_cases_v1/manifest.json`. Its exact study
 parameters are in `scripts/configs/essay_matrix_qwen.json` and
-`scripts/configs/essay_matrix_mistral.json`. The registered local entry point
+`scripts/configs/essay_matrix_mistral.json`. The Qwen offline replay adds
+`reuse_rewrites_from` in `scripts/configs/essay_matrix_qwen_offline_v2.json`;
+the original interrupted run and every saved rewrite remain preserved.
+The registered local entry point
 is `python -m scripts.run_essay_matrix qwen` (then `mistral`), from the checkout.
 It performs real inference: do not rerun it merely to ask another analysis question.
 
@@ -116,7 +127,8 @@ covered. Character-weighted chunk means include neutral scores, while each
 chunk's text,spans,token count,score and native details remain in the archive.
 An evidence-bearing arithmetic tie is distinguished from all-neutral evidence.
 Name the adaptation explicitly; it is not the native detector's original
-document-level method. Different tokenizers can produce different boundaries.
+document-level method. Different tokenizers can produce different boundaries;
+the native model does not retain context across chunks.
 
 ## Reanalyze without models
 
@@ -144,3 +156,13 @@ text can change meaning; a lower detection rate alone does not establish a usefu
 humanizer. Same-task generation can differ in factual accuracy,format and length.
 The essay protocol therefore treats the historical unqualified Qwen rewrite
 as a quality-limited control and makes no pure-style or broad model-ranking claim.
+
+The completed local example is interpreted in `docs/essay_matrix_report.md`,
+with source keys in `paper/essay_evidence.md`. Its accepted matrix has720 score
+rows and120 shared rewrites for90 unique original texts. For convenience, six
+condition-specific scoreJSONLs (120 rows each, retaining both detectors) are
+listed in `results/essay-demo-exports/20261120-065815/manifest.json`. Original
+combined archives remain canonical. No generation or scoring is needed to filter
+these saved rows or recompute classification metrics. New detectors or changed
+input text still require scoring. Current study helpers use registered local
+paths; archive relocation and an independent user's tutorial run remain to verify.

@@ -1,0 +1,34 @@
+{
+  "kind": "software_full_suite",
+  "utc_timestamp": "2026-11-19T23:30:35.028609+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "command": [
+    "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 19%]\n........................................................................ [ 38%]\n........................................................................ [ 57%]\n........................................................................ [ 76%]\n........................................................................ [ 95%]\n.................                                                        [100%]\n377 passed in 54.92s\n",
+  "last_line": "377 passed in 54.92s",
+  "producer_hashes": {
+    "humanizer_bench/generation.py": "2907f0f74f74591bbad1d238e5f3723574ad2c1ef0ebf320fedb3e514829c707",
+    "humanizer_bench/detectors/hc3_roberta.py": "4fa7784da7a1e7cf48216b56509fbd3a6b3174c28324d8f970c50508ac8c9472",
+    "tests/test_generation_archive.py": "afad4dc6868128ba5e7d9978fe9e7f6064c26c9732a690ea0c3a8db87a3c8720",
+    "tests/test_hc3_roberta.py": "7f1eecb586fac7208a45559670ce5e8e6b6c16536aaa578f5358462ab3a9d244"
+  },
+  "before_changes_baseline": "367 passed in 57.98s",
+  "targeted_result": "10 passed in 0.14s",
+  "red_before_implementation": [
+    "New generation tests: missing module collection error",
+    "New HC3 tests: missing module collection error",
+    "Changed seed set: 1 failed in 0.12s on unintended regeneration before configuration hash fix"
+  ],
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "pytest": "9.1.1"
+  },
+  "wall_clock_seconds": 57.00480333401356
+}

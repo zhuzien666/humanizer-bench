@@ -1,0 +1,31 @@
+{
+  "kind": "final_source_consistency_audit",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T07:04:24.337935+00:00",
+  "full_suite": {
+    "path": "results/software_full-suite_20261120-063048.json",
+    "sha256": "95861e48bc3e8feaf256e0e3509bfb12fb5eb266fb5ca425675f0fa45352cf6c",
+    "measured_last_line": "409 passed in 60.80s (0:01:00)"
+  },
+  "tested_source_files_unchanged": 105,
+  "changed_tested_source_files": [],
+  "protected_files": {
+    "README.md": {
+      "baseline": "f1a5c41",
+      "unchanged": true
+    },
+    "humanizer_bench/cli.py": {
+      "baseline": "f1a5c41",
+      "unchanged": true
+    },
+    "humanizer_bench/registry.py": {
+      "baseline": "f1a5c41",
+      "unchanged": true
+    },
+    "paper/paper.md": {
+      "baseline": "419276a",
+      "unchanged": true
+    }
+  },
+  "scope": "Source fingerprints match the measured409-test run; this audit does not claim a second pytest execution."
+}

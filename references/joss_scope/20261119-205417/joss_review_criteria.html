@@ -1,0 +1,478 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review criteria &mdash; JOSS  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/joss.css?v=5a5f94da" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Review checklist" href="review_checklist.html" />
+    <link rel="prev" title="Reviewing for JOSS" href="reviewer_guidelines.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="joss" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/review_criteria.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            JOSS
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Author Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="submitting.html">Submitting a paper to JOSS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="paper.html">JOSS Paper Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example_paper.html">Example Paper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="policies.html">JOSS Policies</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reviewer Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="reviewer_guidelines.html">Reviewing for JOSS</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Review criteria</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-joss-paper">The JOSS paper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#review-items">Review items</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#software-license">Software license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scope-and-significance">Scope and significance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#development-history-and-open-source-practice">Development history and open-source practice</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#development-timeline">Development timeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#open-development">Open development</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#collaborative-effort">Collaborative effort</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#good-practices">Good practices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#documentation">Documentation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#a-statement-of-need">A statement of need</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#installation-instructions">Installation instructions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-usage">Example usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#api-documentation">API documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#community-guidelines">Community guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#functionality">Functionality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-paper-content">Software paper content</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#statement-of-need-required">Statement of need (required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#state-of-the-field-required">State of the field (required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#software-design-required">Software design (required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#research-impact-statement-required">Research impact statement (required)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ai-usage-disclosure-required">AI usage disclosure (required)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#other-considerations">Other considerations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#authorship">Authorship</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#an-important-note-about-novel-software-and-citations-of-relevant-work">An important note about ‘novel’ software and citations of relevant work</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-happens-if-the-software-i-m-reviewing-doesn-t-meet-the-joss-criteria">What happens if the software I’m reviewing doesn’t meet the JOSS criteria?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-about-submissions-that-rely-upon-proprietary-languages-development-environments">What about submissions that rely upon proprietary languages/development environments?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#where-can-the-repository-be-hosted">Where can the repository be hosted?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-ai-to-generate-code">Using AI to generate code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="review_checklist.html">Review checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Editor Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editing.html">Editorial Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="expectations.html">Expectations on JOSS editors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="editor_onboarding.html">Editor Onboarding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="editor_tips.html">Top tips for JOSS editors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sample_messages.html">Sample messages for authors and reviewers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eic_guide.html">EiC Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">The Editorial Bot</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editorial_bot.html">Interacting with EditorialBot</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installing.html">Installing the JOSS application</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">JOSS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Review criteria</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/review_criteria.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="review-criteria">
+<h1>Review criteria<a class="headerlink" href="#review-criteria" title="Link to this heading"></a></h1>
+<section id="the-joss-paper">
+<h2>The JOSS paper<a class="headerlink" href="#the-joss-paper" title="Link to this heading"></a></h2>
+<p>As outlined in the <a class="reference internal" href="paper.html#what-should-my-paper-contain"><span class="std std-ref">submission guidelines provided to authors</span></a>, the JOSS paper (the compiled PDF associated with this submission) should only include:</p>
+<ul class="simple">
+<li><p>A list of the authors of the software and their affiliations.</p></li>
+<li><p>A summary describing the high-level functionality and purpose of the software for a diverse, non-specialist audience.</p></li>
+<li><p>A clear statement of need that illustrates the purpose of the software.</p></li>
+<li><p>A description of how this software compares to other commonly-used packages in this research area.</p></li>
+<li><p>Mentions (if applicable) of any ongoing research projects using the software or recent scholarly publications enabled by it.</p></li>
+<li><p>A list of key references including a link to the software archive.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Note the paper <em>should not</em> include software documentation such as API (Application Programming Interface) functionality, as this should be outlined in the software documentation.</p>
+</div>
+</section>
+<section id="review-items">
+<h2>Review items<a class="headerlink" href="#review-items" title="Link to this heading"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Note, if you’ve not yet been involved in a JOSS review, you can see an example JOSS review checklist <a class="reference internal" href="review_checklist.html"><span class="doc std std-doc">here</span></a>.</p>
+</div>
+<section id="software-license">
+<h3>Software license<a class="headerlink" href="#software-license" title="Link to this heading"></a></h3>
+<p>There should be an <a class="reference external" href="https://opensource.org/licenses/alphabetical">OSI approved</a> license included in the repository. Common licenses such as those listed on <a class="reference external" href="https://choosealicense.com">choosealicense.com</a> are preferred. Note there should be an actual license file present in the repository not just a reference to the license.</p>
+<blockquote>
+<div><p><strong>Acceptable:</strong> A plain-text LICENSE or COPYING file with the contents of an OSI approved license<br /><br />
+<strong>Not acceptable:</strong> A phrase such as ‘MIT license’ in a README file</p>
+</div></blockquote>
+</section>
+<section id="scope-and-significance">
+<h3>Scope and significance<a class="headerlink" href="#scope-and-significance" title="Link to this heading"></a></h3>
+<p>Reviewers should verify that the software demonstrates clear research impact or credible scholarly significance. The submission should show evidence of meaningful contribution to the research community rather than being a one-off tool for a single analysis.</p>
+<p>Signals of research impact or scholarly significance may include:</p>
+<ul class="simple">
+<li><p>Published research citing or using the software</p></li>
+<li><p>Evidence of adoption by other research groups</p></li>
+<li><p>Integration into established research workflows or pipelines</p></li>
+<li><p>Demonstrated performance improvements or novel capabilities compared to alternatives</p></li>
+<li><p>Clear potential for reuse and citation by other researchers in the domain</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The decision on scope and significance is ultimately one made by JOSS editors. Reviewers are asked to flag submissions of questionable scope during the review process so that the editor can bring this to the attention of the JOSS editorial team.</p>
+</div>
+</section>
+<section id="development-history-and-open-source-practice">
+<h3>Development history and open-source practice<a class="headerlink" href="#development-history-and-open-source-practice" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The criteria in this section also serve as pre-review screening gates. If you find a clear failure here early in your review — for example, a repository made public days before submission, or a commit history concentrated into a short window — flag it to the handling editor immediately rather than proceeding with a full review. The editor can then close the review and issue a desk rejection.</p>
+</div>
+<p>Beyond the immediate research contribution, reviewers should evaluate whether the software represents a sustained, collaborative effort that follows good open-source practices:</p>
+<section id="development-timeline">
+<h4>Development timeline<a class="headerlink" href="#development-timeline" title="Link to this heading"></a></h4>
+<p>The project should show evidence of sustained development over time (preferably months or years) rather than rapid, recent code generation. Look for:</p>
+<ul class="simple">
+<li><p>Commit history spanning an extended period</p></li>
+<li><p>Iterative improvements and refinements</p></li>
+<li><p>Evolution of features and capabilities</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Good:</strong> Commits distributed over 6+ months showing gradual feature development<br />
+<strong>OK:</strong> Development spanning 6+ months but with sporadic or bursty activity patterns (e.g., concentrated bursts, rather than steady continuous development)<br />
+<strong>Not acceptable:</strong> All or most commits concentrated in the last few weeks before submission</p>
+</div></blockquote>
+</section>
+<section id="open-development">
+<h4>Open development<a class="headerlink" href="#open-development" title="Link to this heading"></a></h4>
+<p>The software should have been developed openly from early stages. For projects with recently created public repositories, there should be at least six months of public development history with:</p>
+<ul class="simple">
+<li><p>Evidence of releases or version tags</p></li>
+<li><p>Public issues and/or pull requests</p></li>
+<li><p>Ideally, external engagement from users or contributors outside the core team</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Good:</strong> Repository public from inception with documented releases and community interaction<br />
+<strong>OK:</strong> Repository made public 6+ months ago with clear evidence of ongoing development<br />
+<strong>Not acceptable:</strong> Repository made public immediately before submission with limited public development history</p>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Software previously developed privately may be acceptable if authors can demonstrate that the work represents substantial effort and the software has been publicly available with demonstrated use for at least six months.</p>
+</div>
+</section>
+<section id="collaborative-effort">
+<h4>Collaborative effort<a class="headerlink" href="#collaborative-effort" title="Link to this heading"></a></h4>
+<p>The commit history should show contributions from multiple developers and evidence of iterative refinement through community feedback:</p>
+<ul class="simple">
+<li><p>Multiple contributors to the codebase</p></li>
+<li><p>Code review through pull requests</p></li>
+<li><p>Responses to issues and feature requests</p></li>
+<li><p>Evidence of community-driven improvements</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Good:</strong> Multiple developers contributing to the codebase with evidence of iterative refinement through community feedback (issues, pull requests, code review)<br />
+<strong>OK:</strong> Single author but shows other evidence of community engagement, either in the repository or evidenced in the paper<br />
+<strong>Not acceptable:</strong> Single author with no evidence of community engagement, external use, or collaborative input</p>
+</div></blockquote>
+<p>For single-author projects, community engagement evidence in the paper is acceptable and may be the primary signal. Look for:</p>
+<ul class="simple">
+<li><p>The paper explicitly describing community use and influence, e.g. <em>“The code has been used in publications X, Y, Z and has been modified and extended in response to those applications.”</em> A well-established research impact (such as software that has been in active use in a research community for years) counts here even if the repository lacks external contributors.</p></li>
+<li><p>The author list itself as evidence of collaborative context. A single developer working closely with a research group — where advisors, collaborators, or domain experts are co-authors — is meaningfully different from a solo project with no broader community. If the author list seems unexpectedly short given the scope of the work, it is appropriate to raise this.</p></li>
+</ul>
+</section>
+<section id="good-practices">
+<h4>Good practices<a class="headerlink" href="#good-practices" title="Link to this heading"></a></h4>
+<p>The project should demonstrate that it is a reusable, non-throwaway research software project that follows good open-source practices:</p>
+<ul class="simple">
+<li><p><strong>License:</strong> OSI-approved license (required)</p></li>
+<li><p><strong>Documentation:</strong> README, installation instructions, usage examples, API documentation</p></li>
+<li><p><strong>Quality assurance:</strong> Automated tests, continuous integration, and/or documented verification processes</p></li>
+<li><p><strong>Releases:</strong> Tagged versions or formal release process</p></li>
+<li><p><strong>Community pathways:</strong> Clear contribution guidelines and support channels</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Good:</strong> All elements present and well-maintained<br />
+<strong>OK:</strong> Core elements present (license, docs, tests, contribution guidelines)<br />
+<strong>Bad (not acceptable):</strong> Missing critical elements or appears to be a one-time code dump</p>
+</div></blockquote>
+</section>
+</section>
+<section id="documentation">
+<h3>Documentation<a class="headerlink" href="#documentation" title="Link to this heading"></a></h3>
+<p>There should be sufficient documentation for you, the reviewer to understand the core functionality of the software under review. A high-level overview of this documentation should be included in a <code class="docutils literal notranslate"><span class="pre">README</span></code> file (or equivalent). There should be:</p>
+<section id="a-statement-of-need">
+<h4>A statement of need<a class="headerlink" href="#a-statement-of-need" title="Link to this heading"></a></h4>
+<p>The authors should clearly state what problems the software is designed to solve, who the target audience is, and its relation to other work.</p>
+</section>
+<section id="installation-instructions">
+<h4>Installation instructions<a class="headerlink" href="#installation-instructions" title="Link to this heading"></a></h4>
+<p>Software dependencies should be clearly documented and their installation handled by an automated procedure. Where possible, software installation should be managed with a package manager. However, this criterion depends upon the maturity and availability of software packaging and distribution in the programming language being used. For example, Python packages should be <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>able, and have adopted <a class="reference external" href="https://packaging.python.org">packaging conventions</a>, while Fortran submissions with a Makefile may be sufficient.</p>
+<blockquote>
+<div><p><strong>Good:</strong> The software is simple to install, and follows established distribution and dependency management approaches for the language being used<br />
+<strong>OK:</strong> A list of dependencies to install, together with some kind of script to handle their installation (e.g., a Makefile)<br />
+<strong>Bad (not acceptable):</strong> Dependencies are unclear, and/or installation process lacks automation</p>
+</div></blockquote>
+</section>
+<section id="example-usage">
+<h4>Example usage<a class="headerlink" href="#example-usage" title="Link to this heading"></a></h4>
+<p>The authors should include examples of how to use the software (ideally to solve real-world analysis problems).</p>
+</section>
+<section id="api-documentation">
+<h4>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h4>
+<p>Reviewers should check that the software API is documented to a suitable level.</p>
+<blockquote>
+<div><p><strong>Good:</strong> All functions/methods are documented including example inputs and outputs<br />
+<strong>OK:</strong> Core API functionality is documented<br />
+<strong>Bad (not acceptable):</strong> API is undocumented</p>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The decision on API documentation is left largely to the discretion of the reviewer and their experience of evaluating the software.</p>
+</div>
+</section>
+<section id="community-guidelines">
+<h4>Community guidelines<a class="headerlink" href="#community-guidelines" title="Link to this heading"></a></h4>
+<p>There should be clear guidelines for third-parties wishing to:</p>
+<ul class="simple">
+<li><p>Contribute to the software</p></li>
+<li><p>Report issues or problems with the software</p></li>
+<li><p>Seek support</p></li>
+</ul>
+</section>
+</section>
+<section id="functionality">
+<h3>Functionality<a class="headerlink" href="#functionality" title="Link to this heading"></a></h3>
+<p>Reviewers are expected to install the software they are reviewing and to verify the core functionality of the software.</p>
+</section>
+<section id="tests">
+<h3>Tests<a class="headerlink" href="#tests" title="Link to this heading"></a></h3>
+<p>Authors are strongly encouraged to include an automated test suite covering the core functionality of their software.</p>
+<blockquote>
+<div><p><strong>Good:</strong> An automated test suite hooked up to continuous integration (GitHub Actions, Circle CI, or similar)<br />
+<strong>OK:</strong> Documented manual steps that can be followed to objectively check the expected functionality of the software (e.g., a sample input file to assert behavior)<br />
+<strong>Bad (not acceptable):</strong> No way for you, the reviewer, to objectively assess whether the software works</p>
+</div></blockquote>
+</section>
+<section id="software-paper-content">
+<h3>Software paper content<a class="headerlink" href="#software-paper-content" title="Link to this heading"></a></h3>
+<p>The JOSS paper must include specific required sections beyond the basic summary and references. Reviewers should verify that all required sections are present and substantive.</p>
+<section id="statement-of-need-required">
+<h4>Statement of need (required)<a class="headerlink" href="#statement-of-need-required" title="Link to this heading"></a></h4>
+<p>The paper must have a clearly labeled “Statement of need” section that:</p>
+<ul class="simple">
+<li><p>Clearly states what problems the software is designed to solve</p></li>
+<li><p>Identifies who the target audience is</p></li>
+<li><p>Explains the software’s relation to other work in the field</p></li>
+</ul>
+<p>This section should make a compelling case for why the software is needed and what gap it fills in the research ecosystem.</p>
+<blockquote>
+<div><p><strong>Good:</strong> Clear problem statement, well-defined target audience, and context within the broader field<br />
+<strong>OK:</strong> Addresses the key elements but could be more specific about audience or context<br />
+<strong>Bad (not acceptable):</strong> Vague about the problem being solved, unclear target audience, or missing context</p>
+</div></blockquote>
+</section>
+<section id="state-of-the-field-required">
+<h4>State of the field (required)<a class="headerlink" href="#state-of-the-field-required" title="Link to this heading"></a></h4>
+<p>The paper must have a section that:</p>
+<p>Authors must describe how their software compares to other commonly-used packages in the research area. When related tools exist, authors must provide a clear “build vs. contribute” justification explaining:</p>
+<ul class="simple">
+<li><p>Their unique scholarly contribution</p></li>
+<li><p>Why existing alternatives are insufficient for their research needs</p></li>
+<li><p>What gap their software fills</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Good:</strong> Thorough comparison with existing tools and clear explanation of why a new tool was necessary<br />
+<strong>OK:</strong> Identifies related work and explains key differences<br />
+<strong>Bad (not acceptable):</strong> Ignores existing similar tools or fails to justify why contributing to existing projects wasn’t appropriate</p>
+</div></blockquote>
+</section>
+<section id="software-design-required">
+<h4>Software design (required)<a class="headerlink" href="#software-design-required" title="Link to this heading"></a></h4>
+<p>The paper must include a section explaining the architectural choices made:</p>
+<ul class="simple">
+<li><p>Trade-offs considered during design</p></li>
+<li><p>The design/architecture chosen and why</p></li>
+<li><p>Why these choices matter for the research application</p></li>
+</ul>
+<p>The content should be compelling and demonstrate meaningful design thinking, not just a superficial description of the code structure.</p>
+<blockquote>
+<div><p><strong>Good:</strong> Thoughtful discussion of design decisions and their implications<br />
+<strong>OK:</strong> Clear explanation of architecture with some rationale<br />
+<strong>Bad (not acceptable):</strong> Generic code structure description without explaining design reasoning</p>
+</div></blockquote>
+</section>
+<section id="research-impact-statement-required">
+<h4>Research impact statement (required)<a class="headerlink" href="#research-impact-statement-required" title="Link to this heading"></a></h4>
+<p>The paper must provide evidence of either:</p>
+<p><strong>Realized impact:</strong></p>
+<ul class="simple">
+<li><p>Publications using the software</p></li>
+<li><p>Evidence of external use and adoption</p></li>
+<li><p>Integration with other research tools or workflows</p></li>
+</ul>
+<p><strong>OR credible near-term significance:</strong></p>
+<ul class="simple">
+<li><p>Benchmark results demonstrating improvements</p></li>
+<li><p>Reproducible research materials showing capabilities</p></li>
+<li><p>Community-readiness signals (e.g., requests from other groups, presentations at relevant venues)</p></li>
+</ul>
+<p>The evidence should be compelling and specific, not aspirational.</p>
+<blockquote>
+<div><p><strong>Good:</strong> Multiple citations, documented external users, or strong benchmark results with reproducible materials<br />
+<strong>OK:</strong> Some evidence of use beyond the authors’ group or solid benchmarks<br />
+<strong>Bad (not acceptable):</strong> Only statements about potential future use without concrete evidence</p>
+</div></blockquote>
+</section>
+<section id="ai-usage-disclosure-required">
+<h4>AI usage disclosure (required)<a class="headerlink" href="#ai-usage-disclosure-required" title="Link to this heading"></a></h4>
+<p>The paper must include a section that transparently discloses any use of generative AI in:</p>
+<ul class="simple">
+<li><p>Software creation or development</p></li>
+<li><p>Documentation writing</p></li>
+<li><p>Paper authoring</p></li>
+</ul>
+<p>If no AI tools were used, this should be explicitly stated. If AI tools were used, authors should describe how they were used and how the quality and correctness of AI-generated content was verified.</p>
+<blockquote>
+<div><p><strong>Good:</strong> Clear, specific disclosure of AI tool usage and verification methods<br />
+<strong>OK:</strong> Statement that no AI tools were used, or general disclosure of AI assistance<br />
+<strong>Bad (not acceptable):</strong> Missing section or vague/evasive language about AI usage</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<section id="other-considerations">
+<h2>Other considerations<a class="headerlink" href="#other-considerations" title="Link to this heading"></a></h2>
+<section id="authorship">
+<h3>Authorship<a class="headerlink" href="#authorship" title="Link to this heading"></a></h3>
+<p>As part of the review process, you are asked to check whether the submitting author has made a ‘substantial contribution’ to the submitted software (as determined by the commit history) and to check that ‘the full list of paper authors seems appropriate and complete?’</p>
+<p>As discussed in the <a class="reference internal" href="submitting.html#authorship"><span class="std std-ref">submission guidelines for authors</span></a>, authorship is a complex topic with different practices in different communities.  Ultimately, the authors themselves are responsible for deciding which contributions are sufficient for co-authorship, although JOSS policy is that purely financial contributions are not considered sufficient. Your job as a reviewer is to check that the list of authors appears reasonable, and if it’s not obviously complete/correct, to raise this as a question during the review.</p>
+</section>
+<section id="an-important-note-about-novel-software-and-citations-of-relevant-work">
+<h3>An important note about ‘novel’ software and citations of relevant work<a class="headerlink" href="#an-important-note-about-novel-software-and-citations-of-relevant-work" title="Link to this heading"></a></h3>
+<p>Submissions that implement solutions already solved in other software packages are accepted into JOSS provided that they meet the criteria listed above and cite prior similar work. Reviewers should point out relevant published work which is not yet cited.</p>
+</section>
+<section id="what-happens-if-the-software-i-m-reviewing-doesn-t-meet-the-joss-criteria">
+<span id="what-happens-if-the-software-im-reviewing-doesnt-meet-the-joss-criteria"></span><h3>What happens if the software I’m reviewing doesn’t meet the JOSS criteria?<a class="headerlink" href="#what-happens-if-the-software-i-m-reviewing-doesn-t-meet-the-joss-criteria" title="Link to this heading"></a></h3>
+<p>We ask that reviewers grade submissions in one of three categories: 1) Accept 2) Minor Revisions 3) Major Revisions. Unlike some journals we do not reject outright submissions requiring major revisions - we’re more than happy to give the author as long as they need to make these modifications/improvements.</p>
+</section>
+<section id="what-about-submissions-that-rely-upon-proprietary-languages-development-environments">
+<span id="what-about-submissions-that-rely-upon-proprietary-languagesdevelopment-environments"></span><h3>What about submissions that rely upon proprietary languages/development environments?<a class="headerlink" href="#what-about-submissions-that-rely-upon-proprietary-languages-development-environments" title="Link to this heading"></a></h3>
+<p>As outlined in our author guidelines, submissions that rely upon a proprietary/closed source language or development environment are acceptable provided that they meet the other submission requirements and that you, the reviewer, are able to install the software &amp; verify the functionality of the submission as required by our reviewer guidelines.</p>
+<p>If an open source or free variant of the programming language exists, feel free to encourage the submitting author to consider making their software compatible with the open source/free variant.</p>
+</section>
+<section id="where-can-the-repository-be-hosted">
+<h3>Where can the repository be hosted?<a class="headerlink" href="#where-can-the-repository-be-hosted" title="Link to this heading"></a></h3>
+<p>Repositories must be hosted at a location that allows outside users to freely open issues and propose code changes, such as GitHub, GitLab, Bitbucket, etc. Submissions will not be accepted if the repository is hosted at a location where accounts must be manually approved (or paid for), regardless of if this approval is done by the owners of the repository or some other entity.</p>
+</section>
+<section id="using-ai-to-generate-code">
+<h3>Using AI to generate code<a class="headerlink" href="#using-ai-to-generate-code" title="Link to this heading"></a></h3>
+<p>JOSS has a detailed policy describing what we consider appropriate use of AI by authors and reviewers. Please <a class="reference external" href="https://joss.theoj.org/about#ai-policy">review these guidelines</a> before starting your review.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="reviewer_guidelines.html" class="btn btn-neutral float-left" title="Reviewing for JOSS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="review_checklist.html" class="btn btn-neutral float-right" title="Review checklist" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Open Journals.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

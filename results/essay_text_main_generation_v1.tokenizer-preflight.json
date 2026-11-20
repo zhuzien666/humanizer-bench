@@ -1,0 +1,31 @@
+{
+  "kind": "main_generation_tokenizer_preflight",
+  "utc_timestamp": "2026-11-20T00:25:16.214557+00:00",
+  "git_commit": "7c26275c7005048885eb8dbd82d5b952e2ab4f1a",
+  "dataset": "ASAP 2.0 task 23349",
+  "actual_corpus_size": 1,
+  "split": "held-out task prompt only; no generation/scoring",
+  "seed": null,
+  "threshold": null,
+  "checks": [
+    {
+      "model": "qwen",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokens": 3352,
+      "prompt_sha256": "3b427cf7f357fd66e0986ca5ca60c01fa0b6b3115244f6c322cafc72fdd3ef6e"
+    },
+    {
+      "model": "mistral",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "tokens": 3724,
+      "prompt_sha256": "037490128ef6e004e2db3705a36773a7c289a95d0367034a6b49a3ba782e27e4"
+    }
+  ],
+  "status": "passed",
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "wall_clock_seconds": 0.528861541999504
+}

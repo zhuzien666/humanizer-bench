@@ -1,0 +1,83 @@
+{
+  "kind": "joss_primary_reference_snapshot",
+  "utc_timestamp": "2026-11-19T20:54:17.648494+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "files": [
+    {
+      "name": "joss_submitting.html",
+      "url": "https://joss.readthedocs.io/en/latest/submitting.html",
+      "path": "references/joss_scope/20261119-205417/joss_submitting.html",
+      "bytes": 36301,
+      "sha256": "74a62e0287945806392776580f30d322a355906668500807717343627ae358e3",
+      "status": "downloaded",
+      "text_path": "references/joss_scope/20261119-205417/joss_submitting.txt",
+      "text_sha256": "fbbece1f222d50b21bd40bda9698f601b3635f4cbb59f0b8d171de3f23f3caf3"
+    },
+    {
+      "name": "joss_review_criteria.html",
+      "url": "https://joss.readthedocs.io/en/latest/review_criteria.html",
+      "path": "references/joss_scope/20261119-205417/joss_review_criteria.html",
+      "bytes": 35477,
+      "sha256": "e01474c4c7d2af170a3a22c67263abe9f3fb861fc51c326076f4ad91455b73dd",
+      "status": "downloaded",
+      "text_path": "references/joss_scope/20261119-205417/joss_review_criteria.txt",
+      "text_sha256": "e547f92fba98231e36b5440105de092b84579aa741dc139b08c9a42d66865efc"
+    },
+    {
+      "name": "mgtbench_commit.json",
+      "url": "https://api.github.com/repos/xinleihe/MGTBench/commits/main",
+      "path": "references/joss_scope/20261119-205417/mgtbench_commit.json",
+      "bytes": 5449,
+      "sha256": "6a35588d8b392ecd892fc2a356bf1a447521cc7f0890e76b152dfca1325af707",
+      "status": "downloaded"
+    },
+    {
+      "name": "mgtbench_README.md",
+      "url": "https://raw.githubusercontent.com/xinleihe/MGTBench/4952f81abd50e95413b594a8fba6a534035c32bc/README.md",
+      "path": "references/joss_scope/20261119-205417/mgtbench_README.md",
+      "bytes": 2646,
+      "sha256": "95b274552bb97d97d2091e3398f4a21221eabbcd0216b7caf3c5d856eb1c2084",
+      "status": "downloaded",
+      "repository": "xinleihe/MGTBench",
+      "revision": "4952f81abd50e95413b594a8fba6a534035c32bc"
+    },
+    {
+      "name": "raid_commit.json",
+      "url": "https://api.github.com/repos/liamdugan/raid/commits/main",
+      "path": "references/joss_scope/20261119-205417/raid_commit.json",
+      "bytes": 7301,
+      "sha256": "4489eeb5386a2a150ee15cac386ca06216aed8c1dc6515ee4f86f4f7320d453f",
+      "status": "downloaded"
+    },
+    {
+      "name": "raid_README.md",
+      "url": "https://raw.githubusercontent.com/liamdugan/raid/84c2ea413752a39def012394a0ce905c8a692b05/README.md",
+      "path": "references/joss_scope/20261119-205417/raid_README.md",
+      "bytes": 13940,
+      "sha256": "7ff574d32c60947f292cc6838fe7ae9b6e11288041e44743684f691768a158be",
+      "status": "downloaded",
+      "repository": "liamdugan/raid",
+      "revision": "84c2ea413752a39def012394a0ce905c8a692b05"
+    },
+    {
+      "name": "mgteval_commit.json",
+      "url": "https://api.github.com/repos/Liyuuuu111/MGT-Eval/commits/master",
+      "path": "references/joss_scope/20261119-205417/mgteval_commit.json",
+      "bytes": 5963,
+      "sha256": "f748006ef2b4eebd0da997b9c4efe50a8de8b989ca1213844652d1e45ed85f9b",
+      "status": "downloaded"
+    },
+    {
+      "name": "mgteval_README.md",
+      "url": "https://raw.githubusercontent.com/Liyuuuu111/MGT-Eval/91cd8d492b7243a5855cccec37e461bfdc1e9d7e/README.md",
+      "path": "references/joss_scope/20261119-205417/mgteval_README.md",
+      "bytes": 14750,
+      "sha256": "f1764a7f59c75a3ea806b2bbf8f9cecbe8e272c95f2f9388142b59b3367ab0d3",
+      "status": "downloaded",
+      "repository": "Liyuuuu111/MGT-Eval",
+      "revision": "91cd8d492b7243a5855cccec37e461bfdc1e9d7e"
+    }
+  ],
+  "scope": "Official JOSS requirements and publisher README declarations; not independent verification of alternative implementations.",
+  "remote_write_performed": false
+}

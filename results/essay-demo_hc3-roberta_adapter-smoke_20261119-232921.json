@@ -1,0 +1,81 @@
+{
+  "kind": "detector_adapter_technical_smoke",
+  "utc_timestamp": "2026-11-19T23:29:21.390548+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "status": "passed",
+  "detector": "hc3_roberta",
+  "attack": null,
+  "dataset": "two explicitly synthetic software fixtures; not study data",
+  "actual_corpus_size": 2,
+  "split": "technical preflight",
+  "seed": null,
+  "threshold": 0.5,
+  "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+  "samples": [
+    {
+      "text": "I walked to the library yesterday. It was closed, so I returned home.",
+      "label": null,
+      "source": "software-fixture",
+      "text_sha256": "40289df833c86d0694925e820d8fdd79859e976536e64d3a83fc9217f64463b1",
+      "score": 0.02288234420120716,
+      "softmax_reference": 0.02288234122834931,
+      "details": {
+        "status": "completed",
+        "input_tokens": 18,
+        "input_limit_hit": false,
+        "blank_input": false,
+        "score": 0.02288234420120716,
+        "logits": [
+          [
+            1.8831124305725098,
+            -1.8711291551589966
+          ]
+        ],
+        "wall_clock_seconds": 6.179249583045021
+      }
+    },
+    {
+      "text": "The proposed library expansion offers additional reading space and improved access to community services.",
+      "label": null,
+      "source": "software-fixture",
+      "text_sha256": "b6dcdda00c7565c021e5d1d913cd14710afb60c3ade79568ec2cdea27af16a63",
+      "score": 0.9179410338401794,
+      "softmax_reference": 0.9179410935003215,
+      "details": {
+        "status": "completed",
+        "input_tokens": 17,
+        "input_limit_hit": false,
+        "blank_input": false,
+        "score": 0.9179410338401794,
+        "logits": [
+          [
+            -1.2385051250457764,
+            1.176190733909607
+          ]
+        ],
+        "wall_clock_seconds": 0.024323792022187263
+      }
+    }
+  ],
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "model": {
+    "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+    "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+    "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+    "trust_remote_code": false,
+    "max_tokens": 512,
+    "truncation": false,
+    "score_class": "ChatGPT",
+    "ai_class_index": 1,
+    "training": "Published HC3 checkpoint; no additional training",
+    "device": "cpu",
+    "threshold": 0.5,
+    "threshold_rule": "strict >; fixed before test",
+    "empty_input_policy": "neutral 0.5 without inference"
+  },
+  "wall_clock_seconds": 6.228081916982774
+}

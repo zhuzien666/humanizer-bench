@@ -1,0 +1,236 @@
+{
+  "kind": "real_weight_fulltext_technical_validation",
+  "utc_timestamp": "2026-11-20T00:12:47.638047+00:00",
+  "git_commit": "7c26275c7005048885eb8dbd82d5b952e2ab4f1a",
+  "dataset": "explicit synthetic software fixture; not study text",
+  "actual_corpus_size": 1,
+  "split": "technical preflight",
+  "seed": null,
+  "threshold": 0.5,
+  "attack": null,
+  "sample": {
+    "text": "This is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\n",
+    "label": null,
+    "source": "software-fixture",
+    "sha256": "858fc3eae48c0155e72a9e93e300960aeeb9d55928b367612294c7651014e042"
+  },
+  "detectors": [
+    {
+      "name": "hc3_roberta_fulltext_charmean",
+      "metadata": {
+        "underlying": {
+          "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "trust_remote_code": false,
+          "max_tokens": 512,
+          "truncation": false,
+          "score_class": "ChatGPT",
+          "ai_class_index": 1,
+          "training": "Published HC3 checkpoint; no additional training",
+          "device": "cpu",
+          "threshold": 0.5,
+          "threshold_rule": "strict >; fixed before test",
+          "empty_input_policy": "neutral 0.5 without inference"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      "score": 0.0071137362144091405,
+      "details": {
+        "chunks": [
+          {
+            "start": 0,
+            "end": 2621,
+            "text": "This is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software ",
+            "tokens": 512,
+            "score": 0.0006803511059843004,
+            "detector_details": {
+              "status": "completed",
+              "input_tokens": 512,
+              "input_limit_hit": false,
+              "blank_input": false,
+              "score": 0.0006803511059843004,
+              "logits": [
+                [
+                  3.949561357498169,
+                  -3.3426597118377686
+                ]
+              ],
+              "wall_clock_seconds": 2.6313622079906054
+            }
+          },
+          {
+            "start": 2621,
+            "end": 5236,
+            "text": "fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public ",
+            "tokens": 512,
+            "score": 0.0006385782617144287,
+            "detector_details": {
+              "status": "completed",
+              "input_tokens": 512,
+              "input_limit_hit": false,
+              "blank_input": false,
+              "score": 0.0006385782617144287,
+              "logits": [
+                [
+                  3.9893407821655273,
+                  -3.3662867546081543
+                ]
+              ],
+              "wall_clock_seconds": 0.958417667017784
+            }
+          },
+          {
+            "start": 5236,
+            "end": 7855,
+            "text": "library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete ",
+            "tokens": 512,
+            "score": 0.0008186579798348248,
+            "detector_details": {
+              "status": "completed",
+              "input_tokens": 512,
+              "input_limit_hit": false,
+              "blank_input": false,
+              "score": 0.0008186579798348248,
+              "logits": [
+                [
+                  3.834273099899292,
+                  -3.272752285003662
+                ]
+              ],
+              "wall_clock_seconds": 1.074855041981209
+            }
+          },
+          {
+            "start": 7855,
+            "end": 8640,
+            "text": "coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\n",
+            "tokens": 157,
+            "score": 0.07116628438234329,
+            "detector_details": {
+              "status": "completed",
+              "input_tokens": 157,
+              "input_limit_hit": false,
+              "blank_input": false,
+              "score": 0.07116628438234329,
+              "logits": [
+                [
+                  1.2233812808990479,
+                  -1.3455291986465454
+                ]
+              ],
+              "wall_clock_seconds": 0.2766014999942854
+            }
+          }
+        ],
+        "covered_characters": 8640,
+        "neutral_character_fraction": 0.0,
+        "status": "completed",
+        "score": 0.0071137362144091405,
+        "raw_aggregate_score": 0.0071137362144091405
+      }
+    },
+    {
+      "name": "fast_detect_gpt_fulltext_charmean",
+      "metadata": {
+        "underlying": {
+          "name": "fast_detect_gpt"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      "score": 0.7827839647885233,
+      "details": {
+        "chunks": [
+          {
+            "start": 0,
+            "end": 2635,
+            "text": "This is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about ",
+            "tokens": 512,
+            "score": 0.7536616775248475,
+            "detector_details": {
+              "raw_discrepancy": 1.1182376780670822,
+              "observed_log_likelihood": -149.72832529259753,
+              "conditional_mean": -175.50381641719454,
+              "conditional_variance": 531.3071438721383,
+              "centered_log_likelihood": 25.775491124597004,
+              "scored_tokens": 511,
+              "abstention_reason": null,
+              "criterion_threshold": 0.0
+            }
+          },
+          {
+            "start": 2635,
+            "end": 5263,
+            "text": "a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete ",
+            "tokens": 512,
+            "score": 0.722057804932355,
+            "detector_details": {
+              "raw_discrepancy": 0.9546920372626406,
+              "observed_log_likelihood": -158.10865695698178,
+              "conditional_mean": -181.03565378543024,
+              "conditional_variance": 576.7236235865555,
+              "centered_log_likelihood": 22.926996828448456,
+              "scored_tokens": 511,
+              "abstention_reason": null,
+              "criterion_threshold": 0.0
+            }
+          },
+          {
+            "start": 5263,
+            "end": 7884,
+            "text": "coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\n",
+            "tokens": 512,
+            "score": 0.8889453984189222,
+            "detector_details": {
+              "raw_discrepancy": 2.0800138280243403,
+              "observed_log_likelihood": -141.05959492136844,
+              "conditional_mean": -190.0286374437278,
+              "conditional_variance": 554.256481619509,
+              "centered_log_likelihood": 48.96904252235936,
+              "scored_tokens": 511,
+              "abstention_reason": null,
+              "criterion_threshold": 0.0
+            }
+          },
+          {
+            "start": 7884,
+            "end": 8640,
+            "text": "This is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\nThis is a synthetic software fixture about a public library. It tests complete coverage of a long document.\n",
+            "tokens": 147,
+            "score": 0.7273295434876238,
+            "detector_details": {
+              "raw_discrepancy": 0.9811157200800094,
+              "observed_log_likelihood": -128.7821858386418,
+              "conditional_mean": -146.8405723579636,
+              "conditional_variance": 338.77973197861115,
+              "centered_log_likelihood": 18.05838651932176,
+              "scored_tokens": 146,
+              "abstention_reason": null,
+              "criterion_threshold": 0.0
+            }
+          }
+        ],
+        "covered_characters": 8640,
+        "neutral_character_fraction": 0.0,
+        "status": "completed",
+        "score": 0.7827839647885233,
+        "raw_aggregate_score": 0.7827839647885233
+      }
+    }
+  ],
+  "status": "passed",
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "wall_clock_seconds": 19.121330000052694
+}

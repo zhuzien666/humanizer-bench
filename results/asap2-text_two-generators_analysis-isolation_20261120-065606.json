@@ -1,0 +1,29 @@
+{
+  "kind": "isolated_archive_analysis_execution",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T06:56:06.181278+00:00",
+  "interpreter": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+  "flags": [
+    "-I",
+    "-S"
+  ],
+  "cases": {
+    "qwen": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.json",
+    "mistral": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.json"
+  },
+  "package_root": "/private/tmp/humanizer-wheel-check-niz80wbb/installed",
+  "scope": "Built wheel core plus checkout analysis scripts; no optional model/site packages, no inference. Original model/library versions remain in source experiment summaries.",
+  "analysis": {
+    "path": "results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json",
+    "sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2"
+  },
+  "validation": {
+    "path": "results/asap2-text_two-generators_matrix-validation_20261120-065609-783648.json",
+    "sha256": "94214081d91e956c3f5abd3c2311c901fe1bd4f5b74360a486726b5168adf80a"
+  },
+  "optional_models_imported": [],
+  "package_file": "/private/tmp/humanizer-wheel-check-niz80wbb/installed/humanizer_bench/__init__.py",
+  "core_source_sha256": "c76cb654f2e60ab26959f91f001439fb60e47a0b3ad1f02c0e886f35ef6e2046",
+  "wheel_core_identical": true,
+  "wall_clock_seconds": 3.7016565840458497
+}

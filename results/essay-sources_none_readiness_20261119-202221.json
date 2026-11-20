@@ -1,0 +1,261 @@
+{
+  "kind": "essay_corpus_source_readiness",
+  "status": "download_or_inspection_failed",
+  "utc_timestamp": "2026-11-19T20:22:21.036596+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "branch": "sprint",
+  "scope": {
+    "software": "multi-domain writing corpus support",
+    "paper": "English essays",
+    "task_matched_design": "maintainer direction; dataset/models/sample size not yet selected"
+  },
+  "detectors": [],
+  "attacks": [],
+  "models": [],
+  "split": "publisher train only; source materials archive; no study split or cohort",
+  "seed": null,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "artifacts": [
+    {
+      "dataset": "ellipse",
+      "repository": "scrosseye/ELLIPSE-Corpus",
+      "revision": "710963bbf1acf23a28e40643d9f937d06f047dd4",
+      "url": "https://raw.githubusercontent.com/scrosseye/ELLIPSE-Corpus/710963bbf1acf23a28e40643d9f937d06f047dd4/README.md",
+      "path": "references/essay_sources/20261119-202221/ellipse_README.md",
+      "expected_bytes": 2590,
+      "kind": "reference",
+      "http_status": 200,
+      "bytes": 2590,
+      "sha256": "141dfce9ee17925b83cce22805aab7bfb0f1adc1ca27ddd549319e4ccd6ac3fc",
+      "complete": true
+    },
+    {
+      "dataset": "ellipse",
+      "repository": "scrosseye/ELLIPSE-Corpus",
+      "revision": "710963bbf1acf23a28e40643d9f937d06f047dd4",
+      "url": "https://raw.githubusercontent.com/scrosseye/ELLIPSE-Corpus/710963bbf1acf23a28e40643d9f937d06f047dd4/ELLIPSE_Final_github_train.csv",
+      "path": ".cache/corpora/essay_sources/710963bbf1acf23a28e40643d9f937d06f047dd4/ellipse_ELLIPSE_Final_github_train.csv",
+      "expected_bytes": 9861486,
+      "kind": "corpus",
+      "http_status": 200,
+      "bytes": 9861486,
+      "sha256": "782344e99668a3ff508d7410c0eb6e36da70f3b28f81c96e367f1ca04924b06c",
+      "complete": true,
+      "inspection": {
+        "rows": 3911,
+        "fields": [
+          "text_id_kaggle",
+          "full_text",
+          "gender",
+          "grade",
+          "race_ethnicity",
+          "num_words",
+          "num_words2",
+          "num_words3",
+          "num_sent",
+          "num_para",
+          "num_word_div_para",
+          "MTLD",
+          "TTR",
+          "Type",
+          "Token",
+          "task",
+          "SES",
+          "prompt",
+          "Overall",
+          "Cohesion",
+          "Syntax",
+          "Vocabulary",
+          "Phraseology",
+          "Grammar",
+          "Conventions",
+          "set"
+        ],
+        "prompt_fields": {
+          "task": {
+            "nonblank": 3911,
+            "unique_values": 1,
+            "value_lengths": [
+              11
+            ]
+          },
+          "prompt": {
+            "nonblank": 3911,
+            "unique_values": 44,
+            "value_lengths": [
+              7,
+              10,
+              11,
+              13,
+              15,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              27,
+              29
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dataset": "asap2",
+      "repository": "scrosseye/ASAP_2.0",
+      "revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/README.md",
+      "path": "references/essay_sources/20261119-202221/asap2_README.md",
+      "expected_bytes": 1845,
+      "kind": "reference",
+      "http_status": 200,
+      "bytes": 1845,
+      "sha256": "9cd8c75bb2424050509899ff9c4e90950a50296396cdd1e5e2af13dab2f03ac1",
+      "complete": true
+    },
+    {
+      "dataset": "asap2",
+      "repository": "scrosseye/ASAP_2.0",
+      "revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/ASAP_2_Final_github_train.zip",
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap2_ASAP_2_Final_github_train.zip",
+      "expected_bytes": 11240696,
+      "kind": "corpus",
+      "http_status": 200,
+      "bytes": 11240696,
+      "sha256": "aec01e98eb16cc3bc3828010ca053a09daecc2821dd2105f8a7333089271beb4",
+      "complete": false,
+      "error_type": "UnicodeDecodeError",
+      "error": "'utf-8' codec can't decode byte 0xee in position 37: invalid continuation byte"
+    },
+    {
+      "dataset": "asap2",
+      "repository": "scrosseye/ASAP_2.0",
+      "revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/ASAP_2_source_texts.zip",
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap2_ASAP_2_source_texts.zip",
+      "expected_bytes": 2325681,
+      "kind": "corpus",
+      "http_status": 200,
+      "bytes": 2325681,
+      "sha256": "8655d7df4f78871cba6b8afc83a6a9df796be89f86d93c54f10dd61dd1d65d71",
+      "complete": true,
+      "members": [
+        {
+          "name": "ASAP2_source-texts/",
+          "bytes": 0,
+          "encrypted": false,
+          "compression": 0
+        },
+        {
+          "name": "__MACOSX/._ASAP2_source-texts",
+          "bytes": 276,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/IN6_the_face_on_mars.pdf",
+          "bytes": 415635,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._IN6_the_face_on_mars.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/IN2_driverless_cars.pdf",
+          "bytes": 512365,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._IN2_driverless_cars.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/FL2_car-free_cities.pdf",
+          "bytes": 163796,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._FL2_car-free_cities.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/IN3_exploring_venus.pdf",
+          "bytes": 468821,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._IN3_exploring_venus.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/FL1_does_the_electoral_college_work.pdf",
+          "bytes": 162647,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._FL1_does_the_electoral_college_work.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/IN1_facial_action_coding_system.pdf",
+          "bytes": 701522,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._IN1_facial_action_coding_system.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "ASAP2_source-texts/IN5_a_cowboy_who_rode_the_waves.pdf",
+          "bytes": 154328,
+          "encrypted": false,
+          "compression": 8
+        },
+        {
+          "name": "__MACOSX/ASAP2_source-texts/._IN5_a_cowboy_who_rode_the_waves.pdf",
+          "bytes": 176,
+          "encrypted": false,
+          "compression": 8
+        }
+      ]
+    }
+  ],
+  "software_baseline": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q",
+    "exit_code": 0,
+    "last_line": "367 passed in 36.67s",
+    "run_before_any_edits": true
+  },
+  "inference_performed": false,
+  "cohort_selected": false,
+  "human_text_sent_to_external_models": false,
+  "wall_clock_seconds": 1.2132567079970613
+}

@@ -1,0 +1,129 @@
+{
+  "kind": "essay_corpus_source_readiness_followup",
+  "status": "completed_metadata_inspection_only",
+  "utc_timestamp": "2026-11-19T20:23:17.460288+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "predecessor": {
+    "path": "results/essay-sources_none_readiness_20261119-202221.json",
+    "sha256": "e5e23c40e322fa737b0e6d2ce1ffa014329dff7a88fc3a1c8f72af80a6700b6d",
+    "original_status_preserved": "download_or_inspection_failed"
+  },
+  "diagnosis": {
+    "type": "container_member_selection_error",
+    "explanation": "The first inspector treated the __MACOSX/._*.csv AppleDouble resource fork as a UTF-8 data table. The pinned corpus CSV decodes as UTF-8 without modification. All downloads have matching pinned byte counts.",
+    "source_text_modified": false,
+    "new_downloads": false,
+    "metadata_magic": "00051607"
+  },
+  "datasets": {
+    "ellipse_train": {
+      "path": ".cache/corpora/essay_sources/710963bbf1acf23a28e40643d9f937d06f047dd4/ellipse_ELLIPSE_Final_github_train.csv",
+      "sha256": "782344e99668a3ff508d7410c0eb6e36da70f3b28f81c96e367f1ca04924b06c",
+      "actual_rows": 3911,
+      "unique_prompt_labels": 44,
+      "prompt_label_min_chars": 7,
+      "prompt_label_max_chars": 46,
+      "full_task_statement_verified": false,
+      "interpretation": "The prompt column contains short topic labels. No complete original task statement has been established by this inspection.",
+      "author_identifier_column_found": false
+    },
+    "asap2_train": {
+      "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap2_ASAP_2_Final_github_train.zip",
+      "sha256": "aec01e98eb16cc3bc3828010ca053a09daecc2821dd2105f8a7333089271beb4",
+      "inspection": {
+        "rows": 17307,
+        "fields": [
+          "essay_id",
+          "score",
+          "full_text",
+          "set",
+          "pubpriv",
+          "assignment",
+          "prompt_name",
+          "economically_disadvantaged",
+          "student_disability_status",
+          "ell_status",
+          "race_ethnicity",
+          "gender",
+          "grade_level",
+          "essay_word_count",
+          "task"
+        ],
+        "prompt_fields": {
+          "assignment": {
+            "nonblank_rows": 17307,
+            "unique_values": 8,
+            "min_chars": 2,
+            "max_chars": 598,
+            "unique_value_sha256": [
+              "ed98d4d3b7d4b4770c7938988195588cbf4c65208ad490955babe5fc91972421",
+              "503599e9c22ffd8940489c20738f46358f70edf20eab5a47d90ee14bbf95d006",
+              "9ea33be04ea971d810d6fc83a72da826dee942f1b752df45043487d0faa629a3",
+              "20ef0f0c8d0eea98772412cea9b3b92612e3e53cb5e59152b5703165f56e8a53",
+              "822ff16421fc2f13137c895cf9eba93d3004e8d333d3b740cdeec837dd5ebbae",
+              "5092004d0108d852f0b9cb68869c19e6b773bd0223ae9844504980a265df3447",
+              "17e7577e8359ca55e3083663a93b3b931853390a5621b5c6d047f8df6d04741b",
+              "2288605bc60149352d2b3f35f7d25ebc9c29da09da26d9f80cb7f358eb221538"
+            ]
+          },
+          "prompt_name": {
+            "nonblank_rows": 17307,
+            "unique_values": 7,
+            "min_chars": 15,
+            "max_chars": 32,
+            "values": [
+              "\"A Cowboy Who Rode the Waves\"",
+              "Car-free cities",
+              "Does the electoral college work?",
+              "Driverless cars",
+              "Exploring Venus",
+              "Facial action coding system",
+              "The Face on Mars"
+            ]
+          },
+          "task": {
+            "nonblank_rows": 17307,
+            "unique_values": 1,
+            "min_chars": 14,
+            "max_chars": 14,
+            "values": [
+              "Text dependent"
+            ]
+          }
+        },
+        "member_name": "ASAP_2_Final_github_train.csv",
+        "member_bytes": 46535902,
+        "member_sha256": "ff4e86d460c7a5309317d57b9463cc9d532d613866f9c250ba3df03aeddf1cb4",
+        "ignored_container_metadata": [
+          {
+            "name": "__MACOSX/._ASAP_2_Final_github_train.csv",
+            "bytes": 288,
+            "magic_hex": "0005160700020000"
+          }
+        ]
+      },
+      "full_task_statement_verified": false,
+      "source_materials": "Separate pinned ZIP has seven PDF members; their rendered content and prompt/source mapping are not yet validated."
+    }
+  },
+  "software_baseline": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q",
+    "exit_code": 0,
+    "last_line": "367 passed in 36.67s",
+    "run_before_any_edits": true
+  },
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "detectors": [],
+  "attacks": [],
+  "models": [],
+  "split": "publisher train files, not a new study cohort",
+  "seed": null,
+  "threshold": null,
+  "inference_performed": false,
+  "cohort_selected": false,
+  "wall_clock_seconds": 0.3874607079778798
+}

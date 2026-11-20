@@ -1,0 +1,51 @@
+{
+  "kind": "research_software_scope_review",
+  "utc_timestamp": "2026-11-19T20:59:05.332633+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "branch": "sprint",
+  "scope_decisions": {
+    "target_venue": "JOSS",
+    "primary_contribution": "Reusable quantitative human-AI text detection evaluation software",
+    "detector_training": "Not a project objective; reuse existing open-source detectors",
+    "software_domain": "Extensible to multiple writing domains",
+    "initial_new_application": "Task-aligned English essays; a bounded demonstration, not definitive answers to every scientific question"
+  },
+  "status": {
+    "scope_documented": true,
+    "software_manuscript": "Initial body draft; no author metadata; not submission ready",
+    "new_task_generation_layer": "not implemented",
+    "new_essay_corpus": "not selected",
+    "new_generation_or_detector_run": false,
+    "independent_comparison_with_related_implementations": "not yet performed",
+    "public_history_eligibility": "not established; local commits do not prove public availability"
+  },
+  "source_manifest": {
+    "path": "references/joss_scope/20261119-205417/manifest.json",
+    "sha256": "453cf272ec9193121f3c76db7847eeb2417d5647e286e9d8ddbf9f6b3e550c63",
+    "verified_files": 8
+  },
+  "documents": {
+    "docs/joss_scope.md": "f0cbbccc4c1a357b7366c6921f768d9010d525243597137c6d6423690394b592",
+    "paper/joss_draft.md": "225e3eb2f2c7bfb50f78f8a9a66bba7489060db920f280034a774bd0ba7bf8f5",
+    "docs/decisions.md": "0ab96bfe7d57dc288d08b99842f80a10a99d3c6abfb2d88d67c1a68e069d065b",
+    "docs/current_run.md": "59976218b637d6e07d7b9902d36623715385467dbbeca6268dcc6ad5c61df853",
+    "docs/essay_task_scope.md": "706e8fa7bf94e78b989d7d62d9672d8005367124715b64d9a892b96385e3b355"
+  },
+  "software_verification": {
+    "path": "results/software_full-suite_20261119-205417.json",
+    "sha256": "afe2ac7f11560f442006f1f395a1984bd41272d7a5615e2c06d4464e6cb0b6eb",
+    "exit_code": 0,
+    "last_line": "367 passed in 35.95s",
+    "scope": "Full suite before documentation-only changes"
+  },
+  "detectors": [],
+  "attacks": [],
+  "models": [],
+  "dataset": null,
+  "actual_corpus_size": null,
+  "split": null,
+  "seed": null,
+  "threshold": null,
+  "remote_mutation_performed": false,
+  "historical_results_and_empirical_paper_modified": false
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "registered_essay_matrix",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:37:02.895683+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "registration": {
+    "path": "results/registrations/essay_matrix_offline_v2.json",
+    "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+  },
+  "generator": "mistral",
+  "config": {
+    "dataset": {
+      "name": "essay-task",
+      "params": {
+        "path": "results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    },
+    "detectors": [
+      {
+        "name": "fast_detect_gpt_fulltext_charmean",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_tokens": 512,
+          "precision_audit": true
+        }
+      },
+      {
+        "name": "hc3_roberta_fulltext_charmean",
+        "params": {
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "max_tokens": 512
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 2048
+        }
+      }
+    ],
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 4000,
+    "ci_seed": 0
+  },
+  "source_preparation": {
+    "path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+    "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9"
+  },
+  "rewrite_pilot_review": {
+    "path": "results/asap2-text_two-controls_rewrite-pilot-review_20261120.json",
+    "sha256": "8ca633b2505606e354ef002ba2559d6b4124b101bae0f182daef9d8d67ea769b"
+  },
+  "actual_corpus_size": 60,
+  "split": "held-out test, one fixed task23349",
+  "seed": 0,
+  "threshold": 0.5,
+  "execution_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "DISABLE_SAFETENSORS_CONVERSION": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "experiment": {
+    "path": "results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.json",
+    "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+  },
+  "wall_clock_seconds": 1080.4288009160082
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "software_full_suite",
+  "utc_timestamp": "2026-11-19T20:54:17.684151+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "branch": "sprint",
+  "command": [
+    "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 58%]\n........................................................................ [ 78%]\n........................................................................ [ 98%]\n.......                                                                  [100%]\n367 passed in 35.95s\n",
+  "last_line": "367 passed in 35.95s",
+  "wall_clock_seconds": 37.34776224999223,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "pytest": "9.1.1"
+  },
+  "source_status_before_run": " M docs/current_run.md\n M docs/decisions.md\n?? docs/essay_task_scope.md\n?? references/essay_sources/\n?? references/joss_scope/\n?? results/essay-sources_none_readiness-followup_20261119-202317.json\n?? results/essay-sources_none_readiness_20261119-202221.json\n",
+  "detectors": [],
+  "attacks": [],
+  "dataset": null,
+  "actual_corpus_size": null,
+  "split": null,
+  "seed": null,
+  "threshold": null,
+  "model_identifiers": []
+}

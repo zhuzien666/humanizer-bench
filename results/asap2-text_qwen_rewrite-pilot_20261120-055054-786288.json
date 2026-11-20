@@ -1,0 +1,61 @@
+{
+  "kind": "score_blind_development_rewrite_pilot",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T05:50:54.786288+00:00",
+  "config": {
+    "registration": "results/registrations/essay_rewrite_pilot_v1.json",
+    "rewrite": {
+      "model_name": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "max_new_tokens": 2048
+    }
+  },
+  "sources": {
+    "qwen": {
+      "path": "results/asap2-text_qwen_generation-pilot-v1.generations.jsonl",
+      "sha256": "44e2673cc3f0bb5ac7ad0339e1d5d83cb771e666a728b0747fc2c43b9ad3f1c2"
+    },
+    "mistral": {
+      "path": "results/asap2-text_mistral_generation-pilot-v1.generations.jsonl",
+      "sha256": "6bcf763da2477abf85a0591336441ff0ba9048c4adfccd2f6898d945117fd839"
+    }
+  },
+  "registration": {
+    "path": "results/registrations/essay_rewrite_pilot_v1.json",
+    "sha256": "21990286f50bcce4af2f2c3835eab4d5a6bfe8b11f37d770401d8a76a3b2d2f3"
+  },
+  "git_commit": "94a56ba6c658cb67ffaa7ba3f2207531637fc645",
+  "dataset": "ASAP2 development task23337, eight archived AI outputs",
+  "split": "development",
+  "seed": 0,
+  "threshold": null,
+  "detectors": [],
+  "actual_corpus_size": 8,
+  "archives": {
+    "sentence_merge": {
+      "path": "results/asap2-text_sentence_merge_rewrite-pilot-v1.generations.jsonl",
+      "status": "completed",
+      "n": 8,
+      "changed": 8,
+      "sha256": "d2b269fe4dd824ebca22ebfa7b59d1f2767996520014bb6e2612d87b5b570e14"
+    },
+    "instruct_paraphrase": {
+      "path": "results/asap2-text_instruct_paraphrase_rewrite-pilot-v1.generations.jsonl",
+      "status": "completed",
+      "n": 8,
+      "changed": 8,
+      "sha256": "4b78b88fecce1c8bdabb2fe67fe22a5339943de58b56cde1fd7937f0cca6c9ea"
+    }
+  },
+  "wall_clock_seconds": 301.1698401250178,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  }
+}

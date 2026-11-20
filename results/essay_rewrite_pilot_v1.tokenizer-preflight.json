@@ -1,0 +1,60 @@
+{
+  "kind": "rewrite_pilot_tokenizer_only_preflight",
+  "utc_timestamp": "2026-11-20T05:50:40.720008+00:00",
+  "status": "passed",
+  "model_id": "mlx-community/Qwen3-8B-4bit",
+  "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+  "input_limit": 4096,
+  "generation_limit": 2048,
+  "checks": [
+    {
+      "generator": "qwen",
+      "source_request_id": "e3178c4b22d3b291c63f6eade68c327ca926e74812555087ccb2b548249d8354",
+      "input_tokens": 892,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "qwen",
+      "source_request_id": "7d5a68c3ff32f01a67f25b66195ea2ae82caca7714ffef351f8f4121267c1e31",
+      "input_tokens": 762,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "qwen",
+      "source_request_id": "89e7bfe7c7a58f1592278b7a22aca473f0d66ffe8be398369d321c3a1baac7dd",
+      "input_tokens": 845,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "qwen",
+      "source_request_id": "1476a4d7881fb37e8fe082642f2bb98dd5908e3f5848848c588f0d2bfaa7d98e",
+      "input_tokens": 771,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "mistral",
+      "source_request_id": "68a975fddf72e6bd917ce97f3855a514e1b9204c9622084b1641888df21d5b37",
+      "input_tokens": 810,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "mistral",
+      "source_request_id": "b5ca728900ab80e9a278cb353175eb431a9a54c3da91a967f160b486ae3e63d8",
+      "input_tokens": 774,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "mistral",
+      "source_request_id": "d94feffb1b861a98e430bd405ac38cb9f41438ef9c7bb9a87c8161fd0fb1a594",
+      "input_tokens": 611,
+      "input_limit_hit": false
+    },
+    {
+      "generator": "mistral",
+      "source_request_id": "dc7a0fb0cc4ad9fc54bf3fd711cc8164d63b87e82abfeae267528b11504b0cda",
+      "input_tokens": 769,
+      "input_limit_hit": false
+    }
+  ],
+  "scope": "Tokenizer only, no rewrites or study detector scores"
+}

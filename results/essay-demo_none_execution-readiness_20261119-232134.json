@@ -1,0 +1,99 @@
+{
+  "kind": "essay_demo_planning_and_source_readiness",
+  "utc_timestamp": "2026-11-19T23:21:34.405932+00:00",
+  "git_commit": "419276a6f05a8a6ceb0c375d0e5b110e9d57f68a",
+  "branch": "sprint",
+  "status": "preflight_ready_formal_experiment_not_ready",
+  "dataset": "ASAP 2.0 publisher train; candidate only",
+  "source": {
+    "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap2_ASAP_2_Final_github_train.zip",
+    "sha256": "aec01e98eb16cc3bc3828010ca053a09daecc2821dd2105f8a7333089271beb4",
+    "revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f"
+  },
+  "actual_corpus_size_inspected": 17307,
+  "prompt_counts": [
+    {
+      "prompt_name": "\"A Cowboy Who Rode the Waves\"",
+      "rows": 1648,
+      "missing_assignment": 0,
+      "nonmissing_assignment_variants": 1
+    },
+    {
+      "prompt_name": "Car-free cities",
+      "rows": 1959,
+      "missing_assignment": 4,
+      "nonmissing_assignment_variants": 1
+    },
+    {
+      "prompt_name": "Does the electoral college work?",
+      "rows": 2046,
+      "missing_assignment": 0,
+      "nonmissing_assignment_variants": 1
+    },
+    {
+      "prompt_name": "Driverless cars",
+      "rows": 3500,
+      "missing_assignment": 2,
+      "nonmissing_assignment_variants": 1
+    },
+    {
+      "prompt_name": "Exploring Venus",
+      "rows": 3017,
+      "missing_assignment": 4,
+      "nonmissing_assignment_variants": 1
+    },
+    {
+      "prompt_name": "Facial action coding system",
+      "rows": 3043,
+      "missing_assignment": 3,
+      "nonmissing_assignment_variants": 1
+    },
+    {
+      "prompt_name": "The Face on Mars",
+      "rows": 2094,
+      "missing_assignment": 5,
+      "nonmissing_assignment_variants": 1
+    }
+  ],
+  "missing_assignment_total": 18,
+  "study_cohort_selected": false,
+  "generation_or_scoring_performed": false,
+  "planned_dimensions_not_measured": {
+    "test_tasks": 5,
+    "dev_tasks": 2,
+    "human_test_per_task": 30,
+    "ai_test_per_task_per_generator": 30,
+    "generator_count": 2,
+    "detector_count": 2,
+    "conditions_including_clean": 3,
+    "unique_test_clean_texts": 450,
+    "report_cells": 12,
+    "paired_clean_attack_differences": 8
+  },
+  "plan": {
+    "path": "docs/essay_demo_plan.md",
+    "sha256": "fba3be96f8f63e7f517cea236a9525bb95e81582c4b26919156249058b310311",
+    "frozen_registration": false
+  },
+  "software_test": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q",
+    "exit_code": 0,
+    "last_line": "367 passed in 55.52s",
+    "before_documentation_edits": true
+  },
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "pytest": "9.1.1"
+  },
+  "seed": null,
+  "threshold": null,
+  "model_revisions": null,
+  "remaining": [
+    "full task/source/provenance audit",
+    "generation preparation and import layer",
+    "classifier adapter and local model preflight",
+    "prospective protocol and cohort freeze"
+  ]
+}

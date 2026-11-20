@@ -1,0 +1,10 @@
+{
+  "kind": "registration_source_preflight",
+  "status": "failed",
+  "utc_timestamp": "2026-11-20T05:58:09.825804+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "error": "Producer list incorrectly named nonexistent humanizer_bench/metrics/bootstrap.py. Bootstrap is defined in existing core.py. No registration or study output was created.",
+  "correction": "Remove nonexistent path; keep actual core.py hash; all code/config/data unchanged.",
+  "study_detector_scores": 0,
+  "main_rewrite_outputs": 0
+}

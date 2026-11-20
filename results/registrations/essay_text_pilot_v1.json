@@ -1,0 +1,22 @@
+{
+  "kind": "prospective_development_generation_registration",
+  "utc_timestamp": "2026-11-20T00:11:55.971892+00:00",
+  "source_commit": "7c26275c7005048885eb8dbd82d5b952e2ab4f1a",
+  "preflight_passed": true,
+  "files": {
+    "humanizer_bench/generation.py": "3fe89193c18d83b19130eab979e5aa5212b7a77922e1541849293cd3082b0764",
+    "humanizer_bench/mlx_generation.py": "e5caf2e6eef2ad4c1879d5ebcbcaca64d7a4c5a349de101a2638ec62ca10040d",
+    "scripts/run_essay_pilot.py": "634f7e7f39377c69e253d609ffda0e3c32a9a2b7ec6e6105758704c2dcf02549",
+    "scripts/configs/essay_demo_pilot.json": "c9fee5ad122bb0e0883e5342044eb6e6d862008bc4c5927185db696c49c658f8",
+    "docs/essay_text_pilot_protocol.md": "a7d345191b710c11cd646fb9b9c8190aa6e42958ca0afbae850ddd734fe039c5",
+    "results/datasets/asap2_text_v1/tasks.jsonl": "210b92d7d896bef052423bc59c36948cf569dd06834fa5322b7b2119dee37ebc",
+    "results/datasets/asap2_text_v1/humans.jsonl": "82b911a7e1e3a2aee7964e6fd60c46f66cbe9398fe5eab60fbfbed283b21aafe",
+    "results/datasets/asap2_text_v1/manifest.json": "1dcbf30702ea14bcea4f57798548b1b59452c6d210d2c7b7cf426d5a6673d431",
+    "results/essay_text_pilot_v1.tokenizer-preflight.json": "f860af0ebb4efa8288b0cf1da30e726508d4f35876209b3408307097232c0eb1",
+    "results/software_full-suite_20261120-001022.json": "e232656916497a666a3ae4ca0a6daaf93a64b01110a128562f7916a7361ed562"
+  },
+  "expected_outputs": 8,
+  "split": "one development task only",
+  "scoring_performed": false,
+  "scope": "Pilot only; formal test/matrix not registered"
+}
