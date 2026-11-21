@@ -1,0 +1,122 @@
+{
+  "kind": "preprint_evidence_index",
+  "status": "local_candidate_not_published",
+  "utc_timestamp": "2026-11-21T20:23:30.331721+00:00",
+  "entries": {
+    "E1": [
+      {
+        "original_repository_path": "results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json",
+        "sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2",
+        "included_path": "evidence/analysis.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E2": [
+      {
+        "original_repository_path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+        "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9",
+        "included_path": "evidence/corpus.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E3": [
+      {
+        "original_repository_path": "results/asap2-text_two-generators_acceptance_20261120-065815.json",
+        "sha256": "f145a09207bb4edcbf6510ad7d695159531e7102838c8ecc8d72c788d2c22e03",
+        "included_path": "evidence/acceptance.json",
+        "copy_kind": "byte-identical original result"
+      },
+      {
+        "original_repository_path": "results/asap2-text_two-generators_matrix-validation_20261120-065609-783648.json",
+        "sha256": "94214081d91e956c3f5abd3c2311c901fe1bd4f5b74360a486726b5168adf80a",
+        "included_path": "evidence/validation.json",
+        "copy_kind": "byte-identical original result"
+      },
+      {
+        "original_repository_path": "results/essay-demo_qwen_offline-replay-validation_20261120-063655.json",
+        "sha256": "b3d6b3cfe634a2150956d4bbb13ae001f41d081fc827bb007287db05553ab852",
+        "included_path": "evidence/replay_recovery.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E4": [
+      {
+        "original_repository_path": "results/asap2-text_two-generators_operating-point_20261120-070000.json",
+        "sha256": "5f4ac37b69f34c3c4dcf68dc7f7333007941771a381b1c21f777b71bd0e4edd6",
+        "included_path": "evidence/operating_point.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E5": [
+      {
+        "original_repository_path": "results/asap2-text_two-generators_rewrite-change-profile_20261120-065815.json",
+        "sha256": "46e89fe527c5486e25db44b234889d250c293dcb191458bf73f5b067c104cc33",
+        "included_path": "evidence/rewrite_profile.json",
+        "copy_kind": "byte-identical original result"
+      },
+      {
+        "original_repository_path": "results/asap2-text_two-generators_main-rewrite-quality_20261120.json",
+        "sha256": "b6bf920fb3202f5419af97326e0c1caec3a87dac1d6fa4b3b84264ea96352086",
+        "included_path": "evidence/rewrite_quality.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E6": [
+      {
+        "original_repository_path": "results/usability/external-codex-20261121/summary_revision_check.json",
+        "sha256": "b85203e0b3e91dbd94ca07b2edb3d7d943f5d7ad4c383d7ac2f5a339447f6e05",
+        "included_path": "evidence/summary_counts.json",
+        "copy_kind": "byte-identical original result"
+      },
+      {
+        "original_repository_path": "results/software_portable-relocation_20261121-200458-551900.json",
+        "original_sha256": "1d38941ed6e297b2499eb8a75239b068da126482beafcb319d15b708ca4ba6ba",
+        "included_path": "evidence/local_replay.public.json",
+        "sha256": "9dc2e37abf22ab00441540bedb41d1f1bc94378fc9b7ae4ebe8164f214f3e122",
+        "copy_kind": "derived technical fields; runtime paths and raw receipts omitted"
+      }
+    ],
+    "E7": [
+      {
+        "original_repository_path": "results/joss_mgteval_common-workflow_20261120-060149.json",
+        "sha256": "1cbe84bfe07714c41d1f468074e370182a90849f7f0dc7622fc88340730bd4fd",
+        "included_path": "evidence/related_component.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E8": [
+      {
+        "original_repository_path": "results/asap2-text_two-generators_figures_20261120-065858-563404.json",
+        "sha256": "2ffefba1381dc22a7cef5948940e0e5125f9a46bc84a4a5adee3b692dc1ba1ca",
+        "included_path": "evidence/figure_sources.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E9": [
+      {
+        "original_repository_path": "results/software_zenodo-baseline_20261121-201623.json",
+        "sha256": "f77177a9b4f91b1a03a5aac727d625e487aebf81aabd5d9b1d133f7c41a14ac0",
+        "included_path": "evidence/software_tests.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E11": [
+      {
+        "original_repository_path": "results/asap2-text_two-generators_clean-lengths_20261120-061330.json",
+        "sha256": "372a39b708a1caab8f0ea43340b4c9cac48652e34982f02654bcf0b6ebe8c998",
+        "included_path": "evidence/lengths.json",
+        "copy_kind": "byte-identical original result"
+      }
+    ],
+    "E10": [
+      {
+        "original_repository_path": "results/usability/external-codex-20261121/review.json",
+        "original_sha256": "714a7f508dada0259b541cd05a4e64c9d30407269f43048d73a3d0789f6f5624",
+        "included_path": "evidence/external_replay.public.json",
+        "sha256": "6b8dec45763d242a43ff4eed6cfebd759481d1ef56714a7fb89363cc27ba8077",
+        "copy_kind": "derived numerical review; human text/identity/paths/logs omitted"
+      }
+    ]
+  },
+  "omitted": "External return ZIP, user feedback text and participant logs are not included; only derived technical review is included. No public quotation consent inferred."
+}

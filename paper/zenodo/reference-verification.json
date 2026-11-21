@@ -1,0 +1,46 @@
+{
+  "kind": "preprint_reference_verification",
+  "utc_timestamp": "2026-11-21T20:26:15.457440+00:00",
+  "sources": [
+    {
+      "reference": 1,
+      "primary_url": "https://arxiv.org/abs/2303.14822",
+      "published_metadata_url": "https://yangzhangalmo.github.io/papers/CCS24-MGTBench.pdf",
+      "verified": "Title/authors; publisher DOI10.1145/3658644.3670344 and CCS2024 from author-hosted paper"
+    },
+    {
+      "reference": 2,
+      "primary_url": "https://aclanthology.org/2024.acl-long.674/",
+      "verified": "Title/authors/year/DOI/pages from ACL Anthology record"
+    },
+    {
+      "reference": 3,
+      "primary_url": "https://github.com/Liyuuuu111/MGT-Eval/tree/91cd8d492b7243a5855cccec37e461bfdc1e9d7e",
+      "local_primary_snapshot": "references/joss_scope/mgteval-source-91cd8d4/",
+      "verified": "Repository source pinned and common-component check archived; no invented publication/year or platform superiority claim"
+    },
+    {
+      "reference": 4,
+      "primary_url": "https://zenodo.org/records/14781349",
+      "local_primary_manuscript": "references/essay_sources/asap2/asap_2_paper_preprint.pdf",
+      "verified": "Title/year/DOI from Zenodo; four authors follow deposited manuscript, because record lists Crossley alone"
+    },
+    {
+      "reference": 5,
+      "primary_url": "https://arxiv.org/abs/2310.05130",
+      "verified": "Title/authors; arXiv comments identify ICLR2024 camera version"
+    },
+    {
+      "reference": 6,
+      "primary_url": "https://arxiv.org/abs/2301.07597",
+      "verified": "Title/all eight authors/year/DOI from primary arXiv record"
+    }
+  ],
+  "zenodo_official_guidance": [
+    "https://help.zenodo.org/docs/deposit/describe-records/creators/",
+    "https://help.zenodo.org/docs/deposit/describe-records/licenses/",
+    "https://help.zenodo.org/docs/deposit/describe-records/resource-type/",
+    "https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/"
+  ],
+  "remote_account_mutations": []
+}

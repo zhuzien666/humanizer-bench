@@ -1,0 +1,33 @@
+{
+  "kind": "zenodo_candidate_manuscript_render",
+  "utc_timestamp": "2026-11-21T20:27:52.815211+00:00",
+  "status": "completed",
+  "source_sha256": "31c0a8d908979f902b8ed275f4bcc24933fb90a0fc6e06fb6905be9079e31ff8",
+  "renderer_sha256": "3f328ac229e95479a3c02584bb0e259dfba68276d2b67bb2646e573af0043b84",
+  "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "dependencies": {
+    "reportlab": "4.4.9",
+    "pypdf": "6.21.4",
+    "Pillow": "13.0.0"
+  },
+  "git_commit": "e46ec508ec3d9c989e0f6ef631b1ab703ef2010e",
+  "output": "/Users/zienzhu/Developer/humanizer-bench/output/pdf/humanizer_bench_preprint.pdf",
+  "author_metadata": "pending confirmation",
+  "uploaded": false,
+  "pdf_sha256": "37bfb453f9407c6d439f5356d1bab7f11e63f2853f0377318fd848687a4b3494",
+  "pages": 8,
+  "words_whitespace": 3592,
+  "extracted_page_characters": [
+    3409,
+    4103,
+    4120,
+    3554,
+    1959,
+    4220,
+    3539,
+    1658
+  ],
+  "figure_sha256": "ecf5f19a84516c4f9f334d15cd829feec946f403c6a160612ec3873251b89fdd",
+  "visual_qa_completed": false,
+  "wall_clock_seconds": 0.8184083750238642
+}

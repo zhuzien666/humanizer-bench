@@ -723,3 +723,33 @@ tamper rejection remains. New summary readability is not yet human re-reviewed.
 Keep participant relationship/prior involvement/quotation consent unknown until
 supplied. JOSS draft records bounded use and feedback-driven change; no remote
 publication, formal user-study claim or new inference is performed.
+
+## 35. Prepare a standalone Zenodo manuscript with author information pending
+
+On2026-11-21 the maintainer marks author order/names/affiliations/ORCIDs pending,
+asks for a manuscript suitable for Zenodo, then an accessible explanation of the
+revised argument, conclusions and contributions. Do not block local preparation
+or repeatedly ask for those author facts. No upload, reserved DOI, push or public
+release is authorized/performed by preparing files.
+
+Create a separate English software preprint under `paper/zenodo/`, preserving the
+short JOSS working draft and earlier empirical manuscript. Its main claim is an
+implemented auditable evaluation workflow, supported by a bounded task-aligned
+essay application and archive replay. Do not claim a new detector, universal
+generator ranking, general non-native bias, causal mechanisms or fidelity-qualified
+humanizers. Existing platforms overlap; integration and verified evidence contracts
+are the implementation contribution, not a first-of-kind modular benchmark.
+
+Tables derive from the accepted JSON and count archives; E1-E11 map short paper
+keys to original hashes and explicitly distinguish derived technical summaries.
+Preserve the same-task example's length differences and quality failures. Retain
+the external assisted-trial scope and omit participant feedback text/raw logs from
+the candidate supplement. Metadata remains a non-API draft with real creators,
+license, publication date and DOI unset until human confirmation.
+
+The prepared PDF is8pages/3592 whitespace words including references/appendix.
+All8 rendered pages were visually checked; a split table-header word was fixed and
+the appendix moved to its own page. The source renderer rebuilds outside Git with
+identical extracted text on all8 pages. Full suite423 passed in60.67s; original
+code/experiments and protected README/CLI/registry are unchanged. The candidate ZIP
+and manuscript are local deliverables, not a completed publication or JOSS acceptance.

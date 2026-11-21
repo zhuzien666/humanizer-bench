@@ -1,0 +1,157 @@
+{
+  "kind": "score_blind_frozen_essay_length_profile",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:13:30.337336+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "dataset": "ASAP2 task23349",
+  "split": "held-out test",
+  "seed": 0,
+  "threshold": null,
+  "detectors": [],
+  "attacks": [],
+  "actual_corpus_size": 90,
+  "cases": {
+    "qwen": {
+      "path": "results/datasets/asap2_text_main_cases_v1/qwen.jsonl",
+      "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52",
+      "human": {
+        "words": {
+          "n": 30,
+          "min": 285,
+          "q1": 378.75,
+          "median": 499.0,
+          "q3": 658.5,
+          "max": 1268
+        },
+        "characters": {
+          "n": 30,
+          "min": 1580,
+          "q1": 2165.0,
+          "median": 2840.5,
+          "q3": 3803.0,
+          "max": 6980
+        }
+      },
+      "ai": {
+        "words": {
+          "n": 30,
+          "min": 454,
+          "q1": 511.0,
+          "median": 547.5,
+          "q3": 576.25,
+          "max": 633
+        },
+        "characters": {
+          "n": 30,
+          "min": 3025,
+          "q1": 3378.0,
+          "median": 3682.0,
+          "q3": 3837.75,
+          "max": 4247
+        }
+      },
+      "word_histogram_overlap_width100": 0.43333333333333335,
+      "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+    },
+    "mistral": {
+      "path": "results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+      "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269",
+      "human": {
+        "words": {
+          "n": 30,
+          "min": 285,
+          "q1": 378.75,
+          "median": 499.0,
+          "q3": 658.5,
+          "max": 1268
+        },
+        "characters": {
+          "n": 30,
+          "min": 1580,
+          "q1": 2165.0,
+          "median": 2840.5,
+          "q3": 3803.0,
+          "max": 6980
+        }
+      },
+      "ai": {
+        "words": {
+          "n": 30,
+          "min": 349,
+          "q1": 402.5,
+          "median": 459.0,
+          "q3": 527.75,
+          "max": 584
+        },
+        "characters": {
+          "n": 30,
+          "min": 2309,
+          "q1": 2653.75,
+          "median": 2994.0,
+          "q3": 3401.5,
+          "max": 3966
+        }
+      },
+      "word_histogram_overlap_width100": 0.5333333333333333,
+      "overlap_scope": "Fixed 100-whitespace-word bins; bin-dependent overlap, not proof of length equivalence"
+    }
+  },
+  "scope": "All frozen clean text, no score viewed and no subsequent sampling, threshold adjustment or length matching. Histogram overlap depends on the fixed100-word bins.",
+  "wall_clock_seconds": 0.21144220902351663,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  },
+  "clean_tokenizer_preflight": {
+    "source": {
+      "path": "results/essay_matrix_v1.tokenizer-preflight.json",
+      "sha256": "e56544a0c13c558705e222cce20234668491df177f6d991bfcd48181135c23de"
+    },
+    "by_source": {
+      "human": {
+        "fast": {
+          "n": 30,
+          "multi_chunk": 21,
+          "total_chunks": 58,
+          "max_chunks": 4
+        },
+        "hc3": {
+          "n": 30,
+          "multi_chunk": 21,
+          "total_chunks": 58,
+          "max_chunks": 4
+        }
+      },
+      "qwen": {
+        "fast": {
+          "n": 30,
+          "multi_chunk": 30,
+          "total_chunks": 60,
+          "max_chunks": 2
+        },
+        "hc3": {
+          "n": 30,
+          "multi_chunk": 30,
+          "total_chunks": 60,
+          "max_chunks": 2
+        }
+      },
+      "mistral": {
+        "fast": {
+          "n": 30,
+          "multi_chunk": 21,
+          "total_chunks": 51,
+          "max_chunks": 2
+        },
+        "hc3": {
+          "n": 30,
+          "multi_chunk": 21,
+          "total_chunks": 51,
+          "max_chunks": 2
+        }
+      }
+    },
+    "scope": "Counts only; equal chunk counts do not imply equal character boundaries across native tokenizers."
+  }
+}

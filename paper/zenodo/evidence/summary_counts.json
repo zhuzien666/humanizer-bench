@@ -1,0 +1,166 @@
+{
+  "kind": "feedback_summary_revision_validation",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:08:42.472150+00:00",
+  "git_commit": "025b6c8829a3bb1c1bc5d8703250a583b34a55ac",
+  "actual_corpus_size": 90,
+  "score_rows": 720,
+  "rewrite_rows": 120,
+  "seed": 0,
+  "threshold": 0.5,
+  "n_bootstrap": 4000,
+  "summary": {
+    "path": "results/software_portable-relocation_20261121-200458-551900/summary.md",
+    "sha256": "88183336a3c0bb94629d0f15e907744d63c2fc85d735e1e4ad86c04510564892"
+  },
+  "counts_from_original_prediction_and_abstention_fields": [
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "condition": "clean",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 4,
+      "tp": 30,
+      "abstentions": 0
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "condition": "sentence_merge",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 4,
+      "tp": 28,
+      "abstentions": 0
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "condition": "instruct_paraphrase",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 4,
+      "tp": 30,
+      "abstentions": 0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "condition": "clean",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 0,
+      "tp": 1,
+      "abstentions": 0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "condition": "sentence_merge",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 0,
+      "tp": 0,
+      "abstentions": 0
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "condition": "instruct_paraphrase",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 0,
+      "tp": 2,
+      "abstentions": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "condition": "clean",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 4,
+      "tp": 30,
+      "abstentions": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "condition": "sentence_merge",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 4,
+      "tp": 25,
+      "abstentions": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "condition": "instruct_paraphrase",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 4,
+      "tp": 29,
+      "abstentions": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "condition": "clean",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 0,
+      "tp": 14,
+      "abstentions": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "condition": "sentence_merge",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 0,
+      "tp": 7,
+      "abstentions": 0
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "condition": "instruct_paraphrase",
+      "human_n": 30,
+      "ai_n": 30,
+      "fp": 0,
+      "tp": 12,
+      "abstentions": 0
+    }
+  ],
+  "original_bundle_manifest_sha256": "9b545ffbb02d20d73b835e0f46fe01e92718b57de8b08da44bb83098b7ae5db0",
+  "replay_record": {
+    "path": "results/software_portable-relocation_20261121-200458-551900.json",
+    "sha256": "1d38941ed6e297b2499eb8a75239b068da126482beafcb319d15b708ca4ba6ba"
+  },
+  "metric_comparison": {
+    "numeric_values_checked": 630,
+    "max_absolute_difference": 0.0,
+    "float_absolute_tolerance": 1e-12,
+    "discrete_fields": "exact"
+  },
+  "documented_four_field_command": {
+    "command": [
+      "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python",
+      "-I",
+      "-S",
+      "-c",
+      "import json; r=json.loads(open('data/qwen/scores.jsonl',encoding='utf-8').readline()); print(json.dumps({k:r[k] for k in ('source','label','detector','condition')},ensure_ascii=False,indent=2))"
+    ],
+    "cwd": "results/portable/20261121-200424-844356/humanizer-essay-demo",
+    "exit_code": 0,
+    "stdout": "{\n  \"source\": \"ASAP2:5032086\",\n  \"label\": 0,\n  \"detector\": \"fast_detect_gpt_fulltext_charmean\",\n  \"condition\": \"clean\"\n}\n",
+    "stderr": "",
+    "only_four_fields_printed": true
+  },
+  "no_new_experimental_inference": true,
+  "new_summary_human_rereview_completed": false,
+  "wall_clock_seconds": 0.21860029199160635
+}

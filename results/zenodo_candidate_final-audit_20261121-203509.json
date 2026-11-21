@@ -1,0 +1,64 @@
+{
+  "kind": "zenodo_candidate_final_audit",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:35:09.999358+00:00",
+  "git_commit": "e46ec508ec3d9c989e0f6ef631b1ab703ef2010e",
+  "pdf": {
+    "path": "output/pdf/humanizer_bench_preprint.pdf",
+    "sha256": "37bfb453f9407c6d439f5356d1bab7f11e63f2853f0377318fd848687a4b3494",
+    "pages": 8
+  },
+  "candidate": {
+    "path": "output/zenodo/humanizer_bench_zenodo_candidate.zip",
+    "sha256": "977355a30017be8a9a3cdba07157e47f4d9ca586ac91715aaa868b7f743c92d8",
+    "bytes": 2112220
+  },
+  "all_packaged_files_match": true,
+  "all_evidence_index_hashes_match_originals_or_marked_derivations": true,
+  "clean_table_rows": 4,
+  "paired_contrast_table_rows": 8,
+  "references": 6,
+  "evidence_keys": 11,
+  "manuscript_whitespace_words_including_tables_refs_appendix": 3592,
+  "all_python_files_match_test_run": 110,
+  "full_suite": {
+    "path": "results/software_full-suite_20261121-202910.json",
+    "sha256": "23f528d66f33208e97fbea37700ca9bf400b5c9e9b08340da0f1eace6757e7de",
+    "last_line": "423 passed in 60.67s (0:01:00)"
+  },
+  "baseline_last_line": "423 passed in 57.50s",
+  "protected_files_unchanged": {
+    "README.md": "d810db094f7fc2430bfefc3f4ea13f8a6a0d0919286ade542de73d45d4db6412",
+    "humanizer_bench/cli.py": "835f318418db0decff54d0cf4f25c974e019f40960f38264277f709ea2c80878",
+    "humanizer_bench/registry.py": "9e8b19031dead0b57aba663da67f510802b44e1aac7bd2c2bea999e0d3003515",
+    "paper/paper.md": "cce4dad853171ea54c8609d58e47cd2790270211dd9580216193284159b6de1c"
+  },
+  "visual_qa": {
+    "path": "results/zenodo_preprint_qa_20261121-203115.json",
+    "sha256": "fed38e5a027bf3eb4b470fc7ebcc48dc02ea01944e98116d89a82f58c00c1d9a"
+  },
+  "prepared_source_sha256": {
+    "paper/zenodo/manuscript.md": "31c0a8d908979f902b8ed275f4bcc24933fb90a0fc6e06fb6905be9079e31ff8",
+    "paper/zenodo/render_preprint.py": "3f328ac229e95479a3c02584bb0e259dfba68276d2b67bb2646e573af0043b84",
+    "paper/zenodo/evidence-index.json": "e727d144a9b3666b0045e1b9c633de6f587e12727808bf2af8e5ef7f558b0224",
+    "paper/zenodo/claim-map.json": "4c5a54f0ce92d59473e8f2886d80017050103564c61f940de85a403f6b569c6c",
+    "paper/zenodo/metadata.draft.json": "6274c2cd673da91953fef151b7a9d9d4ee65e868df44b7d8bfa63278ca39b64d",
+    "paper/zenodo/reference-verification.json": "f3b726a8fd18bfa22d30f28a88d2d7c9a47ec74eff2718b0e2cd9093276d3adb",
+    "paper/zenodo/DEPOSIT_NOTES.md": "c398bbad9d2d5d68d9cad45d8e0495a98033bc55429dcfc707fbf6b46c950ecc",
+    "docs/software_paper_walkthrough_zh.md": "d5269b7abff0c68ca0d4bac2e1e08e5872f19012d3e19a43ed1064e893c183e7",
+    "docs/current_run.md": "b69d06b48b5e10c393560d7a2bfb08f4e959652c6c2f66c5c895c3700d69d880",
+    "docs/decisions.md": "c89206040cd4731253a6fcabecda2595c0f8372560d0461cb3af9da280fbe8a2",
+    "paper/joss_draft.md": "7c933f91598d53d486e3974821d42484e6c5d57f68d57c3c4070867a3e881490"
+  },
+  "private_participant_materials_in_candidate": false,
+  "author_license_doi_metadata_pending": true,
+  "remote_account_actions": [],
+  "source_based_claim_checks": "Generated tables checked against saved analysis/counts; key narrative values asserted against E1/E4/E5/E10. Scope and novelty limits manually reviewed; not an exhaustive formal proof of prose.",
+  "pdf_git_attribute": {
+    "path": ".gitattributes",
+    "sha256": "d847c2ed56944ab5542ab2180184447f9554300e1da69c0f80ee71aa6b48fbb9",
+    "rule": "*.pdf binary",
+    "reason": "ReportLab PDF contains fixed-width xref/trailing spaces; treating it as text caused inappropriate whitespace flags. Preserve original bytes and use correct binary classification. No global Git config changed.",
+    "subsequent_staged_whitespace_check_exit_code": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "zenodo_deposit_preparation_NOT_an_API_payload",
+  "status": "local_candidate_not_submitted",
+  "prepared_date": "2026-11-21",
+  "title": "humanizer-bench: Auditable evaluation of human-AI text detection",
+  "suggested_resource_type": "Publication / Preprint (confirm available subtype in deposit UI)",
+  "creators": null,
+  "affiliations": null,
+  "orcids": null,
+  "publication_date": null,
+  "manuscript_license": null,
+  "doi": null,
+  "public_software_release_url": null,
+  "version": "manuscript-2026-11-21",
+  "description": "AI-text detectors are often compared using aggregate accuracy, although their usefulness also depends on false accusations of human writers, decision thresholds, input coverage and the quality of transformations applied to machine text. We present humanizer-bench, a Python evaluation library and companion archival workflow for controlled comparisons across corpora, text-generating models, detectors and rewriting conditions. The workflow freezes generation outputs, shares exact transformed inputs across detectors, records individual scores and full-document chunk details, and separates no-evidence decisions from ordinary errors. Saved evidence supports paired uncertainty estimates and subsequent analysis without repeating model inference. A bounded English-essay application uses a recovered writing assignment and reading materials, 30 human reference essays and 30 outputs from each of two local models. Two full-document detector adaptations and three conditions produce 12 result cells, 720 scores and 120 shared transformations. The example exposes a large gap between score ranking and a transported decision threshold, and shows why edit coverage, conditional attack success and net accuracy change must be reported separately. A returned Codex-assisted replay in an external Linux environment reproduced the archived analysis within a pre-existing numerical tolerance. We contribute an inspectable implementation and reusable evidence workflow, not a new detector, a universal model ranking or a qualified meaning-preserving humanizer.",
+  "keywords": [
+    "AI-text detection",
+    "reproducible evaluation",
+    "research software",
+    "false positives",
+    "robustness",
+    "evidence archives"
+  ],
+  "software_version_in_companion": "0.0.1",
+  "software_license": "MIT; does not determine manuscript or third-party terms",
+  "blocking_facts_to_confirm_before_publication": [
+    "Real author names/order and author approval",
+    "Manuscript license and third-party redistribution terms",
+    "Actual publication date/version and intended record scope",
+    "Final human responsibility review and AI-assistance disclosure"
+  ],
+  "uploaded": false,
+  "reserved_doi": false
+}

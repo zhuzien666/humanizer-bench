@@ -1,0 +1,35 @@
+{
+  "kind": "zenodo_local_candidate_packaging_validation",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:32:24.196653+00:00",
+  "git_commit": "e46ec508ec3d9c989e0f6ef631b1ab703ef2010e",
+  "archive": {
+    "path": "output/zenodo/humanizer_bench_zenodo_candidate.zip",
+    "sha256": "977355a30017be8a9a3cdba07157e47f4d9ca586ac91715aaa868b7f743c92d8",
+    "bytes": 2112220
+  },
+  "files": 27,
+  "all_archive_files_match_manifest": true,
+  "pdf_sha256": "37bfb453f9407c6d439f5356d1bab7f11e63f2853f0377318fd848687a4b3494",
+  "source_sha256": "31c0a8d908979f902b8ed275f4bcc24933fb90a0fc6e06fb6905be9079e31ff8",
+  "portable_demo_sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1",
+  "original_private_trial_materials_included": false,
+  "metadata": {
+    "creators": null,
+    "license": null,
+    "doi": null,
+    "publication_date": null,
+    "status": "local draft; no API payload or account write"
+  },
+  "standalone_rebuild": {
+    "exit_code": 0,
+    "cwd": "/private/tmp/humanizer-zenodo-package-iquxddwl",
+    "git_commit": null,
+    "pages": 8,
+    "extracted_text_exactly_matches_all_pages": true,
+    "stdout": "/private/tmp/humanizer-zenodo-package-iquxddwl/humanizer-bench-preprint/results/zenodo_preprint_render_20261121-203224.json\n/private/tmp/humanizer-zenodo-package-iquxddwl/standalone-rebuilt.pdf\n",
+    "stderr": ""
+  },
+  "remote_actions": [],
+  "wall_clock_seconds": 1.7250024159438908
+}

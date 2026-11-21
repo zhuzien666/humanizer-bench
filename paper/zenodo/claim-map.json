@@ -1,0 +1,87 @@
+{
+  "kind": "software_preprint_claim_map",
+  "scope": "Supported implementation and bounded demonstration; not a new detector or universal ranking",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Auditable preparation/shared-transform/fulltext/archive-reanalysis workflow",
+      "support": [
+        "E3",
+        "E6",
+        "E9"
+      ],
+      "kind": "implemented software contribution"
+    },
+    {
+      "id": "C2",
+      "claim": "Same-task example has90 originals/12cells/720scores/120rewrites",
+      "support": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "kind": "measured bounded example"
+    },
+    {
+      "id": "C3",
+      "claim": "Qwen HC3 AUROC1.0 with recall1/30 at transported fixed cutoff",
+      "support": [
+        "E1",
+        "E4"
+      ],
+      "kind": "in-sample operating-point diagnostic; no retuning"
+    },
+    {
+      "id": "C4",
+      "claim": "Four lost detections plus two recoveries differ from net loss of two",
+      "support": [
+        "E1",
+        "E3"
+      ],
+      "kind": "paired transition accounting"
+    },
+    {
+      "id": "C5",
+      "claim": "Weak/unchanged edits limit conclusions about practical evasion",
+      "support": [
+        "E5"
+      ],
+      "kind": "quality-limited descriptive finding"
+    },
+    {
+      "id": "C6",
+      "claim": "Archive replay verified locally and in returned external Linux execution",
+      "support": [
+        "E6",
+        "E10"
+      ],
+      "kind": "technical reproducibility, not repeated model inference or unassisted user study"
+    },
+    {
+      "id": "C7",
+      "claim": "Substantial overlap with existing evaluation platforms",
+      "support": [
+        "E7"
+      ],
+      "kind": "fixed-source/component scope; no performance superiority"
+    },
+    {
+      "id": "C8",
+      "claim": "Same tasks do not establish length equivalence or pure style differences",
+      "support": [
+        "E11"
+      ],
+      "kind": "retained corpus limitation"
+    }
+  ],
+  "not_established": [
+    "Universal non-native-writer bias",
+    "General generator detectability ranking",
+    "Causal detector/attack mechanisms",
+    "Fidelity-qualified readable humanizer",
+    "First modular evaluation framework",
+    "Full installed-platform advantage",
+    "Broad external adoption",
+    "Completed author approval or publication"
+  ]
+}

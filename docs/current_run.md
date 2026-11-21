@@ -1,4 +1,60 @@
-# Current checkpoint: returned trial reviewed; metric explanations revised
+# Current checkpoint: Zenodo manuscript prepared; begin explaining revised paper
+
+2026-11-21. Workspace `/Users/zienzhu/Developer/humanizer-bench`, branch `sprint`.
+User explicitly keeps author order/names/affiliations/ORCIDs **pending** and asks:
+prepare a Zenodo-suitable manuscript first, then explain the revised argument,
+conclusions and contributions from a beginner's perspective. Do not ask again for
+author facts to complete this local preparation. No upload or public write occurred.
+
+## Ready local deliverables
+
+- PDF: `output/pdf/humanizer_bench_preprint.pdf`,8pages,3592 whitespace words
+  including metadata, tables, references and appendix. Author status visible.
+- Editable standalone source: `paper/zenodo/manuscript.md`; selected evidence,
+  claim map, metadata draft, primary-reference verification and renderer alongside.
+- Candidate bundle: `output/zenodo/humanizer_bench_zenodo_candidate.zip`,2,112,220bytes,
+  SHA256 `977355a30017be8a9a3cdba07157e47f4d9ca586ac91715aaa868b7f743c92d8`.
+  Includes PDF/source/figure/evidence and the unchanged portable demo. Creators,
+  manuscript license, publication date and DOI remain null in the non-API metadata.
+- Plain Chinese explanation: `docs/software_paper_walkthrough_zh.md`.
+- JOSS working draft and prior empirical paper remain separate, not overwritten.
+
+The narrative is evaluation need -> archival/software contracts -> actual same-task
+example -> checked replay/assisted use -> limits. Contribution is implemented
+integration and auditable evidence, not a novel detector/metric or first modular
+benchmark. Case conclusions include operating-point/ranking mismatch, visible human
+errors, loss/recovery distinctions and edit-quality limits. Do not reintroduce
+universal model ranking, non-native bias or causal mechanism claims. Same assignment
+does not eliminate the retained length/content/quality differences.
+
+## Verification and release boundaries
+
+Source E1-E11 traces to saved results/hashes;4 clean rows and8 contrast rows generated
+from accepted analysis and actual score counts. Six bibliography entries checked
+against primary papers/repository, with ASAP author metadata difference documented.
+All8 latest rendered pages inspected: initial split Generator header corrected,
+appendix starts on its own page. Nonfatal pdftoppm fontconfig cache warnings retained;
+no global configuration changes. QA record:
+`results/zenodo_preprint_qa_20261121-203115.json`.
+Final render: `results/zenodo_preprint_render_20261121-202752.json`.
+Package check: `results/zenodo_candidate_package_20261121-203224.json` verifies
+all members and a standalone non-Git rebuild with identical text on every PDF page.
+Candidate omits participant feedback, raw returned ZIP, conversations and logs;
+derived external numerical review is labelled. Existing experiment provenance
+paths remain in original copied result files, pending human redistribution review.
+
+Before modification423 passed in57.50s. Final full suite **423 passed in60.67s(0:01:00)**:
+`results/software_full-suite_20261121-202910.json`. No new model experiment or core
+behavior change. Manuscript renderer uses existing bundled libraries through an
+explicit path; model virtualenv and global environment were not changed.
+
+Explain the new paper directly in conversation as requested, not just via file
+links. All numbers must retain their single-task/adapted-method/quality limits.
+Later publication requires confirmed authors, license and human responsibility
+review; no DOI/publication/adoption is invented. Do not start more experiments
+without a new scope decision.
+
+# Historical checkpoint: returned trial reviewed; metric explanations revised
 
 2026-11-21. Correct workspace `/Users/zienzhu/Developer/humanizer-bench`, branch
 `sprint`. Maintainer supplied `codex-trial-return.zip` and relayed human feedback.

@@ -7,6 +7,11 @@ The text below describes implemented capabilities and measured use,
 with remaining scope listed after the draft. The
 earlier empirical audit in `paper/paper.md` is retained separately.
 
+An expanded standalone preprint is prepared in `paper/zenodo/manuscript.md`
+with a rendered PDF and candidate archival package. This shorter working draft
+remains separate for a later journal-specific revision; author metadata is pending
+by maintainer instruction, and no public deposit has occurred.
+
 ## Summary
 
 humanizer-bench is a Python library for quantitative evaluation of human-AI

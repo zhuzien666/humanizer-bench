@@ -1,0 +1,26 @@
+{
+  "kind": "offline_replay_overlap_validation",
+  "utc_timestamp": "2026-11-20T06:36:55.847663+00:00",
+  "status": "passed",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "original": {
+    "path": "results/essay-demo-main/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0558.interrupted-recovered.json",
+    "sha256": "796f017e66804db6d7cdbffeabb4332fe23714ee531d17e10d3126198f54ba1c"
+  },
+  "replay": {
+    "path": "results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.json",
+    "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+  },
+  "threshold": 0.5,
+  "score_tolerance": 1e-12,
+  "scope": "Only overlap-equivalence and replay provenance; no study effect values displayed or used for selection.",
+  "preserved_partial_scores": 186,
+  "replayed_scores": 360,
+  "maximum_score_absolute_difference": 0.0,
+  "decision_flips": 0,
+  "abstention_changes": 0,
+  "rewrites_byte_content_reused": 60,
+  "humanizer_loaded": false,
+  "core_and_runner_hashes_identical": true,
+  "wall_clock_seconds": 0.06018829101230949
+}

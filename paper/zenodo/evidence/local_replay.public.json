@@ -1,0 +1,24 @@
+{
+  "kind": "guarded_portable_essay_install_and_replay",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:04:58.551900+00:00",
+  "actual_corpus_size": 90,
+  "seed": 0,
+  "threshold": 0.5,
+  "n_bootstrap": 4000,
+  "scope": "Author-side macOS relocation/install check, not an independent human or another OS",
+  "comparison": {
+    "numeric_values_checked": 630,
+    "max_absolute_difference": 0.0,
+    "float_absolute_tolerance": 1e-12,
+    "discrete_fields": "exact"
+  },
+  "guards": {
+    "model_imports": [],
+    "network": [],
+    "original_repository_reads": []
+  },
+  "intentional_tamper_rejected": true,
+  "source_sha256": "1d38941ed6e297b2499eb8a75239b068da126482beafcb319d15b708ca4ba6ba",
+  "derived_not_original": true
+}

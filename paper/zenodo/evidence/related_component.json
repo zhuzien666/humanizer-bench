@@ -1,0 +1,188 @@
+{
+  "kind": "related_software_common_component_check",
+  "status": "completed_with_documented_roundoff",
+  "utc_timestamp": "2026-11-20T06:01:49.078889+00:00",
+  "git_commit": "c846f3d33e0dc16a8cf434ab577edf35bc1d96de",
+  "upstream_commit": "91cd8d492b7243a5855cccec37e461bfdc1e9d7e",
+  "scope": "Executed the fully inspected stdlib-only upstream basic-metrics helper on the same synthetic score fixtures; inspected selected fixed-source evaluator/ASR/quality modules. NOT a full installed-platform or inference comparison; no efficacy/latency ranking. Fixture metrics are not study results.",
+  "initial_validation_failure": {
+    "check": "bitwise scalar metric equality",
+    "observed_ours_clean_f1": 0.5714285714285715,
+    "observed_upstream_clean_f1": 0.5714285714285714,
+    "diagnosis": "Equivalent harmonic precision/recall versus confusion-count F1 expressions round one ULP apart. Integer decisions/confusion and accuracy/FPR agree. Preserve actual values; this changes neither implementation nor any study gate.",
+    "subsequent_component_check": "abs+rel1e-12 F1-only comparison, shared discrete decisions exact; no precision-invariance study claim"
+  },
+  "fixture_results": [
+    {
+      "condition": "clean",
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scores": [
+        0.1,
+        0.5,
+        0.8,
+        0.2,
+        0.9,
+        0.7,
+        0.5,
+        0.1
+      ],
+      "externally_fixed_strict_predictions": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "upstream_basic_stats": {
+        "num_samples": 8,
+        "num_pos": 4,
+        "num_neg": 4,
+        "acc": 0.625,
+        "confusion": {
+          "tp": 2,
+          "tn": 3,
+          "fp": 1,
+          "fn": 2
+        },
+        "prob_mean": 0.475,
+        "prob_min": 0.1,
+        "prob_max": 0.9
+      },
+      "upstream_common_metrics": {
+        "accuracy": 0.625,
+        "fpr_from_confusion": 0.25,
+        "f1_from_confusion": 0.5714285714285714
+      },
+      "humanizer_bench": {
+        "accuracy": 0.625,
+        "fpr": 0.25,
+        "f1": 0.5714285714285715,
+        "abstention_rate": 0.25
+      },
+      "f1_absolute_difference": 1.1102230246251565e-16,
+      "decisions_shared_exactly": true
+    },
+    {
+      "condition": "rewrite",
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scores": [
+        0.1,
+        0.5,
+        0.8,
+        0.2,
+        0.2,
+        0.8,
+        0.5,
+        0.1
+      ],
+      "externally_fixed_strict_predictions": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "upstream_basic_stats": {
+        "num_samples": 8,
+        "num_pos": 4,
+        "num_neg": 4,
+        "acc": 0.5,
+        "confusion": {
+          "tp": 1,
+          "tn": 3,
+          "fp": 1,
+          "fn": 3
+        },
+        "prob_mean": 0.4,
+        "prob_min": 0.1,
+        "prob_max": 0.8
+      },
+      "upstream_common_metrics": {
+        "accuracy": 0.5,
+        "fpr_from_confusion": 0.25,
+        "f1_from_confusion": 0.3333333333333333
+      },
+      "humanizer_bench": {
+        "accuracy": 0.5,
+        "fpr": 0.25,
+        "f1": 0.3333333333333333,
+        "abstention_rate": 0.25
+      },
+      "f1_absolute_difference": 0.0,
+      "decisions_shared_exactly": true
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/evaluator.py",
+      "sha256": "b473d2ea46a60ea2855f9d893fecb936cf4c4eeaf2575d8e8c14d594064c1521",
+      "inspected_lines": [
+        755,
+        820
+      ],
+      "observation": "evaluate_detector accepts a detector instance, dataset iterable/path, fixed threshold, bootstrap and attack datasets."
+    },
+    {
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/evaluator.py",
+      "sha256": "b473d2ea46a60ea2855f9d893fecb936cf4c4eeaf2575d8e8c14d594064c1521",
+      "inspected_lines": [
+        1148,
+        1179
+      ],
+      "observation": "Multi-run branch saves per-item predictions and model-card information."
+    },
+    {
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/evaluator.py",
+      "sha256": "b473d2ea46a60ea2855f9d893fecb936cf4c4eeaf2575d8e8c14d594064c1521",
+      "inspected_lines": [
+        1841,
+        1874
+      ],
+      "observation": "Single-run predictions.json retains IDs/labels/scores/predictions/length and a ten-word text preview; original text can remain in separately supplied dataset."
+    },
+    {
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/eval/_asr.py",
+      "sha256": "ea1956a797a2b5f03c3c06968330b8757be0e0bedf74111f178c5488762fb19d",
+      "inspected_lines": [
+        381,
+        440
+      ],
+      "observation": "ASR function explicitly conditions on correct-before-attack, supporting source-ID or paired records."
+    },
+    {
+      "path": "references/joss_scope/mgteval-source-91cd8d4/src/dataset_builder/quality_metrics.py",
+      "sha256": "37b2b9f840633c2c311f3656875241c07160f56967eb88edce3e4dc39781be5c",
+      "inspected_lines": [
+        1,
+        420
+      ],
+      "observation": "Separate source module implements quality metrics; no absence-of-quality-evaluation claim is justified."
+    }
+  ],
+  "judgment": "Capabilities overlap substantially. Do not claim modularity, bootstrap, conditional ASR, saved predictions or quality evaluation are unique. The proposed independent package rationale is a small embeddable core plus explicit end-to-end frozen-source, fulltext/chunk, partial-failure and archive-reconstruction contracts tested together. This is a design rationale, not proof that upstream cannot be extended.",
+  "wall_clock_seconds": 0.04001283401157707
+}

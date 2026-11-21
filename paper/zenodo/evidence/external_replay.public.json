@@ -1,0 +1,135 @@
+{
+  "kind": "external_codex_trial_return_review",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:01:10.111624+00:00",
+  "comparison": {
+    "numeric_values_checked": 630,
+    "max_absolute_difference": 1.1102230246251565e-16,
+    "float_absolute_tolerance": 1e-12,
+    "discrete_fields": "exact"
+  },
+  "numerical_differences": [
+    {
+      "path": "cells[3].fpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[3].tpr_wilson_95[0]",
+      "reference": 0.005908590381612441,
+      "returned": 0.005908590381612455,
+      "absolute_difference": 1.3877787807814457e-17
+    },
+    {
+      "path": "cells[3].tpr_wilson_95[1]",
+      "reference": 0.16670390991409167,
+      "returned": 0.1667039099140917,
+      "absolute_difference": 2.7755575615628914e-17
+    },
+    {
+      "path": "cells[4].fpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[4].tpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[5].fpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[5].tpr_wilson_95[0]",
+      "reference": 0.018477023791270406,
+      "returned": 0.01847702379127039,
+      "absolute_difference": 1.3877787807814457e-17
+    },
+    {
+      "path": "cells[5].tpr_wilson_95[1]",
+      "reference": 0.21323458362616915,
+      "returned": 0.21323458362616918,
+      "absolute_difference": 2.7755575615628914e-17
+    },
+    {
+      "path": "cells[9].fpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[10].fpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[10].tpr_wilson_95[0]",
+      "reference": 0.11792388144489505,
+      "returned": 0.11792388144489502,
+      "absolute_difference": 2.7755575615628914e-17
+    },
+    {
+      "path": "cells[10].tpr_wilson_95[1]",
+      "reference": 0.40928326158122164,
+      "returned": 0.4092832615812217,
+      "absolute_difference": 5.551115123125783e-17
+    },
+    {
+      "path": "cells[11].fpr_wilson_95[1]",
+      "reference": 0.11351339317396869,
+      "returned": 0.11351339317396873,
+      "absolute_difference": 4.163336342344337e-17
+    },
+    {
+      "path": "cells[11].tpr_wilson_95[0]",
+      "reference": 0.24590628116801858,
+      "returned": 0.24590628116801863,
+      "absolute_difference": 5.551115123125783e-17
+    },
+    {
+      "path": "cells[11].tpr_wilson_95[1]",
+      "reference": 0.5767963974667751,
+      "returned": 0.5767963974667752,
+      "absolute_difference": 1.1102230246251565e-16
+    }
+  ],
+  "returned_environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    }
+  },
+  "actual_corpus_size": 90,
+  "score_rows": 720,
+  "rewrite_rows": 120,
+  "cells": 12,
+  "paired_differences": 8,
+  "generator_contrasts": 2,
+  "seed": 0,
+  "threshold": 0.5,
+  "n_bootstrap": 4000,
+  "receipt_wall_clock_seconds": 3.563713297999925,
+  "first_install_exit_code": 0,
+  "first_replay_exit_code": 0,
+  "physical_host_os_verified": false,
+  "execution_environment_scope": "Returned Linux execution environment; physical host and local-vs-remote location not established",
+  "strict_isolation_verified": false,
+  "numeric_values_equal_exactly": 615,
+  "all_nonzero_differences_are_wilson_endpoints": true,
+  "rounding_interpretation": "Rounding-scale endpoint differences consistent with cross-environment floating arithmetic; exact low-level origin not isolated. Existing tolerance unchanged.",
+  "derived_not_original": true,
+  "source_review_sha256": "714a7f508dada0259b541cd05a4e64c9d30407269f43048d73a3d0789f6f5624",
+  "returned_analysis_sha256": "96299b3108350720b126ccd00c8da7fff08f2dbdb980e0fb252a5e48e2ffb67b",
+  "return_archive_sha256": "27892682a4d6b16d438d61c1eaf717ffd7abf71e173a699e23d781ca5f88e7c3",
+  "scope": "One external user-supervised Codex replay; no independent live or identity verification. Human quotations and raw participant paths/logs omitted."
+}

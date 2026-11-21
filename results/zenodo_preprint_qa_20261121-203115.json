@@ -1,0 +1,33 @@
+{
+  "kind": "zenodo_preprint_visual_and_content_qa",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:31:15.885603+00:00",
+  "pdf_sha256": "37bfb453f9407c6d439f5356d1bab7f11e63f2853f0377318fd848687a4b3494",
+  "source_sha256": "31c0a8d908979f902b8ed275f4bcc24933fb90a0fc6e06fb6905be9079e31ff8",
+  "pages": 8,
+  "all_pages_visually_inspected": true,
+  "initial_layout_issue": "Generator header split at last character on page4; widened its column and re-rendered. Appendix moved to its own page. Initial issue retained as PNG.",
+  "final_result": "No observed clipping, overlap, illegible table/figure labels or missing glyphs. Page numbering and pending-author status checked.",
+  "latest_pages_identical_to_previously_inspected_pages": [
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "changed_final_pages_inspected_full_size": [
+    4,
+    7,
+    8
+  ],
+  "all_latest_pages_inspected_in_contact_sheets": true,
+  "text_extraction_checks_passed": true,
+  "render_warnings": "pdftoppm emitted fontconfig cache-directory warnings but exited0 and rendered all pages. No global cache/configuration changes.",
+  "contact_sheets": {
+    "humanizer-preprint-sheet-5.png": "08532b964ebf497db374e743e816bd8c3d3512becfcd4a8849a2705ccb7ee55d",
+    "humanizer-preprint-sheet-1.png": "d715d5ff3cc77d5a58935108d3ff62bb9b4a31c884432a46273563019653925c",
+    "initial_table_header_issue.png": "c5015ae21adc644e2c3d9f76e4f22ef1ae06438d7671ba0188ce66e9b940268c"
+  },
+  "source_evidence_hash_checks_passed": true,
+  "uploaded": false
+}
