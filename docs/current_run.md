@@ -1,4 +1,38 @@
-# Current checkpoint: portable example verified; real user trial pending
+# Current checkpoint: external Codex-assisted trial handoff ready
+
+User now chooses another user on another computer, with that user's Codex executing
+the trial. Record as **external_user_codex_assisted_trial**, not unassisted manual
+use and not an independent AI-only Antigravity run. No external attempt has occurred.
+
+Send only this local outer archive manually:
+`results/external-codex-trial/20261121-070314/humanizer-bench-codex-trial.zip`
+(1,799,865 bytes), SHA256
+`ff2227b11542cba0d3bebfd9a17f7fcde5ebf4e4daaf0564c4e6b0034e9c86d6`.
+It contains FOR_TESTER, full CODEX_PROMPT, a blank HUMAN_FEEDBACK_TEMPLATE, the
+unchanged accepted inner demo zip, its checksum and a handoff manifest. Recipient
+extracts into a fresh folder, opens only that folder in a fresh Codex chat and asks
+it to follow CODEX_PROMPT.md. No original repo/conversation/venv/cache is transferred.
+Prompt is operational scope, not proof of OS-level file-read confinement.
+
+Codex returns `codex-trial-return.zip` with actual commands/logs, CODEX_REPORT,
+feedback.json with assistance identity, and newly generated success/failure outputs.
+No fake receipt when the program never starts. User answers the three short human
+questions separately; agent must not fill or consent on her behalf. Preserve first
+failure before any bounded retry. Keep source/evidence/thresholds unchanged. Missing
+Python/pip, unsupported OS or extra access needs are reportable obstacles, not a
+reason to silently fix or broaden permissions. No expected effect values supplied.
+
+Package/source record:
+`results/software_external-codex-handoff-check_20261121-070314.json`.
+Outer zip integrity/extracted-byte equality, inner byte identity and all30 inner
+manifest file hashes pass. No Python source or existing experimental file changed.
+This turn's measured full suite: **420 passed in61.69s(0:01:01)**, exit0:
+`results/software_external-codex-handoff-baseline_20261121-065944.json`.
+These are preparation checks, not external-user results. No file was sent and no
+remote client was commanded. Import actual feedback/evidence into results only
+when returned, disclose assistance and separate human observations from AI prose.
+
+# Historical checkpoint: portable example verified; real user trial pending
 
 2026-11-20 UTC (2026-11-20 user-provided session date). Correct workspace
 `/Users/zienzhu/Developer/humanizer-bench`, local branch `sprint`. User selected a

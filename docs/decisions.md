@@ -667,3 +667,26 @@ or human-usability claim. Hand off the concrete bundle; record the user's first
 attempt and assistance, make feedback-driven fixes and preserve the original
 feedback. Broader experiments, public history, author review and release remain
 separate pending work. No remote publication or additional model run occurred.
+
+## 33. Use a second computer with a new user and disclose Codex execution
+
+The maintainer chooses a new user on another computer, asking that user's Codex
+to execute the first-use trial. Prepare a self-contained handoff rather than run
+or send anything remotely. Record the actual assistance as
+external_user_codex_assisted_trial; neither unassisted human use nor an AI-only
+simulation. Preserve the existing portable demo byte-for-byte, including its
+historical provenance. Do not transfer the author repository, chat or environment.
+
+The outer package adds full task instructions, a short user guide and a separate
+blank human feedback form. Codex logs its actions and explanations; only the user
+supplies human experience/relationship/consent. Missing facts stay null/unknown.
+Keep the first failed attempt, distinguish later retries, never alter evidence or
+invent a receipt. Returned data include only new output/logs and feedback. The
+permission instructions are an operational boundary, not a verified OS sandbox.
+
+Ready archive:
+`results/external-codex-trial/20261121-070314/humanizer-bench-codex-trial.zip`.
+Packaging check070314 verifies all30 inner manifest files and the original demo
+SHA256; full-suite baseline065944 gives420 passed in61.69s. No production source,
+statistical method, raw experiment or protected README/CLI/registry was changed.
+Actual remote trial, result, human observations and adoption remain unmeasured.

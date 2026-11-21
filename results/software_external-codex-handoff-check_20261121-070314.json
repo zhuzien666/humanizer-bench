@@ -1,0 +1,43 @@
+{
+  "kind": "external_codex_trial_handoff_packaging_check",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T07:03:14.764270+00:00",
+  "git_commit": "d20102ae7a0df440937bbb446dc882d3029bb71d",
+  "archive": {
+    "path": "results/external-codex-trial/20261121-070314/humanizer-bench-codex-trial.zip",
+    "sha256": "ff2227b11542cba0d3bebfd9a17f7fcde5ebf4e4daaf0564c4e6b0034e9c86d6",
+    "bytes": 1799865
+  },
+  "manifest": {
+    "path": "results/external-codex-trial/20261121-070314/humanizer-bench-codex-trial/HANDOFF_MANIFEST.json",
+    "sha256": "eac89c48b3387896a77e7dcb1ac017ffdc870c43c24e500a8752698e4a10c275"
+  },
+  "outer_file_count": 6,
+  "outer_files_match": true,
+  "zip_integrity_checked": true,
+  "inner_archive_byte_identical": true,
+  "inner_files_verified": 30,
+  "original_demo_sha256": "001983ca5e8620131988ad03d3099b0ef1bf219234c40aa449ebad40a206ae7d",
+  "original_software_or_experiment_changed": false,
+  "protected_files_unchanged": [
+    "README.md",
+    "humanizer_bench/cli.py",
+    "humanizer_bench/registry.py",
+    "paper/paper.md"
+  ],
+  "baseline": {
+    "path": "results/software_external-codex-handoff-baseline_20261121-065944.json",
+    "sha256": "310f3c4a7c402c19ddbfeb20efc9fe9f1674119476053738b15394a5c88ad306",
+    "last_line": "420 passed in 61.69s (0:01:01)"
+  },
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "pytest": "9.1.1"
+  },
+  "external_trial_status": "not_started",
+  "independent_unassisted_human_trial_completed": false,
+  "remote_actions": [],
+  "wall_clock_seconds": 0.21592233300907537
+}
