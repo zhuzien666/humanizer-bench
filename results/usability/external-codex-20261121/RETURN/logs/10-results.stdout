@@ -1,0 +1,53 @@
+# Offline essay replay
+
+All archived estimates and interval endpoints matched.
+
+90 unique source instances; 720 scores; 120 shared rewrites; 12 cells.
+
+No new model inference. One fixed essay task; quality-limited rewrite controls.
+
+| Generator | Detector | Condition | Accuracy | FPR | TPR | AUROC | Abstention |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| qwen | fast_detect_gpt_fulltext_charmean | clean | 0.9333 | 0.1333 | 1.0000 | 0.9967 | 0.0000 |
+| qwen | fast_detect_gpt_fulltext_charmean | sentence_merge | 0.9000 | 0.1333 | 0.9333 | 0.9333 | 0.0000 |
+| qwen | fast_detect_gpt_fulltext_charmean | instruct_paraphrase | 0.9333 | 0.1333 | 1.0000 | 0.9956 | 0.0000 |
+| qwen | hc3_roberta_fulltext_charmean | clean | 0.5167 | 0.0000 | 0.0333 | 1.0000 | 0.0000 |
+| qwen | hc3_roberta_fulltext_charmean | sentence_merge | 0.5000 | 0.0000 | 0.0000 | 0.9889 | 0.0000 |
+| qwen | hc3_roberta_fulltext_charmean | instruct_paraphrase | 0.5333 | 0.0000 | 0.0667 | 1.0000 | 0.0000 |
+| mistral | fast_detect_gpt_fulltext_charmean | clean | 0.9333 | 0.1333 | 1.0000 | 0.9933 | 0.0000 |
+| mistral | fast_detect_gpt_fulltext_charmean | sentence_merge | 0.8500 | 0.1333 | 0.8333 | 0.9278 | 0.0000 |
+| mistral | fast_detect_gpt_fulltext_charmean | instruct_paraphrase | 0.9167 | 0.1333 | 0.9667 | 0.9711 | 0.0000 |
+| mistral | hc3_roberta_fulltext_charmean | clean | 0.7333 | 0.0000 | 0.4667 | 0.9956 | 0.0000 |
+| mistral | hc3_roberta_fulltext_charmean | sentence_merge | 0.6167 | 0.0000 | 0.2333 | 0.9811 | 0.0000 |
+| mistral | hc3_roberta_fulltext_charmean | instruct_paraphrase | 0.7000 | 0.0000 | 0.4000 | 0.9889 | 0.0000 |
+outputs/20261121-194328-534312/asap2-text_two-generators_two-detectors_analyzed_20261121-194328-702071.json ['kind', 'utc_timestamp', 'git_commit', 'analysis_source_sha256', 'status', 'sources', 'cells', 'paired_drops', 'actual_corpus_size', 'dataset', 'split', 'threshold', 'clean_generator_contrasts', 'seed', 'n_bootstrap', 'uncertainty_scope', 'aggregate_validation', 'library_versions', 'wall_clock_seconds']
+outputs/20261121-194328-534312/trial_receipt.json ['kind', 'status', 'utc_timestamp', 'python', 'seed', 'threshold', 'n_bootstrap', 'platform', 'bundle_root', 'reviewer', 'scope', 'manifest_sha256', 'artifact_sources', 'actual_corpus_size', 'score_rows', 'rewrite_rows', 'cells', 'paired_differences', 'generator_contrasts', 'comparison', 'analysis', 'reference_analysis_sha256', 'core_import', 'library_versions', 'git_commit', 'analysis_source_sha256', 'wall_clock_seconds']
+kind portable_essay_archive_replay
+status passed
+utc_timestamp 2026-11-21T19:43:28.534312+00:00
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+seed 0
+threshold 0.5
+n_bootstrap 4000
+platform Linux-6.18.57-x86_64-with-glibc2.41
+bundle_root /workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial/humanizer-essay-demo
+reviewer automated execution; not evidence of independent human use
+scope Reanalysis of existing scores, not regeneration/rescoring or a new historical Gate
+manifest_sha256 9b545ffbb02d20d73b835e0f46fe01e92718b57de8b08da44bb83098b7ae5db0
+artifact_sources {'reference/analysis.json': {'path': 'results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json', 'sha256': '30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2'}, 'reference/acceptance.json': {'path': 'results/asap2-text_two-generators_acceptance_20261120-065815.json', 'sha256': 'f145a09207bb4edcbf6510ad7d695159531e7102838c8ecc8d72c788d2c22e03'}, 'data/qwen/summary.json': {'path': 'results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.json', 'sha256': 'aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33'}, 'data/qwen/scores.jsonl': {'path': 'results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.scores.jsonl', 'sha256': '8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a'}, 'data/qwen/rewrites.jsonl': {'path': 're
+actual_corpus_size 90
+score_rows 720
+rewrite_rows 120
+cells 12
+paired_differences 8
+generator_contrasts 2
+comparison {'numeric_values_checked': 630, 'max_absolute_difference': 1.1102230246251565e-16, 'float_absolute_tolerance': 1e-12, 'discrete_fields': 'exact'}
+analysis {'path': 'outputs/20261121-194328-534312/asap2-text_two-generators_two-detectors_analyzed_20261121-194328-702071.json', 'sha256': '96299b3108350720b126ccd00c8da7fff08f2dbdb980e0fb252a5e48e2ffb67b'}
+reference_analysis_sha256 30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2
+core_import /workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial/humanizer-essay-demo/installed/humanizer_bench/__init__.py
+library_versions {'torch': None, 'transformers': None, 'datasets': None}
+git_commit None
+analysis_source_sha256 0468ebc9e36feb778cc69f31c75c92aff9645b8682cdac30f80c1735d3bf6aea
+wall_clock_seconds 3.563713297999925
+data/mistral/scores.jsonl ['row_id', 'label', 'source', 'detector', 'detector_index', 'condition', 'attack_index', 'score', 'prediction', 'abstained', 'text', 'text_sha256', 'details']
+{'label': 0, 'source': 'ASAP2:5032086', 'detector': 'fast_detect_gpt_fulltext_charmean', 'condition': 'clean', 'score': 0.10407646043012414}

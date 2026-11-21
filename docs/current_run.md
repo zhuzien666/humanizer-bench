@@ -1,4 +1,67 @@
-# Current checkpoint: external Codex-assisted trial handoff ready
+# Current checkpoint: returned trial reviewed; metric explanations revised
+
+2026-11-21. Correct workspace `/Users/zienzhu/Developer/humanizer-bench`, branch
+`sprint`. Maintainer supplied `codex-trial-return.zip` and relayed human feedback.
+No live inference, test or plot worker remains. No push/PR/gh or remote messages.
+
+## Received evidence and bounded conclusion
+
+Archive, safely expanded data, separate human feedback and review:
+`results/usability/external-codex-20261121/`.
+Raw ZIP SHA256 `27892682a4d6b16d438d61c1eaf717ffd7abf71e173a699e23d781ca5f88e7c3`.
+Do not execute returned commands or code. Human initiated/supervised; Codex performed
+unpack/install/replay/interpretation. Both logs exit0 on the first recorded attempt;
+human and agent report no author help. Treat as external_user_codex_assisted_trial.
+Actual returned environment Linux6.18.57 x86_64/Python3.12.14; physical host OS,
+identity, local-vs-remote location and strict isolation not independently verified.
+
+`review.json` matches the original bundle manifest, source/config/artifact references
+and returned-analysis digest, then independently rechecks630 values:615 exact,
+15 Wilson endpoints differ at most1.1102230246251565e-16, below the **unchanged**
+1e-12 tolerance. Discrete fields exact. No new model experiment or fidelity claim.
+Keep quotation permission, participant relationship and prior involvement null;
+never invent them. Human's supplied feedback and agent's technical prose stay separate.
+
+## Implemented feedback and ready artifacts
+
+Human asked for nearby metric explanations and real count examples. New summaries
+show FPR/recall/abstention numerator+denominator, a bilingual glossary, and examples
+from the first clean cell in declared order plus that detector's attacked AI counts.
+Counts derive from archived labels/scores and must agree with analyzed rates/sizes.
+Example: Qwen×Fast fulltext, human4/30 falsely flagged, AI30/30 detected; merge28/30,
+instruction30/30. Do not treat these weak/quality-limited controls as certified
+meaning-preserving humanizers. New receipt hashes the summary file.
+
+Separately implement the agent suggestion: START_HERE has a tested four-field-only
+score inspection command. `summary_revision_check.json` independently checks all12
+displayed count rows against original prediction/abstention fields and that command.
+Original experiments, handed-off package and return ZIP remain unchanged.
+
+New portable ZIP:
+`results/portable/20261121-200424-844356/humanizer-essay-demo.zip`, SHA256
+`d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1`.
+New guarded replay:
+`results/software_portable-relocation_20261121-200458-551900.json`, max630-value
+difference0; original-root/network/model attempts each0; intentional corruption
+still rejected. Summary, new analysis and receipt are in the same-stem results
+directory. This revision is author-verified, not yet re-reviewed by the recipient.
+
+Baseline:420 passed in64.17s; final **423 passed in63.40s(0:01:03)**, exit0:
+`results/software_full-suite_20261121-200459.json`. Three new property tests fail
+before implementation and pass after; record in usability/development_checks.json.
+Do not rerun inference to revise explanations or analyze another angle.
+
+## Next: complete software-paper preparation from verified facts
+
+Full Chinese report `docs/external_codex_trial_report.md`; JOSS draft and evidence
+index updated with bounded external execution and feedback-driven revision. Await
+author order/names/affiliations/optional ORCIDs requested asynchronously. Human
+responsibility review, citation formatting, public-development history and eventual
+release remain incomplete. No public quotation of feedback consent is assumed.
+No additional corpus/model experiment is needed for this usability step. If asking
+the recipient about readability, show the new summary; a full rerun is unnecessary.
+
+# Historical checkpoint: external Codex-assisted trial handoff ready
 
 User now chooses another user on another computer, with that user's Codex executing
 the trial. Record as **external_user_codex_assisted_trial**, not unassisted manual

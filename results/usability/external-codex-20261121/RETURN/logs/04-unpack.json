@@ -1,0 +1,7 @@
+{
+  "command": "unzip -q humanizer-essay-demo.zip && unzip -Z1 humanizer-essay-demo.zip | rg 'START_HERE|TRYOUT|whl|feedback.template'",
+  "cwd": "/workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial",
+  "start": "2026-11-21T19:43:14.192215+00:00",
+  "end": "2026-11-21T19:43:14.266421+00:00",
+  "exit_code": 0
+}

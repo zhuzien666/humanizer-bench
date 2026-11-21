@@ -50,6 +50,11 @@ of AI texts flagged as AI. AUROC measures score ranking across possible cutoffs,
 whereas accuracy uses the frozen cutoff. Abstention is an explicit no-evidence
 score, retained in the denominator. The full analysis includes paired uncertainty
 intervals for accuracy changes and separate Wilson intervals for FPR and recall.
+The table now shows **actual counts beside rates**, such as `rate (false positives /
+human texts)` and `rate (detected AI / AI texts)`. Below it, a bilingual glossary and
+an example drawn from this run explain the human-error count, clean AI detection
+and detection after each rewrite. These counts are reconstructed from saved labels
+and scores, not invented examples or integers rounded back from displayed rates.
 
 If a run prints `FAILED`, read the message and receipt. Keep the output and report
 the exact command and error in `feedback.json`, made by copying
@@ -63,6 +68,17 @@ it manually. No file is uploaded or sent anywhere.
 `bundle.json` maps short local filenames to roles and lists SHA-256 hashes.
 `data/<generator>/` has the original summary, input, score and shared-rewrite JSONLs.
 Rows retain labels, source IDs, text hashes, scores, decisions and full chunk details.
+To inspect just the four identifying fields of one saved row, run the following
+from `humanizer-essay-demo` (use `py -3` instead of `python3` on Windows):
+
+```sh
+python3 -I -S -c "import json; r=json.loads(open('data/qwen/scores.jsonl',encoding='utf-8').readline()); print(json.dumps({k:r[k] for k in ('source','label','detector','condition')},ensure_ascii=False,indent=2))"
+```
+
+`source` identifies the source record; `label` is the corpus label (0 human, 1 AI);
+`detector` names the scoring method; `condition` identifies clean or transformed
+input. This command prints no essay text. To inspect a different generator, use
+its corresponding `data/<generator>/scores.jsonl` file.
 The original summary bytes retain historical paths; explicit verified locations in
 the manifest make those historical paths unnecessary for replay. Do not rewrite them.
 

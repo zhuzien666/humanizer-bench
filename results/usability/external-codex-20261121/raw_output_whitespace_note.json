@@ -1,0 +1,20 @@
+{
+  "kind": "preserved_raw_output_whitespace_adjudication",
+  "utc_timestamp": "2026-11-21T20:11:42.182164+00:00",
+  "status": "authored_files_passed_raw_evidence_retained",
+  "whole_staged_diff_check_exit_code": 2,
+  "only_flagged_file": "results/usability/external-codex-20261121/RETURN/logs/01-handoff.stdout",
+  "flagged_lines": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "reason": "External unzip stdout contains original trailing spaces on six inflating messages. Trimming them would alter returned evidence. Raw bytes independently match the immutable received ZIP. No source/configuration/test behavior is affected.",
+  "raw_sha256": "a09a6121ab12fd9a3f7ebf2e56f1d10a057b7d528ab453a75016ae12d07b6859",
+  "excluded_only_this_raw_file_check_exit_code": 0,
+  "global_git_configuration_changed": false,
+  "raw_evidence_modified": false
+}

@@ -1,0 +1,131 @@
+{
+  "kind": "posthoc_transformation_change_profile",
+  "status": "completed",
+  "utc_timestamp": "2026-11-20T06:58:15.104713+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "dataset": "ASAP2 task23349",
+  "split": "held-out",
+  "seed": 0,
+  "threshold": null,
+  "actual_corpus_size": 60,
+  "acceptance": {
+    "path": "results/asap2-text_two-generators_acceptance_20261120-065815.json",
+    "sha256": "f145a09207bb4edcbf6510ad7d695159531e7102838c8ecc8d72c788d2c22e03"
+  },
+  "sources": {
+    "qwen": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.rewrites.jsonl",
+      "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+    },
+    "mistral": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.rewrites.jsonl",
+      "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+    }
+  },
+  "profiles": [
+    {
+      "generator": "qwen",
+      "attack": "sentence_merge",
+      "n": 30,
+      "exact_changed": 30,
+      "format_only_by_declared_rule": 0,
+      "whitespace_token_sequence_unchanged": 0,
+      "token_dissimilarity": {
+        "n": 30,
+        "min": 0.03913894324853229,
+        "q1": 0.041942724086609984,
+        "median": 0.04332686810608222,
+        "q3": 0.04572822760731124,
+        "max": 0.05145797598627788
+      },
+      "word_count_ratio": {
+        "n": 30,
+        "min": 1.0,
+        "q1": 1.0,
+        "median": 1.0,
+        "q3": 1.0,
+        "max": 1.0
+      }
+    },
+    {
+      "generator": "qwen",
+      "attack": "instruct_paraphrase",
+      "n": 30,
+      "exact_changed": 30,
+      "format_only_by_declared_rule": 20,
+      "whitespace_token_sequence_unchanged": 0,
+      "token_dissimilarity": {
+        "n": 30,
+        "min": 0.003159557661927326,
+        "q1": 0.0035524316109422083,
+        "median": 0.0038204428356661824,
+        "q3": 0.027845110158873476,
+        "max": 0.2475675675675676
+      },
+      "word_count_ratio": {
+        "n": 30,
+        "min": 0.9561586638830898,
+        "q1": 1.0,
+        "median": 1.0,
+        "q3": 1.0,
+        "max": 1.0067681895093064
+      }
+    },
+    {
+      "generator": "mistral",
+      "attack": "sentence_merge",
+      "n": 30,
+      "exact_changed": 30,
+      "format_only_by_declared_rule": 0,
+      "whitespace_token_sequence_unchanged": 0,
+      "token_dissimilarity": {
+        "n": 30,
+        "min": 0.03405017921146958,
+        "q1": 0.04054248951798173,
+        "median": 0.04555832295558321,
+        "q3": 0.053726990234926775,
+        "max": 0.07102803738317753
+      },
+      "word_count_ratio": {
+        "n": 30,
+        "min": 1.0,
+        "q1": 1.0,
+        "median": 1.0,
+        "q3": 1.0,
+        "max": 1.0
+      }
+    },
+    {
+      "generator": "mistral",
+      "attack": "instruct_paraphrase",
+      "n": 30,
+      "exact_changed": 26,
+      "format_only_by_declared_rule": 0,
+      "whitespace_token_sequence_unchanged": 4,
+      "token_dissimilarity": {
+        "n": 30,
+        "min": 0.0,
+        "q1": 0.00990930793782599,
+        "median": 0.24023527087544905,
+        "q3": 0.3139556623931624,
+        "max": 0.4647482014388489
+      },
+      "word_count_ratio": {
+        "n": 30,
+        "min": 0.8386243386243386,
+        "q1": 0.9583082228471943,
+        "median": 0.9750311554210432,
+        "q3": 0.9994565217391305,
+        "max": 1.0142045454545454
+      }
+    }
+  ],
+  "scope": "All retained AI text, descriptive post hoc text edits; no score-based selection or new inference. Whitespace token differences are not semantic quality.",
+  "algorithm": "Token dissimilarity=1-SequenceMatcher(None,clean.split(),rewrite.split(),autojunk=False).ratio(). Format-only test removes literal ** in both texts then compares whitespace token sequences; exact unchanged is separately counted.",
+  "wall_clock_seconds": 0.3021172499866225,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0"
+  }
+}

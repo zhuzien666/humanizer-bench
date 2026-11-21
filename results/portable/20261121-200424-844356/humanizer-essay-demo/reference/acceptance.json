@@ -1,0 +1,46 @@
+{
+  "kind": "bounded_essay_demonstration_acceptance",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T06:58:15.104713+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "sources": {
+    "analysis": {
+      "path": "results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json",
+      "sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2"
+    },
+    "archive_validation": {
+      "path": "results/asap2-text_two-generators_matrix-validation_20261120-065609-783648.json",
+      "sha256": "94214081d91e956c3f5abd3c2311c901fe1bd4f5b74360a486726b5168adf80a"
+    },
+    "isolated_execution": {
+      "path": "results/asap2-text_two-generators_analysis-isolation_20261120-065606.json",
+      "sha256": "863ad280481756955bf18ddecec769e6455dfb36f65cee559f8a3d71fd0b22c0"
+    },
+    "offline_replay": {
+      "path": "results/essay-demo_qwen_offline-replay-validation_20261120-063655.json",
+      "sha256": "b3d6b3cfe634a2150956d4bbb13ae001f41d081fc827bb007287db05553ab852"
+    },
+    "registration": {
+      "path": "results/registrations/essay_matrix_offline_v2.json",
+      "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+    },
+    "full_tests": {
+      "path": "results/software_full-suite_20261120-063048.json",
+      "sha256": "95861e48bc3e8feaf256e0e3509bfb12fb5eb266fb5ca425675f0fa45352cf6c"
+    }
+  },
+  "actual_corpus_size": 90,
+  "accepted_score_rows": 720,
+  "shared_rewrite_rows": 120,
+  "cells": 12,
+  "paired_differences": 8,
+  "generator_recall_contrasts": 2,
+  "split": "one held-out task23349",
+  "seed": 0,
+  "threshold": 0.5,
+  "n_bootstrap": 4000,
+  "criteria": "Technical identity/completeness/reconstruction/replay only; effect sign, significance and attack success were not acceptance conditions.",
+  "scope": "Fixed-task software example; fulltext adaptations and quality-limited controls. No semantic-equivalence qualification, universal ranking, external adoption or submission-readiness claim.",
+  "original_v1_status": "interrupted/incomplete;186 extra partial scores retained outside accepted matrix",
+  "wall_clock_seconds": 0.02214066602755338
+}

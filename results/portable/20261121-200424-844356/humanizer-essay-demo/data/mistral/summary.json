@@ -1,0 +1,434 @@
+{
+  "schema_version": 2,
+  "status": "completed",
+  "started_at_utc": "2026-11-20T06:37:02.913846Z",
+  "config": {
+    "seed": 0,
+    "threshold": 0.5,
+    "with_ci": false,
+    "n_bootstrap": 4000,
+    "ci_seed": 0,
+    "dataset": {
+      "name": "essay-task",
+      "params": {
+        "path": "/Users/zienzhu/Developer/humanizer-bench/results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    },
+    "detectors": [
+      {
+        "name": "fast_detect_gpt_fulltext_charmean",
+        "params": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_tokens": 512,
+          "precision_audit": true
+        }
+      },
+      {
+        "name": "hc3_roberta_fulltext_charmean",
+        "params": {
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "max_tokens": 512
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "sentence_merge",
+        "params": {
+          "rate": 1.0,
+          "seed": 0
+        }
+      },
+      {
+        "name": "instruct_paraphrase",
+        "params": {
+          "model_name": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+          "user_prefix": "Paraphrase this passage:\n\n",
+          "max_input_tokens": 4096,
+          "max_new_tokens": 2048
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+    "git_branch": "sprint",
+    "git_status": "M docs/architecture.md\n M docs/current_run.md\n M docs/python_workflow.md\n?? docs/essay_demo_execution_report.md\n?? docs/essay_demo_plan.md\n?? docs/essay_task_scope.md\n?? docs/joss_scope.md\n?? paper/joss_draft.md\n?? references/essay_sources/\n?? references/joss_scope/\n?? results/asap2-text_instruct_paraphrase_rewrite-pilot-v1.generations.jsonl\n?? results/asap2-text_main-rewrites-v1.quality-review.jsonl\n?? results/asap2-text_mistral_generation-main-v1.generations.jsonl\n?? results/asap2-text_mistral_generation-main_20261120-005132-250726.json\n?? results/asap2-text_mistral_generation-pilot-v1.generations.jsonl\n?? results/asap2-text_mistral_generation-pilot_20261120-001553.json\n?? results/asap2-text_mistral_matrix-offline-index_20261120-063702-895683.json\n?? results/asap2-text_qwen_generation-main-v1.generations.jsonl\n?? results/asap2-text_qwen_generation-main_20261120-002730-484448.json\n?? results/asap2-text_qwen_generation-pilot-v1.generations.jsonl\n?? results/asap2-text_qwen_generation-pilot_20261120-001210.json\n?? results/asap2-text_qwen_matrix-index_20261120-055814-712364.json\n?? results/asap2-text_qwen_matrix-offline-index_20261120-063355-943020.json\n?? results/asap2-text_qwen_rewrite-pilot_20261120-055054-786288.json\n?? results/asap2-text_sentence_merge_rewrite-pilot-v1.generations.jsonl\n?? results/asap2-text_two-generators_clean-lengths_20261120-061330.json\n?? results/asap2-text_two-generators_pilot-review_20261120-002243.json\n?? results/asap2-text_two-tokenizers_chunk-preflight_20261120-001401.json\n?? results/asap2-text_two-tokenizers_chunk-preflight_20261120-001401.jsonl\n?? results/asap2_none_source-audit_20261119-233116.json\n?? results/asap2_none_source-tokenizer-failure_20261119-233116.json\n?? results/essay-demo-offline-v2/\n?? results/essay-demo_hc3-roberta_adapter-smoke_20261119-232921.json\n?? results/essay-demo_none_execution-readiness_20261119-232134.json\n?? results/essay-demo_none_mlx-host-resource_20261119-233206.json\n?? results/essay-demo_none_mlx-resource_20261119-233140.json\n?? results/essay-demo_none_model-download_20261119-232436.json\n?? results/essay-demo_qwen_offline-replay-validation_20261120-063655.json\n?? results/essay-demo_two-detectors_fulltext-smoke_20261120-001247.json\n?? results/essay-sources_none_readiness-followup_20261119-202317.json\n?? results/essay-sources_none_readiness_20261119-202221.json\n?? results/essay_matrix_v1.registration-preflight-failure.json\n?? results/essay_rewrite_pilot_v1.tokenizer-preflight.json\n?? results/essay_text_main_generation_v1.tokenizer-preflight.json\n?? results/essay_text_pilot_v1.tokenizer-preflight-failure.json\n?? results/essay_text_pilot_v1.tokenizer-preflight.json\n?? results/joss_mgteval_common-workflow_20261120-060149.json\n?? results/joss_mgteval_source-download_20261120.json\n?? results/joss_none_scope-review_20261119-205905.json\n?? results/registrations/\n?? results/software_full-suite_20261119-205417.json\n?? results/software_full-suite_20261119-233035.json\n?? results/software_full-suite_20261120-001022.json\n?? results/software_full-suite_20261120-002511.json\n?? results/software_full-suite_20261120-054718.json\n?? results/software_full-suite_20261120-061306.json\n?? results/software_full-suite_20261120-062656.json\n?? results/software_wheel-build_20261120-060021.json\n?? results/software_wheel-isolation_20261120-060214.json\n?? results/software_wheel-isolation_20261120-060233.json",
+    "runner_sha256": "f56590e9dae6e493e58eb198edab2237db570b04272591c5880126d01f39e42a",
+    "core_sha256": "c76cb654f2e60ab26959f91f001439fb60e47a0b3ad1f02c0e886f35ef6e2046",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0",
+      "huggingface-hub": "2.2.0",
+      "tokenizers": "0.23.3",
+      "nltk": "3.10.4",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.32.4"
+    }
+  },
+  "protocol": {
+    "sampling": "all rows of the hash-verified supplied archive, in saved row_id order; no shuffle",
+    "labels": {
+      "0": "human",
+      "1": "AI"
+    },
+    "decision_rule": "score > threshold",
+    "abstention": "score == 0.5; stays in metric denominators",
+    "attack_scope": "AI rows only; each attack starts from clean text and is shared across detectors",
+    "confidence_intervals": "95% percentile bootstrap; paired bootstrap for clean-minus-attacked drop",
+    "scope": "supplied frozen corpus; task/generator scope is in study context and preparation manifest; no length or semantic pairing is inferred",
+    "score_rows": "one row per detector, condition, and example; zero-based row_id indexes the clean corpus; indices disambiguate duplicate names",
+    "rewrite_rows": "one row per AI example and attack, saved immediately after transformation; complete archives survive later scoring failure"
+  },
+  "corpus": {
+    "n": 60,
+    "counts_by_label": {
+      "0": 30,
+      "1": 30
+    },
+    "counts_by_source": {
+      "ASAP2:5032086": 1,
+      "ASAP2:5375997": 1,
+      "ASAP2:5178974": 1,
+      "ASAP2:5026142": 1,
+      "ASAP2:5177135": 1,
+      "ASAP2:5022721": 1,
+      "ASAP2:5147747": 1,
+      "ASAP2:5075064": 1,
+      "ASAP2:5352149": 1,
+      "ASAP2:5077360": 1,
+      "ASAP2:5177326": 1,
+      "ASAP2:5420548": 1,
+      "ASAP2:5341507": 1,
+      "ASAP2:5083475": 1,
+      "ASAP2:5205788": 1,
+      "ASAP2:5028502": 1,
+      "ASAP2:5380146": 1,
+      "ASAP2:5030036": 1,
+      "ASAP2:5348763": 1,
+      "ASAP2:5026224": 1,
+      "ASAP2:5368053": 1,
+      "ASAP2:5027997": 1,
+      "ASAP2:5054463": 1,
+      "ASAP2:5365801": 1,
+      "ASAP2:5189173": 1,
+      "ASAP2:5028018": 1,
+      "ASAP2:5358167": 1,
+      "ASAP2:5416152": 1,
+      "ASAP2:5148602": 1,
+      "ASAP2:5420707": 1,
+      "generated:mistral:d3c68300c3907f9b6db1e969611d4d30bcd097a493d5200a753141bcb6e8857a": 1,
+      "generated:mistral:a33d494479f4a2e3d86cc6eeb78601800a88e962c2a6e8939bfe5a39d6eff1ee": 1,
+      "generated:mistral:887a21be0ea2d3f0b0caf2884b4d36ac72d29a6bcf1049f0f1c9381cfe65cc21": 1,
+      "generated:mistral:d1ecef9fa1c26ef5b987e747b27ce5e038a28d601920325ff95c715417a132b5": 1,
+      "generated:mistral:ce2fbb0e2115dc5ea8ee352c1928d4b05414c92202b8ef2eac1dfd1d0e8d1e6e": 1,
+      "generated:mistral:7bbc3501ffc2825fe5d25c538cb6ffddfbf91cda2aece6c79fef97052cd6c130": 1,
+      "generated:mistral:b693af21a491c17adb1b647611898efafa670770b4f144d708e70a0961effbf4": 1,
+      "generated:mistral:0d50c3926d90a5d30de1cfb8a346870b841058d990e799780e564da1ca2d179f": 1,
+      "generated:mistral:0eb6a6f6e49ffa715e3c47a8a1ac2f6fa3681c56ab17ebb514b30c8496ac0bd0": 1,
+      "generated:mistral:bf04db0aad0c3e9db64c67d33bae450287c7c6bc632019f6a5720fbbe72f3ddb": 1,
+      "generated:mistral:4461190bb3d2781b447dd36c944c59e817ac3f15896f548643a77cce090a63d2": 1,
+      "generated:mistral:43d974a7e6ae8d58519a3864bf6ff0d667cd6e22a11722224416ee3f44fd71f2": 1,
+      "generated:mistral:b916cfdc588ac64b4b850526a2cfb7a6f7e8f0ed243d5208030eb4788162ef47": 1,
+      "generated:mistral:e9272e063ee18c9f424cf4309c303e79d33975b436379f50743d2aba2c8040d7": 1,
+      "generated:mistral:a0ea60043b3b03101d84359bea464e28f734071a0078d35d0ffbecf5172133c0": 1,
+      "generated:mistral:970fd7108e5c8725326e7cc8acf8f427b20948bb17e14b5ea6d89111ced1695d": 1,
+      "generated:mistral:0b7230a1ede43640ac8da589ad212a4497455076484d9d32895800883f08191b": 1,
+      "generated:mistral:e09801cf64f59d5e9679cac0b9f65585c1f5dee9e7debf574310f7886ecc5fb9": 1,
+      "generated:mistral:c3aea3f4c0f63171dce1a32398b7d4e0f9ec01c5f464087af39a607fc14b439a": 1,
+      "generated:mistral:008643bda2684e689896b8bf10f162a6bd570b2d6dbeb23acb6e2989ca9d87be": 1,
+      "generated:mistral:e75d486271237850ed8246f03755d484c4f996559494f7d1860c9a03ed97a515": 1,
+      "generated:mistral:d23cd837ab11c14f1ae843467fdb1be489ddb9813a5919e51b0c7da5934319d6": 1,
+      "generated:mistral:32c552a79a238665b6673368ba57821af9143b4d9f4e8d41a57bc37747b56437": 1,
+      "generated:mistral:fd68a8097f2961a06fd880197fb770b357ad94a3e3f728e3378f313cd1e83df5": 1,
+      "generated:mistral:4b59bb55b4e6a1048f26197e4acd3839df780504de037ae77bdea421b31c6e26": 1,
+      "generated:mistral:887aca6aa247df14a00378032c9d45dd1f35002d5e890e850d79201933be0774": 1,
+      "generated:mistral:054378de7187c2e0cf7769e2600d2c9b473e5ea2a25a48c42b288399c7676880": 1,
+      "generated:mistral:7d873fad674359068ac48a543c8b8608fac56e6da98026ee347677fa3ab5aaeb": 1,
+      "generated:mistral:4b5a72cc0ef36b8703e297cbde29be1e1f453dbf1c8ce243ce3cada5f524a3ab": 1,
+      "generated:mistral:63c135b528b8809053401b852d3908e91b002a232e180f79760ae564a07dac71": 1
+    },
+    "sha256": "9fa58d99d7ecbc53a5194cd9b74e9d31e45d78fcf024e50640aae952eb0766bd",
+    "hash_format": "UTF-8 JSONL of Example fields, sorted keys, compact separators, ensure_ascii=false",
+    "input_artifact": {
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+      "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+    }
+  },
+  "models": [
+    {
+      "component": "fast_detect_gpt_fulltext_charmean",
+      "underlying": {
+        "name": "fast_detect_gpt",
+        "model_id": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "criterion_threshold": -0.3237347833091946,
+        "max_input_tokens": 512
+      },
+      "adaptation": "fulltext_charmean_v1",
+      "max_tokens": 512,
+      "overlap": 0,
+      "aggregation": "character-weighted arithmetic mean, neutral scores included",
+      "scope": "Adapted ranking score; not a calibrated document authorship probability"
+    },
+    {
+      "component": "hc3_roberta_fulltext_charmean",
+      "underlying": {
+        "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "trust_remote_code": false,
+        "max_tokens": 512,
+        "truncation": false,
+        "score_class": "ChatGPT",
+        "ai_class_index": 1,
+        "training": "Published HC3 checkpoint; no additional training",
+        "device": "cpu",
+        "threshold": 0.5,
+        "threshold_rule": "strict >; fixed before test",
+        "empty_input_policy": "neutral 0.5 without inference"
+      },
+      "adaptation": "fulltext_charmean_v1",
+      "max_tokens": 512,
+      "overlap": 0,
+      "aggregation": "character-weighted arithmetic mean, neutral scores included",
+      "scope": "Adapted ranking score; not a calibrated document authorship probability"
+    },
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 1,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 2048,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "quantization_config": {
+          "group_size": 64,
+          "bits": 4
+        },
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      },
+      "quantization": {
+        "group_size": 64,
+        "bits": 4
+      },
+      "device": "Device(gpu, 0)",
+      "device_info": {
+        "device_name": "Apple M5",
+        "max_recommended_working_set_size": 12713115648,
+        "memory_size": 17179869184,
+        "architecture": "applegpu_g17g",
+        "max_buffer_length": 9534832640,
+        "resource_limit": 499000
+      },
+      "runtime_versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.32.4",
+        "transformers": "5.20.2",
+        "tokenizers": "0.23.3"
+      },
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": true
+    }
+  ],
+  "results": [
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "attack": "sentence_merge",
+      "n": 60,
+      "acc_clean": 0.9333333333333333,
+      "acc_attacked": 0.85,
+      "drop": 0.08333333333333337,
+      "fpr_clean": 0.13333333333333333,
+      "auc_clean": 0.9933333333333333,
+      "abstention_clean": 0.0,
+      "ci_95": null,
+      "detector_index": 0,
+      "attack_index": 0,
+      "abstention_attacked": 0.0,
+      "fpr_attacked": 0.13333333333333333
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "attack": "instruct_paraphrase",
+      "n": 60,
+      "acc_clean": 0.9333333333333333,
+      "acc_attacked": 0.9166666666666666,
+      "drop": 0.01666666666666672,
+      "fpr_clean": 0.13333333333333333,
+      "auc_clean": 0.9933333333333333,
+      "abstention_clean": 0.0,
+      "ci_95": null,
+      "detector_index": 0,
+      "attack_index": 1,
+      "abstention_attacked": 0.0,
+      "fpr_attacked": 0.13333333333333333
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "attack": "sentence_merge",
+      "n": 60,
+      "acc_clean": 0.7333333333333333,
+      "acc_attacked": 0.6166666666666667,
+      "drop": 0.11666666666666659,
+      "fpr_clean": 0.0,
+      "auc_clean": 0.9955555555555555,
+      "abstention_clean": 0.0,
+      "ci_95": null,
+      "detector_index": 1,
+      "attack_index": 0,
+      "abstention_attacked": 0.0,
+      "fpr_attacked": 0.0
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "attack": "instruct_paraphrase",
+      "n": 60,
+      "acc_clean": 0.7333333333333333,
+      "acc_attacked": 0.7,
+      "drop": 0.033333333333333326,
+      "fpr_clean": 0.0,
+      "auc_clean": 0.9955555555555555,
+      "abstention_clean": 0.0,
+      "ci_95": null,
+      "detector_index": 1,
+      "attack_index": 1,
+      "abstention_attacked": 0.0,
+      "fpr_attacked": 0.0
+    }
+  ],
+  "score_artifact": {
+    "schema_version": 1,
+    "path": "essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.scores.jsonl",
+    "row_count": 360,
+    "expected_rows": 360,
+    "complete": true,
+    "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+  },
+  "rewrite_artifact": {
+    "schema_version": 1,
+    "path": "essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.rewrites.jsonl",
+    "row_count": 60,
+    "expected_rows": 60,
+    "complete": true,
+    "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+  },
+  "study": {
+    "generator": "mistral",
+    "registration": {
+      "path": "results/registrations/essay_matrix_offline_v2.json",
+      "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+    },
+    "source_preparation": {
+      "path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+      "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9"
+    },
+    "rewrite_pilot_review": {
+      "path": "results/asap2-text_two-controls_rewrite-pilot-review_20261120.json",
+      "sha256": "8ca633b2505606e354ef002ba2559d6b4124b101bae0f182daef9d8d67ea769b"
+    },
+    "execution_environment": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "DISABLE_SAFETENSORS_CONVERSION": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1"
+    },
+    "protocol": "docs/essay_matrix_protocol.md"
+  },
+  "component_factory_sources": {
+    "dataset": {
+      "essay-task": {
+        "module": "humanizer_bench.datasets.saved",
+        "qualified_name": "SavedCorpusDataset",
+        "source_path": "/Users/zienzhu/Developer/humanizer-bench/humanizer_bench/datasets/saved.py",
+        "source_sha256": "a6756482e28fbca91b2e5e5497e5e91c53992cc65c80f6c316e8eb3bfb5fd328"
+      }
+    },
+    "detectors": {
+      "fast_detect_gpt_fulltext_charmean": {
+        "module": "scripts.essay_components",
+        "qualified_name": "fast_fulltext",
+        "source_path": "/Users/zienzhu/Developer/humanizer-bench/scripts/essay_components.py",
+        "source_sha256": "d3c7a57b9c53b73e4c54757acb8057a7c518bab7fb2517899d54089c3da6e68d"
+      },
+      "hc3_roberta_fulltext_charmean": {
+        "module": "scripts.essay_components",
+        "qualified_name": "hc3_fulltext",
+        "source_path": "/Users/zienzhu/Developer/humanizer-bench/scripts/essay_components.py",
+        "source_sha256": "d3c7a57b9c53b73e4c54757acb8057a7c518bab7fb2517899d54089c3da6e68d"
+      }
+    }
+  },
+  "finished_at_utc": "2026-11-20T06:55:03.088316Z",
+  "wall_seconds": 1080.1692043329822
+}

@@ -193,5 +193,16 @@ Relocation never overrides expected content hashes. `trial.py` also checks share
 rewrites, installed-core hashes and every archived estimate/interval endpoint.
 It replays evidence, rather than rerunning inference or the historical registered
 source Gate. See `docs/portable_essay_demo.md` for the local build/check evidence
-and independent-user protocol. Another person's actual trial remains pending;
-author-side isolation does not establish external adoption or Linux/Windows use.
+and independent-user protocol. The initial author-side check established only
+local macOS relocation; the subsequent external execution is described below.
+
+The first returned Codex-assisted trial is now archived under
+`results/usability/external-codex-20261121/`, including immutable return ZIP,
+agent report/logs, separately relayed human feedback and `review.json`. Its Linux
+execution environment reproduces the archived analysis within the existing
+tolerance; the physical host OS and strict isolation were not verified. This is
+assisted archive replay, not new model inference or an unassisted usability study.
+The human request for clearer rates is implemented in newly generated summaries:
+FPR/recall/abstention show measured numerators and denominators, followed by a
+bilingual glossary and a count-based example. Counts are recomputed from saved
+labels/scores and checked against the analysis, not rounded back from rates.

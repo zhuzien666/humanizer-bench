@@ -1,6 +1,6 @@
 # humanizer-bench: Reproducible evaluation of human-AI text detection
 
-Working software-paper draft, 2026-11-19. This is not a submission-ready JOSS
+Working software-paper draft, 2026-11-21. This is not a submission-ready JOSS
 manuscript. Author metadata and bibliography formatting remain to be completed.
 The task-matched demonstration and archive-only analysis are complete.
 The text below describes implemented capabilities and measured use,
@@ -202,8 +202,20 @@ deliberately altered evidence was rejected. This author-side macOS check support
 archive portability, rather than external usability, cross-platform validation or
 regeneration of model outputs. Build instructions and trial protocol are in
 `docs/portable_essay_demo.md`, with measured evidence in
-`results/software_portable-relocation_20261120-092504-086854.json`;
-independent human feedback remains pending.
+`results/software_portable-relocation_20261120-092504-086854.json`.
+
+An externally returned, user-supervised Codex run installed the wheel and replayed
+the archive on Linux x86_64 with Python 3.12.14. First installation and replay logs
+both report exit zero. All 630 checked values match within the frozen tolerance;
+15 Wilson endpoints differ by at most 1.11e-16, with other values and discrete
+fields unchanged (`results/usability/external-codex-20261121/review.json`). The
+physical host OS, strict isolation and user identity were not independently
+verified. Human feedback relayed separately from agent explanations requested
+plain-language metrics and observed-count examples; subsequent summaries show
+numerators and denominators reconstructed from saved labels and scores. This is
+one assisted first-use report and a feedback-driven revision, not unassisted use,
+a controlled usability study or broad adoption. Direct quotation permission
+remains unspecified.
 
 ## AI usage disclosure
 
@@ -222,10 +234,11 @@ AI-assisted outputs have already received human review.
 
 - Broaden the related-tool component inspection if needed for editorial questions;
   the present check is not a complete installed-platform comparison.
-- Obtain an independent user's installation/tutorial feedback. The wheel isolation
-  check does not establish external usability or adoption.
-- Check the prepared portable tutorial on an actual second machine/operating
-  system; the completed guarded relocation ran on the author's macOS machine.
+- Complete human review of the feedback-driven summary revision; retain the
+  external Codex-assisted trial's scope and avoid unassisted-use claims. Confirm
+  participant details and permission before any public quotation of feedback.
+- Broader platform/host checks remain optional follow-up; the returned Linux
+  execution environment does not establish its physical host operating system.
 - Replace draft-status passages with verified facts; finalize author metadata,
   citations, acknowledgements and the AI disclosure with the human authors.
 - Verify actual public-development history, release and archival readiness under

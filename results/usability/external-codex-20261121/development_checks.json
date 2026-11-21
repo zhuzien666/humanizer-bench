@@ -1,0 +1,23 @@
+{
+  "kind": "feedback_summary_development_checks",
+  "status": "passed_after_expected_red_tests",
+  "utc_timestamp": "2026-11-21T20:06:05.751961+00:00",
+  "baseline": "results/software_feedback-baseline_20261121-195848.json",
+  "red": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q tests/test_portable_essay.py -k summary --tb=short",
+    "exit_code": 1,
+    "last_line": "3 failed, 8 deselected in 0.03s",
+    "reason": "summary_markdown did not exist before this change"
+  },
+  "green": {
+    "command": "/Users/zienzhu/Developer/humanizer-bench/.venv/bin/python -m pytest -q tests/test_portable_essay.py",
+    "exit_code": 0,
+    "last_line": "11 passed in 0.16s"
+  },
+  "properties": [
+    "Counts use separate actual human/AI denominators, not a hardcoded30",
+    "Score0.5 is retained as abstention, not counted as an AI accusation",
+    "Inconsistent cached rates and score-derived counts cause a validation error"
+  ],
+  "no_scientific_configuration_changes": true
+}

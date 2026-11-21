@@ -1,0 +1,158 @@
+{
+  "kind": "portable_essay_archive_replay",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T19:43:28.534312+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "seed": 0,
+  "threshold": 0.5,
+  "n_bootstrap": 4000,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "bundle_root": "/workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial/humanizer-essay-demo",
+  "reviewer": "automated execution; not evidence of independent human use",
+  "scope": "Reanalysis of existing scores, not regeneration/rescoring or a new historical Gate",
+  "manifest_sha256": "9b545ffbb02d20d73b835e0f46fe01e92718b57de8b08da44bb83098b7ae5db0",
+  "artifact_sources": {
+    "reference/analysis.json": {
+      "path": "results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json",
+      "sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2"
+    },
+    "reference/acceptance.json": {
+      "path": "results/asap2-text_two-generators_acceptance_20261120-065815.json",
+      "sha256": "f145a09207bb4edcbf6510ad7d695159531e7102838c8ecc8d72c788d2c22e03"
+    },
+    "data/qwen/summary.json": {
+      "path": "results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.json",
+      "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+    },
+    "data/qwen/scores.jsonl": {
+      "path": "results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.scores.jsonl",
+      "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+    },
+    "data/qwen/rewrites.jsonl": {
+      "path": "results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.rewrites.jsonl",
+      "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+    },
+    "data/qwen/input.jsonl": {
+      "path": "results/datasets/asap2_text_main_cases_v1/qwen.jsonl",
+      "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+    },
+    "data/mistral/summary.json": {
+      "path": "results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.json",
+      "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+    },
+    "data/mistral/scores.jsonl": {
+      "path": "results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.scores.jsonl",
+      "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+    },
+    "data/mistral/rewrites.jsonl": {
+      "path": "results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.rewrites.jsonl",
+      "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+    },
+    "data/mistral/input.jsonl": {
+      "path": "results/datasets/asap2_text_main_cases_v1/mistral.jsonl",
+      "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+    },
+    "scripts/analyze_essay.py": {
+      "path": "scripts/analyze_essay.py",
+      "sha256": "0468ebc9e36feb778cc69f31c75c92aff9645b8682cdac30f80c1735d3bf6aea"
+    },
+    "scripts/verify_essay_matrix.py": {
+      "path": "scripts/verify_essay_matrix.py",
+      "sha256": "4a911f6563dd66229f71f963f076335989f83e9007178aa61c9891cbd5ed291e"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "09b2ebbdb2d42d663c059540d1f23845536ef874b84659e1bf7b6e0c15054888"
+    },
+    "reference/python_workflow.md": {
+      "path": "docs/python_workflow.md",
+      "sha256": "48cc24459e503e50cb9b3333fcdb911e66dec81d2e9ec4ea0e34029680bb247f"
+    },
+    "reference/report.md": {
+      "path": "docs/essay_matrix_report.md",
+      "sha256": "76cadcc5376ce39f9360d30356b2cfa7ea87aa3ff37becc639e2ea9d372ad861"
+    },
+    "reference/corpus_preparation.json": {
+      "path": "results/datasets/asap2_text_main_cases_v1/manifest.json",
+      "sha256": "fcc4905cf313868f2ed112270e35a7cdc7154c9d31a79c702458e3ae3f5f6ca9"
+    },
+    "reference/registration.json": {
+      "path": "results/registrations/essay_matrix_offline_v2.json",
+      "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+    },
+    "reference/validation.json": {
+      "path": "results/asap2-text_two-generators_matrix-validation_20261120-065609-783648.json",
+      "sha256": "94214081d91e956c3f5abd3c2311c901fe1bd4f5b74360a486726b5168adf80a"
+    },
+    "reference/rewrite_quality.json": {
+      "path": "results/asap2-text_two-generators_main-rewrite-quality_20261120.json",
+      "sha256": "b6bf920fb3202f5419af97326e0c1caec3a87dac1d6fa4b3b84264ea96352086"
+    },
+    "reference/rewrite_reviews.jsonl": {
+      "path": "results/asap2-text_main-rewrites-v1.quality-review.jsonl",
+      "sha256": "fb453b5755d6bd4174eb87cb910efb619642e9917470a89faf56d7cd44630267"
+    },
+    "reference/rewrite_profile.json": {
+      "path": "results/asap2-text_two-generators_rewrite-change-profile_20261120-065815.json",
+      "sha256": "46e89fe527c5486e25db44b234889d250c293dcb191458bf73f5b067c104cc33"
+    },
+    "reference/asap2_README.md": {
+      "path": "references/essay_sources/20261119-202221/asap2_README.md",
+      "sha256": "9cd8c75bb2424050509899ff9c4e90950a50296396cdd1e5e2af13dab2f03ac1"
+    },
+    "figures/rates.png": {
+      "path": "paper/figures/essay_rates_20261120-065858-563404.png",
+      "sha256": "ecf5f19a84516c4f9f334d15cd829feec946f403c6a160612ec3873251b89fdd"
+    },
+    "figures/lengths.png": {
+      "path": "paper/figures/essay_lengths_20261120-065858-563404.png",
+      "sha256": "6dfad89a568981410dda8cf99a57ed29400bf33aa1ebc1024895c8a93f6fd861"
+    },
+    "trial.py": {
+      "path": "examples/portable_essay/trial.py",
+      "sha256": "db1152851205788224dad3fdac8f1eed6feed1216d5f002d63213c3cd15bb31a"
+    },
+    "START_HERE.md": {
+      "path": "examples/portable_essay/START_HERE.md",
+      "sha256": "a7eaa58ed054f2f504d8cb574d57a07bcf699e46d614665055f4d33c5d28b8b1"
+    },
+    "TRYOUT.md": {
+      "path": "examples/portable_essay/TRYOUT.md",
+      "sha256": "6fe9dc9ef7a84ed75fcd2168e0827c78a724df0638438cc1b967f26eb95254c4"
+    },
+    "SOURCE_NOTICE.md": {
+      "path": "examples/portable_essay/SOURCE_NOTICE.md",
+      "sha256": "fbbec9bc1621947b0663618bd2e1ccc1040af43abdaadfbba55112da4af203d7"
+    },
+    "feedback.template.json": {
+      "path": "examples/portable_essay/feedback.template.json",
+      "sha256": "cfb19b5e79d73dc1bbfefd2b9de81bca85296274ef96d4c19a92ebacca108f0e"
+    }
+  },
+  "actual_corpus_size": 90,
+  "score_rows": 720,
+  "rewrite_rows": 120,
+  "cells": 12,
+  "paired_differences": 8,
+  "generator_contrasts": 2,
+  "comparison": {
+    "numeric_values_checked": 630,
+    "max_absolute_difference": 1.1102230246251565e-16,
+    "float_absolute_tolerance": 1e-12,
+    "discrete_fields": "exact"
+  },
+  "analysis": {
+    "path": "outputs/20261121-194328-534312/asap2-text_two-generators_two-detectors_analyzed_20261121-194328-702071.json",
+    "sha256": "96299b3108350720b126ccd00c8da7fff08f2dbdb980e0fb252a5e48e2ffb67b"
+  },
+  "reference_analysis_sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2",
+  "core_import": "/workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial/humanizer-essay-demo/installed/humanizer_bench/__init__.py",
+  "library_versions": {
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "git_commit": null,
+  "analysis_source_sha256": "0468ebc9e36feb778cc69f31c75c92aff9645b8682cdac30f80c1735d3bf6aea",
+  "wall_clock_seconds": 3.563713297999925
+}

@@ -1,0 +1,7 @@
+{
+  "command": "cp -r humanizer-essay-demo/outputs RETURN/demo_outputs && python3 -c 'import json; d=json.load(open(\"humanizer-essay-demo/reference/analysis.json\")); print(\"Reference inspected after replay:\",d[\"kind\"],len(d[\"cells\"]))'",
+  "cwd": "/workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial",
+  "start": "2026-11-21T19:43:43.591696+00:00",
+  "end": "2026-11-21T19:43:43.611646+00:00",
+  "exit_code": 0
+}

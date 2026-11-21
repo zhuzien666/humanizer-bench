@@ -1,0 +1,257 @@
+{
+  "kind": "archive_only_matrix_validation",
+  "status": "passed",
+  "utc_timestamp": "2026-11-20T06:56:09.783648+00:00",
+  "git_commit": "a4f876154dc862cd1910029de84d53c307b5effd",
+  "validator_sha256": "4a911f6563dd66229f71f963f076335989f83e9007178aa61c9891cbd5ed291e",
+  "cases": {
+    "qwen": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/qwen/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0633.json",
+    "mistral": "/Users/zienzhu/Developer/humanizer-bench/results/essay-demo-offline-v2/mistral/essay-task_fast_detect_gpt_fulltext_charmean+hc3_roberta_fulltext_charmean_sentence_merge+instruct_paraphrase_20261120-0637.json"
+  },
+  "analysis": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json",
+    "sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2"
+  },
+  "dataset": "ASAP2 task23349",
+  "split": "held-out, one fixed task",
+  "seed": 0,
+  "threshold": 0.5,
+  "actual_corpus_size": 90,
+  "recounts": [
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": null,
+      "fp": 4,
+      "tp": 30,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.13333333333333333,
+      "tpr": 1.0,
+      "auc": 0.9966666666666667,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": 0,
+      "fp": 4,
+      "tp": 28,
+      "accuracy": 0.9,
+      "fpr": 0.13333333333333333,
+      "tpr": 0.9333333333333333,
+      "auc": 0.9333333333333333,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": 1,
+      "fp": 4,
+      "tp": 30,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.13333333333333333,
+      "tpr": 1.0,
+      "auc": 0.9955555555555555,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": null,
+      "fp": 0,
+      "tp": 1,
+      "accuracy": 0.5166666666666667,
+      "fpr": 0.0,
+      "tpr": 0.03333333333333333,
+      "auc": 1.0,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": 0,
+      "fp": 0,
+      "tp": 0,
+      "accuracy": 0.5,
+      "fpr": 0.0,
+      "tpr": 0.0,
+      "auc": 0.9888888888888889,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": 1,
+      "fp": 0,
+      "tp": 2,
+      "accuracy": 0.5333333333333333,
+      "fpr": 0.0,
+      "tpr": 0.06666666666666667,
+      "auc": 1.0,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": null,
+      "fp": 4,
+      "tp": 30,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.13333333333333333,
+      "tpr": 1.0,
+      "auc": 0.9933333333333333,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": 0,
+      "fp": 4,
+      "tp": 25,
+      "accuracy": 0.85,
+      "fpr": 0.13333333333333333,
+      "tpr": 0.8333333333333334,
+      "auc": 0.9277777777777778,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": 1,
+      "fp": 4,
+      "tp": 29,
+      "accuracy": 0.9166666666666666,
+      "fpr": 0.13333333333333333,
+      "tpr": 0.9666666666666667,
+      "auc": 0.9711111111111111,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": null,
+      "fp": 0,
+      "tp": 14,
+      "accuracy": 0.7333333333333333,
+      "fpr": 0.0,
+      "tpr": 0.4666666666666667,
+      "auc": 0.9955555555555555,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": 0,
+      "fp": 0,
+      "tp": 7,
+      "accuracy": 0.6166666666666667,
+      "fpr": 0.0,
+      "tpr": 0.23333333333333334,
+      "auc": 0.9811111111111112,
+      "abstention_rate": 0.0
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": 1,
+      "fp": 0,
+      "tp": 12,
+      "accuracy": 0.7,
+      "fpr": 0.0,
+      "tpr": 0.4,
+      "auc": 0.9888888888888889,
+      "abstention_rate": 0.0
+    }
+  ],
+  "ai_transitions": [
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": 0,
+      "counts": {
+        "ai->ai": 28,
+        "ai->human": 2
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": 1,
+      "counts": {
+        "ai->ai": 30
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": 0,
+      "counts": {
+        "human->human": 29,
+        "ai->human": 1
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": 1,
+      "counts": {
+        "human->human": 28,
+        "ai->ai": 1,
+        "human->ai": 1
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": 0,
+      "counts": {
+        "ai->ai": 25,
+        "ai->human": 5
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": 1,
+      "counts": {
+        "ai->ai": 29,
+        "ai->human": 1
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": 0,
+      "counts": {
+        "human->human": 16,
+        "ai->human": 7,
+        "ai->ai": 7
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": 1,
+      "counts": {
+        "human->human": 14,
+        "human->ai": 2,
+        "ai->human": 4,
+        "ai->ai": 10
+      }
+    }
+  ],
+  "registration": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/registrations/essay_matrix_offline_v2.json",
+    "sha256": "5b4b56a8bb97b109fac17bd4e383f6fe5a7db898646040b14848462272f4c076"
+  },
+  "score_rows": 720,
+  "rewrite_rows": 120,
+  "max_point_estimate_absolute_difference": 0.0,
+  "review": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/asap2-text_main-rewrites-v1.quality-review.jsonl",
+    "sha256": "fb453b5755d6bd4174eb87cb910efb619642e9917470a89faf56d7cd44630267",
+    "n": 8
+  },
+  "scope": "Archive identities, complete shared inputs, chunk reconstruction and independent point counts; no inference, semantic certification or universal validity claim",
+  "wall_clock_seconds": 0.09756037499755621
+}

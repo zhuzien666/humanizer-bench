@@ -70,6 +70,60 @@ def compare_results(actual, reference):
             "float_absolute_tolerance": 1e-12, "discrete_fields": "exact"}
 
 
+def summary_markdown(analysis, groups_by_case, *, rewrite_rows):
+    """Explain the measured rates using counts reconstructed from saved score rows."""
+    counts = {}
+    for cell in analysis["cells"]:
+        key = (cell["generator"], cell["detector_index"], cell["attack_index"])
+        rows = groups_by_case[key[0]][key[1], key[2]]
+        nh = sum(r["label"] == 0 for r in rows)
+        na = sum(r["label"] == 1 for r in rows)
+        fp = sum(r["label"] == 0 and r["score"] > analysis["threshold"] for r in rows)
+        tp = sum(r["label"] == 1 and r["score"] > analysis["threshold"] for r in rows)
+        neutral = sum(r["score"] == .5 for r in rows)
+        if (nh, na, len(rows)) != (cell["human_n"], cell["ai_n"], cell["n"]) or min(nh, na) == 0:
+            raise ValueError("summary counts differ from analyzed class sizes")
+        expected = {"fpr": fp/nh, "tpr": tp/na, "abstention_rate": neutral/len(rows),
+                    "accuracy": (nh-fp+tp)/len(rows)}
+        if any(not math.isclose(cell[k], value, rel_tol=0, abs_tol=1e-12)
+               for k, value in expected.items()):
+            raise ValueError("summary rate differs from saved text counts")
+        counts[key] = (nh, na, fp, tp, neutral)
+    score_rows = sum(len(rows) for groups in groups_by_case.values() for rows in groups.values())
+    lines = ["# Offline essay replay", "", "All archived estimates and interval endpoints matched within the recorded tolerance.", "",
+             f"{analysis['actual_corpus_size']} unique source instances; {score_rows} scores; {rewrite_rows} shared rewrites; {len(analysis['cells'])} cells.", "",
+             "No new model inference. One fixed essay task; quality-limited rewrite controls.", "",
+             "| Generator | Detector | Condition | Accuracy | FPR (FP/humans) | Recall / TPR (TP/AI) | AUROC | Abstention (n/all) |",
+             "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+    for cell in analysis["cells"]:
+        nh, na, fp, tp, neutral = counts[cell["generator"], cell["detector_index"], cell["attack_index"]]
+        values = [cell["generator"], cell["detector"], cell["condition"], f"{cell['accuracy']:.4f}",
+                  f"{cell['fpr']:.4f} ({fp}/{nh})", f"{cell['tpr']:.4f} ({tp}/{na})",
+                  f"{cell['auc']:.4f}", f"{cell['abstention_rate']:.4f} ({neutral}/{cell['n']})"]
+        lines.append("| " + " | ".join(values) + " |")
+    lines += ["", "## Reading the table / 指标说明", "",
+              "- FPR (false-positive rate / 真人误报率): the share of human texts flagged as AI. 分母是真人文本数。",
+              "- Recall / TPR (AI识别率): the share of AI texts correctly flagged as AI. 分母是AI文本数。",
+              "- AUROC (排序表现): how well scores rank AI above human texts across cutoffs; it is not accuracy at the fixed cutoff. 衡量排序，不是当前阈值下的准确率。",
+              "- Accuracy (准确率): correct decisions divided by all texts. Both classes and their sizes affect it.",
+              "- Abstention (弃权率): score 0.5 means no evidence, not a 50% AI probability. 分数0.5表示无证据，不代表有 50% 概率是AI；不算作AI指控，仍保留在分母中。", "",
+              "## Counts from this run / 用本次真实计数举例", ""]
+    clean = next((c for c in analysis["cells"] if c["attack_index"] is None), None)
+    if clean is not None:
+        nh, na, fp, tp, _ = counts[clean["generator"], clean["detector_index"], None]
+        lines += [f"Example: `{clean['generator']}` / `{clean['detector']}` / clean (first clean row in declared order).", "",
+                  f"- Of {nh} human texts, {fp} were falsely flagged as AI: FPR = {fp}/{nh} = {clean['fpr']:.4f}. 本组{nh} 篇真人文本中有 {fp} 篇被误判为 AI。",
+                  f"- Of {na} AI texts, {tp} were detected: recall = {tp}/{na} = {clean['tpr']:.4f}. 本组{na} 篇 AI 文本中识别出 {tp} 篇。"]
+        for cell in analysis["cells"]:
+            if (cell["generator"], cell["detector_index"]) == (clean["generator"], clean["detector_index"]) and cell["attack_index"] is not None:
+                _, na, _, tp, _ = counts[cell["generator"], cell["detector_index"], cell["attack_index"]]
+                lines.append(f"- After `{cell['condition']}`, the same detector recognized {tp}/{na} AI texts (recall {cell['tpr']:.4f}). 改写后识别出 {tp}/{na} 篇AI文本。")
+    lines += ["", "Counts come from saved labels and scores at the frozen threshold; they are not invented examples or counts rounded back from rates.",
+              "Human controls are reused across generators/conditions, not additional independent samples. Zero observed errors is not proof of zero population risk.",
+              "See the complete analysis JSON for Wilson and bootstrap uncertainty intervals and the source archives for provenance."]
+    return "\n".join(lines)+"\n"
+
+
 def run(root):
     """Write a receipt on success or failure; no scientific acceptance is inferred."""
     root = Path(root).resolve()
@@ -104,13 +158,14 @@ def run(root):
         from humanizer_bench._jsonl import iter_jsonl
         from scripts.analyze_essay import _load, analyze
         from scripts.verify_essay_matrix import check_rewrite_alignment
-        cases, locations, unique = {}, {}, set()
+        cases, locations, unique, saved_groups = {}, {}, set(), {}
         score_count, rewrite_count = 0, 0
         for name, roles in manifest["cases"].items():
             paths = {role: bundled(value) for role, value in roles.items()}
             cases[name] = paths["summary"]
             locations[name] = {role: paths[role] for role in ("scores", "input")}
             summary, groups = _load(paths["summary"], artifacts=locations[name])
+            saved_groups[name] = groups
             if summary["config"]["threshold"] != .5:
                 raise ValueError("Original fixed operating threshold differs")
             original = list(iter_jsonl(paths["input"].read_bytes()))
@@ -149,15 +204,9 @@ def run(root):
                        reference_analysis_sha256=sha(bundled(manifest["reference_analysis"])),
                        core_import=str(humanizer_bench.__file__), library_versions=actual["library_versions"],
                        git_commit=actual["git_commit"], analysis_source_sha256=actual["analysis_source_sha256"])
-        lines = ["# Offline essay replay", "", "All archived estimates and interval endpoints matched.", "",
-                 "90 unique source instances; 720 scores; 120 shared rewrites; 12 cells.", "",
-                 "No new model inference. One fixed essay task; quality-limited rewrite controls.", "",
-                 "| Generator | Detector | Condition | Accuracy | FPR | TPR | AUROC | Abstention |",
-                 "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |"]
-        for c in actual["cells"]:
-            lines.append("| " + " | ".join([c["generator"], c["detector"], c["condition"],
-                         *[f"{c[k]:.4f}" for k in ("accuracy", "fpr", "tpr", "auc", "abstention_rate")]]) + " |")
-        (output/"summary.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+        (output/"summary.md").write_text(summary_markdown(actual, saved_groups, rewrite_rows=rewrite_count), encoding="utf-8")
+        receipt["summary"] = {"path": str((output/"summary.md").relative_to(root)),
+                              "sha256": sha(output/"summary.md")}
     except Exception as error:
         receipt.update(status="failed", error={"type": type(error).__name__, "message": str(error),
                                                "traceback": traceback.format_exc()})

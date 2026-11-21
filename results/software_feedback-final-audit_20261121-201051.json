@@ -1,0 +1,112 @@
+{
+  "kind": "external_feedback_revision_final_audit",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T20:10:51.860647+00:00",
+  "git_commit": "025b6c8829a3bb1c1bc5d8703250a583b34a55ac",
+  "full_suite": {
+    "path": "results/software_full-suite_20261121-200459.json",
+    "sha256": "738163ede1c99f798deadade5721444b7bf0200811f4d623a4b62b1c0b5308ce",
+    "last_line": "423 passed in 63.40s (0:01:03)"
+  },
+  "python_files_matching_full_suite": 109,
+  "protected_files_unchanged": {
+    "README.md": "d810db094f7fc2430bfefc3f4ea13f8a6a0d0919286ade542de73d45d4db6412",
+    "humanizer_bench/cli.py": "835f318418db0decff54d0cf4f25c974e019f40960f38264277f709ea2c80878",
+    "humanizer_bench/registry.py": "9e8b19031dead0b57aba663da67f510802b44e1aac7bd2c2bea999e0d3003515",
+    "paper/paper.md": "cce4dad853171ea54c8609d58e47cd2790270211dd9580216193284159b6de1c"
+  },
+  "original_demo_and_handoff_unchanged": true,
+  "received_archive_and_extracted_files_unchanged": true,
+  "new_bundle_matches_sources_and_manifest": true,
+  "new_archive": {
+    "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+    "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1",
+    "bytes": 1811503
+  },
+  "evidence_sha256": {
+    "results/software_portable-bundle-build_20261121-200424-844356.json": "e1d32cae1e2dc0f6e322c73f9b2dad29db142473b7460a33d85ffc9c3db66fde",
+    "results/software_portable-relocation_20261121-200458-551900.json": "1d38941ed6e297b2499eb8a75239b068da126482beafcb319d15b708ca4ba6ba",
+    "results/usability/external-codex-20261121/review.json": "714a7f508dada0259b541cd05a4e64c9d30407269f43048d73a3d0789f6f5624",
+    "results/usability/external-codex-20261121/human_feedback.json": "38434baa0b730d8e7e959f98b2fa03b4a18ecc1146a922dab90c771b5454f196",
+    "results/usability/external-codex-20261121/development_checks.json": "4f90b4f3682f0b90345b47f7f40d1c93ad835d299d97ad3599a35d7b10f2ef0d",
+    "results/usability/external-codex-20261121/summary_revision_check.json": "b85203e0b3e91dbd94ca07b2edb3d7d943f5d7ad4c383d7ac2f5a339447f6e05"
+  },
+  "document_sha256": {
+    "docs/current_run.md": "653531a5ad4f9862acbbbd61e9122d3070fd717ef0c42094b999cdfb4d77d1ac",
+    "docs/decisions.md": "143caf79b441845da3adcbc031066bbd1c9a0dc7e9a4372db3823c592ba47ffc",
+    "docs/portable_essay_demo.md": "7758fdeb0bdfb4f1a3b8dfb2e45f8e2895e874578aa925bf15d874f03d0a51ef",
+    "docs/python_workflow.md": "76f807ace96bae65305b92dcb2dabe497f50e4460d83e89ff8e9f119cc2aaf5a",
+    "docs/external_codex_trial_report.md": "8b1b2d89bf4dc0ebabd5cb4fabf6caf754a8ec57221b2d77e3a0c41ab51adf1f",
+    "paper/joss_draft.md": "5a35e863133d250f4577b43fc2f265ec8613c5bb096492f6bc9baefa5769a8f8",
+    "paper/essay_evidence.md": "d92e18219637030dda763d6aa89bd1457ad7816bb9af92919b59a39e9057666a"
+  },
+  "checked_document_references": [
+    {
+      "document": "docs/external_codex_trial_report.md",
+      "path": "results/usability/external-codex-20261121/"
+    },
+    {
+      "document": "docs/external_codex_trial_report.md",
+      "path": "results/software_feedback-baseline_20261121-195848.json"
+    },
+    {
+      "document": "docs/external_codex_trial_report.md",
+      "path": "results/software_full-suite_20261121-200459.json"
+    },
+    {
+      "document": "docs/external_codex_trial_report.md",
+      "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip"
+    },
+    {
+      "document": "docs/external_codex_trial_report.md",
+      "path": "results/software_portable-relocation_20261121-200458-551900.json"
+    },
+    {
+      "document": "docs/external_codex_trial_report.md",
+      "path": "results/software_portable-relocation_20261121-200458-551900/"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/joss_mgteval_common-workflow_20261120-060149.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/software_wheel-isolation_20261120-060233.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/software_full-suite_20261120-063048.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/datasets/asap2_text_main_cases_v1/manifest.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/asap2-text_two-generators_rewrite-change-profile_20261120-065815.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/asap2-text_two-generators_acceptance_20261120-065815.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/software_portable-relocation_20261120-092504-086854.json"
+    },
+    {
+      "document": "paper/joss_draft.md",
+      "path": "results/usability/external-codex-20261121/review.json"
+    }
+  ],
+  "draft_word_count": {
+    "method": "Python str.split whitespace tokens, includes Markdown markup; not journal final count",
+    "whole_draft": 1975,
+    "main_body_summary_to_before_ai_disclosure": 1706
+  },
+  "new_revision_recipient_reviewed": false,
+  "remote_actions": []
+}

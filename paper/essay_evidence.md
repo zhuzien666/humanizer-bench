@@ -83,5 +83,27 @@ no submission or remote project update was performed.
 - GUIDE: `docs/portable_essay_demo.md`; ready local zip and SHA sidecar under
   `results/portable/20261120-092456-755617/`.
 
-This is author-side macOS automation. Independent-human feedback and another
-machine/OS remain pending. Blank templates are not evidence of actual use.
+At that checkpoint this was author-side macOS automation, with independent-user
+feedback and another environment pending. The returned assisted trial is recorded
+below; blank templates alone are not evidence of actual use.
+
+## Returned Codex-assisted trial and feedback revision
+
+- EXTERNAL_RETURN_REVIEW: `results/usability/external-codex-20261121/review.json`.
+  Original ZIP, agent logs/new outputs and separately relayed human feedback are
+  saved alongside it. First recorded install/replay exit0 on Linux/Python3.12.14;
+ 630 values checked,615 exact and15 Wilson endpoints within unchanged1e-12 tolerance
+ (max1.1102230246251565e-16). Host OS, strict isolation and identity not verified.
+- HUMAN_FEEDBACK: `results/usability/external-codex-20261121/human_feedback.json`.
+  Requested metric explanations and observed-count examples; quotation consent
+  unspecified. Do not conflate agent interpretation with human comprehension.
+- REVISED_BUNDLE: `results/software_portable-bundle-build_20261121-200424-844356.json`.
+- REVISED_REPLAY: `results/software_portable-relocation_20261121-200458-551900.json`.
+  All630 metrics/interval endpoints match exactly on the author's macOS check.
+  Counts reconstructed from saved rows accompany rates; glossary/examples added.
+- FULL_SUITE: `results/software_full-suite_20261121-200459.json`,423 passed in63.40s.
+- REPORT: `docs/external_codex_trial_report.md`.
+
+The external trial used the previous immutable package. New summary formatting is
+author-verified, not yet reviewed by that user. No new detector/generator inference,
+unassisted-use claim, general adoption or permission to quote is inferred.

@@ -32,6 +32,10 @@ historical evidence. Analysis code contains only the new path-location support
 and Git-optional provenance behavior; the statistical computations are unchanged.
 Recomputed receipts record the actual new script hash and environment. The
 historical source Gate is not presented as a Gate on today's modified code.
+The revised summary adds metric explanations and measured-count examples in
+response to the first external Codex-assisted trial. Its counts are reconstructed
+from archived scores; statistical methods and original numerical evidence are
+unchanged. The original trial package and returned outputs remain preserved.
 
 Humanizer fidelity failures and weak/unchanged transformations limit the example.
 See `reference/report.md`, `reference/rewrite_quality.json` and

@@ -1,0 +1,7 @@
+{
+  "command": "cat outputs/*/summary.md && python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path\nfor f in sorted(p('outputs').glob('*/*.json')):\n d=json.loads(f.read_bytes()); print(f,list(d))\n if f.name=='trial_receipt.json':\n  for k,v in d.items(): print(k, str(v)[:1000])\nf=next(iter(sorted(p('data').rglob('*scores*.jsonl')))); row=json.loads(f.open().readline()); print(f,list(row)); print({k:v for k,v in row.items() if k in ('source_id','label','detector','condition','generator','score','source') and not isinstance(v,(dict,list))})\nPY",
+  "cwd": "/workspace/scratch/6bb28e0e9496/humanizer-bench-codex-trial/humanizer-essay-demo",
+  "start": "2026-11-21T19:43:37.373066+00:00",
+  "end": "2026-11-21T19:43:37.400719+00:00",
+  "exit_code": 0
+}

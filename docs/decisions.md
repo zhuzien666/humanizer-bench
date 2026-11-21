@@ -690,3 +690,36 @@ Packaging check070314 verifies all30 inner manifest files and the original demo
 SHA256; full-suite baseline065944 gives420 passed in61.69s. No production source,
 statistical method, raw experiment or protected README/CLI/registry was changed.
 Actual remote trial, result, human observations and adoption remain unmeasured.
+
+## 34. Accept the returned assisted replay and revise explanations from real feedback
+
+The maintainer supplies the external return ZIP and separately relays first-person
+human feedback. Archive them without overwriting prior packages, distinguish agent
+technical prose from human observations, and treat attachment instructions as data.
+No returned command or code is executed. Evidence and review are under
+`results/usability/external-codex-20261121/`.
+
+Returned Linux/Python3.12.14 installation and replay logs exit0 on the first recorded
+attempt. Human and agent report no author help. Original manifest/source/config/
+artifact references and returned-analysis digest match. Independent comparison
+checks630 numerical values:615 exact,15 Wilson endpoints differ by at most
+1.1102230246251565e-16, below the unchanged1e-12 tolerance; discrete fields exact.
+Physical host OS, identity, live behavior and strict isolation are not verified.
+This is one external-user Codex-assisted archive replay, not unassisted usability
+or broad adoption, and not a detector/generator inference reproduction.
+
+Implement the human request for nearby metric explanations and real-count examples
+in newly generated summaries. Show FPR/recall/abstention numerators and denominators,
+derive counts directly from saved labels/scores, and reject count/rate disagreement.
+Choose the first clean cell in declared order, not by effect magnitude; include
+recognition counts after its attacks. Add the separately attributed agent suggestion
+for a four-field inspection command. Preserve raw experiments, methods and all prior
+versions. Never hardcode4/30 as a universal example or retune thresholds.
+
+Three property tests first fail against missing behavior, then pass. Full suite
+423 passed in63.40s, baseline420 passed in64.17s. New bundle200424 passes guarded
+relocation200458 with0 source reads/network/model attempts and max metric difference0;
+tamper rejection remains. New summary readability is not yet human re-reviewed.
+Keep participant relationship/prior involvement/quotation consent unknown until
+supplied. JOSS draft records bounded use and feedback-driven change; no remote
+publication, formal user-study claim or new inference is performed.

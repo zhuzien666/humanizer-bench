@@ -1,0 +1,39 @@
+{
+  "kind": "external_user_codex_assisted_trial",
+  "status": "completed",
+  "date_utc": "2026-11-21",
+  "reviewer_alias": null,
+  "relationship_to_authors": null,
+  "prior_project_involvement": null,
+  "consent_to_quote_anonymized_feedback": null,
+  "operating_system": "Linux 6.18.57 x86_64",
+  "python_version": "3.12.14",
+  "bundle_manifest_sha256": "9b545ffbb02d20d73b835e0f46fe01e92718b57de8b08da44bb83098b7ae5db0",
+  "attempt": {
+    "installation_succeeded": true,
+    "replay_succeeded": true,
+    "setup_minutes": 0.30468018333333335,
+    "replay_minutes": 0.06018151666666667,
+    "commands_used": [
+      "python3 --version",
+      "python3 -m pip install --no-index --no-deps --no-cache-dir --disable-pip-version-check --target installed wheels/humanizer_bench-0.0.1-py3-none-any.whl",
+      "python3 -I -S trial.py"
+    ],
+    "errors_before_help": [],
+    "receipt_path": "demo_outputs/20261121-194328-534312/trial_receipt.json"
+  },
+  "documentation_obstacles": [],
+  "metric_explanation_in_your_words": "Codex 解读：固定阈值下，FPR 的分母是真人文章，计算被误判为 AI 的比例；recall 的分母是 AI 文章，计算被正确识别的比例。AUROC 衡量分数把 AI 文章排在真人文章前面的能力，综合各个阈值。Qwen 原文在 HC3 检测器上的 AUROC 为 1.0000，固定阈值下 recall 却只有 0.0333，说明排序完全正确时也可能漏掉多数 AI 文章。",
+  "one_comparison_limitation": "Codex 解读：所有文本来自同一个写作任务，结果无法说明在其他题目上能否取得相同表现。",
+  "saved_score_row_location_and_fields": "data/mistral/scores.jsonl 第 1 行的顶层字段：source=ASAP2:5032086 是原文标识；label=0 表示真人文本；detector=fast_detect_gpt_fulltext_charmean 是打分的检测器；condition=clean 表示未改写。score=0.10407646043012414。mistral 是比较组，该行是组内的真人对照。",
+  "does_another_generator_require_inference": "Codex 解读：生成另一模型的新文本需要新推理，已有分数的复算无需推理。",
+  "author_or_ai_assistance": [
+    "用户提供电脑、发起并监督（依用户陈述）；Codex 解包、核验、安装、复算、解读和打包。执行期间没有向作者求助。"
+  ],
+  "receipt_path_redactions": [],
+  "suggested_changes": [
+    "在 START_HERE.md 增加一条只打印四个标识字段的命令，方便读者定位逐条分数而不输出作文。"
+  ],
+  "other_comments": "技术解读仅代表 Codex。人类体验与匿名引用授权待本人填写。setup_minutes 从解开交接包到首次安装结束，包含阅读说明。",
+  "execution_actor": "Codex"
+}

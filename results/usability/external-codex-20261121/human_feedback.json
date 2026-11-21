@@ -1,0 +1,15 @@
+{
+  "kind": "human_feedback_relayed_by_maintainer",
+  "status": "received",
+  "received_utc": "2026-11-21T20:01:10.096891+00:00",
+  "source": "maintainer user message in this conversation, client date 2026-11-21",
+  "verbatim_feedback": "我上传了作者给的压缩包，请 Codex 按里面的说明试用，并监督了过程。解压、安装、运行和检查结果都是 Codex 完成的。第一次运行就通过了，中途没有找作者帮忙。\n\n我理解这个软件是在比较两个 AI 文本检测器的表现。我最想知道的是，真人写的作文会不会被误判成 AI，以及 AI 写的作文改写之后，检测器还能认出多少。这次用的是包里已有的分数。结果表里的 FPR、recall 和 AUROC 这些缩写，如果旁边有一句通俗解释，会更容易看懂。\n\n如果只改一个地方，我希望结果表下面能用一组真实数字举个例子。比如直接写“在这组结果里，30 篇真人作文中有 4 篇被误判为 AI”，我就能马上明白表里的 FPR = 0.1333 是什么意思。",
+  "execution_actor": "Codex; participant initiated and supervised per supplied feedback",
+  "first_attempt_success_reported": true,
+  "author_help_reported": false,
+  "relationship_to_authors": null,
+  "prior_project_involvement": null,
+  "consent_to_quote_anonymized_feedback": null,
+  "identity_independently_verified": false,
+  "scope": "Not unassisted manual use; human observations separate from returned agent explanations"
+}
