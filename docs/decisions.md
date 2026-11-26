@@ -1,5 +1,8 @@
 # Decision log
 
+For new checked scoring calls, decision 36 supersedes decision 1's interpretation
+of a numeric midpoint. Historical results and replay keep their frozen rules.
+
 Why the project is shaped the way it is. Each entry records a decision, what was tried
 first, and the evidence that settled it. The point is that none of these should have to be
 rediscovered: if you are about to change one, read the entry first.
@@ -753,3 +756,25 @@ the appendix moved to its own page. The source renderer rebuilds outside Git wit
 identical extracted text on all8 pages. Full suite423 passed in60.67s; original
 code/experiments and protected README/CLI/registry are unchanged. The candidate ZIP
 and manuscript are local deliverables, not a completed publication or JOSS acceptance.
+
+## 36. Separate input errors from numerical scores in new evaluations
+
+On 2026-11-25 the maintainer rejected interpreting every exact midpoint as an
+uncertainty judgment. Add explicit input errors without rerunning the study.
+
+New checked calls validate a nonblank string and a declared minimum English-word
+count before model loading. Detector-specific requirements extend this check.
+`ValidatedDetector` exposes checked calls through score/predict/run_matrix.
+`UnscorableInputError.reason` describes an unavailable result; it is not encoded
+as a numeric score. A valid midpoint remains valid, including at thresholds
+below the midpoint. Unexpected model failures remain errors.
+
+Checked full-document calls require every chunk to be scorable and preserve a
+failing chunk's span. They never drop or impute it. The core matrix stops on an
+input error instead of silently reducing the corpus. Frozen score functions,
+companion scripts, old tests/results and portable bundles retain their historical
+behavior. No scoring, calibration, filtering or experiment rerun is authorized
+by this change. See `docs/input_validation.md` for the new interface and its
+compatibility boundary. The manuscript no longer promotes the numeric fallback
+as a contribution or a general detector uncertainty mechanism. A brief appendix
+note preserves the actual historical chunk handling.

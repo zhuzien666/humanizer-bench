@@ -1,0 +1,50 @@
+% Standard TeX Live / Overleaf packages; pdfLaTeX plus BibTeX.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array,tabularx,caption,float}
+\usepackage{microtype,xcolor,textcomp,listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\urlstyle{same}
+% Give scheme colons the same break priority as the rest of a long URL.
+\def\UrlBigBreaks{}
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false,skip=7pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\stackcell}[1]{\begin{tabular}{@{}c@{}}#1\end{tabular}}
+\newcommand{\evidence}[1]{[\hyperref[app:A.6]{#1}]}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00B7}{\textperiodcentered}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,breakatwhitespace=false,
+  aboveskip=8pt,belowskip=9pt,frame=none}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.75}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Keep figures/tables after their associated discussion without stretched gaps.
+\raggedbottom
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{10pt plus 1pt minus 1pt}

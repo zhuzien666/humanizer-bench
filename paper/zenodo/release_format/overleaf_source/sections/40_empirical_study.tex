@@ -1,0 +1,97 @@
+\section{Cross-Prompt Empirical Study}\label{sec:4}
+
+\subsection{Experimental protocol and corpus design}\label{sec:4.1}
+
+We evaluate source-based 10th-grade English essays from ASAP 2.0 \citep{crossley2025asap2}, selecting three text-only tasks free of figure or chart dependencies so language models receive identical reading materials to student writers: Electoral College (task 23337, development), Car-Free Cities (task 23349, held-out test 1), and Exploring Venus (task IN3, held-out test 2, with source prose visually verified from scanned pages before freezing). All protocols, seeds, model revisions, and thresholds were locked locally before running each corresponding stage \evidence{E12--E14}.
+
+The development split contains 60 human essays reserved solely for threshold selection. Each held-out prompt contains 60 human references and 60 independently generated essays from each of three open-weight model families, Qwen3-8B \citep{yang2025qwen3}, Mistral-7B-Instruct-v0.3 \citep{jiang2023mistral}, and Gemma-2-9B-it \citep{gemmateam2024gemma2}, run locally via pinned 4-bit MLX checkpoints (temperature=0.7, top\_p=0.9, max 8,192 input / 1,536 output tokens, with exact revisions and seed ranges in Appendix~\ref{app:A.4}). Human selection retains the 30 historical Car-Free Cities essays and extends cohorts deterministically by hash order among eligible essays (nonblank, exact-text deduplicated, and free of publisher PROPER\_NAME masks) without filtering on length, writing quality, or detector score. For Gemma-2, a pre-execution smoke check caught a trailing \textless{}end\_of\_turn\textgreater{} marker (token 107). We froze a native chat stop-token rule stripping the control token during final decoding while archiving raw streams, resulting in 300/300 naturally terminated new generations with zero leaked markers \evidence{E12}.
+
+Across both held-out prompts, the corpus comprises 120 human essays and 360 clean AI essays. Applying two shared transformations to every AI essay adds 720 transformed texts, yielding 1,200 unique frozen inputs and 4,800 full-document scores across four adapted detectors:
+
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+
+\item \textbf{Fast}: a lightweight one-model Fast-DetectGPT analytic surrogate using distilgpt2 \citep{bao2024fastdetectgpt} with its frozen criterion cutoff (an adapted test instrument rather than a reproduction of the original paper's larger scoring models).
+
+\item \textbf{HC3}: the pretrained HC3 RoBERTa classifier \citep{guo2023hc3}.
+
+\item \textbf{RADAR}: the adversarially trained RoBERTa-large paraphrase-robust detector (RADAR-Vicuna-7B) \citep{hu2023radar}.
+
+\item \textbf{Desklib}: a modern DeBERTa-v3-large mean-pooling classifier (ai-text-detector-v1.01) \citep{desklibdetector101}.
+
+\end{itemize}
+
+We also checked feasibility for dual-model zero-shot Binoculars \citep{hans2024binoculars}. Because the original Falcon-7B pairing was unsupported in our installed MLX loader and exceeded our 16 GiB unified-memory budget in native bfloat16, we selected Desklib prior to held-out scoring rather than substituting an unverified architecture \evidence{E17}.
+
+Every clean AI essay underwent two shared transformations \evidence{E12}:
+
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+
+\item \textbf{Structural control (sentence\_merge)}: deterministically joins adjacent sentence pairs (rate=1.0), replacing terminal punctuation with a comma and lowercasing the following word (median whitespace-token dissimilarity 0.0408).
+
+\item \textbf{Strong cross-family rewriting (v2b)}: invokes a fourth independent model family, Llama-3.1-8B-Instruct \citep{dubey2024llama3v2} (temperature=0.7, top\_p=0.9), paragraph-by-paragraph in fresh calls to prevent whole-essay copying. Raw paragraph outputs were concatenated without post-hoc cleanup and all 360 rewrites were retained. None was unchanged or format-only. Median token dissimilarity reached 0.5900 (IQR 0.5432--0.6441), with 284/360 (78.9\%) meeting the engineering effective-edit rule (dissimilarity ≥ 0.15 and word-count ratio in [0.8, 1.2]). All 76 remaining cases expanded slightly past 1.2 rather than failing to edit.
+
+\end{itemize}
+
+Automated quality auditing tracked semantic similarity via full-document chunked embeddings from all-MiniLM-L6-v2 \citep{wang2020minilm,reimers2019sbert,allminilml6v2} (median cosine 0.9656) and fluency shifts via full-text perplexity change (ΔPPL = rewritten − original) from an independent reference model, Pythia-160m-deduped \citep{biderman2023pythia} (median ΔPPL +3.74).
+
+\subsection{Cross-prompt transport of development operating points}\label{sec:4.2}
+
+Figure~\ref{fig:2} and Table~\ref{tab:A1} demonstrate that empirical FPR control on one writing prompt does not guarantee stable error rates on another, even within the same grade level and corpus. At the default 0.5 cutoff, false-positive rates vary widely across detectors: RADAR flags 17/60 (28.3\%) development humans and 18/60 (30.0\%) Exploring Venus humans, while Desklib flags 6/60 (10.0\%) and 9/60 (15.0\%).
+
+Calibrating thresholds strictly on the 60 development humans enforces 0/60 exceedances at Strict and 3/60 (5.0\%) at FPR05, yet transporting those exact thresholds to Exploring Venus produces sharp, detector-specific drift. On Venus, HC3's human FPR climbs to 8/60 (13.3\%) at Strict and 11/60 (18.3\%) at FPR05, while RADAR rises to 7/60 (11.7\%) and 10/60 (16.7\%). By contrast, Fast (0/60 and 2/60) and Desklib (1/60 and 6/60) transport substantially more reliably across prompts. Because FPR05 reflects a shared development target rather than an equalized test FPR, detector recall at this operating point must always be read alongside its realized test-set human FPR.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{figure_2.png}
+\caption{Human false-positive rates across the development prompt (Dev, task 23337) and two held-out prompts (Cars and Venus, n = 60 humans per split) under Default (0.5), Strict (0/60 dev), and FPR05 (3/60 dev) thresholds, with Wilson 95\% confidence intervals. Full counts appear in Table~\ref{tab:A1} (E13, E18).}
+\label{fig:2}
+\end{figure}
+
+
+\subsection{Strong rewriting under frozen operating points}\label{sec:4.3}
+
+Pairing strong paragraph rewriting (v2b) with controlled operating points exposes contrasting failure and recovery patterns across detector architectures. Figure~\ref{fig:3} compares post-rewrite recall and human FPR under Default and Strict. Figure~\ref{fig:4} compares threshold-independent ranking. The paired clean-to-v2b effects at FPR05, including exact counts and uncertainty on the change, appear separately in Appendix Table~\ref{tab:A2}.
+
+\textbf{RADAR recall falls at development-calibrated thresholds.} At its default 0.5 threshold, RADAR appears strongly resistant to v2b rewriting (87.2\% recall on Cars and 100.0\% on Venus), but only at the cost of falsely accusing 16.7\%--30.0\% of human writers. Moving to FPR05 cuts RADAR's Car-Free Cities recall from 116/180 (64.4\%) on clean text to 45/180 (25.0\%) after v2b rewriting, a paired drop of −39.4 pp (95\% CI [−47.2, −31.7], reflecting 76 lost detections against 5 recoveries). Under Strict, Cars v2b recall falls further to 8/180 (4.4\%).
+
+\textbf{HC3 exhibits generator-specific reversal on Gemma.} In sharp contrast, HC3's pooled Car-Free Cities recall at FPR05 rises under v2b rewriting from 114/180 (63.3\%) to 153/180 (85.0\%) (+21.7 pp, 95\% CI [+14.4, +28.9]). Disaggregating by generator (Tables~\ref{tab:A3}--\ref{tab:A4}) explains why: HC3 nearly misses clean Gemma-2 essays altogether (AUROC 0.2636 on Cars and 0.1936 on Venus, with recall 2/60 [3.3\%] and 0/60 [0.0\%]), yet after Llama-3.1 v2b rewriting, Gemma recall surges to 42/60 (70.0\%) on Cars and 27/60 (45.0\%) on Venus. On Venus, this +45.0 pp gain on Gemma offsets sharp drops on Qwen (−28.3 pp) and Mistral (−25.0 pp), producing a deceptively flat pooled shift of −2.8 pp (40 losses vs. 35 recoveries). Cross-family rewriting can thus make previously missed outputs detectable, though isolating whether this stems from rewriter-family style, phrasing, or formatting requires dedicated ablation.
+
+\textbf{Desklib provides a strong modern baseline.} At FPR05, Desklib detects all 180/180 AI essays in both tasks across clean, merged, and v2b conditions (pooled AUROC 0.9998--1.0000), with human FPRs of 1/60 (1.7\%) on Cars and 6/60 (10.0\%) on Venus. Even at Strict, Desklib maintains 96.7\%--100.0\% recall with 0/60 and 1/60 human false positives. Fast-fulltext also retains strong v2b recall at FPR05 (91.7\% on Cars, 97.2\% on Venus) while showing greater sensitivity to structural sentence merging.
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{figure_3.png}
+\caption{AI recall after strong v2b rewriting (n = 180) plotted against held-out human FPR (n = 60) under Default (filled circles) and development-frozen Strict (open squares) thresholds, with marginal Wilson 95\% intervals. FPR05 results appear in Table~\ref{tab:A2} and Table~\ref{tab:A1} (E13, E18).}
+\label{fig:3}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{figure_4.png}
+\caption{Threshold-independent pooled AUROC across Clean, sentence-merged (Merge), and paragraph-rewritten (v2b) AI essays (60 humans × 180 AI essays per prompt), with class-stratified bootstrap 95\% intervals (4,000 draws, seed 0). The vertical axis begins at chance (0.50) (E13, E18).}
+\label{fig:4}
+\end{figure}
+
+
+\subsection{Automated quality proxies versus blinded meaning audit}\label{sec:4.4}
+
+To test whether high embedding similarity and fluency guarantee meaning preservation \citep{shen2022parascore,kryscinski2020factcc}, one author independently rated 20 pre-specified v2b source--rewrite pairs while blinded to generator identity, request seeds, automated quality metrics, and detector scores. Each pair was classified as preserved, minor\_drift, or major\_drift, alongside a 1--5 fluency rating. Because this is a single-rater audit without inter-rater reliability estimates, we treat it as a descriptive check rather than a population fidelity benchmark \evidence{E15}.
+
+As Table~\ref{tab:2} summarizes, only 7/20 (35.0\%) rewrites preserved the original meaning, whereas 8/20 (40.0\%) showed minor drift and 5/20 (25.0\%) exhibited major drift. Yet median fluency remained 4/5 across every category, and major-drift rewrites still achieved a median MiniLM cosine similarity of 0.9521. Minor-drift pairs scored slightly higher (0.9688) than preserved ones (0.9665). Figure~\ref{fig:5} plots absolute HC3 and RADAR score shifts against token dissimilarity and MiniLM cosine colored by meaning label, showing visually that major-drift passages sit squarely in the 0.94--0.96 cosine band and still drive substantial detector score swings.
+
+\input{tables/table_2.tex}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{figure_5.png}
+\caption{Absolute detector-score change (|score(v2b) − score(clean)|) versus whitespace-token dissimilarity (left) and MiniLM full-text cosine similarity (right) across the 20 audited v2b pairs, colored and shaped by blinded meaning rating (Preserved, Minor drift, Major drift). Rows show HC3 and RADAR on their respective vertical scales (E15, E18).}
+\label{fig:5}
+\end{figure}
+
+
+Case-level notes reveal the concrete distortions missed by vector similarity: Case 017 (cosine 0.9521, fluency 4) fabricated a Copenhagen case study absent from the source essay. Case 016 (cosine 0.9554, fluency 4) invented congestion-pricing and low-emission-zone policies, and Case 019 (cosine 0.9436, fluency 3) hallucinated a reference to the ``evening star'' as a high-altitude balloon flight. Conversely, Case 020 (cosine 0.9683) preserved core arguments but leaked a stray LLM meta-comment (``There is currently no paragraph for me to rewrite.'') at the start of the passage. Because 13 of 20 audited rewrites showed semantic drift, including half of the RADAR evasions in this sample, reduced detection rates cannot be equated with fidelity-preserving evasion.

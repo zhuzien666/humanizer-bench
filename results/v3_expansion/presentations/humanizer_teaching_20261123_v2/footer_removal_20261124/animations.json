@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "defaults": {
+    "transition": {
+      "effect": "none",
+      "duration": 0.0
+    }
+  },
+  "slides": {
+    "slide_01": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_02": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_03": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_04": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      },
+      "groups": {
+        "shape-10": {
+          "effect": "entrance_wipe",
+          "duration": 0.45,
+          "delay": 0.0,
+          "order": 1,
+          "trigger": "on-click",
+          "effect_options": {
+            "direction": "right"
+          }
+        },
+        "shape-16": {
+          "effect": "entrance_wipe",
+          "duration": 0.45,
+          "delay": 0.0,
+          "order": 2,
+          "trigger": "on-click",
+          "effect_options": {
+            "direction": "right"
+          }
+        },
+        "shape-22": {
+          "effect": "entrance_wipe",
+          "duration": 0.45,
+          "delay": 0.0,
+          "order": 3,
+          "trigger": "on-click",
+          "effect_options": {
+            "direction": "right"
+          }
+        },
+        "shape-28": {
+          "effect": "entrance_wipe",
+          "duration": 0.45,
+          "delay": 0.0,
+          "order": 4,
+          "trigger": "on-click",
+          "effect_options": {
+            "direction": "right"
+          }
+        },
+        "shape-34": {
+          "effect": "entrance_wipe",
+          "duration": 0.45,
+          "delay": 0.0,
+          "order": 5,
+          "trigger": "on-click",
+          "effect_options": {
+            "direction": "right"
+          }
+        },
+        "shape-36": {
+          "effect": "entrance_fade",
+          "duration": 0.3,
+          "delay": 0.15,
+          "order": 6,
+          "trigger": "after-previous"
+        }
+      }
+    },
+    "slide_05": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_06": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_07": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_08": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_09": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_10": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      },
+      "groups": {
+        "shape-10": {
+          "effect": "entrance_fade",
+          "duration": 0.35,
+          "delay": 0.0,
+          "order": 1,
+          "trigger": "on-click"
+        },
+        "shape-14": {
+          "effect": "entrance_fade",
+          "duration": 0.35,
+          "delay": 0.0,
+          "order": 2,
+          "trigger": "with-previous"
+        },
+        "shape-18": {
+          "effect": "entrance_fade",
+          "duration": 0.35,
+          "delay": 0.0,
+          "order": 3,
+          "trigger": "with-previous"
+        },
+        "shape-20": {
+          "effect": "entrance_fade",
+          "duration": 0.3,
+          "delay": 0.15,
+          "order": 4,
+          "trigger": "after-previous"
+        }
+      }
+    },
+    "slide_11": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_12": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_13": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_14": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_15": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_16": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_17": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_18": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_19": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_20": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_21": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_22": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_23": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_24": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_25": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_26": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_27": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      },
+      "groups": {
+        "shape-32": {
+          "effect": "entrance_fade",
+          "duration": 0.35,
+          "delay": 0.0,
+          "order": 1,
+          "trigger": "on-click"
+        }
+      }
+    },
+    "slide_28": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_29": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_30": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_31": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_32": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_33": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_34": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_35": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_36": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_37": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_38": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_39": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    },
+    "slide_40": {
+      "transition": {
+        "effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "duration": 0.4
+      }
+    }
+  }
+}

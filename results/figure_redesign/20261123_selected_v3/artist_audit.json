@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "points": [
+    {
+      "strategy": "first",
+      "numerator": 32,
+      "denominator": 60,
+      "estimate": 0.5333333333333333,
+      "wilson95": [
+        0.40893427027157897,
+        0.653720939585615
+      ],
+      "color": "#2E7D59",
+      "marker": "o"
+    },
+    {
+      "strategy": "full",
+      "numerator": 49,
+      "denominator": 60,
+      "estimate": 0.8166666666666667,
+      "wilson95": [
+        0.7008024625353195,
+        0.8944220311080235
+      ],
+      "color": "#2E7D59",
+      "marker": "s"
+    }
+  ],
+  "text_overlaps": [],
+  "clipped_text": [],
+  "grid": false,
+  "four_sided_frame_pt": 1.1,
+  "ticks": "in on all sides",
+  "font_min_pt": 8,
+  "size_inches": [
+    3.5,
+    1.85
+  ],
+  "single_condition_only": true,
+  "no_generator_comparison": true
+}

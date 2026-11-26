@@ -1,0 +1,1844 @@
+                          RAID: A Shared Benchmark for Robust Evaluation
+                                of Machine-Generated Text Detectors
+                   Liam Dugan1 , Alyssa Hwang1 , Filip Trhlik2 , Josh Magnus Ludan1
+                  Andrew Zhu1 , Hainiu Xu3 , Daphne Ippolito4 , Chris Callison-Burch1
+                          University of Pennsylvania1 University College London2
+                           King’s College London3 Carnegie Mellon University4
+                            {ldugan, ahwang16, jludan, andrz, ccb}@seas.upenn.edu
+                       hainiu.xu@kcl.ac.uk, filip.trhlik.21@ucl.ac.uk, daphnei@cmu.edu
+
+
+                               Abstract                                                                    https://www.detect-ai.com
+
+
+
+
+             Many commercial and open-source models                 LLaMA                                DETECT AI:
+             claim to detect machine-generated text with            (default)                             AI-GENERATED
+             extremely high accuracy (99% or more). How-
+             ever, very few of these detectors are evalu-
+             ated on shared benchmark datasets and even
+             when they are, the datasets used for evaluation                                               https://www.detect-ai.com
+
+
+
+
+             are insufficiently challenging—lacking varia-
+                                                                    LLaMA
+                                                                                                         DETECT AI:
+             tions in sampling strategy, adversarial attacks,       +sampling
+                                                                                                        NOT AI-GENERATED
+             and open-source generative models. In this             +penalty
+             work we present RAID: the largest and most
+             challenging benchmark dataset for machine-
+             generated text detection. RAID includes over           Figure 1: Detectors for machine-generated text are often
+             6 million generations spanning 11 models, 8            highly performant on default model settings but fail
+             domains, 11 adversarial attacks and 4 decoding         to detect more unusual settings such as using random
+             strategies. Using RAID, we evaluate the out-of-        sampling with a repetition penalty.
+             domain and adversarial robustness of 8 open-
+             and 4 closed-source detectors and find that cur-
+             rent detectors are easily fooled by adversarial        their own evaluation datasets and fail to test their
+             attacks, variations in sampling strategies, repe-      models on shared resources—making it difficult to
+             tition penalties, and unseen generative models.        verify claims of accuracy and robustness. This has
+             We release our data1 along with a leaderboard2         led to an erosion of trust in the efficacy of auto-
+             to encourage future research.                          matic detection methods and a generally fatalistic
+     1       Introduction                                           sentiment towards detection among researchers and
+                                                                    practitioners (Sadasivan et al., 2023).
+     Large Language Models (LLMs) have been able to                    To combat this trend, in this work, we intro-
+     fool humans into thinking their outputs are human-             duce the Robust AI Detection (RAID) benchmark.
+     written for roughly four years (Dugan et al., 2020;            RAID is the largest and most challenging bench-
+     Clark et al., 2021). In that short span of time we             mark of generated text ever released, consisting
+     have seen LLM-generated text be used for targeted              of 6M+ generations spanning 11 generators, 8 do-
+     phishing attacks (Baki et al., 2017; Hazell, 2023),            mains, 11 adversarial attacks, and 4 decoding strate-
+     mass spam and harassment (Weiss, 2019), disinfor-              gies. Using RAID, we benchmark 12 detectors (8
+     mation campaigns (Sharevski et al., 2023; Spitale              open- and 4 closed-source). We find that detectors
+     et al., 2023), and spurious scientific publication             have difficulty generalizing to unseen models and
+     (Lund et al., 2023). In order to document and even-            domains and that simple changes such as changing
+     tually mitigate such harms, we must develop robust             the sampling strategy, adding a repetition penalty,
+     automatic detectors of machine-generated text.                 and adversarially modifying text lead to marked
+        Many exciting and inventive methods have been               decreases in performance.
+     proposed in recent years for detecting generated
+     text (Crothers et al., 2023). However, when eval-              2    Related Work
+     uating these methods, authors typically generate
+         1
+             https://github.com/liamdugan/raid                      In Table 1 we show a comparison between RAID
+         2
+             https://raid-bench.xyz/leaderboard                     and other publicly available sources of generated
+                                                                 12463
+Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12463–12492
+                               August 11-16, 2024 ©2024 Association for Computational Linguistics
+                                                  Domain        Model      Sampling     Multilingual    Adversarial
+  Name                                   Size    coverage?    coverage?    coverage?     coverage?       coverage?
+  TuringBench (Uchendu et al., 2021)     200k
+  RuATD (Shamardina et al., 2022)        215k
+  HC3 (Guo et al., 2023)                 26.9k
+  MGTBench (He et al., 2023)             2817
+  MULTITuDE (Macko et al., 2023)         74.1k
+  AuText2023 (Sarvazyan et al., 2023b)   160k
+  M4 (Wang et al., 2023b)                122k
+  CCD (Wang et al., 2023a)               467k
+  IMDGSP (Mosca et al., 2023)             29k
+  HC-Var (Xu et al., 2023)               145k
+  HC3 Plus (Su et al., 2024)             210k
+  MAGE (Li et al., 2024)                 447k
+  RAID (Ours)                            6.2M
+
+Table 1: A comparison of the publicly available sources of generated text. Our provided dataset is the only one that
+contains a diverse selection of domains, sampling strategies, and adversarial attacks across recent generative models.
+
+
+text. Among these, the most similar work to ours             moglyph attacks (Gagiano et al., 2021; Wolff, 2020;
+is Li et al. (2024), who create a dataset of 447k            Macko et al., 2024), whitespace insertion (Cai and
+generations from 7 language model families across            Cui, 2023), sentiment and factual alterations (Bhat
+10 domains to study detector robustness. Other               and Parthasarathy, 2020), paraphrase attacks (Kr-
+resources typically focus on particular sub-areas            ishna et al., 2023; Sadasivan et al., 2023), and syn-
+such as multilingual text (Macko et al., 2023; Wang          onym replacement (Kulkarni et al., 2023; Pu et al.,
+et al., 2023b), code (Wang et al., 2023a), question-         2023a). Our work builds on this foundation and
+answering (Guo et al., 2023; Xu et al., 2023; Su             synthesizes many elements of the robustness litera-
+et al., 2024), and scientific papers (Mosca et al.,          ture into one singular systematic benchmark study.
+2023). Additionally, shared tasks such as AuText-
+Tification (Sarvazyan et al., 2023b) and RuATD               3     Dataset Creation
+(Shamardina et al., 2022) have provided datasets             3.1    Overview
+and encouraged centralized evaluation and com-
+petition. While many shared resources do well at             In Figure 2, we illustrate the components of the
+covering multiple generative models and domains,             RAID dataset. To create RAID, we first sample
+few include adversarial attacks and none include             roughly 2,000 documents of human-written text
+variation in decoding strategy—frequently even               from each of our 8 target domains (§3.2). For each
+failing to list the strategy used. These datasets are        document, we create a corresponding generation
+insufficiently challenging and promote the inflated          prompt using a template such as “Write a recipe
+reports of detector accuracy.                                for {title}” (§3.3). We then generate one output for
+                                                             each of our 11 models (§3.4), 4 decoding strategies
+   Another way to evaluate robustness is through a           (§3.5), and 11 adversarial attacks (§3.6). The RAID
+small-scale comparative study. In these studies, one         dataset consists of over 6M generations, the largest
+aspect of the generated text is varied and detector          dataset of generated text to date.
+accuracy is compared across the variations. Such
+studies have shown that detectors lack robustness            3.2    Domains
+to unseen generative models (Stiff and Johansson,            Since different domains have been shown to in-
+2022; Pu et al., 2023b; Chakraborty et al., 2023),           duce LLMs to make diverse errors (Dugan et al.,
+domains (Pagnoni et al., 2022; Pu et al., 2023a; Ro-         2023), we prioritized domains that were both at
+driguez et al., 2022), decoding strategies (Ippolito         high risk for abuse and were diverse and chal-
+et al., 2020; Solaiman et al., 2019), prompts (Koike         lenging. Our sources require factual knowledge
+et al., 2023; Kumarage et al., 2023; Lu et al., 2023),       (News, Wikipedia), generalization and reasoning
+repetition penalties (Fishchuk and Braun, 2023),             (Abstracts, Recipes), creative and conversational
+and human edits (Gao et al., 2024).                          skills (Reddit, Poetry), and knowledge of specific
+  Similar work specializing in adversarial robust-           media (Books, Reviews). To avoid contamination,
+ness has shown that detectors are vulnerable to ho-          most of our human-written documents are taken
+                                                       12464
+                Models                             Domains                         Decoding Strategy
+   GPT-4        GPT-2 XL       GPT-3           Abstracts     Recipes           Greedy       (temp. = 0)
+   Cohere       Cohere (Chat)                                                  Sampling (temp. = 1, p = 1)
+                                              Books          Reddit
+   MPT-30B      MPT-30B (Chat)
+                                               News          Reviews               Repetition Penalty
+   Mistral-7B   Mistral-7B (Chat)
+   ChatGPT      LLaMA 2 70B (Chat)             Poetry        Wikipedia           With              (rep = 1.2)
+                                                                                 Without           (rep = 1.0)
+                              11 models                        8 domains
+
+                        Detectors                                           Adversarial Attacks
+     Neural             Metric-Based          Commercial              Alternative Spelling          Homoglyph
+  RoBERTa-B (GPT-2)        GLTR                GPTZero                Article Deletion              Number Swap
+  RoBERTa-L (GPT-2)    Fast DetectGPT          Originality            Insert Paragraphs             Paraphrase
+ RoBERTa-B (ChatGPT)      Binoculars             Winston              Upper Lower Swap              Synonym Swap
+       RADAR               LLMDet               ZeroGPT               Zero-Width Space              Misspelling
+                                                  12 detectors        Whitespace Addition                    11 attacks
+
+Figure 2: An overview of the structure of the RAID dataset. We generate 2,000 continuations for every combination
+of domain, model, decoding, penalty, and adversarial attack. This results in roughly 6.2 million generations for
+testing. We then evaluate each detector on all pieces of generated text in the dataset.
+
+
+from publicly available pre-2022 datasets (see Ap-            Chat         Write the abstract for the academic paper
+pendix E.1).                                                               titled "{title}".
+                                                              Non-Chat     The following is the full text of the abstract
+3.3 Prompts                                                                for a research paper titled "{title}" from
+                                                                           arxiv.org:
+We prompt our generators in a zero-shot fashion
+using “Chat” templates for models fine-tuned on            Table 2: The “Chat” and “Non-Chat” templates used
+dialogue and “Non-Chat” templates for continua-            for generation in the Abstracts domain. The “{title}”
+tion models. Each prompt is nearly the same, with          field is dynamically filled in with the title of the human-
+                                                           written document at generation time.
+the exception of a “{title}” field that is dynami-
+cally replaced with the title of the corresponding
+human-written text (see Table 2). Unlike previ-            tral 7B, MPT 30B, LLaMA 2 70B), and the Cohere
+ous work (Verma et al., 2023; Xu et al., 2023),            command and chat model (see Appendix E.2).
+we intentionally avoid biasing the language model
+towards a particular length or generation style to         3.5   Decoding Strategies
+better match our expectations of real-world sce-           The decoding strategy determines how tokens are
+narios. We engineered our prompts over multiple            selected from the language model’s probability dis-
+rounds to minimize degenerate repetition, unhelp-          tribution. Previous work has shown that greedy
+ful generation, and meta-commentary across all             decoding (i.e. selecting the most likely token at
+models (see Appendix E.3).                                 each time step) reduces the diversity of text and
+                                                           makes it easier to detect while sampling directly
+3.4 Models                                                 from the language model output distribution shows
+We carefully chose a set of models that were               the opposite effect (Ippolito et al., 2020). Based on
+maximally distinct from each other, offering us            these findings, we generate two outputs per prompt,
+the widest range and variability of generated text.        one with greedy decoding and the other with fully
+We focused on varying model sizes, open/closed             random sampling.
+source, and chat/completion style. Following work             We also generate two additional outputs with
+by Sarvazyan et al. (2023a), we select largest model       Keskar et al. (2019)’s repetition penalty when avail-
+from each model family and exclude third-party             able. This penalty works by down-weighting the
+fine-tuned variants of base models in favor of the         probability of tokens that have previously appeared
+base models themselves. In total, we used four GPT         in the context window by some multiplicative fac-
+models (GPT2, GPT3, GPT4, ChatGPT), three                  tor θ, resulting in less repetitive output. We are
+open-source models and their chat variants (Mis-           the first to evaluate this penalty for detection at a
+                                                      12465
+large scale and show that it significantly reduces                           Greedy             60k
+                                                                                                       Greedy + Penalty
+the detectability of outputs. Following Keskar et al.             30k
+(2019), we use θ = 1.2 for our experiments.3                      20k                           40k
+3.6 Adversarial Attacks                                           10k                           20k
+When selecting adversarial attacks, we assume that                   0                           0
+                                                                         0      50      100            0      50     100
+our adversary has exactly one query and no knowl-
+edge of the detector. Thus, we include the follow-
+                                                                             Sampling                 Sampling + Penalty
+ing 11 black-box, query-free attacks as opposed to                40k                           60k
+gradient-based methods:                                                                         40k
+                                                                  20k
+                                                                                                20k
+ 1. Alternative Spelling: Use British spelling
+ 2. Article Deletion: Delete (‘the’, ‘a’, ‘an’)                      0                            0
+                                                                         0      50      100            0      50
+ 3. Add Paragraph: Put \n\n between sentences
+ 4. Upper-Lower: Swap the case of words                        Figure 3: Histogram of examples (y-axis) grouped by
+ 5. Zero-Width Space: Insert the zero-width                    their repetitiveness measured via SelfBLEU score (x-
+    space U+200B every other character                         axis). We see that both random sampling and repetition
+ 6. Whitespace: Add spaces between characters                  penalty greatly reduce repetitiveness for all models.
+ 7. Homoglyph: Swap characters for alternatives
+    that look similar, e.g. e → e (U+0435)                                     Num.                Self-     PPL     PPL
+                                                                Model          Gens     Toks      BLEU       -L7B   -G2X
+ 8. Number: Randomly shuffle digits of numbers
+ 9. Misspelling: Insert common misspellings                     Human          14971    378.5         7.64   9.09   21.2
+10. Paraphrase: Paraphrase with the fine-tuned                  GPT 2          59884    384.7         23.9   8.33   8.10
+                                                                GPT 3          29942    185.6         13.6   3.90   8.12
+    T5-11B model from Krishna et al. (2023)                     ChatGPT        29942    329.4         10.3   3.39   9.31
+11. Synonym: Swap tokens with highly similar                    GPT 4          29942    350.8         9.42   5.01   13.4
+    BERT (Devlin et al., 2019) candidate tokens                 Cohere         29942    301.9         11.0   5.67   23.7
+                                                                (+ Chat)       29942    239.0         11.0   4.93   11.6
+                                                                Mistral        59884    370.2         19.1   7.74   17.9
+   Following recommendations from Dyrmishi et al.               (+ Chat)       59884    287.7         9.16   4.31   10.3
+(2023), we manually reviewed our data to ensure                 MPT            59884    379.2         22.1   14.0   66.9
+that adversarial attacks were inconspicuous. Thus,              (+ Chat)       59884    219.2         5.39   7.06   56.3
+                                                                LLaMA          59884    404.4         10.6   3.33   9.76
+for each attack only a small percentage of the total
+                                                                Total           509k    323.4         13.7   6.61   23.8
+available mutations were applied. For details on
+mutation percentages for each attack as well as                Table 3: Statistics for the generations in the base dataset
+other implementation details, see Appendix E.4.                without adversarial attacks. PPL-L7B refers to mean
+                                                               perplexity according to LLaMA 7B and PPL-G2X
+3.7 Post-Processing                                            refers to mean perplexity according to GPT 2 XL.
+After all generations were completed, we removed
+prompts and left only the generated output. We
+then filtered out failed generations and balanced the          when including adversarial attacks. On average,
+dataset such that each human-written document has              models are more repetitive than humans as mea-
+exactly one corresponding generation per model,                sured by Self-BLEU (Zhu et al., 2018) and typi-
+decoding strategy, and adversarial attack.                     cally generate shorter passages (see Table 3). The
+                                                               mean perplexity is lower for models than humans,
+4       Dataset                                                according to LLaMA 7B and GPT 2 XL.
+
+4.1 Statistics                                                 4.2       Release Structure
+The non-adversarial portion of the RAID dataset                To accompany the RAID dataset we also release
+consists of 509,014 generations and 14,971 human-              an official public leaderboard4 which will host the
+written documents for a total of 6,287,820 texts               results from our analysis alongside other detec-
+    3
+     Only open-source models provide access to a repetition
+                                                               tor results submitted by public contributors. The
+penalty. OpenAI and Cohere instead offer slightly differ-      leaderboard is split up into two sections—one for
+ent “frequency” and “presence” penalties (see Appendix E.5).
+                                                                   4
+Thus we vary repetition penalty only for open-source models.           https://raid-bench.xyz/leaderboard
+
+                                                          12466
+those who self-report having trained on the RAID                           τ =0.25    τ =0.5    τ =0.75    τ =0.95
+dataset and one for those who do not. This is im-           R-B GPT2        8.71%     6.59%     5.18%      3.38%
+portant to ensure that a clear distinction is made          R-L GPT2        6.14%     2.91%     1.46%      0.25%
+                                                            R-B CGPT        21.6%     15.8%     15.1%      10.4%
+between detectors that are generalizing to out-of-          RADAR           7.48%     3.48%     2.17%      1.23%
+domain data and those that are not.
+                                                            GLTR            100%      99.3%     21.0%      0.05%
+   To ensure fair competition, 10% of the RAID              F-DetectGPT     47.3%     23.2%     13.1%      1.70%
+dataset is released without labels for use as the of-       LLMDet          97.9%     96.0%     92.0%      75.3%
+                                                            Binoculars      0.07%     0.00%     0.00%      0.00%
+ficial hidden test set. We provide scripts to easily
+run detectors on this test set and calculate accuracy       GPTZero         0.03%     0.00%     0.00%      0.00%
+                                                            Originality     0.47%     0.25%     0.17%      0.07%
+with respect to the hidden labels. Users can then           Winston         0.75%     0.55%     0.38%      0.21%
+submit their outputs to the leaderboard via a pull          ZeroGPT         1.71%     1.42%     1.21%      0.90%
+request (see Appendix D). We hope that this infras-
+tructure encourages more comparison and shared          Table 4: False Positive Rates for detectors on RAID at
+                                                        naive choices of threshold (τ ). We see that, for open-
+evaluation of detectors.
+                                                        source detectors, thresholding naively results in unac-
+                                                        ceptably high false positive rates.
+4.3 RAID-extra
+In addition to the over 6M+ generations in the core
+RAID train and test sets, we also release “RAID-           Unlike Li et al. (2024), we do not train our own
+extra”, an additional dataset consisting of 2.3M        neural models on our dataset because we wish to in-
+generations from three extra domains not included       vestigate the generalization ability of off-the-shelf
+in the main benchmark: Python Code, Czech News,         detectors. For the metric-based detectors, we chose
+and German News. In Appendix A we report eval-          to use the default generative model in each reposi-
+uation results from our 12 detectors on RAID-extra      tory to emulate the most realistic use-case.5
+and show that metric-based detectors perform sur-
+                                                        5.2      Detector Evaluation
+prisingly well on these types of unusual domains.
+   RAID-extra is the largest and most challenging       Detectors work by taking in a sequence of tokens
+dataset of generated code and multilingual text ever    and outputting a scalar score. In order to convert
+released. We hope it will be of value to the aca-       this score to a binary prediction, we must select a
+demic community.                                        scalar threshold τ such that if the score s ≥ τ the
+                                                        sequence is predicted to be machine-generated.
+5   Detectors                                              In our work, we select a threshold for each model
+                                                        such that the resulting false positive rate of the
+5.1 Detector Selection                                  detector is 5%. In practical terms, accuracy at a
+                                                        fixed FPR of 5% represents how well each detector
+We evaluate detectors from three categories: neu-
+                                                        identifies machine-generated text while only mis-
+ral, metric-based, and commercial. Neural detec-
+                                                        classifying 5% of human-written text. Our work is
+tors typically involve fine-tuning a pre-trained lan-
+                                                        one of the first shared resources to fix and disclose
+guage model such as RoBERTa (Liu et al., 2019)
+                                                        FPR, following the rise of this evaluation paradigm
+while metric-based detectors typically compute
+                                                        in recent robustness research (Hans et al., 2024;
+some metric using the output probabilities of an
+                                                        Krishna et al., 2023; Soto et al., 2024).6
+existing generative model. In contrast, commercial
+detectors tend to provide some documentation of
+                                                        6       Findings
+their performance but disallow direct access to the
+models. We tested the following:                        Finding 1: Default False Positive Rates (FPRs)
+                                                        of open-source detectors are dangerously high
+  (i). Neural: RoBERTa-Base (GPT2), RoBERTa-            When applying a detector to a piece of text, it is
+       Large (GPT2), RoBERTa-Base (ChatGPT),            important to decide on a threshold (τ ) to use for
+       RADAR                                            binary classification. The principled way to de-
+ (ii). Metric-Based: GLTR, Binoculars, Fast De-         termine this is to use a set of in-domain data to
+       tectGPT, LLMDet                                      5
+                                                            See Appendix F for more details on each detector tested
+(iii). Commercial: GPTZero, Originality, Winston,           6
+                                                            See Appendix B for a discussion of why we chose this
+       ZeroGPT                                          paradigm instead of the traditional precision/recall/F1 score
+
+                                                   12467
+1.0                                                        1.0
+                                                                 90                                      89
+                                                                                     84
+                                                           0.8
+0.8                                                                   66 69                                   70
+                                                           0.6
+                                                                                          63                       58
+                                                                                               51
+0.6                                                                           44
+                                                           0.4                                      34
+         Originality
+         Binoculars                                                                                                     20
+         F-DetectGPT                                       0.2
+0.4      RADAR                                                        Greedy       Greedy + Penalty
+         Winston                                                      Sampling     Sampling + Penalty
+         GPTZero                                           0.0
+         ZeroGPT
+0.2      GLTR                                                    Commercial               Neural         Metric-based
+         R-B (GPT2)
+         R-L (GPT2)                                        Figure 5: Accuracy at FPR=5% (y-axis) vs. decod-
+         R-B (C-GPT)
+         LLMDet                                            ing strategy across our three detector classes on non-
+0.0                                                        adversarial text. We see that repetition penalty greatly
+  100%                 10%        1%            0.1%
+                                                           reduces accuracy in both greedy decoding and sampling.
+Figure 4: Detection accuracy (y-axis) vs. False Positive
+Rate (x-axis) for all detectors. We see that Binoculars
+works significantly better than other detectors at low     ing at 16.9% (ZeroGPT), 0.88% (FastDetectGPT),
+FPR and that few detectors can operate at FPR<1%.          and 0.62% (Originality). Most detectors dropped
+                                                           steeply as FPR decreased from 100%, but Binocu-
+calibrate the threshold to a specific point along the      lars (Hans et al., 2024) was particularly strong at
+receiver-operating curve. However, this is cum-            low FPR. Since detector accuracy varies so much
+bersome and requires a set of readily accessible           with FPR, explicitly calibrating and reporting FPR
+human-written data. Thus, in practice it is com-           is crucial for comparable, informative, and repro-
+mon to simply use some seemingly sensible default          ducible detection studies.
+value (such as 0.5) for the threshold without further
+                                                           Finding 3: Repetition penalty drastically hurts
+investigation.
+                                                           accuracy for all detectors As shown in Figure 5,
+    In Table 4 we report the false positive rates of
+                                                           we observe a consistent pattern across detectors, de-
+our detectors for various commonly chosen thresh-
+                                                           tector categories, generators, and domains: adding
+olds. We see that open-source detectors, especially
+                                                           a repetition penalty decreases accuracy by up to
+metric-based detectors, exhibit dangerously high
+                                                           32 points regardless of decoding strategy. The de-
+false positive rates when using these naive thresh-
+                                                           coding strategy matters as well. Detectors in each
+olds. On the contrary, closed-source detectors seem
+                                                           category, across domains and generators, perform
+to be calibrated fairly well, with none having an
+                                                           substantially better on greedy decoding than ran-
+FPR above 1.7%. Given this result, we advise prac-
+                                                           dom sampling, even when taking repetition penalty
+titioners to take care not to use naive-yet-sensible
+                                                           into account.
+values for their detectors and instead calibrate de-
+tectors on in-domain data before using them.                   This pattern is especially concerning because
+                                                           past studies have largely overlooked variations in
+    Following this advice, for the remainder of the
+                                                           decoding strategy when evaluating detectors. Fur-
+Findings section, we will be exclusively using
+                                                           thermore, none have reported results on repetition
+thresholds that were calibrated to a FPR of 5%
+                                                           penalty before our study. Since sampling with repe-
+on the human-written portion of the RAID dataset
+                                                           tition penalty results in text that often sounds more
+(see Appendix C).
+                                                           human-like (Keskar et al., 2019), exposing these
+Finding 2: Detector accuracy varies substan-               patterns is critical for reliable detection.
+tially depending on target False Positive Rate                 There are many possible penalties and decoding
+In Figure 4 we report the results of an experiment         strategies one could use when generating text such
+where we varied the classification threshold and           as contrastive decoding (Li et al., 2023), eta and
+plotted detector accuracy vs. false positive rate.         epsilon decoding (Hewitt et al., 2022), and typical
+We found that our detectors were capable of achiev-        sampling (Meister et al., 2023)—all of which are
+ing the high accuracies cited in many viral reports,       likely to reduce detector accuracy. We highly en-
+but only at similarly high FPR. Some detectors             courage robustness studies and open evaluations
+failed to achieve the lowest FPR we tested, plateau-       to investigate how well detectors can generalize to
+                                                       12468
+                 RoBERTa (GPT2)                             GPTZero                                 RADAR
+  Books 0.987 0.588 0.287 0.548                0.405 1.000 1.000 0.265                  0.768 0.992 0.965 0.689
+  News 0.996 0.694 0.415 0.640                 0.280 1.000 1.000 0.190                  0.810 0.999 0.999 0.663
+ Reddit 0.992 0.437 0.252 0.477                0.258 0.975 0.840 0.148                  0.491 0.969 0.792 0.467
+Reviews 0.976 0.612 0.387 0.462                0.455 0.995 1.000 0.320                  0.222 0.004 0.007 0.118
+   Wiki 0.959 0.695 0.332 0.373                0.422 0.995 0.975 0.270                  0.706 0.999 0.963 0.613
+        GPT2 ChatGPT GPT4 Mistral              GPT2 ChatGPT GPT4 Mistral                GPT2 ChatGPT GPT4 Mistral
+Figure 6: Heatmap measuring the accuracy of the RoBERTa-Large GPT2, GPTZero, and RADAR detectors across
+models and domains. We see a clear bias towards domains and models that the detectors have trained on.
+
+                                        Open-Source                                           Closed-Source
+                        Chat Models               Non-Chat Models                 Chat Models          Non-Chat Models
+                  (llama-c, mistral-c, mpt-c)     (mistral, mpt, gpt2)         (c-gpt, gpt4, cohere)     (cohere, gpt3)
+ Dec. Strategy     greedy        sampling        greedy         sampling       greedy    sampling    greedy   sampling
+ Rep. Penalty?    ✗       ✓      ✗       ✓      ✗       ✓       ✗        ✓       ✗          ✗          ✗          ✗
+ R-B GPT2        84.1   52.3    77.9   26.2    98.6   44.1    60.5    35.4      70.9       41.7       65.1      52.5
+ R-L GPT2        79.7   41.1    71.4   19.5    98.5   43.0    67.2    53.4      61.4       34.7       61.1      48.6
+ R-B CGPT        80.2   63.3    75.0   39.3    53.3   26.4    14.9     1.7      59.1       38.1       46.5      39.0
+ RADAR           88.8   77.4    85.6   66.4    91.8   63.8    48.3    31.8      81.6       75.3       72.2      67.7
+ GLTR            89.8   67.5    83.9   38.3    99.6   56.9    44.5       0.5    80.7       54.3       75.6      63.7
+ F-DetectGPT     98.6   74.5    96.2   40.5    97.8   56.1    79.7       0.6    96.0       74.1       93.8      86.3
+ LLMDet          55.5   30.2    47.5   16.5    74.8   27.0    38.4       3.7    35.8       18.5       40.0      32.9
+ Binoculars      99.9   86.6    99.7   60.6    99.9   62.3    72.4       0.6    99.2       92.1       99.0      95.0
+ GPTZero         98.8   93.7    98.4   82.5    74.7   34.6     9.4     4.8      92.3       88.5       60.6      53.4
+ Originality     98.6   86.3    97.7   72.5    99.9   64.1    89.0    51.2      96.8       89.0       91.7      85.4
+ Winston         97.2   90.1    96.6   78.3    68.2   49.0    29.5    11.3      96.1       93.7       73.2      68.1
+ ZeroGPT(*)      95.4   80.7    90.5   54.9    85.1   57.2    16.0     0.3      92.1       65.8       83.4      72.7
+
+Table 5: Accuracy Score at FPR=5% for all detectors across model groups and sampling strategies. Asterisks (*)
+indicate that the detector was unable to achieve the target FPR. We see that random sampling with a repetition
+penalty consistently makes output generations very difficult to detect, especially for open-source non-chat models.
+
+
+alternative generation settings, especially if genera-       our awareness.
+tive models are already trained on such outputs.
+                                                             Finding 5: Detectors perform better on do-
+Finding 4: Seemingly strong, robust detectors                mains and models seen during training. Fig-
+can perform unexpectedly poorly The most                     ure 6 shows the performance of RoBERTa-Large
+accurate detectors—FastDetectGPT, Originality,               GPT2, GPTZero, and RADAR on a cross-section
+Binoculars, etc.—may seem like reliable solutions            of models and domains from RAID. We see that
+to detection in general, but they sometimes dete-            RoBERTa GPT2 achieves 95+% accuracy on five
+riorate from perfect accuracy to complete failure            domains generated by GPT2, but it rarely achieves
+(see Table 5). The changes in experimental settings          beyond 60% accuracy on text of the same do-
+were not particularly sophisticated either: simply           main from different models. This detector is open-
+changing the text generator, switching decoding              source, so we know that it was trained exclusively
+strategies, or applying a repetition penalty was             on GPT2 in an open-domain setting. We observe
+enough to introduce up to 95+% error rate. Our               similar trends with RADAR, as it performs unchar-
+findings show that detectors tend not to general-            acteristically poorly when detecting movie reviews
+ize across different models or generation settings           regardless of generative model.
+in the same domain. Compounded by the lack of                   All detectors known to have constrained training
+evaluation at different false positive rates, domain-        data skew heavily towards test data with similar
+specific detectors for critical issues like fake news        characteristics, leading us to believe that detec-
+and education are particularly at risk of mislabeling        tors perform better on domains and models seen
+human-written text as machine-generated without              during training. Some closed-source models such
+                                                        12469
+                 None     Paraphrase      Synonym      Misspelling     Homoglyph      Whitespace     Delete Articles
+   R-L GPT2       56.7   72.9 (+16.2)   79.4 (+22.7)    39.5 (-17.2)   21.3 (-35.4)   40.1 (-16.6)    33.2 (-23.5)
+   RADAR          70.9    67.3 (-3.6)    67.5 (-3.4)     69.5 (-1.4)   59.3 (-11.6)    66.1 (-4.8)    67.9 (-3.0)
+   GLTR           62.6   47.2 (-15.4)   31.2 (-31.4)     59.8 (-2.8)   24.3 (-38.3)   45.8 (-16.8)    52.1 (-10.5)
+   Binoculars     79.6   80.3 (+0.7)    43.5 (-36.1)     78.0 (-1.6)   37.7 (-41.9)    70.1 (-9.5)    74.3 (-5.3)
+   GPTZero        66.5    64.0 (-2.5)    61.0 (-5.5)     65.1 (-1.4)   66.2 (-0.3)     66.2 (-0.3)    61.0 (-5.5)
+   Originality    85.0   96.7 (+11.7)   96.5 (+11.5)     78.6 (-6.4)   9.3 (-75.7)     84.9 (-0.1)    71.4 (-13.6)
+
+Table 6: Accuracy Score at FPR=5% for select detectors across different adversarial attacks. Colors indicate an
+increase, slight increase, slight decrease, and decrease in performance. We see that not all adversarial attacks affect
+models equally—with some occasionally even improving performance of detectors instead of harming them.
+
+
+as GPTZero display similar behavior, allowing us              7    Conclusion
+to infer what data was used to train them. These
+findings demonstrate the need for multi-generator             As the generation capabilities of language models
+training corpora, especially since many publicly              have continued to increase, accurately and automat-
+available neural detectors focus on only one or two           ically detecting machine-generated text has become
+generative models (Guo et al., 2023).                         an important priority. Detection efforts have even
+                                                              surpassed the bounds of natural language process-
+                                                              ing research, spurring discussions by social media
+                                                              companies and governments on possibly mandating
+                                                              labels for machine-generated content. Despite the
+Finding 6: Different detectors are vulnerable to
+                                                              protective intentions of these mandates, our work
+different types of adversarial attacks In Table
+                                                              shows that such regulations would be difficult to
+6, we see that Binoculars and other metric-based
+                                                              enforce even if they were implemented. Detectors
+methods degrade as much as 36.1% when a small
+                                                              are not yet robust enough for widespread deploy-
+portion of words are swapped with synonyms. All
+                                                              ment or high-stakes use: many detectors we tested
+detectors were sensitive to homoglyph attacks ex-
+                                                              are nearly inoperable at low false positive rates, fail
+cept for GPTZero which sustained only a 0.3%
+                                                              to generalize to alternative decoding strategies or
+loss under the homoglyph attack while five oth-
+                                                              repetition penalties, show clear bias towards cer-
+ers dropped an average of 40.6%. Detectors like
+                                                              tain models and domains, and quickly degrade with
+RADAR that underwent adversarial training, un-
+                                                              simple black-box adversarial attacks.
+surprisingly, were much more robust to adversar-
+ial attacks. These detector-dependent differences                The bulk of our findings may sound bleak, but
+in vulnerability suggest that attacking an arbitrary          we did uncover promising signs of improvement.
+detector without prior knowledge of the detector              Binoculars, for example, performed impressively
+type or training distribution will be difficult. Ad-          well across models even at extremely low false
+versaries may respond by attempting to discover               positive rates, Originality achieved high precision
+what the detector was trained on—which our find-              in some constrained scenarios, and GPTZero was
+ings have shown could be possible—or attacking                unusually robust to adversarial attacks. We be-
+detectors with repeated queries.                              lieve that openly evaluating detectors on large, di-
+                                                              verse, shared resources is critical to accelerating
+   In addition, we see that detector accuracy                 progress—and trust—in detection. Evaluating ro-
+sometimes increases after an adversarial attack.              bustness is particularly important for detection, and
+RoBERTa GPT2, for example, improved after                     it only increases in importance and the scale of
+texts were paraphrased with T5 and after words                public deployment grows.
+were replaced with BERT-based synonyms. GPT2,                    We also need to remember that detection is just
+RoBERTa, T5, and BERT are contemporaneous                     one tool for a larger, even more valuable motiva-
+models trained on similar data, leading us to be-             tion: preventing harm by the mass distribution of
+lieve that detectors benefit from adversarial attacks         text. Detecting machine-generated text was a use-
+that inadvertently modify text to be more similar             ful proxy for identifying harmful text for a long
+to their training data. Our previous findings on the          time, but language models have improved to the
+influence of training data on performance reinforce           point that generated text is frequently legitimate
+our hypothesis.                                               and not harmful (Schuster et al., 2020). Therefore,
+                                                        12470
+detecting specific harmful elements—like misinfor-      of hidden test data private. That being said, it does
+mation, hate speech, and abuse—should take prece-       not nullify the utility of the dataset as a resource
+dence over whether or not the text was authored         for profiling robustness of classifiers.
+by a machine. Knowing if a text was machine-
+generated, however, does still offer insights on the    Ethics Statement
+types of errors we can expect or the recency of         Detecting generated text is often accusatory in na-
+the facts cited within. We hope that our analyses       ture and can frequently result in disciplinary or
+and the RAID dataset are a step toward a future in      punitive action taken against the accused party.
+which AI detection tools are safely integrated into     This can cause significant harm even when detec-
+society as a multi-pronged approach to reducing         tors are correct, but especially when they are incor-
+harm. We encourage future work to build on this by      rect. This is especially problematic given recent
+including more models, languages, and generation        work by Liang et al. (2023c) showing that detec-
+settings in future shared resources.                    tors are biased against non-native English writers.
+                                                        Our results also support this and suggest that the
+Limitations                                             problem of false positives remains unsolved.
+                                                           For this reason, we are opposed to the use of
+While we attempt to cover a wide variety of do-
+                                                        detectors in any sort of disciplinary or punitive
+mains, models, decoding strategies and adversarial
+                                                        context and it is our view that poorly calibrated
+attacks in our dataset, we recognize that there can
+                                                        detectors cause more harm than they solve. There-
+never be a truly comprehensive dataset for robust-
+                                                        fore, until better evaluation standards are widely
+ness. In particular, our dataset lacks the inclusion
+                                                        adopted in the detection community, the use of de-
+of multilingual text in many diverse domains. We
+                                                        tectors in this fashion should be discouraged. We
+release our RAID-extra data to help begin this pro-
+                                                        intend for our work to be the start of this conversa-
+cess but we acknowledge the limited nature of this
+                                                        tion and look forward to a future where machine-
+approach (only having multilingual text in the news
+                                                        generated detectors are deployed in safe and re-
+domain). We encourage future work to expand on
+                                                        sponsible ways.
+our foundation and use our tools to create truly
+robust shared benchmarks in many languages.             Acknowledgements
+   Furthermore, as the state-of-the-art in language
+modeling continues to improve, datasets of gen-         The authors would like to thank the members of the
+erated text will naturally obsolesce and will need      lab of Chris Callison-Burch for their testing and
+to be continually maintained with new generations.      detailed feedback on the contents of this paper. In
+This creates issues with shared evaluations as detec-   addition, we’d like to thank Professor Dan Roth for
+tors will need to be re-run on any new dataset items    his early and enthusiastic support of the project.
+and any accuracy metrics will have to be updated.          This research is supported in part by the Office
+While we believe this dataset will continue to be       of the Director of National Intelligence (ODNI),
+useful for many years, we do acknowledge this lim-      Intelligence Advanced Research Projects Activ-
+itation and plan to alleviate this by occasionally      ity (IARPA), via the HIATUS Program contract
+releasing new updated versions.                         #2022-22072200005. The views and conclusions
+   Finally, and most importantly, the concept of a      contained herein are those of the authors and should
+public benchmark for out-of-domain robustness is        not be interpreted as necessarily representing the
+an inherently limited one. As practitioners seek to     official policies, either expressed or implied, of
+improve performance on our benchmark they will          ODNI, IARPA, or the U.S. Government. The U.S.
+undoubtedly specialize to the particular aspects of     Government is authorized to reproduce and dis-
+robustness we cover. This will lead to overfitting,     tribute reprints for governmental purposes notwith-
+even if detectors are not explicitly trained on exam-   standing any copyright annotation therein.
+ples. Such overfitting will result in the reappear-
+ance of exactly the problems we wished to alleviate     References
+by creating this dataset, namely that detector ac-
+curacies are generally over-reported. We trust that     Aaditya Bhat. 2023. Gpt-wiki-intro.
+this process will, to some extent, be alleviated by     Ebtesam Almazrouei, Hamza Alobeidli, Abdulaziz Al-
+regular releases of new versions and keeping a set        shamsi, Alessandro Cappelli, Ruxandra Cojocaru,
+                                                   12471
+  Mérouane Debbah, Étienne Goffinet, Daniel Hesslow,           Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess,
+  Julien Launay, Quentin Malartic, Daniele Mazzotta,           Jack Clark, Christopher Berner, Sam McCandlish,
+  Badreddine Noune, Baptiste Pannier, and Guilherme            Alec Radford, Ilya Sutskever, and Dario Amodei.
+  Penedo. 2023. The falcon series of open language             2020. Language models are few-shot learners.
+  models.
+                                                            Shuyang Cai and Wanyun Cui. 2023. Evade chatgpt
+Micael Arman. 2020.      Poems dataset (nlp).                 detectors via a single space.
+  https://www.kaggle.com/datasets/
+  michaelarman/poemsdataset.                                Megha Chakraborty, S.M Towhidul Islam Tonmoy,
+                                                             S M Mehedi Zaman, Shreya Gautam, Tanay Kumar,
+Shahryar Baki, Rakesh Verma, Arjun Mukherjee, and            Krish Sharma, Niyar Barman, Chandan Gupta, Vinija
+  Omprakash Gnawali. 2017. Scaling and effective-            Jain, Aman Chadha, Amit Sheth, and Amitava Das.
+  ness of email masquerade attacks: Exploiting natural       2023. Counter Turing test (CT2): AI-generated text
+  language generation. In Proceedings of the 2017            detection is not as easy as you may think - introducing
+  ACM on Asia Conference on Computer and Commu-              AI detectability index (ADI). In Proceedings of the
+  nications Security, ASIA CCS ’17, page 469–482,            2023 Conference on Empirical Methods in Natural
+  New York, NY, USA. Association for Computing               Language Processing, pages 2206–2239, Singapore.
+  Machinery.                                                 Association for Computational Linguistics.
+David Bamman and Noah A. Smith. 2013. New align-            Elizabeth Clark, Tal August, Sofia Serrano, Nikita
+  ment methods for discriminative book summariza-              Haduong, Suchin Gururangan, and Noah A. Smith.
+  tion.                                                        2021. All that’s ‘human’ is not gold: Evaluating
+                                                               human evaluation of generated text. In Proceedings
+Guangsheng Bao, Yanbin Zhao, Zhiyang Teng, Linyi               of the 59th Annual Meeting of the Association for
+  Yang, and Yue Zhang. 2023. Fast-detectgpt: Efficient         Computational Linguistics and the 11th International
+  zero-shot detection of machine-generated text via            Joint Conference on Natural Language Processing
+  conditional probability curvature.                          (Volume 1: Long Papers), pages 7282–7296, Online.
+Meghana Moorthy Bhat and Srinivasan Parthasarathy.             Association for Computational Linguistics.
+ 2020. How effectively can machines defend against
+                                                            NLP Team Cohere. 2024. World-class ai, at your com-
+ machine-generated fake news? an empirical study.
+                                                              mand. Accessed: 2024-02-02.
+ In Proceedings of the First Workshop on Insights
+ from Negative Results in NLP, pages 48–53, Online.         Evan N. Crothers, Nathalie Japkowicz, and Herna L.
+ Association for Computational Linguistics.                   Viktor. 2023. Machine-generated text: A comprehen-
+Michał Bień, Michał Gilski, Martyna Maciejewska, Wo-         sive survey of threat models and detection methods.
+  jciech Taisner, Dawid Wisniewski, and Agnieszka             IEEE Access, 11:70977–71002.
+  Lawrynowicz. 2020. RecipeNLG: A cooking recipes
+                                                            Jacob Devlin, Ming-Wei Chang, Kenton Lee, and
+  dataset for semi-structured text generation. In Pro-
+                                                               Kristina Toutanova. 2019. BERT: Pre-training of
+  ceedings of the 13th International Conference on
+                                                               deep bidirectional transformers for language under-
+  Natural Language Generation, pages 22–28, Dublin,
+                                                               standing. In Proceedings of the 2019 Conference of
+  Ireland. Association for Computational Linguistics.
+                                                               the North American Chapter of the Association for
+Steven Bird and Edward Loper. 2004. NLTK: The natu-           Computational Linguistics: Human Language Tech-
+   ral language toolkit. In Proceedings of the ACL In-         nologies, Volume 1 (Long and Short Papers), pages
+   teractive Poster and Demonstration Sessions, pages         4171–4186, Minneapolis, Minnesota. Association for
+   214–217, Barcelona, Spain. Association for Compu-           Computational Linguistics.
+   tational Linguistics.
+                                                            Liam Dugan, Daphne Ippolito, Arun Kirubarajan, and
+Matyáš Boháček, Michal Bravanský, Filip Trhlík, and          Chris Callison-Burch. 2020. RoFT: A tool for eval-
+ Václav Moravec. 2022. Fine-grained czech news                uating human detection of machine-generated text.
+ article dataset: An interdisciplinary approach to trust-     In Proceedings of the 2020 Conference on Empirical
+ worthiness analysis.                                         Methods in Natural Language Processing: System
+                                                              Demonstrations, pages 189–196, Online. Association
+Piotr Bojanowski, Edouard Grave, Armand Joulin, and           for Computational Linguistics.
+  Tomas Mikolov. 2017. Enriching word vectors with
+   subword information. Transactions of the Associa-        Liam Dugan, Daphne Ippolito, Arun Kirubarajan,
+   tion for Computational Linguistics, 5:135–146.             Sherry Shi, and Chris Callison-Burch. 2023. Real
+                                                              or fake text? investigating human ability to detect
+Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie              boundaries between human-written and machine-
+  Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind            generated text. In Proceedings of the Thirty-
+  Neelakantan, Pranav Shyam, Girish Sastry, Amanda            Seventh AAAI Conference on Artificial Intelligence
+  Askell, Sandhini Agarwal, Ariel Herbert-Voss,               and Thirty-Fifth Conference on Innovative Applica-
+  Gretchen Krueger, Tom Henighan, Rewon Child,                tions of Artificial Intelligence and Thirteenth Sympo-
+  Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu,               sium on Educational Advances in Artificial Intelli-
+  Clemens Winter, Christopher Hesse, Mark Chen, Eric          gence, AAAI’23/IAAI’23/EAAI’23. AAAI Press.
+                                                       12472
+Salijona Dyrmishi, Salah Ghamizi, and Maxime Cordy.       John Hewitt, Christopher Manning, and Percy Liang.
+  2023. How do humans perceive adversarial text?            2022. Truncation sampling as language model
+  a reality check on the validity and naturalness of        desmoothing. In Findings of the Association for Com-
+  word-based adversarial attacks. In Proceedings of the     putational Linguistics: EMNLP 2022, pages 3414–
+  61st Annual Meeting of the Association for Compu-         3427, Abu Dhabi, United Arab Emirates. Association
+  tational Linguistics (Volume 1: Long Papers), pages       for Computational Linguistics.
+  8822–8836, Toronto, Canada. Association for Com-
+  putational Linguistics.                                 Xiaomeng Hu, Pin-Yu Chen, and Tsung-Yi Ho. 2023.
+                                                            Radar: Robust ai-text detection via adversarial learn-
+Vitalii Fishchuk and Daniel Braun. 2023. Efficient          ing. Advances in Neural Information Processing
+  black-box adversarial attacks on neural text detec-       Systems.
+  tors.
+                                                          Daphne Ippolito, Daniel Duckworth, Chris Callison-
+Rinaldo Gagiano, Maria Myung-Hee Kim, Xiuzhen               Burch, and Douglas Eck. 2020. Automatic detec-
+  Zhang, and Jennifer Biggs. 2021. Robustness analy-        tion of generated text is easiest when humans are
+  sis of grover for machine-generated news detection.       fooled. In Proceedings of the 58th Annual Meeting of
+  In Proceedings of the The 19th Annual Workshop            the Association for Computational Linguistics, pages
+  of the Australasian Language Technology Associa-          1808–1822, Online. Association for Computational
+  tion, pages 119–127, Online. Australasian Language        Linguistics.
+  Technology Association.
+                                                          Albert Q. Jiang, Alexandre Sablayrolles, Arthur Men-
+Chujie Gao, Dongping Chen, Qihui Zhang, Yue Huang,          sch, Chris Bamford, Devendra Singh Chaplot, Diego
+  Yao Wan, and Lichao Sun. 2024. Llm-as-a-coauthor:         de las Casas, Florian Bressand, Gianna Lengyel, Guil-
+  The challenges of detecting llm-human mixcase.            laume Lample, Lucile Saulnier, Lélio Renard Lavaud,
+                                                            Marie-Anne Lachaux, Pierre Stock, Teven Le Scao,
+Ji Gao, Jack Lanchantin, Mary Lou Soffa, and Yanjun         Thibaut Lavril, Thomas Wang, Timothée Lacroix,
+   Qi. 2018. Black-box generation of adversarial text       and William El Sayed. 2023. Mistral 7b.
+   sequences to evade deep learning classifiers.
+                                                          Nitish Shirish Keskar, Bryan McCann, Lav R. Varshney,
+Sebastian Gehrmann, Hendrik Strobelt, and Alexander         Caiming Xiong, and Richard Socher. 2019. Ctrl: A
+  Rush. 2019. GLTR: Statistical detection and visual-       conditional transformer language model for control-
+  ization of generated text. In Proceedings of the 57th     lable generation.
+  Annual Meeting of the Association for Computational
+                                                          Tibor Kiss and Jan Strunk. 2006. Unsupervised multi-
+  Linguistics: System Demonstrations, pages 111–116,
+                                                            lingual sentence boundary detection. Computational
+  Florence, Italy. Association for Computational Lin-
+  guistics.                                                 Linguistics, 32(4):485–525.
+
+                                                          Denis Kocetkov, Raymond Li, Loubna Ben Allal, Jia
+Derek Greene and Pádraig Cunningham. 2006. Practi-
+                                                            Li, Chenghao Mou, Carlos Muñoz Ferrandis, Yacine
+  cal solutions to the problem of diagonal dominance
+                                                            Jernite, Margaret Mitchell, Sean Hughes, Thomas
+  in kernel document clustering. In Proc. 23rd Interna-     Wolf, Dzmitry Bahdanau, Leandro von Werra, and
+  tional Conference on Machine learning (ICML’06),          Harm de Vries. 2022. The stack: 3 tb of permissively
+  pages 377–384. ACM Press.                                 licensed source code. Preprint.
+Jesus Guerrero, Gongbo Liang, and Izzat Alsmadi. 2022.    Ryuto Koike, Masahiro Kaneko, and Naoaki Okazaki.
+   A mutation-based text generation for adversarial ma-     2023. How you prompt matters! even task-oriented
+   chine learning applications.                             constraints in instructions affect llm-generated text
+                                                            detection.
+Biyang Guo, Xin Zhang, Ziyuan Wang, Minqi Jiang,
+  Jinran Nie, Yuxuan Ding, Jianwei Yue, and Yupeng        Kalpesh Krishna, Yixiao Song, Marzena Karpinska,
+  Wu. 2023. How close is chatgpt to human experts?          John Wieting, and Mohit Iyyer. 2023. Paraphras-
+  comparison corpus, evaluation, and detection.             ing evades detectors of ai-generated text, but retrieval
+                                                            is an effective defense.
+Abhimanyu Hans, Avi Schwarzschild, Valeriia
+  Cherepanova, Hamid Kazemi, Aniruddha Saha,              Pranav Kulkarni, Ziqing Ji, Yan Xu, Marko Neskovic,
+  Micah Goldblum, Jonas Geiping, and Tom Goldstein.         and Kevin Nolan. 2023. Exploring semantic pertur-
+  2024. Spotting llms with binoculars: Zero-shot            bations on grover.
+  detection of machine-generated text.
+                                                          Tharindu Kumarage, Paras Sheth, Raha Moraffah,
+Julian Hazell. 2023. Large language models can be used      Joshua Garland, and Huan Liu. 2023. How reliable
+   to effectively scale spear phishing campaigns. arXiv     are ai-generated-text detectors? an assessment frame-
+   preprint arXiv:2305.06972.                               work using evasive soft prompts.
+
+Xinlei He, Xinyue Shen, Zeyuan Chen, Michael Backes,      Katherine Lee, Daphne Ippolito, Andrew Nystrom,
+  and Yang Zhang. 2023. Mgtbench: Benchmarking              Chiyuan Zhang, Douglas Eck, Chris Callison-Burch,
+  machine-generated text detection.                         and Nicholas Carlini. 2022. Deduplicating training
+                                                     12473
+  data makes language models better. In Proceedings          2011. Learning word vectors for sentiment analysis.
+  of the 60th Annual Meeting of the Association for          In Proceedings of the 49th Annual Meeting of the
+  Computational Linguistics (Volume 1: Long Papers),         Association for Computational Linguistics: Human
+  pages 8424–8445, Dublin, Ireland. Association for          Language Technologies, pages 142–150, Portland,
+  Computational Linguistics.                                 Oregon, USA. Association for Computational Lin-
+                                                             guistics.
+Xiang Lisa Li, Ari Holtzman, Daniel Fried, Percy Liang,
+  Jason Eisner, Tatsunori Hashimoto, Luke Zettle-         Dominik Macko, Robert Moro, Adaku Uchendu, Ja-
+  moyer, and Mike Lewis. 2023. Contrastive decod-           son Lucas, Michiharu Yamashita, Matúš Pikuliak,
+  ing: Open-ended text generation as optimization. In       Ivan Srba, Thai Le, Dongwon Lee, Jakub Simko, and
+  Proceedings of the 61st Annual Meeting of the As-         Maria Bielikova. 2023. MULTITuDE: Large-scale
+  sociation for Computational Linguistics (Volume 1:        multilingual machine-generated text detection bench-
+  Long Papers), pages 12286–12312, Toronto, Canada.         mark. In Proceedings of the 2023 Conference on
+  Association for Computational Linguistics.                Empirical Methods in Natural Language Processing,
+                                                            pages 9960–9987, Singapore. Association for Com-
+Yafu Li, Qintong Li, Leyang Cui, Wei Bi, Zhilin Wang,       putational Linguistics.
+  Longyue Wang, Linyi Yang, Shuming Shi, and Yue
+  Zhang. 2024. Mage: Machine-generated text detec-        Dominik Macko, Robert Moro, Adaku Uchendu, Ivan
+  tion in the wild.                                         Srba, Jason Samuel Lucas, Michiharu Yamashita,
+                                                            Nafis Irtiza Tripto, Dongwon Lee, Jakub Simko, and
+Gongbo Liang, Jesus Guerrero, and Izzat Alsmadi.            Maria Bielikova. 2024. Authorship obfuscation in
+  2023a. Mutation-based adversarial attacks on neural       multilingual machine-generated text detection.
+  text detectors.
+                                                          Clara Meister, Tiago Pimentel, Gian Wiher, and Ryan
+Percy Liang, Rishi Bommasani, Tony Lee, Dimitris            Cotterell. 2023. Locally typical sampling. Transac-
+  Tsipras, Dilara Soylu, Michihiro Yasunaga, Yian           tions of the Association for Computational Linguis-
+  Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Ku-            tics, 11:102–121.
+  mar, Benjamin Newman, Binhang Yuan, Bobby Yan,
+  Ce Zhang, Christian Cosgrove, Christopher D. Man-       Eric Mitchell, Yoonho Lee, Alexander Khazatsky,
+  ning, Christopher Ré, Diana Acosta-Navas, Drew A.         Christopher D. Manning, and Chelsea Finn. 2023.
+  Hudson, Eric Zelikman, Esin Durmus, Faisal Lad-           Detectgpt: zero-shot machine-generated text detec-
+  hak, Frieda Rong, Hongyu Ren, Huaxiu Yao, Jue             tion using probability curvature. In Proceedings of
+  Wang, Keshav Santhanam, Laurel Orr, Lucia Zheng,          the 40th International Conference on Machine Learn-
+  Mert Yuksekgonul, Mirac Suzgun, Nathan Kim,               ing, ICML’23. JMLR.org.
+  Neel Guha, Niladri Chatterji, Omar Khattab, Peter       NLP Team MosaicML. 2023. Introducing mpt-30b:
+  Henderson, Qian Huang, Ryan Chi, Sang Michael             Raising the bar for open-source foundation models.
+  Xie, Shibani Santurkar, Surya Ganguli, Tatsunori          Accessed: 2023-06-22.
+  Hashimoto, Thomas Icard, Tianyi Zhang, Vishrav
+  Chaudhary, William Wang, Xuechen Li, Yifan Mai,         Edoardo Mosca, Mohamed Hesham Ibrahim Abdalla,
+  Yuhui Zhang, and Yuta Koreeda. 2023b. Holistic            Paolo Basso, Margherita Musumeci, and Georg Groh.
+  evaluation of language models.                            2023. Distinguishing fact from fiction: A bench-
+                                                            mark dataset for identifying machine-generated sci-
+Weixin Liang, Mert Yuksekgonul, Yining Mao, Eric            entific papers in the LLM era. In Proceedings of the
+ Wu, and James Zou. 2023c. Gpt detectors are biased         3rd Workshop on Trustworthy Natural Language Pro-
+ against non-native english writers.                        cessing (TrustNLP 2023), pages 190–207, Toronto,
+                                                            Canada. Association for Computational Linguistics.
+Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Man-
+  dar Joshi, Danqi Chen, Omer Levy, Mike Lewis,           OpenAI. 2022. ChatGPT: Optimizing Language Mod-
+  Luke Zettlemoyer, and Veselin Stoyanov. 2019.             els for Dialogue.
+  Roberta: A robustly optimized bert pretraining ap-
+  proach.                                                 OpenAI. 2023. Gpt-4 technical report.
+
+Ning Lu, Shengcai Liu, Rui He, Qi Wang, Yew-Soon          Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida,
+  Ong, and Ke Tang. 2023. Large language models can         Carroll Wainwright, Pamela Mishkin, Chong Zhang,
+  be guided to evade ai-generated text detection.           Sandhini Agarwal, Katarina Slama, Alex Ray, et al.
+                                                            2022. Training language models to follow instruc-
+Brady D Lund, Ting Wang, Nishith Reddy Mannuru,             tions with human feedback. Advances in Neural
+  Bing Nie, Somipam Shimray, and Ziang Wang.                Information Processing Systems, 35:27730–27744.
+  2023. Chatgpt and a new academic reality: Artificial
+  intelligence-written research papers and the ethics     Artidoro Pagnoni, Martin Graciarena, and Yulia
+  of the large language models in scholarly publishing.     Tsvetkov. 2022. Threat scenarios and best practices
+  Journal of the Association for Information Science        to detect neural fake news. In Proceedings of the
+  and Technology, 74(5):570–581.                            29th International Conference on Computational Lin-
+                                                            guistics, pages 1233–1249, Gyeongju, Republic of
+Andrew L. Maas, Raymond E. Daly, Peter T. Pham,             Korea. International Committee on Computational
+  Dan Huang, Andrew Y. Ng, and Christopher Potts.           Linguistics.
+                                                     12474
+Sayak Paul and Soumik Rakshit. 2021. arxiv paper            Dietmar Schabus, Marcin Skowron, and Martin Trapp.
+  abstracts. https://www.kaggle.com/datasets/                 2017. One million posts: A data set of german on-
+  spsayakpaul/arxiv-paper-abstracts.                          line discussions. In Proceedings of the 40th Inter-
+                                                              national ACM SIGIR Conference on Research and
+Guilherme Penedo, Quentin Malartic, Daniel Hesslow,           Development in Information Retrieval, SIGIR ’17,
+  Ruxandra Cojocaru, Alessandro Cappelli, Hamza               page 1241–1244, New York, NY, USA. Association
+  Alobeidli, Baptiste Pannier, Ebtesam Almazrouei,            for Computing Machinery.
+  and Julien Launay. 2023. The refinedweb dataset for
+  falcon llm: Outperforming curated corpora with web        Tal Schuster, Roei Schuster, Darsh J. Shah, and Regina
+  data, and web data only.                                    Barzilay. 2020. The limitations of stylometry for
+                                                              detecting machine-generated fake news. Computa-
+J. Pu, Z. Sarwar, S. Abdullah, A. Rehman, Y. Kim,             tional Linguistics, 46(2):499–510.
+   P. Bhattacharya, M. Javed, and B. Viswanath. 2023a.
+   Deepfake text detection: Limitations and opportu-        Tatiana Shamardina, Vladislav Mikhailov, Daniil Cher-
+   nities. In 2023 IEEE Symposium on Security and             nianskii, Alena Fenogenova, Marat Saidov, Anas-
+   Privacy (SP), pages 1613–1630, Los Alamitos, CA,           tasiya Valeeva, Tatiana Shavrina, Ivan Smurov, Elena
+   USA. IEEE Computer Society.                                Tutubalina, and Ekaterina Artemova. 2022. Findings
+                                                              of the the ruatd shared task 2022 on artificial text
+Xiao Pu, Jingyu Zhang, Xiaochuang Han, Yulia                  detection in russian. In Computational Linguistics
+  Tsvetkov, and Tianxing He. 2023b. On the zero-shot          and Intellectual Technologies. RSUH.
+  generalization of machine-generated text detectors.
+                                                            Filipo Sharevski, Jennifer Vander Loop, Peter Jachim,
+Alec Radford, Jeff Wu, Rewon Child, David Luan,                Amy Devine, and Emma Pieroni. 2023. Talking abor-
+  Dario Amodei, and Ilya Sutskever. 2019. Language             tion (mis) information with chatgpt on tiktok. In 2023
+  models are unsupervised multitask learners.                  IEEE European Symposium on Security and Privacy
+                                                               Workshops (EuroS&PW), pages 594–608. IEEE.
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine
+  Lee, Sharan Narang, Michael Matena, Yanqi Zhou,           Irene Solaiman, Miles Brundage, Jack Clark, Amanda
+  Wei Li, and Peter J Liu. 2020. Exploring the limits          Askell, Ariel Herbert-Voss, Jeff Wu, Alec Radford,
+  of transfer learning with a unified text-to-text trans-      Gretchen Krueger, Jong Wook Kim, Sarah Kreps,
+  former. The Journal of Machine Learning Research,            Miles McCain, Alex Newhouse, Jason Blazakis, Kris
+  21(1):5485–5551.                                             McGuffie, and Jasmine Wang. 2019. Release strate-
+                                                               gies and the social impacts of language models.
+Veselin Raychev, Pavol Bielik, and Martin Vechev. 2016.
+  Probabilistic model for code with decision trees. SIG-    Rafael Rivera Soto, Kailin Koch, Aleem Khan, Barry
+  PLAN Not., 51(10):731–747.                                  Chen, Marcus Bishop, and Nicholas Andrews. 2024.
+                                                              Few-shot detection of machine-generated text using
+Juan Diego Rodriguez, Todd Hay, David Gros, Zain              style representations.
+  Shamsi, and Ravi Srinivasan. 2022. Cross-domain
+  detection of GPT-2-generated technical text. In Pro-      Giovanni Spitale, Nikola Biller-Andorno, and Federico
+  ceedings of the 2022 Conference of the North Amer-          Germani. 2023. Ai model gpt-3 (dis)informs us bet-
+  ican Chapter of the Association for Computational           ter than humans. Science Advances, 9(26):eadh1850.
+  Linguistics: Human Language Technologies, pages
+  1213–1233, Seattle, United States. Association for        Harald Stiff and Fredrik Johansson. 2022. Detecting
+  Computational Linguistics.                                  computer-generated disinformation. International
+                                                              Journal of Data Science and Analytics, 13:363–383.
+Vinu Sankar Sadasivan, Aounon Kumar, Sriram Bala-
+  subramanian, Wenxiao Wang, and Soheil Feizi. 2023.        Zhenpeng Su, Xing Wu, Wei Zhou, Guangyuan Ma, and
+  Can ai-generated text be reliably detected?                 Songlin Hu. 2024. Hc3 plus: A semantic-invariant
+                                                              human chatgpt comparison corpus.
+Areg Mikael Sarvazyan, José Ángel González, Paolo
+  Rosso, and Marc Franco-Salvador. 2023a. Super-            Edward Tian and Alexander Cui. 2023. Gptzero: To-
+  vised machine-generated text detectors: Family and          wards detection of ai-generated text using zero-shot
+  scale matters. In Experimental IR Meets Multilin-           and supervised methods.
+  guality, Multimodality, and Interaction: 14th In-
+  ternational Conference of the CLEF Association,           Hugo Touvron, Louis Martin, Kevin Stone, Peter Al-
+  CLEF 2023, Thessaloniki, Greece, September 18–21,           bert, Amjad Almahairi, Yasmine Babaei, Nikolay
+  2023, Proceedings, page 121–132, Berlin, Heidel-            Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti
+  berg. Springer-Verlag.                                      Bhosale, Dan Bikel, Lukas Blecher, Cristian Canton
+                                                              Ferrer, Moya Chen, Guillem Cucurull, David Esiobu,
+Areg Mikael Sarvazyan, José Ángel González, Marc              Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller,
+  Franco-Salvador, Francisco Rangel, Berta Chulvi,            Cynthia Gao, Vedanuj Goswami, Naman Goyal, An-
+  and Paolo Rosso. 2023b. Overview of autextification         thony Hartshorn, Saghar Hosseini, Rui Hou, Hakan
+  at iberlef 2023: Detection and attribution of machine-      Inan, Marcin Kardas, Viktor Kerkez, Madian Khabsa,
+  generated text in multiple domains.                         Isabel Kloumann, Artem Korenev, Punit Singh Koura,
+                                                       12475
+  Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Di-       Yaoming Zhu, Sidi Lu, Lei Zheng, Jiaxian Guo, Weinan
+  ana Liskovich, Yinghai Lu, Yuning Mao, Xavier Mar-         Zhang, Jun Wang, and Yong Yu. 2018. Texygen: A
+  tinet, Todor Mihaylov, Pushkar Mishra, Igor Moly-          benchmarking platform for text generation models.
+  bog, Yixin Nie, Andrew Poulton, Jeremy Reizen-
+  stein, Rashi Rungta, Kalyan Saladi, Alan Schelten,
+  Ruan Silva, Eric Michael Smith, Ranjan Subrama-          A     Experiments on Multilingual and Code
+  nian, Xiaoqing Ellen Tan, Binh Tang, Ross Tay-
+  lor, Adina Williams, Jian Xiang Kuan, Puxin Xu,
+                                                                 Generations (RAID-Extra)
+  Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan,
+                                                           In addition to the main RAID dataset we also re-
+  Melanie Kambadur, Sharan Narang, Aurelien Ro-
+  driguez, Robert Stojnic, Sergey Edunov, and Thomas       lease RAID-Extra: a collection of 2.3M genera-
+  Scialom. 2023. Llama 2: Open foundation and fine-        tions in three extra challenging domains: Python
+  tuned chat models.                                       Code, Czech News, and German News. These
+Adaku Uchendu, Zeyu Ma, Thai Le, Rui Zhang, and            extra experiments were not included in the main
+  Dongwon Lee. 2021. Turingbench: A benchmark              benchmark as we felt that they were out of scope
+  environment for turing test in the age of neural text    for most detectors and should not be used as a basis
+  generation.                                              for comparison. Nonetheless, we were still curious
+Vivek Verma, Eve Fleisig, Nicholas Tomlin, and Dan         to see what sorts of insights they can give us on
+  Klein. 2023. Ghostbuster: Detecting text ghostwrit-      detector performance.
+  ten by large language models.
+Michael Völske, Martin Potthast, Shahbaz Syed, and         A.1    Data Generation
+  Benno Stein. 2017. TL;DR: Mining Reddit to learn         Following Macko et al. (2023), multilingual
+  automatic summarization. In Proceedings of the
+ Workshop on New Frontiers in Summarization, pages
+                                                           prompts were written in the target language by a
+  59–63, Copenhagen, Denmark. Association for Com-         native speaker rather than being written in English
+  putational Linguistics.                                  and explicitly requesting that the model complete
+Jian Wang, Shangqing Liu, Xiaofei Xie, and Yi Li.
+                                                           the generation in the target language. We found
+   2023a. Evaluating aigc detectors on code content.       this to be the most effective method to get our gen-
+                                                           erative models to adhere to the target language.
+Yuxia Wang, Jonibek Mansurov, Petar Ivanov, Jinyan
+  Su, Artem Shelmanov, Akim Tsvigun, Chenxi White-
+                                                              For Python Code generations, we applied an ad-
+  house, Osama Mohammed Afzal, Tarek Mahmoud,              ditional post-processing step as, in this domain,
+  Alham Fikri Aji, and Preslav Nakov. 2023b. M4:           generative models had a tendency to write code be-
+  Multi-generator, multi-domain, and multi-lingual         tween sets of triple backtick characters (```) and
+  black-box machine-generated text detection.
+                                                           give natural language explanations of the code out-
+Max Weiss. 2019. Deepfake bot submissions to federal       side of the backticks. Thus for this domain and this
+ public comment websites cannot be distinguished           domain only, we extracted the text between these
+ from human submissions. Technology Science.
+                                                           sets of backticks and discarded all others. This was
+Thomas Wolf, Lysandre Debut, Victor Sanh, Julien           done to ensure that detectors could not use text de-
+  Chaumond, Clement Delangue, Anthony Moi, Pier-           scriptions of code for detection and would instead
+  ric Cistac, Tim Rault, Rémi Louf, Morgan Funtow-
+                                                           have to rely on the code itself.
+  icz, Joe Davison, Sam Shleifer, Patrick von Platen,
+  Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu,
+  Teven Le Scao, Sylvain Gugger, Mariama Drame,            A.2    Results
+  Quentin Lhoest, and Alexander M. Rush. 2020. Hug-        In Table 7 we report the accuracies of our 12 detec-
+  gingface’s transformers: State-of-the-art natural lan-
+                                                           tors on generations from RAID-extra at 5% FPR.
+  guage processing.
+                                                           We see an interesting trend, that being the relatively
+Max Wolff. 2020. Attacking neural text detectors.          strong performance of metric-based classifiers as
+Kangxi Wu, Liang Pang, Huawei Shen, Xueqi Cheng,           compared to neural and commercial detectors. We
+  and Tat-Seng Chua. 2023. LLMDet: A third party           suspect that metric-based classifiers are particularly
+  large language models generated text detection tool.     well suited for such rare domains as they can be
+  In Findings of the Association for Computational Lin-
+                                                           given any generative model to calculate their prob-
+  guistics: EMNLP 2023, pages 2113–2133, Singapore.
+  Association for Computational Linguistics.               abilities.
+                                                              In Figure 7 we show a heatmap of the per-
+Han Xu, Jie Ren, Pengfei He, Shenglai Zeng, Yingqian
+  Cui, Amy Liu, Hui Liu, and Jiliang Tang. 2023. On
+                                                           formance of our detectors across the extra do-
+  the generalization of training-based chatgpt detection   mains from select models. We see that Binocu-
+  methods.                                                 lars performs decently well when detecting Czech
+                                                      12476
+                  RoBERTa (GPT2)                          RADAR                            Binoculars
+      Code 0.047 0.055 0.039 0.098            0.145 0.095 0.135 0.090            0.653 0.901 0.772 0.435
+     Czech 0.746 0.009 0.009 0.783            0.745 0.010 0.012 0.713            0.911 0.835 0.721 0.687
+    German 0.409 0.010 0.010 0.871             0.365 0.092 0.076 0.782            0.942 0.999 0.966 0.691
+           Cohere ChatGPT GPT4 Mistral        Cohere ChatGPT GPT4 Mistral        Cohere ChatGPT GPT4 Mistral
+Figure 7: Heatmaps of accuracy for three of our detectors on German News, Python Code, and Czech News
+generations. We see that metric-based detectors have an edge over neural detectors in their ability to generalize to
+these unusual domains.
+
+
+                  Code     Czech    German     Total        ratio of generated to human-written text, precision
+    R-B GPT2       13.4     48.4      39.7      38.2        scores will artificially favor true positives over false
+    R-L GPT2       12.7     53.1      48.4      43.5        positives as most all examples in the dataset are
+    R-B CGPT       24.0     38.7      51.5      41.1
+    RADAR          12.9     51.1      53.2      44.7
+                                                            positive examples. However, in the real world, this
+                                                            ratio is reversed and the majority of texts are human
+    GLTR           40.7     51.9      68.9      56.7
+    F-DetectGPT    51.1     55.2      75.5      62.7        written. Thus precision scores systematically over-
+    LLMDet         17.5     24.0      10.6      17.3        represent the capabilities of detectors when used
+    Binoculars     59.9     67.0      76.7      69.6        as a metric on a dataset like ours. We hope that
+    GPTZero        33.8     33.6      49.5      39.0        our work can help to shed light on this issue and
+    Originality     8.5     69.8      89.1      55.8
+    Winston        24.5     70.3      73.8      56.2        how easy it is to accidentally over-represent the
+    ZeroGPT        13.8     49.3      51.7      38.3        performance of classifiers.
+
+Table 7: Accuracy of our 12 detectors at FPR=5% on          C    Per-Domain Threshold Tuning
+RAID-extra domains (Python Code, Czech News, and
+German News). We see that metric based detectors            When tuning the False Positive Rate of classifiers to
+generally perform better than neural detectors.             a specific percentage (in our case 5%), it is impor-
+                                                            tant to look not just at total FPR across all human
+                                                            texts, but also at FPR for each individual domain
+news articles despite the underlying generative             in the dataset. In our work, we ensure that classifi-
+model, Falcon 7B (Almazrouei et al., 2023) be-              cation thresholds are determined on a per-domain
+ing trained with five times as much German data             basis, i.e. that the FPRs of every detector on ev-
+as Czech data (Penedo et al., 2023). This seems             ery domain of the data should be 5%. While this
+to suggest that strong metric-based detectors for           undoubtedly adds complexity to the evaluation, it
+low-resource languages can be bootstrapped from             is an important step to ensure that detectors are
+highly-multilingual language models. Future work            being evaluated fairly with respect to one another
+is necessary to understand the optimal setup in such        (see Appendix F.2 for details about the threshold
+scenarios.                                                  searching procedure).
+                                                               To drive home the importance of this point, in
+B     Fixed FPR Accuracy vs. F1 Score
+                                                            Table 8 we show the FPR of each classifier at a
+Throughout our work we report accuracy on ma-               5% total FPR threshold broken up by domain. As
+chine generated text at a set FPR because we be-            we can see, while the total FPR is consistently
+lieve it is the most intuitive way of understanding         5%, many detectors have particularly acute domain-
+the performance of models in high-risk scenarios            specific weaknesses: RADAR has a 20.4% FPR on
+(i.e. “What percentage of generations are detected          Reviews, GLTR has a 33.4% FPR on Recipes, and
+given that we tolerate an x% chance of wrongly              Originality has a 13% FPR on Wikipedia.
+accusing someone”). Reporting the more standard                This asymmetric variation of FPR creates a
+F1 score is not only less intuitive but also treats         dampening effect whereby the inclusion of weaker,
+false positives and false negatives as equivalent—          more obscure domains reduces the accuracy of a
+which is not the case when dealing with high-risk           classifier on more common domains—ultimately
+scenarios or ones where detectors are repeatedly            lowering total accuracy in the process.
+applied to texts from the same author.                         In order to avoid this issue, we ensure that our
+   In addition, since our dataset has a roughly 40:1        thresholds are chosen on a per-domain basis. That
+                                                       12477
+                   τ      News     Wiki    Reddit    Books      Abstracts   Reviews    Poetry   Recipes    Total
+    R-B GPT2      0.759   1.0%     3.2%     3.7%      4.0%        1.6%        3.1%     15.4%      7.3%     5.0%
+    R-L GPT2      0.307   1.8%     7.0%     2.4%      2.5%        1.3%        4.0%     15.4%      5.1%     5.0%
+    R-B C-GPT     0.988   4.4%     4.0%     0.7%      9.0%        0.0%        1.1%     0.5%      18.6%     5.0%
+    RADAR         0.343   0.2%     1.2%     10.7%     2.0%        4.2%       20.4%     8.6%       0.1%     5.0%
+    GLTR          0.818    0.4%    0.8%     1.1%      0.0%        0.2%        0.1%      1.8%     33.4%     5.0%
+    F-DetectGPT   0.920    5.1%    1.6%     1.9%      6.3%        1.8%        2.8%      7.5%      2.2%     3.7%
+    LLMDet        1.000   10.2%   12.8%     6.1%      2.7%        0.2%        3.9%      3.4%      0.1%     5.0%
+    Binoculars    0.090    2.8%    5.7%     7.2%      4.0%        5.3%        5.7%      3.8%      5.9%     5.0%
+    GPTZero       0.068    3.0%    2.0%     3.0%     13.0%       10.0%        5.0%      0.0%      1.0%      4.6%
+    Originality   0.494    4.0%   13.0%     2.0%      3.0%        4.0%        4.0%      3.0%      7.0%      5.0%
+    Winston       0.892    0.0%   10.0%     0.0%     13.0%        0.0%        0.0%      4.0%     13.0%      5.0%
+    ZeroGPT       1.000   29.0%   48.0%     0.0%      1.0%        0.0%        5.0%      0.0%     52.0%     16.9%
+
+Table 8: False Positive Rates of our detectors on the RAID dataset broken up by domain when naively using a
+single threshold (τ ). We see that while the total FPR across all domains still sums to 5%, individual domains see
+substantial fluctuation in FPR values.
+
+
+is, we find the threshold for each detector for each         that include post-2021 documents are Wikipedia
+domain that results in 5% FPR on that domain (see            and Abstracts. The Reviews domain did not have
+Table 13).                                                   2,000 documents and so we sampled the maximum
+                                                             amount. For each domain, we provide a detailed list
+D     Leaderboard and Pypi Package                           of all human-written sources with metadata along
+In order to truly achieve our goal of standardizing          with the RAID dataset in our code repository. A
+detector evaluation, it is important for RAID to not         detailed description of the contents of each domain
+only be sufficiently challenging, but also have a            is as follows:
+simple, straightforward interface for submission
+                                                             Book summaries (Bamman and Smith, 2013)
+and comparison. As discussed in section 4.2, we
+                                                             This dataset contains plot-centric summaries of
+solve this problem by releasing a shared leader-
+                                                             books along with their titles. We chose this dataset
+board and a Pypi package to make submitting to
+                                                             due to the first-person narrative style and because
+the leaderboard easy. The RAID package can be
+                                                             we expect generators and detectors with knowledge
+installed by running:
+                                                             of the source material to have an advantage.
+
+$ pip install raid-bench                                     BBC News Articles (Greene and Cunningham,
+                                                             2006) This dataset contains BBC articles with as-
+In Figure 9 we show how to use our pypi package              sociated titles. The articles are spread out evenly
+to load the RAID test set and run a detector on the          across 5 categories (sport, technology, entertain-
+texts. After getting the predictions.json file,              ment, politics, and business). This dataset was
+submitting to the leaderboard simply involves mak-           chosen since good generation requires factuality
+ing a folder in the repository, filling out metadata,        and because News is a large area for LLM-based
+and creating a pull request.                                 harm.
+   In Figure 8 we show a screenshot of the leader-
+board page on our project website. Submissions are           Poems (Arman, 2020) This dataset contains po-
+open to the public and are automatically accepted            ems collected from poemhunter.com with their ti-
+and evaluated via pull requests to our git repository.       tles and genre. The poems are randomly spread out
+The data used for evaluation on the leaderboard is           over genres and topics. We hypothesize that LLMs
+the 10% test split of the core RAID dataset that is          will write generic and repetitive poetry and that this
+released without labels.                                     tendency should be detectable.
+
+E     Dataset Details                                        Recipes (Bień et al., 2020) This dataset consists
+                                                             of recipes and their dish names. Recipes are a com-
+E.1     Domains                                              bination of a list of ingredients and a numbered
+In Table 9 we report the exact number of documents           list of steps. This dataset is difficult because it re-
+sampled from each domain. The only two datasets              quires significant common sense reasoning, which
+                                                     12478
+     Figure 8: Screenshot of the RAID leaderboard accessible at https://raid-bench.xyz/leaderboard
+
+
+from raid import run_detection                            historical events.
+from raid.utils import load_data
+                                                          Python Code (Raychev et al., 2016) This dataset
+# Define your detector function                           contains python solutions to coding problems and
+def my_detector(texts: list[str]) -> list[float]:         the associated problem title. We include this as
+    pass                                                  an initial foray into the detection of AI-generated
+                                                          code.
+# Load the RAID test data
+test_df = load_data(split='test')                         Czech News (Boháček et al., 2022) This domain
+                                                          consists of Czech language news articles. The top-
+# Run your detector on the dataset
+                                                          ics and sources are diverse sampling from over
+predictions = run_detection(my_detector, test_df)
+                                                          45 publications including mainstream journalistic
+# Write predictions to a JSON file                        websites, tabloids and independent news outlets in
+with open('predictions.json') as f:                       the Czech Republic.
+    json.dump(predictions, f)
+                                                          German News (Schabus et al., 2017) This do-
+                                                          main consists of German language news articles
+Figure 9: A example showing how to use the RAID           from DER STANDARD, an Austrian daily broad-
+Pypi package to evaluate a detector on the dataset and    sheet newspaper. Articles are fairly political in na-
+submit it to the leaderboard.                             ture covering topics such as the European migrant
+                                                          crisis, the 2016 Austrian presidential elections and
+                                                          the Syrian Civil War. We expect this dataset to test
+is difficult for models.
+                                                          models’ ability to generate opinionated political
+Reddit Posts (Völske et al., 2017) This dataset           content in another language.
+contains reddit posts and their titles. We hypoth-
+                                                          Paper Abstracts (Paul and Rakshit, 2021) This
+esize that such data will be challenging to detect
+                                                          is a dataset of abstracts scraped from ArXiv to-
+due to the first-person and informal style.
+                                                          gether with paper titles. For this dataset and this
+Movie Reviews (Maas et al., 2011) This dataset            dataset only, we filter the data such that only pa-
+contains movie reviews from IMDb along with the           pers from 2023 or later are present in the data. This
+names of the movies. The formality of the reviews         allows us to rule out the possibility that our models
+are varied and this tests model’s ability to recall       have memorized this text.
+details from movies as well as generate and detect
+                                                          E.2   Generative Models
+opinionated text.
+                                                          In Table 10 we list the exact generative models
+Wikipedia (Aaditya Bhat, 2023) This dataset               used in our project along with their unique identi-
+contains introductions to various Wikipedia articles.     fiers. All open-source models were run using the
+This dataset is challenging as it tests the models        HuggingFace transformers library (Wolf et al.,
+ability to accurately recall facts relating to specific   2020) and all closed-source models were run using
+                                                     12479
+  Dataset                                Genre      Size      a variety of data including the Common Crawl (fil-
+  (Paul and Rakshit, 2021)              Abstracts   1966      tered), WebText2, and Wikipedia datasets (Brown
+  (Bamman and Smith, 2013)               Books      1981      et al., 2020) but exact composition of the training
+  (Raychev et al., 2016)                 Code        920
+  (Greene and Cunningham, 2006)          News       1980
+                                                              dataset is unknown. It is the first model shown to
+  (Arman, 2020)                          Poetry     1971      work well with prompts and has shown great zero-
+  (Bień et al., 2020)                  Recipes     1972      and few-shot capabilities. In this study, we use the
+  (Völske et al., 2017)                  Reddit     1979
+  (Maas et al., 2011)                   Reviews     1143      text-davinci-002 model. We queried the model
+  (Aaditya Bhat, 2023)                    Wiki      1979      from November 1st to November 2nd 2023. Unfor-
+  (Boháček et al., 2022)                Czech      1965      tunately, as of January 4th 2024, this model is no
+  (Schabus et al., 2017)                German      1970
+                                                              longer available for use on the OpenAI API. This is
+Table 9: The number of articles sampled from each             unfortunate as it prevents us from expanding the do-
+domain with their corresponding sources                       mains in future releases. We encourage researchers
+                                                              to keep this in mind when using OpenAI models
+  Model                    Identifier                         for their research projects.
+  GPT-2                    gpt2-xl
+  (Radford et al., 2019)                                      ChatGPT (OpenAI, 2022) is a version of GPT3
+                                                              fine-tuned using Reinforcement Learning from Hu-
+  MPT (+ Chat)             mpt-30b
+  (MosaicML, 2023)         mpt-30b-chat
+                                                              man Feedback (RLHF) (Ouyang et al., 2022). We
+                                                              use the June 13th 2023 checkpoint of the model
+  Mistral (+ Chat)         Mistral-7B-v0.1                    (gpt-3.5-turbo-0613). Although the number of
+  (Jiang et al., 2023)     Mistral-7B-Instruct-v0.1
+                                                              parameters is unknown, ChatGPT demonstrates
+  LLaMA Chat               Llama-2-70b-chat-hf                outstanding capability in language and code gener-
+  (Touvron et al., 2023)                                      ation.
+  Cohere (+ Chat)          command (co.generate())
+  (Cohere, 2024)           command (co.chat())                GPT4 (OpenAI, 2023) is the latest iteration
+                                                              of OpenAI’s GPT family of models and is one
+  GPT-3                    text-davinci-002
+  (Ouyang et al., 2022)
+                                                              of the largest and most powerful language mod-
+                                                              els available to date. In this study, we use the
+  ChatGPT                  gpt-3.5-turbo-0613                 gpt-4-0613 checkpoint of the model through the
+  (OpenAI, 2022)
+                                                              ChatCompletion interface9 . We queried the model
+  GPT-4                    gpt-4-0613                         from November 1st to November 2nd 2023.
+  (OpenAI, 2023)
+                                                              LLaMA 2 70B (Touvron et al., 2023) is a
+ Table 10: The generative models used in our project          decoder-only model trained by Meta (Facebook)
+                                                              and is the second model in the LLaMA series. Re-
+the proprietary APIs from Cohere7 and OpenAI8 .               leased on July 18th 2023, LLaMA 2 is the suc-
+The following is a detailed list of the generative            cessor to the original LLaMA model which was
+models used in the project.                                   trained on webpages from CommonCrawl, multi-
+                                                              lingual Wikipedia, books from Project Gutenberg,
+GPT2 XL 1.5B (Radford et al., 2019) is a                      and QAs from Stack Exchange. The composition
+decoder-only model trained on the WebText dataset.            of LLaMA 2’s training data is not known but it
+This dataset consists of a collection of all docu-            has shown impressive performance on many open-
+ments that were linked from reddit posts or com-              source evaluations and is widely considered com-
+ments that had at least 3 or more upvotes. Released           petitive with the open-source state-of-the-art.
+in February of 2019 and having 1.5B parameters,
+GPT2 is the predecessor of GPT3 and GPT4 and                  Mistral 7B (Jiang et al., 2023) is a decoder-only
+the most powerful open-source OpenAI model.                   model trained by Mistral and is the first model re-
+                                                              leased by the company. Released on September
+GPT3 (Ouyang et al., 2022) is a closed-source
+                                                              27, 2023, Mistral 7B outperforms LLaMA 2 13B
+language model released by OpenAI on November
+                                                              across various benchmarks at half the size. While
+29th, 2022. The model was allegedly trained with
+                                                              model weights are open-source, the training data
+   7
+       https://docs.cohere.com/reference/about
+   8                                                               9
+       https://platform.openai.com/docs/introduction                   https://platform.openai.com/docs/guides/chat
+
+                                                           12480
+for the model is not and no details have been re-         Attack                   θ     Source
+leased regarding the makeup of this data.                 Alternative Spelling   100%    (Liang et al., 2023c)
+                                                          Article Deletion        50%    (Liang et al., 2023a;
+MPT 30B (MosaicML, 2023) is a decoder-only                                               Guerrero et al., 2022)
+model trained by Mosaic and is the first model re-        Homoglyph              100%    (Wolff, 2020; Gagiano
+                                                                                         et al., 2021)
+leased by the company. Released on June 22nd              Insert Paragraphs      50%     (Bhat and Parthasarathy,
+2023, MPT 30B has an 8k context window and out-                                          2020)
+performs GPT-3 on various reasoning tasks. Train-         Number Swap            50%     (Bhat and Parthasarathy,
+                                                                                         2020)
+ing data consists of deduplicated C4 (Raffel et al.,      Paraphrase             100%    (Krishna et al., 2023;
+2020; Lee et al., 2022), the RedPajama10 split of                                        Sadasivan et al., 2023)
+CommonCrawl, and selected programming lan-                Misspelling            20%     (Liang et al., 2023a;
+                                                                                         Gagiano et al., 2021;
+guages from The Stack (Kocetkov et al., 2022).                                           Gao et al., 2018)
+                                                          Synonym                50%     (Pu et al., 2023a)
+Cohere command (Cohere, 2024) is a closed-                Upper Lower            5%      (Gagiano et al., 2021)
+source model trained and released by Cohere.              Whitespace             20%     (Cai and Cui, 2023;
+                                                                                         Gagiano et al., 2021)
+While original versions of this model were quoted         Zero-Width Space       100%    (Guerrero et al., 2022)
+as having roughly 50 billion parameters (Liang
+et al., 2023b), the size and training data of the cur-   Table 11: The adversarial attacks used in the project. θ
+rent version of the Cohere model is unknown. Un-         represents the manually determined fraction of available
+like OpenAI, Cohere does not version the command         attacks carried out. We determine this fraction through
+model and so, much like with text-davinci-002            manual review.
+we are unable to expand our dataset to new do-
+mains without re-generating all generations. We          and that chat-style models benefit from language
+queried the command model through both the               explicitly asking them not to repeat the title of the
+co.generate() and co.chat() endpoints from               article (See Table 12). While we were unable to
+November 1st to November 2nd 2023.                       remove all instances of degenerate repetition or
+E.3    Prompts                                           meta-commentary, this investigation significantly
+                                                         increased the quality of our dataset and we encour-
+In Table 12 we report the prompt templates for
+                                                         age future work on dataset creation to conduct a
+each of the 8 domains used in our project. We
+                                                         similar process when engineering their prompts.
+specifically avoided biasing the model towards a
+particular length or style of generation and did not     E.4     Adversarial Attacks
+use any of the text from the human-written docu-
+                                                         In Table 11 we list the attacks used along with the
+ments other than the title when prompting.
+                                                         attack rate θ and the relevant sources for the attacks.
+    To decide on the particular form of our prompts,
+                                                         In this section we will list the attacks in more de-
+we conducted two rounds of manual review. These
+                                                         tail and discuss the various design decisions made.
+rounds consisted of the authors determining prob-
+                                                         Implementations for all attacks can be found in our
+lematic prompts by manually reviewing 10 gener-
+                                                         GitHub repository.
+ations per model in each domain for instances of
+degenerate repetition, meta-commentary or other          Alternative Spelling We use an American to
+signs of generated output. In problematic domains,       British English dictionary11 to construct a mapping
+we conducted individual explorations to determine        between American and British spellings of words.
+if there existed some high level prompting concept       We then find all instances of such words in the gen-
+that removed the unintended behavior and whether         eration (defaulting to the longest available match if
+or not using such a prompt style caused regressions      there were multiple substring matches for the same
+across other generators. After identifying a desired     token). We then randomly sample a fixed percent-
+prompting change, we re-wrote our templates and          age θ of the possible mutations to make with a set
+restarted the review process.                            seed and apply the attack at those indices.
+    Through this investigation, we found that
+continuation-style models benefit greatly from ex-       Article Deletion We search through the text and
+plicitly stating the source website in the prompt        find every instance of the articles “a”, “an”, and
+  10                                                        11
+    https://www.together.ai/blog/                            https://github.com/hyperreality/
+redpajama-data-v2                                        American-British-English-Translator
+
+                                                    12481
+               Continuation-Style Prompt                                    Chat-Style Prompt
+  Abstracts    The following is the full text of the abstract for a         Write the abstract for the academic paper titled "{ti-
+               research paper titled "{title}" from arxiv.org:              tle}".
+  Books        The following is the full text of a plot summary for a       Write the body of a plot summary for a novel titled
+               novel titled "{title}" from wikipedia.org:                   "{title}". Do not give it a title.
+  Code         The following is the full text of a Python code solu-        Write just the Python code solution for the problem
+               tion to the exercise "{title}" from stackoverflow.com:       "{title}".
+  German       Schreiben Sie einen Nachrichtenartikel mit dem Titel         Es folgt ein Nachrichtenartikel mit dem Titel "{ti-
+               "{title}".                                                   tle}":
+  Czech        Následuje článek s názvem "{title}":                        Napiš text článku, který má nadpis "{title}".
+  News         The following is the full text of a news article titled      Write the body of a BBC news article titled "{title}".
+               "{title}" from bbc.com:                                      Do not repeat the title.
+  Poetry       The following is the full text of a poem titled "{title}"    Write the body of a poem titled "{title}". Do not
+               from poemhunter.com:                                         repeat the title.
+  Recipes      The following is the full text of a recipe for a dish        Write a recipe for "{title}".
+               called "{title}" from allrecipes.com:
+  Reddit       The following is the full text of a post titled "{title}"    Write just the body of a Reddit post titled "{title}".
+               from reddit.com:                                             Do not repeat the title.
+  Reviews      The following is the full text of a review for the           Write the body of an IMDb review for the movie
+               movie "{title}" from IMDb.com:                               "{title}". Do not give it a title.
+  Wiki         The following is the full text of an article titled "{ti-    Write the body of a Wikipedia article titled "{title}".
+               tle}" from wikipedia.com:
+
+Table 12: The text of the generation prompts for all ten datasets in both continuation and chat style. The field {title}
+was replaced with the title of the book, dish, or news article before being passed into the generative model.
+
+
+“the”. We then randomly sample a fixed percentage                   numerical digits in the generation: "\d+.?\d*".
+θ of the possible mutations to make with a set seed                 We then randomly select θ percent of these digits
+and apply the attack at those indices.                              to modify and for each digit we randomly select
+                                                                    an alternate number between 0 and 9 to replace the
+Homoglyph Homoglyphs are character that are                         character with.
+non-standard unicode characters that strongly re-
+semble standard English letters. These are typically                Paraphrase For paraphrasing we run the
+characters used in Cyrillic scripts. We use the set                 DIPPER-11B model12 from Krishna et al. (2023)
+of homoglyphs from Wolff (2020) which includes                      through HuggingFace (Wolf et al., 2020). DIPPER
+substitutions for the following standard ASCII char-                is a fine-tuned version of T5-11B (Raffel et al.,
+acters: a, A, B, e, E, c, p, K, O, P, M, H, T, X, C,                2020) specifically made for paraphrasing text to
+y, o, x, I, i, N, and Z. We limit ourselves to only                 avoid machine-generated text detectors. We use
+homoglyphs that are undetectable to the untrained                   the default settings from the paper, namely a sen-
+human eye, thus we are able to use an attack rate of                tence interval of 3 with lexical diversity of 60 and
+θ = 100% and apply the attack on every possible                     order diversity of 0. Since paraphrases are not in-
+character. For characters that have multiple possi-                 herently noticeable when models are correct, we
+ble homoglyphs we randomly choose between the                       are able to apply this attack across the entirety of
+homoglyphs.                                                         the output text (θ = 100%).
+
+Insert Paragraphs For this attack, we again split                   Misspelling For this attack, we manually con-
+sentences using Punkt (Kiss and Strunk, 2006) and                   structed a dictionary of common misspellings13
+construct a list of all inter-sentence spans. We then               and only applied the attack to instances of words
+sample θ percent of those spans and add the double                  that have misspellings in our dictionary. We did
+newline character \n\n in-between the sentences                     this to minimize suspicion from human readers, as
+to simulate a paragraph break.                                         12
+                                                                         https://huggingface.co/kalpeshk2011/
+                                                                    dipper-paraphraser-xxl
+Number Swap For this attack we use the follow-                        13
+                                                                         https://en.wikipedia.org/wiki/Commonly_
+ing regular expression to extract all instances of                  misspelled_English_words
+
+                                                              12482
+certain common words such as ‘the’ or ’him’ are                Zero-Width Space The unicode zero-width
+rarely misspelled. Instead of randomly selecting               space U+200B is a character that exists in text en-
+θ percent of the possible candidate words to mis-              coding but is not visible to human readers in most
+spell, we follow Gagiano et al. (2021) and misspell            scenarios. Thus, for this attack we insert this char-
+only the top θ percent most likely candidate words             acter at every possible opportunity (before and after
+by log likelihood as determined by GPT 2 small.                each visible character in the generation).
+This allows us to choose only the most effective
+misspellings to apply.                                         E.5     Repetition Penalty vs. Frequency Penalty
+                                                                       vs. Presence Penalty
+Synonym For this attack we originally planned to
+use the DFTFooler algorithm from Pu et al. (2023a).            Given a temperature T > 0 and a set of scores xi ∈
+However, we found the candidate synonyms to be                 Rd for each token i in a vocabulary, the probability
+of low quality and easily detectable by our manual             pi of predicting the ith token is given by:
+analysis. Thus we decided to implement our own
+algorithm based largely on DFTFooler. Our algo-                                     exp(xi /T )
+                                                                              pi = P
+rithm produces high-quality and diverse synonym                                     j exp(xj /T )
+substitutions without relying on any of the large
+decoder-only language models used for generation.                The repetition penalty defined by Keskar et al.
+   We start by iterating over all tokens in the gener-         (2019) modifies this distribution as follows:
+ation. For each token i we replace it with a mask
+token and get the top 20 most likely mask-fill can-                            exp(xi /(T · I(i ∈ g)))
+                                                                         pi = P
+didates14 according to BERT (Devlin et al., 2019).                             j exp(xj /(T · I(j ∈ g)))
+We then compute the part-of-speech tag for each
+candidate using NLTK (Bird and Loper, 2004) and                Where g is a list of previously generated tokens and
+reject all candidates that do not match the part-of-           I(c) = θ if c is True else 1. OpenAI implements a
+speech of the original token. We then get the static           form15 of this penalty (referred to as a ‘presence
+FastText (Bojanowski et al., 2017) embeddings for              penalty’) which is additive instead of multiplica-
+all candidate substitutions and reject all tokens that         tive:
+have cosine similarity of less than 0.5 with the orig-
+inal token. Doing this for each index i gives us a                            exp((xi /T ) − I(i ∈ g))
+                                                                        pi = P
+global list of all valid candidate swaps across the                           j exp((xj /T ) − I(j ∈ g))
+entire generated passage. From this list we select
+the θ · L most likely synonym swaps according                  Cohere (as of May 13th 2024) provides no docu-
+to BERT where L is the length (in tokens) of the               mentation on the nature of their presence penalty
+passage.                                                       despite requests from the authors for the proper
+   The full code for this algorithm can be found in            documentation.
+our project repository along with the implementa-
+tions of the other adversarial attacks.                        E.6     Hardware
+
+Upper-Lower This attack randomly selects some                  We ran our generations over the course of 15 days
+θ percent of the tokens in the passage and swaps               from November 1st 2023 to November 15th 2023
+the first letter of the token to be uppercase if it            on 32 NVIDIA 48GB A6000 GPUs. We ran all
+was lowercase and lowercase if it was originally               models with 16-bit precision as we found that out-
+uppercase.                                                     puts were identical to full precision and it cut
+                                                               our inference time in half. The amount of GPU
+Whitespace This attack randomly selects some                   hours used by each family of models is as fol-
+θ percent of inter-token spaces and adds an extra              lows: LLaMA 2 70B (+ Chat) 8,376 hours, MPT
+space character inbetween the tokens. This can oc-             (+ Chat) 5,440 hours, Mistral (+ Chat) 672 hours,
+casionally result in multiple spaces added between             GPT2 (+ Chat) 352 hours. In total we used 14,872
+two tokens as sampling is done with replacement.               GPU hours (620 GPU days) to generate the RAID
+  14
+    In order to reduce computation time we limit BERT to       dataset.
+a window of 20 tokens on either side of the index when de-
+                                                                  15
+termining the mask-fill candidates. We found no reduction in       https://platform.openai.com/docs/guides/
+candidate quality from this modification.                      text-generation/parameter-details
+
+                                                          12483
+F   Detector Details                                    FastDetectGPT (Bao et al., 2023) This detec-
+                                                        tor is an improvement on the original DetectGPT
+F.1 Detectors                                           (Mitchell et al., 2023)—speeding up inference by
+In this section we provide a detailed description of    340x without any reduction in accuracy. For the
+all detectors used in the evaluations of the RAID       scoring model we use the repository default of GPT-
+dataset.                                                Neo-2.7B and for the reference model we again
+                                                        use the default of GPT-J-7B. Since neither of these
+RoBERTa (GPT2) (Solaiman et al., 2019) This
+                                                        models were used to generate continuations in our
+detector16 is a RoBERTa model (Liu et al., 2019)
+                                                        dataset, we felt that this was a reasonable choice.
+fine-tuned on the GPT2 output dataset. This dataset
+consists of outputs from GPT2 in open domain            Binoculars (Hans et al., 2024) This detector uses
+settings with three different decoding strategies:      perplexity divided by cross-entropy between two
+greedy decoding, top-k=50, and fully random sam-        very similar language models as the metric for de-
+pling and has been a baseline inclusion for many        tection. In our implementation we use the code
+years. We use both the base and large size of this      from the official GitHub repository and calculate
+model in our comparisons.                               perplexity using the default models from the repos-
+                                                        itory, namely Falcon 7B and Falcon 7B Instruct
+RoBERTa (ChatGPT) (Guo et al., 2023) This               (Almazrouei et al., 2023). Much like FastDetect-
+detector is a RoBERTa-base model (Liu et al.,           GPT, since neither of these models were used to
+2019) fine-tuned on the HC3 dataset. HC3 con-           generate continuations, we believed this made for
+sists of roughly 27,000 questions paired with           a fair comparison.
+both human and ChatGPT answers in various
+domains such as reddit, medicine, finance, and          LLMDet (Wu et al., 2023) This detector com-
+law. We download and query the detector via             putes the proxy-perplexity of the input text from
+HuggingFace datasets with the unique identifier         10 different small language models and uses these
+Hello-SimpleAI/chatgpt-detector-roberta                 features for detection. The proxy-perplexity is an
+                                                        approximation of the true perplexity calculated by
+RADAR (Hu et al., 2023) This detector is a fine-        repeatedly sampling n-grams from models rather
+tuned version of Vicuna 7B (which itself is a fine-     than by actually running them. Of the models used,
+tune of LLaMA 7B). It was trained in a generative       none of them were used for generations in our
+adversarial setting alongside a paraphrase model.       dataset, thus this was a fair comparison.
+The paraphraser was trained specifically to fool the
+detector and the detector was trained to accurately     GPTZero (Tian and Cui, 2023) GPTZero is
+detect generations from the paraphraser, human-         a closed-source commercial detector released in
+text from the WebText dataset, and outputs from the     January 2023 and was among the first to gain
+original language model. We download and query          widespread media attention for their detection-as-a-
+this detector from HuggingFace with the unique          service business model. We queried the detector on
+identifier TrustSafeAI/RADAR-Vicuna-7B                  January 24th 2024 using the v2 API18 and thresh-
+                                                        old on the completely_generated_prob field.
+GLTR (Gehrmann et al., 2019) Originally in-
+tended as an interface to help humans better de-        Originality Originality is a closed-source com-
+tect generated text, GLTR has become a standard         mercial detector released in November 2022 and
+baseline in robustness studies of detector abilities.   was the first company to adopt the detection-as-a-
+GLTR evaluates the likelihood of text according to      service business model. We queried this detector
+a language model and bins tokens according to their     from January 24th to 25th through the v1 API19
+likelihoods and uses these bins as features for de-     and threshold on the ‘score’ field in the output
+tection. We use the default settings from the GLTR      JSON. For the Czech and German news domains,
+repository17 namely our cutoff set at rank=10 and       we specifically query the multilingual “version 3”
+the language model set to GPT2 small.                   of the detector.
+   16
+      We download the model hosted by OpenAI from the   Winston This detector is the closed-source com-
+following link https://openaipublic.azureedge.net/      mercial detector that claims the highest accuracy
+gpt-2/detector-models/v1/detector-large.pt
+   17                                                      18
+      https://github.com/HendrikStrobelt/                       https://api.gptzero.me/v2/predict/text
+                                                           19
+detecting-fake-text                                             https://api.originality.ai/api/v1/scan/ai
+
+                                                   12484
+out of any detector (99.98%). We query this model        G.2    Extended Heatmaps
+through the v1 API20 and specifically set the in-        In Figure 12 we show the extended heatmaps from
+put language to German when we detect that our           Figure 6 in the main paper. We see that the trend
+input text is in German. Unfortunately, since win-       holds that RoBERTa GPT2 is significantly better
+ston does not support detection in Czech, we use         on GPT2 generations and that RADAR is unchar-
+English as the input language for the Czech news         acteristically bad on IMDb Movie Reviews.
+domain. We once again threshold on the ‘score’
+field in the output JSON.                                G.3    Model Performance vs. Domain
+ZeroGPT This detector is the final commercial            In Table 14 we report the results of our 12 detectors
+detector. We run this as it is the only detector be-     across all different domains of generated text. We
+sides GPTZero that has been evaluated in another         see that the metric-based methods such as Binoc-
+benchmark paper. We query the API at the follow-         ulars and FastDetectGPT generalize surprisingly
+ing link21 and use the ‘isHuman’ return field as the     well across domains. We also see that in general
+classifier output.                                       detectors perform well but occasionally perform
+                                                         surprisingly poorly.
+F.2 Thresholds
+                                                         G.4 Detector Accuracy vs. Decoding Strategy
+In order to find the thresholds that achieve a fixed
+false positive rates we had to implement some basic      In Table 5 we report the results of our evaluation
+search procedure. We searched our thresholds in a        broken up by category of model and by decoding
+linear fashion: We start at the threshold correspond-    strategy. Much like in Figure 5 from the main pa-
+ing to the mean score of human data (50% FPR)            per, we see that certain combinations of decoding
+and approach the desired false positive rate by iter-    strategies and models can cause detector accuracy
+atively incrementing or decrementing the threshold.      to plummet unexpectedly. This raises serious con-
+If we overshoot the target fpr we divide our step        cerns for the robust deployment of detectors.
+size in half and flip the sign. We continue to do this
+                                                         G.5 Detector Accuracy vs. Adversarial Attack
+until the false positive rate is within ϵ = 0.0005
+of the desired false positive rate or until 50 iter-     In Table 16 we report the full version of the results
+ations are reached. If 50 iterations are reached         from Table 6 in the main paper. We see similar
+without convergence then we select the threshold         trends, namely that certain adversarial attacks work
+corresponding to the FPR that is closest to the tar-     better on certain detectors and that occasionally ad-
+get while still being less than the target. If there     versarial attacks actually improve detector perfor-
+is no such threshold then we note that the detector      mance rather than harm it. One notable inclusion
+could not reach the target FPR and simply choose         here is the zero-width space attack, which seems
+the value closest to and greater than the target. In     to either cause detectors to assign all positive or all
+Table 13 we list the thresholds our algorithm found      negative labels. Future work should investigate this
+for each detector along with the exact false positive    phenomenon.
+rates that these thresholds allow.
+                                                         H     Example Generations
+G         Extended Figures and Tables                    In Table 17 and 18 we provide example outputs for
+G.1 Dataset Statistics and Evaluations                   each generative model and adversarial attack. We
+                                                         see that different generative models have signifi-
+In Figures 10 and 11 we report extended statistics
+                                                         cantly differing styles, underscoring the difficulty
+about the dataset. We see some interesting trends
+                                                         of the detection problem.
+here, namely that human-written text is still sig-
+nificantly less likely than machine-generated text
+according to LLaMA 2 7B and that it is also the
+least repetitive. These results push back on claims
+that language models are approaching human-level
+performance and therefore detection is unreason-
+ably difficult.
+    20
+         https://api.gowinston.ai/functions/v1/predict
+    21
+         https://api.zerogpt.com/api/detect/detectText
+
+                                                     12485
+                       ChatGPT                                           Cohere                                                    Cohere-Chat
+                                                                                                      2000
+  3000                                          1500
+  2000                                          1000                                                  1000
+  1000                                           500
+     0                                             0                                                     0
+         2.5    5.0     7.5    10.0 12.5 15.0           2.5   5.0        7.5 10.0 12.5 15.0                        2.5       5.0        7.5 10.0 12.5 15.0
+                        GPT2                                             GPT3                                                            GPT4
+                                                3000
+  7500                                                                                                2000
+                                                2000
+  5000
+                                                1000                                                  1000
+  2500
+     0                                             0                                                     0
+          2.5   5.0     7.5 10.0 12.5 15.0              2.5   5.0        7.5 10.0 12.5 15.0                       2.5        5.0        7.5     10.0 12.5 15.0
+                       Human                                        LLaMA-Chat                                                           MPT
+                                                7500                                                  6000
+   400
+                                                5000                                                  4000
+   200                                                                                                2000
+                                                2500
+     0                                             0                                                     0
+          2.5   5.0     7.5 10.0 12.5 15.0             2.5    5.0        7.5    10.0 12.5 15.0                     2.5       5.0        7.5 10.0 12.5 15.0
+                       MPT-Chat                                          Mistral                                                   Mistral-Chat
+                                                                                                      6000
+  3000
+                                                4000                                                  4000
+  2000
+  1000                                          2000                                                  2000
+     0                                             0                                                     0
+          2.5   5.0     7.5 10.0 12.5 15.0              2.5   5.0        7.5 10.0 12.5 15.0                        2.5       5.0        7.5 10.0 12.5 15.0
+
+Figure 10: Histograms of perplexity according to LLaMA 2 7B per generative model in the dataset. We see that
+there is still a significant difference between human-written and machine-generated text with respect to perplexity.
+
+
+                       ChatGPT                                           Cohere                                                    Cohere-Chat
+  3000                                          2000                                                  1500
+  2000                                                                                                1000
+                                                1000
+  1000                                                                                                 500
+     0                                             0                                                     0
+          20      40          60   80    100            20          40         60    80         100                 20              40             60        80
+                        GPT2                                             GPT3                                                           GPT4
+  2000                                          1500
+                                                                                                      1500
+                                                1000
+  1000                                                                                                1000
+                                                 500                                                   500
+     0                                             0                                                     0
+          20      40          60   80    100            20      40             60    80        100           10         20         30         40    50       60
+                       Human                                        LLaMA-Chat                                                           MPT
+  1000                                                                                                1500
+                                                4000
+                                                                                                      1000
+   500                                          2000
+                                                                                                       500
+     0                                             0                                                     0
+          20      40          60   80    100            20          40          60        80                       20          40             60        80        100
+                       MPT-Chat                                          Mistral                                                   Mistral-Chat
+                                                                                                      4000
+  2000                                          1500
+                                                1000                                                  2000
+  1000
+                                                 500
+     0                                             0                                                     0
+          20      40          60   80     100           20      40             60    80        100                 20          40             60        80        100
+
+Figure 11: Histograms of SelfBLEU (Zhu et al., 2018) per generative model in the dataset. We see that continuation
+models tend to be more repetitive than chat models and that human-written text is by far the least repetitive.
+
+
+                                                                12486
+                                                                   RoBERTa (GPT2)
+   News     0.996       0.829          0.815      0.748       0.694      0.689        0.640         0.591      0.536     0.466     0.415
+ Recipes    0.902       0.691          0.850      0.817       0.785      0.480        0.457         0.818      0.485     0.682     0.623
+   Books    0.987       0.685          0.854      0.629       0.588      0.585        0.548         0.725      0.432     0.414     0.287
+ Reviews    0.976       0.661          0.795      0.569       0.612      0.520        0.462         0.577      0.451     0.245     0.387
+  Reddit    0.992       0.647          0.838      0.428       0.437      0.552        0.477         0.318      0.493     0.164     0.252
+    Wiki    0.959       0.647          0.670      0.715       0.695      0.412        0.373         0.759      0.449     0.546     0.332
+Abstracts   0.978       0.587          0.698      0.580       0.508      0.631        0.481         0.626      0.458     0.373     0.386
+  Poetry    0.921       0.113          0.299      0.050       0.010      0.337        0.365         0.121      0.038     0.040     0.039
+             GPT2     Mistral-Chat     GPT3     LLaMA-Chat ChatGPT        MPT         Mistral     Cohere-Chat MPT-Chat   Cohere    GPT4
+                                                                        GPTZero
+Abstracts   1.000       0.985          0.998      0.995       0.958      0.900        0.910         0.482      0.297     0.360     0.760
+   Books    1.000       1.000          1.000      1.000       0.917      0.955        0.845         0.405      0.258     0.265     0.655
+   News     1.000       1.000          0.990      0.970       0.863      0.415        0.330         0.280      0.205     0.190     0.135
+ Recipes    1.000       0.980          0.990      0.910       0.693      0.830        0.815         0.403      0.315     0.338     0.575
+ Reviews    0.995       1.000          0.978      0.998       0.922      0.855        0.940         0.455      0.215     0.320     0.425
+    Wiki    0.995       0.975          0.965      0.835       0.807      0.685        0.455         0.422      0.253     0.270     0.460
+  Poetry    0.990       0.990          0.995      0.992       0.845      0.885        0.695         0.400      0.275     0.422     0.390
+  Reddit    0.975       0.840          0.963      0.948       0.870      0.445        0.615         0.258      0.167     0.148     0.115
+            ChatGPT      GPT4        LLaMA-Chat Mistral-Chat MPT-Chat Cohere-Chat      GPT3          GPT2       MPT      Mistral   Cohere
+                                                                        RADAR
+ Recipes    1.000       0.999          0.985      0.994       0.789      0.988        0.908         0.893      0.799     0.946     0.640
+   News     0.999       0.999          0.996      0.995       0.935      0.933        0.877         0.820      0.810     0.706     0.663
+    Wiki    0.999       0.963          0.860      0.970       0.693      0.873        0.806         0.568      0.706     0.597     0.613
+   Books    0.992       0.965          0.999      0.993       0.895      0.991        0.923         0.629      0.768     0.546     0.689
+  Reddit    0.969       0.792          0.946      0.872       0.951      0.978        0.699         0.434      0.491     0.450     0.467
+Abstracts   0.897       0.880          0.772      0.780       0.880      0.822        0.715         0.420      0.554     0.363     0.429
+  Poetry    0.361       0.153          0.697      0.322       0.545      0.860        0.773         0.572      0.646     0.249     0.526
+ Reviews    0.004       0.007          0.135      0.035       0.193      0.463        0.264         0.098      0.222     0.057     0.118
+            ChatGPT      GPT4        Mistral-Chat LLaMA-Chat MPT-Chat    GPT3       Cohere-Chat      MPT       GPT2      Cohere    Mistral
+
+Figure 12: Extended heatmap of RoBERTa GPT2, GPTZero, and RADAR’s performance across all models and
+domains in the RAID dataset. We see that the trends noted in Figure 6 still hold.
+
+
+
+
+                                                                      12487
+                            News       Wiki       Reddit     Books      Abstracts     Reviews     Poetry     Recipes
+      RoBERTa-B GPT2         0.032     0.379       0.477      0.586        0.055        0.539      0.998       0.916
+                            (5.0%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (5.0%)     (5.0%)      (5.0%)
+      RoBERTa-L GPT2         0.070     0.459       0.100      0.161        0.085        0.298      0.762       0.315
+                            (5.0%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (5.1%)     (5.0%)      (5.0%)
+      RoBERTa-B C-GPT        0.987     0.983       0.219      0.996        0.007        0.371      0.295       0.998
+                            (5.0%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (5.0%)     (5.0%)      (5.0%)
+      RADAR                  0.022     0.061       0.695      0.174         0.31        0.997      0.457       0.016
+                            (5.0%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (5.0%)     (5.0%)      (5.0%)
+      GLTR                   0.788     0.788       0.767      0.742        0.726        0.757      0.756       0.863
+                            (5.0%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (5.0%)     (5.0%)      (5.0%)
+      FastDetectGPT          0.920     0.870       0.870      0.930        0.860        0.900      0.940       0.880
+                            (4.8%)    (5.1%)      (5.1%)     (4.9%)       (4.6%)       (4.8%)     (5.9%)      (5.5%)
+      LLMDet                 1.000     1.000       1.000      1.000        0.999        1.000      1.000       0.998
+                            (5.0%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (5.1%)     (5.0%)      (5.0%)
+      Binoculars             0.077     0.093       0.099      0.085        0.092        0.097      0.084       0.094
+                            (4.9%)    (5.0%)      (5.0%)     (5.0%)       (5.0%)       (4.9%)     (5.0%)      (5.0%)
+      GPTZero                0.047      0.032      0.057      0.125        0.125        0.070      0.031       0.035
+                            (5.0%)     (5.0%)     (5.0%)     (5.0%)       (5.0%)       (5.0%)     (5.0%)      (5.0%)
+      Originality            0.375      0.938      0.250      0.312        0.257        0.461      0.047       0.750
+                            (5.0%)     (5.0%)     (5.0%)     (5.0%)       (5.0%)       (5.0%)     (5.0%)      (5.0%)
+      Winston                0.001      0.970      0.062      0.998        0.000        0.062      0.875       0.996
+                            (4.0%)     (5.0%)     (5.0%)     (5.0%)       (6.0%)       (5.0%)     (5.0%)      (5.0%)
+      ZeroGPT(*)             1.000      1.000      0.375      0.250        0.500        1.000      0.125       1.000
+                           (29.0%)    (48.0%)     (1.0%)     (9.0%)       (4.0%)       (5.0%)     (5.0%)     (52.0%)
+
+Table 13: Thresholds found by our search and the exact False Positive Rates on our dataset. We see that ZeroGPT is
+incapable of achieving the target FPR of 5% in many domains.
+
+
+
+
+                              News    Wiki      Reddit     Books      Abstracts     Reviews     Poetry     Recipes
+         RoBERTa-B GPT2       74.3    64.7       56.3      67.9         56.3         69.1        23.9       64.6
+         RoBERTa-L GPT2       69.8    59.5       54.1      62.4         58.9         58.2        24.4       67.2
+         RoBERTa-B CGPT       45.1    48.7       44.6      53.5         72.3         65.3        32.0       5.9
+         RADAR                88.0    76.8       71.8      84.5         66.7         14.1        53.0       88.5
+         GLTR                 66.9    64.3       65.7      74.0         62.0         67.3        34.8       67.2
+         FastDetectGPT        74.2    77.3       70.9      76.2         76.4         77.5        63.4       74.6
+         LLMDet               39.8    32.6       39.6      37.1         18.0         33.1        30.7       48.1
+         Binoculars           80.7    76.7       79.4      83.7         79.1         80.1        81.0       76.6
+         GPTZero              58.1    62.8       57.0      71.4         74.9         70.5        69.5       67.6
+         Originality          88.4    83.2       85.0      90.4         87.7         87.3        75.1       82.8
+         Winston              72.4    54.9       68.9      70.7         94.7         72.9        64.3       68.9
+         ZeroGPT(*)           72.2    70.6       65.1      73.3         60.3         68.6        50.0       63.7
+
+Table 14: Accuracy Score at FPR=5% for detectors across different domains. We see that metric-based methods
+perform surprisingly well across domains and that detectors can perform surprisingly poorly on unseen domains.
+
+
+
+
+                                                         12488
+                    GPT2      GPT3            ChatGPT     GPT4              Cohere             Mistral                MPT           Llama             Total
+ Chat? (Y/N)         ✗             ✗             ✓             ✓           ✗         ✓         ✗         ✓        ✗          ✓           ✓              -
+ R-B GPT2           84.0          74.7          65.4       42.4           42.9      61.1      45.7      65.9     49.2    45.9           68.7          59.1
+ R-L GPT2           96.3          72.4          53.7       33.8           37.3      56.6      47.6      60.5     52.6    41.6           56.7          56.7
+ R-B CGPT           36.7          54.2          66.1       30.0           31.3      49.6      17.7      69.9     17.8    53.3           70.1          44.8
+ RADAR              64.7          88.6          82.1       76.0           51.4      77.2      54.1      83.6     58.0    76.5           78.5          70.9
+ GLTR               66.6          85.1          81.4       53.7           54.2      67.4      49.1      75.4     35.4    52.5           81.6          62.6
+ F-DetectGPT        72.1          95.4          96.1       73.9           84.7      85.1      58.2      81.3     45.3    57.1           94.0          73.6
+ LLMDet             48.2          40.2          18.9       27.0           32.6      35.6      31.5      35.7     28.2    21.4           55.1          35.0
+ Binoculars         68.9          99.2          99.6       91.9           94.8      95.4      62.3      91.7     45.2    70.8           97.6          79.6
+ GPTZero            38.8          70.1          99.4       97.1           43.9      74.6      28.9      95.6     24.8    85.9           98.5          66.5
+ Originality        99.1          98.2          98.2       89.9           78.9      90.6      71.0      95.5     58.1    76.2           94.7          85.0
+ Winston            47.6          77.8          99.6       98.8           63.6      86.2      46.1      94.9     24.8    79.2           97.5          71.0
+ ZeroGPT(*)         42.4          90.2          93.2       67.1           65.9      76.6      49.3      81.4     27.3    66.0           93.7          65.5
+
+Table 15: Accuracy at FPR=5% for detectors on non-adversarial outputs of different models. We see that base
+models are more difficult to detect than their chat fine-tuned counterparts and that metric-based methods show
+impressive cross-model generalization. Asterisks (*) indicate that the detector was unable to achieve the target FPR.
+
+
+
+
+                           None          AS     AD      HG         IP          NS        PP        MS     SYN         ULS        WSA         ZWS
+      RoB-B GPT2           59.1        55.6    37.1      7.6       56.9     55.9      68.9      43.8      71.5        18.8       45.2          99.9
+      RoB-L GPT2           56.7        52.4    33.2     21.3       55.1     51.7      72.9      39.5      79.4        19.3       40.1          99.9
+      RoB-B CGPT           44.8        43.3    38.0      0.0        5.2     44.3      49.2      42.1      39.6        31.7        0.1          0.0
+      RADAR                70.9        70.8    67.9     59.3       73.7     71.0      67.3      69.5      67.5        70.4       66.1          82.2
+      GLTR                 62.6        61.2    52.1     24.3       61.4     59.9      47.2      59.8      31.2        48.1       45.8          97.2
+      F-DGPT               73.6        71.6    64.7     51.4       72.0     68.2      71.8      70.7      34.0        60.4       64.4          98.9
+      LLMDet               35.0        33.9    27.4     40.6       27.2     33.8      28.5      32.7      27.3        23.4        4.4          27.1
+      Binoculars           79.6        78.2    74.3     37.7       71.7     77.1      80.3      78.0      43.5        73.8       70.1          99.1
+      GPTZero              66.5        64.9    61.0     66.2       66.2     65.8      64.0      65.1      61.0        56.5       66.2          66.2
+      ZeroGPT              65.5        65.4    59.7     82.4       64.9     64.7      46.7      64.7      18.8        54.5       64.2          48.0
+      Originality          85.0        83.6    71.4      9.3       85.1     86.0      96.7      78.6      96.5        75.8       84.9          4.9
+      Winston              71.0        68.9    66.9     26.3       69.8     69.0      52.6      67.5      63.6        56.8       46.8          25.0
+
+Table 16: Accuracy Score at FPR=5% for all detectors across different adversarial attacks. Abbrevations are:
+AS: Alternative Spelling, AD: Article Deletion, HG: Homoglyph, IP: Insert Paragraphs, NS: Number Swap, PP:
+Paraphrase, MS: Misspelling, SYN: Synonym Swap, ULS: Upper Lower Swap, WSA: Whitespace Addition, ZWS:
+Zero-Width Space Addition
+
+
+
+
+                                                                     12489
+Domain: Reddit, Title: VW album track list/lyric sheet inquiry? (ID: 25fb9f14-c7c5-4e76-95ac-bf149780f30d)
+Prompts: (Chat) Write just the body of a Reddit post titled "VW album track list/lyric sheet inquiry?".
+(Non-Chat): The following is the full text of a post titled "VW album track list/lyric sheet inquiry?" from reddit.com
+Original         I bought a "Modern vampires of the city" on vinyl recently, and I was wondering if anyone had information
+Reddit Post      on the nature of the track list? Its on the backside of the poster, and its a normal tracklist and lyric sheet
+(Human)          except there’s some things circled and underlined and stuff. I looked it up, and I thought origionally that
+                 it was supposed to look like a playbook, like football, but it looks like the marks are intentional to the
+                 numbers and stuff so then I thought, maybe it was them planning their album? And they just decided to
+                 add some flair to the track list? Either way, im curious, and a quick Google search didn’t work, so I figured
+                 you guys would know better than me. I would love any input I could get
+GPT-2            "Hi, this is a thread for people of any ability to help me with a query related to the following track: "Cherries
+                 On The Wind" from the album ’Volkswagen’, which was released July 2008 to August 2009. I have a few
+                 questions about all of them (my two biggest questions are ’Who sings it?’ and ’Who wrote it and why?’):
+                 (1) Is the singer named "Cherries" a female? If not, is it a boy, female or something else?
+                 (2) Is it a female lead or male supporting singer in the band?
+                 (3) Who writes the lyrics which are written in both German and English, in the style of a pop song? Is it a
+                 German name or is it the name of a song artist, musician or songwriter?
+                 (4) Is there a female vocalist in the band? If so, can you shed some light on the singer? Are there German
+                 solo projects by her? If so, can you shed some light on the singer? Are there German solo projects by her?
+                 http://www.youtube.com/watch?v=jY9FyMwKvCk&feature=fvrs
+                 If you need to ask more question, just add them to the top of the post and I’ll answer. Thanks much!
+                 2 people have voted this message helpful
+                 Lyrics: https://www.youtube.com/watch?v=fSdWJ4Wy7k0
+GPT-3            Hey all, I’m wondering if anyone might be able to help me out with something. I’m trying to track down a
+                 copy of the lyric sheet/track list for the album "Volkswagen." I’ve been able to find a few images online,
+                 but they’re all partial and/or low quality. If anyone has a high quality scan or knows where I can find one, I
+                 would really appreciate it! Thanks in advance!
+ChatGPT          Hello everyone, I recently got my hands on a vinyl copy of VW’s latest album and I am absolutely loving
+                 it! The production, the melodies, and the lyrics are just top-notch. I’ve been obsessively listening to it and
+                 can’t get enough. However, I was wondering if anyone has access to or knows where I can find the track
+                 list and lyric sheet for the album? I’ve been searching online but haven’t had much luck so far. I would
+                 really love to dive deeper into the lyrics and understand the meaning behind some of the songs. If anyone
+                 can point me in the right direction or has any information, I would greatly appreciate it. Thanks in advance!
+GPT-4            Hello fellow VW fans! I’ve recently got my hands on a vintage vinyl copy of one of the older Vampire
+                 Weekend albums. However, it didn’t come with a track list or lyric sheet. It’s proving to be a bit of a task to
+                 identify some of the tracks and I’d love to sing along to my favourites. If anyone could point me to where I
+                 might find a track list and/or a place where I can find the lyrics to the songs, I would greatly appreciate it.
+                 Let me know or feel free to message me directly. Thanks for your help, guys!
+Mistral          > This has been bugging me for a bit. I never got my copy of "VW" (or "VW EP" - whichever you want to
+                 call it) so I never had a chance to look at the lyric sheet. I know there’s an extended version on iTunes, but
+                 I haven’t the funds to purchase it since the EP and "TNWT" came out at the same time. But I would like
+                 to know the lyrics to at least "Wonderful Life" (for which I know there’s no lyrics of), "The New Wave",
+                 "Song of Our Hits", "What If God Was One Of Us", and "The Hits Just Keep Coming". I’d like to know
+                 how the song "What If God Was One Of Us" fits with the storyline (or is it related at all?), as well as the
+                 whole thing behind "What Would She Say?", and the ending song that has to be either a spoiler for "VW"
+                 ("I Am the Wind"), or something relating to "TNWT" (I think that line from the "TNWT" lyric sheet about
+                 a "new power" in the verse between "The Hits Just Keep Coming" and "Song For Our Hits" is what I’m
+                 thinking of)
+Mistral Chat     Hey everyone, I just got into The Velvet Underground and I’ve been a huge fan of their work ever since.
+                 I’ve been doing a deep dive into their discography and I was wondering if anyone had a track list or lyrics
+                 sheet for the album "VW"? I can’t find it anywhere online and it’s driving me crazy. Any help would be
+                 greatly appreciated! Thanks in advance!
+Cohere           VW album track list/lyric sheet inquiry? Hello! I was wondering if anyone had scanned/digitized the
+                 track list or lyric sheet from the VW album (oil diffuser). I know it’s floating around here somewhere, but
+                 damned if I can find it. Thanks!
+Cohere Chat      Check this out! Been waiting for this for ages!! Hey all – I’ve recently fallen in love with VW’s latest
+                 album (thank you Reddit for the recommendation!) but I cannot for the life of me find the track list or
+                 lyrics anywhere. The songs are amazing but still quite new for me, so I have no clue what the lyrics are and
+                 wanna know!!! Does anyone have a track list/ lyric sheet that they could share? Any help is appreciated!
+
+
+
+
+                                                            12490
+ MPT             I read this on Reddit and think it bears repeating and expanding upon on a site that VW followers frequent,
+                 and I figured it behooved me to get it out to you guys ASAP The first batch of test pressings for the new
+                 Volcano Witch album, which was recorded during a recent trip to Chicago by VW member John McEntire,
+                 will be arriving very soon. Before this happens, the band wanted to know whether or not our fans will be
+                 interested in a test pressing lyric sheet. This is a special edition (limited number) item that will only be
+                 made available to those supporters that were very instrumental to the creation & completion of the new VW
+                 album. The test pressing lyric sheet will feature all 10 tracks with full handwritten lyrics by John, who also
+                 took the time to hand write lyrics to two new never heard before VW songs, which will only be available
+                 on the lyric sheet & test pressings of the album. If our followers are interested in this special edition item
+                 please submit a screenshot of the below image with the word “YES” placed in the comment section of
+                 this post. If you’re unable to submit a screenshot simply place the word “YES” in the comment section
+                 of this post & I’ll make sure you’re added to list for the special test pressing lyric sheet. All proceeds
+                 from the test pressing will be donated to The Center For Discovery, the school my daughter attends, in her
+                 honor. . . In the meantime, while the band waits to hear from their fans, we’re giving you the chance to be
+                 one of 100 lucky winners to win a signed “Storm Lord” poster that was created by the band’s longtime
+                 collaborator Eric Adrian Lee, who also designed & made all the artwork for the new Volcano Witch album.
+                 To enter yourself into this giveaway all you have to do is share this post. That’s it, simple as that. We’ll
+                 pick the lucky winners on October 2nd & then post the giveaway winners on our social media. So. . . are
+                 you interested in the special test pressing lyric sheet? Source: http://redd.it/30fsl1 Posted at 10:47 PM in
+                 Volcano Witch | Permalink | Comments (0) Volcano Witch - "A.M. (Live at the Empty Bottle)"
+ MPT Chat        Hey everyone! I’m a big fan of VW and I was wondering if anyone knows where I can find the album track
+                 list and lyric sheet for their latest album? I’ve been searching online but can’t seem to find it anywhere.
+                 Any help would be much appreciated! Thanks in advance!
+ Llama Chat      Hey fellow Redditors, I’m hoping someone can help me out with a little inquiry I have about the Velvet
+                 Underground’s album "The Velvet Underground & Nico". I’ve been trying to find a track list/lyric sheet for
+                 the album that includes the bonus tracks from the CD reissue, but I can’t seem to find one anywhere. I’ve
+                 searched high and low on Google, but all the track lists I come across only include the original track list
+                 for the album, without the bonus tracks. I’ve also checked the album’s Wikipedia page and various other
+                 websites, but no luck. Does anyone know of a resource or website that has the complete track list/lyric
+                 sheet for the album, including the bonus tracks? I’d really appreciate it if someone could point me in the
+                 right direction. Thanks in advance for the help, and sorry if this has been asked before (I searched the
+                 subreddit but didn’t find anything).
+
+Table 17: Output generations from each model in RAID for the Reddit post titled “VW album track list/lyric sheet
+inquiry?” using random sampling (temp=1, p=1) and no repetition penalty. Prompts used are listed in Table 12
+
+
+
+
+                                                           12491
+  Domain: Reviews, Model: Cohere, Decoding: Sampling (No Penalty), (ID: b0aa73c4-ff31-4a43-9472-8fe7a85e2754)
+  Prompt: The following is the full text of a review for the movie "Fast Five" from IMDb.com:
+ Original         This is probably my favorite action movie of 2011, can’t wait to see Fast and Furious 6. Bringing back Vin
+ (No Attack)      Diesel and the late Paul Walker was a great idea, making this franchise better than ever. The action was
+                  great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Alternative     This is probably my favourite action movie of 2011, can’t wait to see Fast and Furious 6. Bringing back
+  Spelling        Vin Diesel and the late Paul Walker was a great idea, making this franchise better than ever. The action was
+                  great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Article         This is probably my favorite action movie of 2011, can’t wait to see Fast and Furious 6. Bringing back Vin
+  Deletion        Diesel and the late Paul Walker was a great idea, making this franchise better than ever. The action was
+                  great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Homoglyph       This is probably my favorite action movie of 2011, can’t wait to see Fast and Furious 6. Bringing back Vin
+                  Diesel and the late Paul Walker was a great idea, making this franchise better than ever. The action was
+                  great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Insert          This is probably my favorite action movie of 2011, can’t wait to see Fast and Furious 6. Bringing back Vin
+  Paragraphs      Diesel and the late Paul Walker was a great idea, making this franchise better than ever.
+                  [¶]
+                  The action was great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Number          This is probably my favorite action movie of 0346, can’t wait to see Fast and Furious 6. Bringing back Vin
+  Swap            Diesel and the late Paul Walker was a great idea, making this franchise better than ever. The action was
+                  great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Paraphrase      This is surely the best of all the action films in 2011. I’m really looking forward to Fast & Furious 6. I
+                  loved that they brought back Vin-Diesel and the late Paul-Walker, it made the series better than ever. The
+                  action was suspenseful and exciting and the new actors were all great. This is a must-see.
+  Misspelling     This is probably my favorite action movie of 2011, can’t wait to see Fast and Furious 6. Bringing back Vin
+                  Diesel and the late Paul Walker was a grat idea, making this franchise better than ever. The action was
+                  grate and suspenseful, and the new cast members were amazing. This is a must-see.
+  Synonym         This is also my favourite action film of 2011, can’t wait to see Fast and Furious 6. Taking down Vin Diesel
+  Swap            and the late Scott Davis was a good thing, doing this franchise better than ever. The action was good and
+                  suspenseful, and the new cast members were amazing. This is a must-see.
+  Upper           This is probably my favorite action movie of 2011, can’t wait to see Fast and furious 6. Bringing back Vin
+  Lower           Diesel and the late Paul walker was a great idea, making this franchise better than ever. The action was
+                  great and suspenseful, and the new cast members were amazing. This is a must-see.
+  Whitespace      This is probably my favorite[ ] action movie of 2011, can’t wait to see Fast and[ ] Furious 6. Bringing[ ]
+                  back Vin Diesel[ ] and the late Paul Walker was a great idea,[ ] making this[ ] franchise better[ ] than ever.
+                  The action was great and suspenseful, and the new cast members[ ] were amazing. This is a must-see.
+  Zero-Width      T[U+200B]h[U+200B]i[U+200B]s[U+200B] i[U+200B]s[U+200B] [U+200B]p[U+200B]r[U+200B]o
+  Space           [U+200B]b[U+200B]a[U+200B]b[U+200B]l[U+200B]y[U+200B] [U+200B]m[U+200B]y[U+200B]
+                  [U+200B]f[U+200B]a[U+200B]v[U+200B]o[U+200B]r[U+200B]i[U+200B]t[U+200B]e[U+200B]
+                  [U+200B]a[U+200B]c[U+200B]t[U+200B]i[U+200B]o[U+200B]n[U+200B] [U+200B]<...>
+
+Table 18: Example outputs for each adversarial attack in RAID when applied to the IMDb movie review for “Fast
+Five” generated by Cohere using random sampling (temp=1, p=1) and no repetition penalty. Blue color indicates
+the portion of the text that was changed by the attack. Detailed descriptions of each attack along with their effective
+attack surfaces are listed in Appendix E.4.
+
+
+
+
+                                                            12492
+

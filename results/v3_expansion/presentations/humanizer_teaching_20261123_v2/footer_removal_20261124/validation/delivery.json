@@ -1,0 +1,273 @@
+{
+  "schema": "ppt-master.pptx-delivery-check.v1",
+  "status": "passed",
+  "file": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/footer_removal_20261124/exports/footer_removal_20261124_20261124_203712.pptx",
+    "bytes": 308101
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "duplicate_parts": [],
+    "canonical_part_collisions": [],
+    "parts": {
+      "entries": 181,
+      "unique": 181,
+      "slides": 40,
+      "notes": 40,
+      "masters": 1,
+      "layouts": 1,
+      "media": 2
+    },
+    "relationships": {
+      "problems": []
+    }
+  },
+  "slides": {
+    "count": 40,
+    "hidden_count": 0,
+    "hidden": []
+  },
+  "fonts": {
+    "theme": {
+      "title": {
+        "latin": "Arial",
+        "ea": "Microsoft YaHei",
+        "cs": "Arial",
+        "scripts": {
+          "Jpan": "Microsoft YaHei",
+          "Hang": "Microsoft YaHei",
+          "Hans": "Microsoft YaHei",
+          "Hant": "Microsoft YaHei"
+        }
+      },
+      "body": {
+        "latin": "Arial",
+        "ea": "Microsoft YaHei",
+        "cs": "Arial",
+        "scripts": {
+          "Jpan": "Microsoft YaHei",
+          "Hang": "Microsoft YaHei",
+          "Hans": "Microsoft YaHei",
+          "Hant": "Microsoft YaHei"
+        }
+      }
+    },
+    "declared": {
+      "latin": [
+        {
+          "value": "+mn-lt",
+          "count": 769
+        },
+        {
+          "value": "Arial",
+          "count": 4
+        },
+        {
+          "value": "+mj-lt",
+          "count": 1
+        }
+      ],
+      "ea": [
+        {
+          "value": "+mn-ea",
+          "count": 769
+        },
+        {
+          "value": "Microsoft YaHei",
+          "count": 4
+        },
+        {
+          "value": "+mj-ea",
+          "count": 1
+        }
+      ],
+      "cs": [
+        {
+          "value": "+mn-cs",
+          "count": 769
+        },
+        {
+          "value": "Arial",
+          "count": 4
+        },
+        {
+          "value": "+mj-cs",
+          "count": 1
+        }
+      ]
+    },
+    "embedded_parts": [],
+    "portability_advisory_faces": []
+  },
+  "media": {
+    "embedded_count": 2,
+    "external_count": 0,
+    "embedded": [
+      {
+        "part": "ppt/media/image_60fda378bf1eef13.png",
+        "kind": "image",
+        "content_type": "image/png",
+        "bytes": 73132,
+        "compressed_bytes": 64612,
+        "reference_count": 1,
+        "relationship_types": [
+          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        ]
+      },
+      {
+        "part": "ppt/media/image_092cee3f1dfd1c6a.png",
+        "kind": "image",
+        "content_type": "image/png",
+        "bytes": 56464,
+        "compressed_bytes": 49411,
+        "reference_count": 1,
+        "relationship_types": [
+          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        ]
+      }
+    ],
+    "external": [],
+    "uncompressed_bytes": 129596,
+    "archive_compressed_bytes": 114023,
+    "share_of_archive": 0.370083,
+    "share_of_uncompressed_parts": 0.123111,
+    "top_contributors": [
+      {
+        "part": "ppt/media/image_60fda378bf1eef13.png",
+        "kind": "image",
+        "content_type": "image/png",
+        "bytes": 73132,
+        "compressed_bytes": 64612,
+        "reference_count": 1,
+        "relationship_types": [
+          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        ]
+      },
+      {
+        "part": "ppt/media/image_092cee3f1dfd1c6a.png",
+        "kind": "image",
+        "content_type": "image/png",
+        "bytes": 56464,
+        "compressed_bytes": 49411,
+        "reference_count": 1,
+        "relationship_types": [
+          "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        ]
+      }
+    ]
+  },
+  "motion": {
+    "transitions": {
+      "carrier_slide_count": 40,
+      "visual_effect_slide_count": 40,
+      "timed_advance_slide_count": 0,
+      "carrier_slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "visual_effect_slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "timed_advance_slides": [],
+      "effects": {
+        "fade": 40
+      }
+    },
+    "object_animations": {
+      "timing_slide_count": 3,
+      "object_animation_slide_count": 3,
+      "audio_timing_slide_count": 0,
+      "timing_slides": [
+        4,
+        10,
+        27
+      ],
+      "object_animation_slides": [
+        4,
+        10,
+        27
+      ],
+      "audio_timing_slides": []
+    }
+  },
+  "errors": [],
+  "advisories": []
+}

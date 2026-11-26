@@ -1,0 +1,61 @@
+{
+  "kind": "small_trial_handoff_without_main_execution",
+  "utc_timestamp": "2026-11-22T05:46:21.989029+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "complete_for_review",
+  "execution_authorized": false,
+  "files": [
+    {
+      "path": "results/v3_expansion/v2b_preflight_summary.md",
+      "sha256": "ecd93573be82cbf095cafc8b02ed8c1b492c7c31493e1693daf4db9e1bfe1668"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/pilot_cases.md",
+      "sha256": "1a3bed210481fd74c452cf709d624955d11d00121db27128d0c2c7123fc0d91e"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/qualitative_review.json",
+      "sha256": "62cc5165a384fda04181ed916543a7b4829c71b26138f04e152fd5f058891723"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/readiness_v2b.json",
+      "sha256": "2f7fab399d36c0df528cd2d58c6ed1d642dd62f952c72db9a146ea29e5eda69e"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/output_inspection.json",
+      "sha256": "d2f816f6e3ba2dfb68d5ff5af6e4d6ba41c2c187898ed208d788672b0f1ff449"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/smoke_summary.json",
+      "sha256": "45fdcf206915e0b5d984a8fa9c3405ea81101afc8538fc7d4f9be4cfd5a53a9a"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/full_batch_time_budget_v2.json",
+      "sha256": "9130dc392519d8fd3d6f35523fe8269368c6257cf7456d2c17674ff788b74c77"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch3_registration_v2.json",
+      "sha256": "2ef42530e832f3802cecab5160a7a4038f65c0d8eee4f5a4a62b1d45e879ff06"
+    },
+    {
+      "path": "results/v3_expansion/verification/v2b_preflight_checks.json",
+      "sha256": "0b8ed72bc7b0bef64ec7d867a3e21a658525f5165927db074ecf1021c28f98b8"
+    },
+    {
+      "path": "results/v3_expansion/verification/v2b_development_issues.json",
+      "sha256": "359b961baba6030c3bd8150c577da09e7663c7ae98d8340de0bb7fcd4076cf24"
+    }
+  ],
+  "boundary": "Stop. Only3 development rewrites/20 paragraph calls plus1 Gemma development smoke. No main generation, rewriting or study detector scores."
+}

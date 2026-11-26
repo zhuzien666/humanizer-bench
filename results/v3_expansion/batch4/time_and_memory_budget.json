@@ -1,0 +1,111 @@
+{
+  "kind": "batch4_development_measured_test1200_time_budget",
+  "utc_timestamp": "2026-11-22T19:00:19.899245+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "estimated_not_test_executed",
+  "detectors": {
+    "fast": {
+      "development_n": 60,
+      "mean_document_seconds": 0.4345770951981346,
+      "observed60_score_seconds": 26.074625711888075,
+      "model_load_seconds": 2.3896217920118943,
+      "peak_calibration_process_rss_gib": 3.3559417724609375,
+      "test1200_point_seconds": 523.8821360297734,
+      "test1200_planning_range_seconds": [
+        263.13587891089264,
+        1045.374650267535
+      ],
+      "scope": "1200 development-length-equivalent documents, sequential CPUfloat32,4threads. No test scoring or tokenization used to fit timing. Range0.5-2x is planning allowance, not a confidence interval."
+    },
+    "hc3": {
+      "development_n": 60,
+      "mean_document_seconds": 0.10373540621561309,
+      "observed60_score_seconds": 6.224124372936785,
+      "model_load_seconds": 1.6944843750097789,
+      "peak_calibration_process_rss_gib": 0.6484375,
+      "test1200_point_seconds": 126.17697183374548,
+      "test1200_planning_range_seconds": [
+        63.93572810437763,
+        250.6594592924812
+      ],
+      "scope": "1200 development-length-equivalent documents, sequential CPUfloat32,4threads. No test scoring or tokenization used to fit timing. Range0.5-2x is planning allowance, not a confidence interval."
+    },
+    "radar": {
+      "development_n": 60,
+      "mean_document_seconds": 0.40096784923710704,
+      "observed60_score_seconds": 24.058070954226423,
+      "model_load_seconds": 1.7294958329875953,
+      "peak_calibration_process_rss_gib": 1.5195465087890625,
+      "test1200_point_seconds": 482.89091491751606,
+      "test1200_planning_range_seconds": [
+        242.31020537525183,
+        964.0523340020445
+      ],
+      "scope": "1200 development-length-equivalent documents, sequential CPUfloat32,4threads. No test scoring or tokenization used to fit timing. Range0.5-2x is planning allowance, not a confidence interval.",
+      "smoke": {
+        "n": 3,
+        "document_seconds": [
+          3.7535331250401214,
+          0.2737362500047311,
+          0.21779100003186613
+        ],
+        "model_load_seconds": 1.9793971669860184,
+        "peak_process_rss_gib": 1.26837158203125,
+        "warm_last2_mean_seconds": 0.24576362501829863,
+        "receipt": {
+          "path": "results/v3_expansion/batch4/development/radar/smoke_metadata_v2_summary.json",
+          "sha256": "30fbae78fe106f89cf6473b675bc7603cd386c7b79177d9b277d78907a7a6188"
+        }
+      }
+    },
+    "desklib": {
+      "development_n": 60,
+      "mean_document_seconds": 0.6076697437500116,
+      "observed60_score_seconds": 36.46018462500069,
+      "model_load_seconds": 2.192188500019256,
+      "peak_calibration_process_rss_gib": 1.720123291015625,
+      "test1200_point_seconds": 731.3958810000331,
+      "test1200_planning_range_seconds": [
+        366.7940347500262,
+        1460.599573500047
+      ],
+      "scope": "1200 development-length-equivalent documents, sequential CPUfloat32,4threads. No test scoring or tokenization used to fit timing. Range0.5-2x is planning allowance, not a confidence interval.",
+      "smoke": {
+        "n": 3,
+        "document_seconds": [
+          4.479044666979462,
+          0.5421759580494836,
+          0.5076809590100311
+        ],
+        "model_load_seconds": 2.1465165840345435,
+        "peak_process_rss_gib": 1.4422454833984375,
+        "warm_last2_mean_seconds": 0.5249284585297573,
+        "receipt": {
+          "path": "results/v3_expansion/batch4/development/desklib/smoke_compat_v3_summary.json",
+          "sha256": "726537611980dc875e84de10cad5242c5f7eca7eaf4b390df7c1cb1ee60d9570"
+        }
+      }
+    }
+  },
+  "sequential_total_point_seconds": 1864.345903781068,
+  "sequential_total_planning_range_seconds": [
+    936.1758471405483,
+    3720.6860170621076
+  ],
+  "actual_development_documents_per_detector": 60,
+  "future_test_documents_per_detector": 1200,
+  "future_total_document_scores": 4800,
+  "future_threshold_views": 3,
+  "memory_policy": "One detector per process, sequential; CPU process peak RSS is not dedicated VRAM or whole-machine consumption."
+}

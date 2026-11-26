@@ -1,0 +1,202 @@
+[
+  {
+    "page": 1,
+    "title": "一篇作文，怎样被判成 AI？",
+    "rhythm": "anchor"
+  },
+  {
+    "page": 2,
+    "title": "同一声“像 AI”，可能造成两种错误",
+    "rhythm": "dense"
+  },
+  {
+    "page": 3,
+    "title": "Accuracy 很高，就够了吗？",
+    "rhythm": "breathing"
+  },
+  {
+    "page": 4,
+    "title": "研究思路，是被问题一步步推深的",
+    "rhythm": "dense"
+  },
+  {
+    "page": 5,
+    "title": "LLM 怎样写出下一段？",
+    "rhythm": "dense"
+  },
+  {
+    "page": 6,
+    "title": "三个角色，做的是三件事",
+    "rhythm": "dense"
+  },
+  {
+    "page": 7,
+    "title": "分数不是判决，还要一条 Threshold",
+    "rhythm": "dense"
+  },
+  {
+    "page": 8,
+    "title": "四格表，装下全部判对与判错",
+    "rhythm": "dense"
+  },
+  {
+    "page": 9,
+    "title": "FPR 与 Recall，问的是两群人",
+    "rhythm": "dense"
+  },
+  {
+    "page": 10,
+    "title": "把所有作文都判成 AI，会怎样？",
+    "rhythm": "breathing"
+  },
+  {
+    "page": 11,
+    "title": "AUROC 看排序，不看某一条线",
+    "rhythm": "dense"
+  },
+  {
+    "page": 12,
+    "title": "0.5 是本项目的 Abstention",
+    "rhythm": "dense"
+  },
+  {
+    "page": 13,
+    "title": "先排除“题材不同”这种捷径",
+    "rhythm": "dense"
+  },
+  {
+    "page": 14,
+    "title": "核心问题，逐渐收束为三个",
+    "rhythm": "anchor"
+  },
+  {
+    "page": 15,
+    "title": "我们做的是评估系统，不是新 Detector",
+    "rhythm": "breathing"
+  },
+  {
+    "page": 16,
+    "title": "四个接口，让一次比较可替换",
+    "rhythm": "dense"
+  },
+  {
+    "page": 17,
+    "title": "跟着 A001，走完一次实验",
+    "rhythm": "dense"
+  },
+  {
+    "page": 18,
+    "title": "可复现，先把“到底跑了什么”锁住",
+    "rhythm": "dense"
+  },
+  {
+    "page": 19,
+    "title": "全文分块，是覆盖全文而非读懂全局",
+    "rhythm": "dense"
+  },
+  {
+    "page": 20,
+    "title": "复算一致，保证的是证据链",
+    "rhythm": "dense"
+  },
+  {
+    "page": 21,
+    "title": "三道题，各有不同职责",
+    "rhythm": "dense"
+  },
+  {
+    "page": 22,
+    "title": "为什么选 Qwen、Mistral、Gemma？",
+    "rhythm": "dense"
+  },
+  {
+    "page": 23,
+    "title": "四个 Detector，覆盖哪些路线？",
+    "rhythm": "dense"
+  },
+  {
+    "page": 24,
+    "title": "一篇 AI 原文，分成三个条件",
+    "rhythm": "dense"
+  },
+  {
+    "page": 25,
+    "title": "1,200 个实例，不是1,200篇独立作文",
+    "rhythm": "dense"
+  },
+  {
+    "page": 26,
+    "title": "只用真人，怎样标定 Threshold？",
+    "rhythm": "dense"
+  },
+  {
+    "page": 27,
+    "title": "用 HC3 的真实60分数算一次",
+    "rhythm": "dense"
+  },
+  {
+    "page": 28,
+    "title": "先冻结，再看 Test Set",
+    "rhythm": "dense"
+  },
+  {
+    "page": 29,
+    "title": "改得多、读得顺，不等于意思没变",
+    "rhythm": "dense"
+  },
+  {
+    "page": 30,
+    "title": "为什么一定要 Paired Comparison？",
+    "rhythm": "dense"
+  },
+  {
+    "page": 31,
+    "title": "开发集5%，迁移后可能变成18.3%",
+    "rhythm": "anchor"
+  },
+  {
+    "page": 32,
+    "title": "Recall 要和 FPR 成对读",
+    "rhythm": "dense"
+  },
+  {
+    "page": 33,
+    "title": "强改写，并不总让检测变差",
+    "rhythm": "dense"
+  },
+  {
+    "page": 34,
+    "title": "拆开 Generator，才看见平均数里面",
+    "rhythm": "dense"
+  },
+  {
+    "page": 35,
+    "title": "净变化很小，也可能大规模翻转",
+    "rhythm": "dense"
+  },
+  {
+    "page": 36,
+    "title": "v2b 确实改了，但没有被“认证保义”",
+    "rhythm": "dense"
+  },
+  {
+    "page": 37,
+    "title": "20 篇 Human Review，补上关键一轴",
+    "rhythm": "dense"
+  },
+  {
+    "page": 38,
+    "title": "Desklib 很强，但不能说“完美可靠”",
+    "rhythm": "dense"
+  },
+  {
+    "page": 39,
+    "title": "把发现连起来：问题从来不只在改写",
+    "rhythm": "anchor"
+  },
+  {
+    "page": 40,
+    "title": "最终启发：评估的对象，是整条决策链",
+    "rhythm": "anchor"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "change": "cohort labels and exceedance annotation only; same 240 displayed score points and 12 threshold lines",
+  "artist_checks": [
+    {
+      "detector": "fast",
+      "generator": "qwen",
+      "origin": "human",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "fast",
+      "generator": "qwen",
+      "origin": "ai",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "fast",
+      "generator": "mistral",
+      "origin": "human",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "fast",
+      "generator": "mistral",
+      "origin": "ai",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "hc3",
+      "generator": "qwen",
+      "origin": "human",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "hc3",
+      "generator": "qwen",
+      "origin": "ai",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "hc3",
+      "generator": "mistral",
+      "origin": "human",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    },
+    {
+      "detector": "hc3",
+      "generator": "mistral",
+      "origin": "ai",
+      "score_coordinates_equal_archive": true,
+      "count": 30
+    }
+  ],
+  "outputs": [
+    {
+      "name": "figure_A1_clarified.pdf",
+      "sha256": "2a720670a2c0d49bc31c4c42a595628925a78c6f05f2b869504a609e331f1a31"
+    },
+    {
+      "name": "figure_A1_clarified.png",
+      "sha256": "36f4a6051c3df76b865084af9373603fe3492a94d5f406310cc92b50623e2103"
+    }
+  ]
+}

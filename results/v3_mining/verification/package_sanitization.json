@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "warning_count": 0,
+  "scanned_file_count": 17,
+  "files": [
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/case_study_excerpts.md",
+      "sha256": "127def4a1c1fdc901c33300d1760f3e5dbc7dbd63016837e7b3b3dad8a4067b0"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/chunk_aggregation_sensitivity.json",
+      "sha256": "e8264b8d14b90bead5aabf45a87e74582719abd42f1e13315eae0700b3a3a57c"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/chunk_aggregation_summary.md",
+      "sha256": "d6f982684ae4d5b9afbe382cb7848baa04e924e7252d208cca54dd7f1372f070"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/confounder_audit.json",
+      "sha256": "37a78a84663e66283d029ad5e5f307520820306cefe3381b21ec5263994e1b5b"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/execution_scope.json",
+      "sha256": "73c27056a5e854db4d8ce34acb88cdfd2e7f24b40083de3a0f28bdf60bca27e8"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/false_positive_humans_profile.json",
+      "sha256": "ff76cedca4a8578a3337f456d7002c9044effff7dc0a7b7c73ecf023c8a99599"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/figure_manifest.json",
+      "sha256": "79d650a28db0dab3592e0fdac579a44bf5ef4e3283981dbc7fac508ac6f12dee"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/figure_sources.json",
+      "sha256": "5f24a58a8859a1a0cedc5d503f94d6c26f9a860b0dcd1c2abd74be2ec332b1d8"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/public_candidate_manifest.json",
+      "sha256": "4eb6e5e4856cb4e7649d680854bec305d30e243d1e7eec79be0005722b41f760"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/review_summary.md",
+      "sha256": "7cf110c8063a5442f3c3f78860fa567f4532f34de04e1ffe3c4c72834751d032"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/transition_anatomy.json",
+      "sha256": "62764c60c16427424947d5eeb8399b521f996d3f07da124ec01d31c1794f3a5f"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/verification/deliverable_checks.json",
+      "sha256": "fa552f9c717981874968754fb96868d32b0addcd259afad1b677c13ea2a49e56"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/verification/development_issues.json",
+      "sha256": "406923da21bd62acd3ce94c5444e567955a646f3967691897d2fd0bfbd6517c2"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/verification/local_replay.json",
+      "sha256": "46bf26928b54c61aa808217d5882b3149d83591e6f319db03ae8452f8ee23633"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/verification/sanitization.json",
+      "sha256": "a86719156ca21fb8a4ea45e26ff2f552737ae4e261a574c4e720deab23fb7736"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/verification/test_results.json",
+      "sha256": "497b763e7901862ad1c8387ea744b1f1faf683f2a42c4485d9d499debe2d343a"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip!results/v3_mining/verification/visual_review.json",
+      "sha256": "c65aaa5593b5d6b2495714abbf09a2462175d6d6d91f9f56f21e22b821f45da5"
+    }
+  ],
+  "issues": [],
+  "scope": "Candidate JSON, JSONL and Markdown only; paths and host identifiers, not a general privacy/license/PII certification.",
+  "utc_timestamp": "2026-11-21T21:53:57.420610+00:00",
+  "candidate": {
+    "path": "results/v3_mining/v3_mining_review_candidate.zip",
+    "sha256": "17b161293f1ed23237e1beac019d2b998af4475a40f2fa2e3bd505924fd476ad"
+  }
+}

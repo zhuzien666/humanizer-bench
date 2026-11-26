@@ -1,0 +1,53 @@
+{
+  "kind": "retained_preflight_technical_issues",
+  "utc_timestamp": "2026-11-21T22:45:09.675301+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "issues": [
+    {
+      "step": "initial_gpu_capacity_probe",
+      "status": "resolved_with_authorized_local_device_access",
+      "reason": "Restricted process could not access Metal; no model was loaded.",
+      "log": {
+        "path": "results/v3_expansion/verification/gpu_probe_initial.log",
+        "sha256": "873d0b34ec107578cadf83eb98ce3b5986d8665ec72c7ce4947c1c83d19b2250"
+      }
+    },
+    {
+      "step": "initial_isolated_corpus_script_import",
+      "status": "fixed_before_registration_or_inference",
+      "reason": "Python isolated mode omitted the script directory; add its own directory to the import path before local helper imports. No corpus output had been written."
+    },
+    {
+      "step": "first_quality_audit",
+      "status": "original_failure_retained_separately_from_api_compatibility_rerun",
+      "failed_summary": {
+        "path": "results/v3_expansion/pilot/quality_summary.json",
+        "sha256": "8b8011774b8c99a2a8d1de903095df51d018e59b4359bfb47752ab7061ab404f"
+      },
+      "amendment": {
+        "path": "results/v3_expansion/registrations/pilot_quality_api_amendment.json",
+        "sha256": "1d14e9bc9f754a78f90b339b72a5c7a4264bc8afa9cb3d3896ba15ffc7ae80d2"
+      },
+      "new_rewrite_generations": 0
+    },
+    {
+      "step": "first_independent_archive_check",
+      "status": "fixed_without_any_inference",
+      "reason": "Verifier assumed an optional generation_config file. This frozen model publishes its EOS ID list in config.json instead. Verify against that already-hashed file, matching all3 saved terminal tokens.",
+      "error_type": "FileNotFoundError",
+      "affected_model_outputs": 0
+    }
+  ],
+  "scientific_gate_outcome": "The1-of3 effective-edit result is retained as a failed engineering gate, not repaired by the API amendment."
+}

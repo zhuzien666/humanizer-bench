@@ -118,7 +118,8 @@ def run_matrix(
         acc_clean = accuracy(y_true, clean_pred)
         fpr_clean = false_positive_rate(y_true, clean_pred)
         auc_clean = roc_auc(y_true, clean_scores)
-        abstention_clean = abstention_rate(clean_scores)
+        abstention_clean = (0.0 if getattr(detector, "raises_on_unscorable_input", False)
+                            else abstention_rate(clean_scores))
         for attack, texts in zip(attacks, attacked_texts):
             attacked_pred = [int(detector.score(t) > threshold) for t in texts]
             acc_attacked = accuracy(y_true, attacked_pred)

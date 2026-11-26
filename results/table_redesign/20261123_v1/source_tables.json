@@ -1,0 +1,1153 @@
+[
+  {
+    "header": [
+      "Object",
+      "Changed by the researcher",
+      "Held fixed and archived in a comparison"
+    ],
+    "rows": [
+      [
+        "Corpus",
+        "Assignment, source materials, population",
+        "Task/source IDs, labels, split, original text and hashes"
+      ],
+      [
+        "Generator",
+        "Model or generation procedure",
+        "Actual output, checkpoint revision, request and decoding"
+      ],
+      [
+        "Detector",
+        "Scorer or full-document adapter",
+        "Tokenizer, chunk spans, scores and operating point"
+      ],
+      [
+        "Transformation",
+        "Rewrite or structural intervention",
+        "Exact shared output, seed, editing and quality evidence"
+      ]
+    ],
+    "caption": "Interchangeable research objects and frozen comparison records.",
+    "line": 33,
+    "markdown": "| Object | Changed by the researcher | Held fixed and archived in a comparison |\n| --- | --- | --- |\n| Corpus | Assignment, source materials, population | Task/source IDs, labels, split, original text and hashes |\n| Generator | Model or generation procedure | Actual output, checkpoint revision, request and decoding |\n| Detector | Scorer or full-document adapter | Tokenizer, chunk spans, scores and operating point |\n| Transformation | Rewrite or structural intervention | Exact shared output, seed, editing and quality evidence |",
+    "key": "interfaces"
+  },
+  {
+    "header": [
+      "Audit contract",
+      "Implemented by",
+      "Checkable evidence",
+      "Scope boundary"
+    ],
+    "rows": [
+      [
+        "Identical transformed inputs across detectors",
+        "Core matrix plus frozen companion inputs",
+        "Shared outputs and text hashes, E3,E13",
+        "A prompt alone does not fix a stochastic output"
+      ],
+      [
+        "Complete chunk spans and aggregation",
+        "Full-document adapters",
+        "Spans, token counts, scores and recount, E9,E13",
+        "Coverage does not restore context across chunks"
+      ],
+      [
+        "Explicit operational abstention",
+        "Adapter convention and decision analysis",
+        "Sentinel counts and denominators, E9,E13",
+        "Core default and calibrated companion rules differ"
+      ],
+      [
+        "Interrupted work remains incomplete",
+        "Companion execution and recovery",
+        "Retained interrupted and accepted archives, E3",
+        "This is not a transaction guarantee for every plugin"
+      ],
+      [
+        "Hash-checked analysis without model inference",
+        "Portable replay and archive analyzers",
+        "Relocation, tamper check and returned replay, E6,E9,E10",
+        "External replay covers the historical cohort"
+      ],
+      [
+        "Editing, quality and rating records joined",
+        "Companion quality and rating analysis",
+        "Text-hash joins, E12,E15",
+        "A valid join does not validate rater provenance or fidelity"
+      ]
+    ],
+    "caption": "Table 1. Audit contracts and implementation boundaries in humanizer-bench. The table is an implementation and evidence map, not a feature ranking against other platforms. Core and companion responsibilities are deliberately separate. Sources E3,E6–E10,E12–E15.",
+    "line": 60,
+    "markdown": "| Audit contract | Implemented by | Checkable evidence | Scope boundary |\n| --- | --- | --- | --- |\n| Identical transformed inputs across detectors | Core matrix plus frozen companion inputs | Shared outputs and text hashes, E3,E13 | A prompt alone does not fix a stochastic output |\n| Complete chunk spans and aggregation | Full-document adapters | Spans, token counts, scores and recount, E9,E13 | Coverage does not restore context across chunks |\n| Explicit operational abstention | Adapter convention and decision analysis | Sentinel counts and denominators, E9,E13 | Core default and calibrated companion rules differ |\n| Interrupted work remains incomplete | Companion execution and recovery | Retained interrupted and accepted archives, E3 | This is not a transaction guarantee for every plugin |\n| Hash-checked analysis without model inference | Portable replay and archive analyzers | Relocation, tamper check and returned replay, E6,E9,E10 | External replay covers the historical cohort |\n| Editing, quality and rating records joined | Companion quality and rating analysis | Text-hash joins, E12,E15 | A valid join does not validate rater provenance or fidelity |",
+    "key": "t1"
+  },
+  {
+    "header": [
+      "Detector",
+      "Point",
+      "Threshold",
+      "Dev FP",
+      "Cars FPR [95% CI]",
+      "Venus FPR [95% CI]"
+    ],
+    "rows": [
+      [
+        "Fast",
+        "Default",
+        "0.500000",
+        "4/60",
+        "5/60 (8.3%) [3.6, 18.1]",
+        "3/60 (5.0%) [1.7, 13.7]"
+      ],
+      [
+        "Fast",
+        "Strict",
+        "0.717780",
+        "0/60",
+        "2/60 (3.3%) [0.9, 11.4]",
+        "0/60 (0.0%) [0.0, 6.0]"
+      ],
+      [
+        "Fast",
+        "FPR05",
+        "0.553274",
+        "3/60",
+        "5/60 (8.3%) [3.6, 18.1]",
+        "2/60 (3.3%) [0.9, 11.4]"
+      ],
+      [
+        "HC3",
+        "Default",
+        "0.500000",
+        "0/60",
+        "0/60 (0.0%) [0.0, 6.0]",
+        "3/60 (5.0%) [1.7, 13.7]"
+      ],
+      [
+        "HC3",
+        "Strict",
+        "0.083445",
+        "0/60",
+        "2/60 (3.3%) [0.9, 11.4]",
+        "8/60 (13.3%) [6.9, 24.2]"
+      ],
+      [
+        "HC3",
+        "FPR05",
+        "0.026041",
+        "3/60",
+        "2/60 (3.3%) [0.9, 11.4]",
+        "11/60 (18.3%) [10.6, 29.9]"
+      ],
+      [
+        "RADAR",
+        "Default",
+        "0.500000",
+        "17/60",
+        "10/60 (16.7%) [9.3, 28.0]",
+        "18/60 (30.0%) [19.9, 42.5]"
+      ],
+      [
+        "RADAR",
+        "Strict",
+        "0.931907",
+        "0/60",
+        "0/60 (0.0%) [0.0, 6.0]",
+        "7/60 (11.7%) [5.8, 22.2]"
+      ],
+      [
+        "RADAR",
+        "FPR05",
+        "0.796496",
+        "3/60",
+        "1/60 (1.7%) [0.3, 8.9]",
+        "10/60 (16.7%) [9.3, 28.0]"
+      ],
+      [
+        "Desklib",
+        "Default",
+        "0.500000",
+        "6/60",
+        "3/60 (5.0%) [1.7, 13.7]",
+        "9/60 (15.0%) [8.1, 26.1]"
+      ],
+      [
+        "Desklib",
+        "Strict",
+        "0.956073",
+        "0/60",
+        "0/60 (0.0%) [0.0, 6.0]",
+        "1/60 (1.7%) [0.3, 8.9]"
+      ],
+      [
+        "Desklib",
+        "FPR05",
+        "0.603148",
+        "3/60",
+        "1/60 (1.7%) [0.3, 8.9]",
+        "6/60 (10.0%) [4.7, 20.1]"
+      ]
+    ],
+    "caption": "Table 2. Frozen thresholds and transported human false positives. Test entries show FP/60, percentage, and Wilson 95% interval. The development column gives fitted FP/60 only. Human abstention is 0/60 for every detector and task in this table. Default, strict, and FPR05 denote `default_0.5`, `cal_fpr_strict`, and `cal_fpr05`. Display rounding never changes the applied threshold. Sources E13.",
+    "line": 156,
+    "markdown": "| Detector | Point | Threshold | Dev FP | Cars FPR [95% CI] | Venus FPR [95% CI] |\n| --- | --- | --- | --- | --- | --- |\n| Fast | Default | 0.500000 | 4/60 | 5/60 (8.3%) [3.6, 18.1] | 3/60 (5.0%) [1.7, 13.7] |\n| Fast | Strict | 0.717780 | 0/60 | 2/60 (3.3%) [0.9, 11.4] | 0/60 (0.0%) [0.0, 6.0] |\n| Fast | FPR05 | 0.553274 | 3/60 | 5/60 (8.3%) [3.6, 18.1] | 2/60 (3.3%) [0.9, 11.4] |\n| HC3 | Default | 0.500000 | 0/60 | 0/60 (0.0%) [0.0, 6.0] | 3/60 (5.0%) [1.7, 13.7] |\n| HC3 | Strict | 0.083445 | 0/60 | 2/60 (3.3%) [0.9, 11.4] | 8/60 (13.3%) [6.9, 24.2] |\n| HC3 | FPR05 | 0.026041 | 3/60 | 2/60 (3.3%) [0.9, 11.4] | 11/60 (18.3%) [10.6, 29.9] |\n| RADAR | Default | 0.500000 | 17/60 | 10/60 (16.7%) [9.3, 28.0] | 18/60 (30.0%) [19.9, 42.5] |\n| RADAR | Strict | 0.931907 | 0/60 | 0/60 (0.0%) [0.0, 6.0] | 7/60 (11.7%) [5.8, 22.2] |\n| RADAR | FPR05 | 0.796496 | 3/60 | 1/60 (1.7%) [0.3, 8.9] | 10/60 (16.7%) [9.3, 28.0] |\n| Desklib | Default | 0.500000 | 6/60 | 3/60 (5.0%) [1.7, 13.7] | 9/60 (15.0%) [8.1, 26.1] |\n| Desklib | Strict | 0.956073 | 0/60 | 0/60 (0.0%) [0.0, 6.0] | 1/60 (1.7%) [0.3, 8.9] |\n| Desklib | FPR05 | 0.603148 | 3/60 | 1/60 (1.7%) [0.3, 8.9] | 6/60 (10.0%) [4.7, 20.1] |",
+    "key": "t2"
+  },
+  {
+    "header": [
+      "Detector",
+      "Generator",
+      "Clean",
+      "Merge",
+      "v2b",
+      "Delta pp",
+      "L/R",
+      "AUC clean / v2b"
+    ],
+    "rows": [
+      [
+        "Fast",
+        "Qwen",
+        "60/60",
+        "52/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "0.9983 / 0.9783"
+      ],
+      [
+        "Fast",
+        "Mistral",
+        "60/60",
+        "44/60",
+        "51/60",
+        "-15.0",
+        "9/0",
+        "0.9961 / 0.9689"
+      ],
+      [
+        "Fast",
+        "Gemma",
+        "59/60",
+        "32/60",
+        "54/60",
+        "-8.3",
+        "6/1",
+        "0.9808 / 0.9669"
+      ],
+      [
+        "HC3",
+        "Qwen",
+        "59/60",
+        "56/60",
+        "56/60",
+        "-5.0",
+        "3/0",
+        "0.9833 / 0.9786"
+      ],
+      [
+        "HC3",
+        "Mistral",
+        "53/60",
+        "46/60",
+        "55/60",
+        "+3.3",
+        "4/6",
+        "0.9656 / 0.9725"
+      ],
+      [
+        "HC3",
+        "Gemma",
+        "2/60",
+        "21/60",
+        "42/60",
+        "+66.7",
+        "0/40",
+        "0.2636 / 0.9200"
+      ],
+      [
+        "RADAR",
+        "Qwen",
+        "33/60",
+        "15/60",
+        "9/60",
+        "-40.0",
+        "27/3",
+        "0.9797 / 0.9364"
+      ],
+      [
+        "RADAR",
+        "Mistral",
+        "30/60",
+        "20/60",
+        "8/60",
+        "-36.7",
+        "23/1",
+        "0.9525 / 0.9061"
+      ],
+      [
+        "RADAR",
+        "Gemma",
+        "53/60",
+        "27/60",
+        "28/60",
+        "-41.7",
+        "26/1",
+        "0.9947 / 0.9364"
+      ],
+      [
+        "Desklib",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "1.0000 / 1.0000"
+      ],
+      [
+        "Desklib",
+        "Mistral",
+        "60/60",
+        "60/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "0.9997 / 1.0000"
+      ],
+      [
+        "Desklib",
+        "Gemma",
+        "60/60",
+        "60/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "1.0000 / 1.0000"
+      ]
+    ],
+    "caption": "Table 3a. Generator-specific Car-Free Cities outcomes at FPR05. Clean, Merge, and v2b are AI detections out of 60. Delta is v2b minus clean recall in percentage points. L/R denotes Lost/Recovered. AUC gives clean then v2b AUROC. For every row, human FPR is the matching FPR05 entry in Table 2 and total abstention is 0/120. Shared humans are not independent replications. Source E13.",
+    "line": 187,
+    "markdown": "| Detector | Generator | Clean | Merge | v2b | Delta pp | L/R | AUC clean / v2b |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Fast | Qwen | 60/60 | 52/60 | 60/60 | +0.0 | 0/0 | 0.9983 / 0.9783 |\n| Fast | Mistral | 60/60 | 44/60 | 51/60 | -15.0 | 9/0 | 0.9961 / 0.9689 |\n| Fast | Gemma | 59/60 | 32/60 | 54/60 | -8.3 | 6/1 | 0.9808 / 0.9669 |\n| HC3 | Qwen | 59/60 | 56/60 | 56/60 | -5.0 | 3/0 | 0.9833 / 0.9786 |\n| HC3 | Mistral | 53/60 | 46/60 | 55/60 | +3.3 | 4/6 | 0.9656 / 0.9725 |\n| HC3 | Gemma | 2/60 | 21/60 | 42/60 | +66.7 | 0/40 | 0.2636 / 0.9200 |\n| RADAR | Qwen | 33/60 | 15/60 | 9/60 | -40.0 | 27/3 | 0.9797 / 0.9364 |\n| RADAR | Mistral | 30/60 | 20/60 | 8/60 | -36.7 | 23/1 | 0.9525 / 0.9061 |\n| RADAR | Gemma | 53/60 | 27/60 | 28/60 | -41.7 | 26/1 | 0.9947 / 0.9364 |\n| Desklib | Qwen | 60/60 | 60/60 | 60/60 | +0.0 | 0/0 | 1.0000 / 1.0000 |\n| Desklib | Mistral | 60/60 | 60/60 | 60/60 | +0.0 | 0/0 | 0.9997 / 1.0000 |\n| Desklib | Gemma | 60/60 | 60/60 | 60/60 | +0.0 | 0/0 | 1.0000 / 1.0000 |",
+    "key": "t3a"
+  },
+  {
+    "header": [
+      "Detector",
+      "Generator",
+      "Clean",
+      "Merge",
+      "v2b",
+      "Delta pp",
+      "L/R",
+      "AUC clean / v2b"
+    ],
+    "rows": [
+      [
+        "Fast",
+        "Qwen",
+        "60/60",
+        "48/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "1.0000 / 1.0000"
+      ],
+      [
+        "Fast",
+        "Mistral",
+        "60/60",
+        "48/60",
+        "57/60",
+        "-5.0",
+        "3/0",
+        "1.0000 / 0.9942"
+      ],
+      [
+        "Fast",
+        "Gemma",
+        "57/60",
+        "37/60",
+        "58/60",
+        "+1.7",
+        "2/3",
+        "0.9964 / 0.9936"
+      ],
+      [
+        "HC3",
+        "Qwen",
+        "43/60",
+        "25/60",
+        "26/60",
+        "-28.3",
+        "22/5",
+        "0.8078 / 0.6703"
+      ],
+      [
+        "HC3",
+        "Mistral",
+        "57/60",
+        "56/60",
+        "42/60",
+        "-25.0",
+        "18/3",
+        "0.9392 / 0.8064"
+      ],
+      [
+        "HC3",
+        "Gemma",
+        "0/60",
+        "5/60",
+        "27/60",
+        "+45.0",
+        "0/27",
+        "0.1936 / 0.6856"
+      ],
+      [
+        "RADAR",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "55/60",
+        "-8.3",
+        "5/0",
+        "0.9008 / 0.8656"
+      ],
+      [
+        "RADAR",
+        "Mistral",
+        "60/60",
+        "59/60",
+        "54/60",
+        "-10.0",
+        "6/0",
+        "0.9042 / 0.8747"
+      ],
+      [
+        "RADAR",
+        "Gemma",
+        "60/60",
+        "59/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "0.9275 / 0.8975"
+      ],
+      [
+        "Desklib",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "1.0000 / 1.0000"
+      ],
+      [
+        "Desklib",
+        "Mistral",
+        "60/60",
+        "60/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "1.0000 / 1.0000"
+      ],
+      [
+        "Desklib",
+        "Gemma",
+        "60/60",
+        "60/60",
+        "60/60",
+        "+0.0",
+        "0/0",
+        "1.0000 / 1.0000"
+      ]
+    ],
+    "caption": "Table 3b. Generator-specific Exploring Venus outcomes at FPR05. Definitions and denominators are identical to Table 3a. Total abstention is 0/120 for each row. Source E13.",
+    "line": 204,
+    "markdown": "| Detector | Generator | Clean | Merge | v2b | Delta pp | L/R | AUC clean / v2b |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Fast | Qwen | 60/60 | 48/60 | 60/60 | +0.0 | 0/0 | 1.0000 / 1.0000 |\n| Fast | Mistral | 60/60 | 48/60 | 57/60 | -5.0 | 3/0 | 1.0000 / 0.9942 |\n| Fast | Gemma | 57/60 | 37/60 | 58/60 | +1.7 | 2/3 | 0.9964 / 0.9936 |\n| HC3 | Qwen | 43/60 | 25/60 | 26/60 | -28.3 | 22/5 | 0.8078 / 0.6703 |\n| HC3 | Mistral | 57/60 | 56/60 | 42/60 | -25.0 | 18/3 | 0.9392 / 0.8064 |\n| HC3 | Gemma | 0/60 | 5/60 | 27/60 | +45.0 | 0/27 | 0.1936 / 0.6856 |\n| RADAR | Qwen | 60/60 | 60/60 | 55/60 | -8.3 | 5/0 | 0.9008 / 0.8656 |\n| RADAR | Mistral | 60/60 | 59/60 | 54/60 | -10.0 | 6/0 | 0.9042 / 0.8747 |\n| RADAR | Gemma | 60/60 | 59/60 | 60/60 | +0.0 | 0/0 | 0.9275 / 0.8975 |\n| Desklib | Qwen | 60/60 | 60/60 | 60/60 | +0.0 | 0/0 | 1.0000 / 1.0000 |\n| Desklib | Mistral | 60/60 | 60/60 | 60/60 | +0.0 | 0/0 | 1.0000 / 1.0000 |\n| Desklib | Gemma | 60/60 | 60/60 | 60/60 | +0.0 | 0/0 | 1.0000 / 1.0000 |",
+    "key": "t3b"
+  },
+  {
+    "header": [
+      "Task",
+      "Detector",
+      "Clean R [95% CI]",
+      "v2b R [95% CI]",
+      "Delta pp [95% CI]",
+      "L/R"
+    ],
+    "rows": [
+      [
+        "Cars",
+        "Fast",
+        "179/180 [96.9, 99.9]",
+        "165/180 [86.7, 94.9]",
+        "-7.8 [-12.2, -3.9]",
+        "15/1"
+      ],
+      [
+        "Cars",
+        "HC3",
+        "114/180 [56.1, 70.0]",
+        "153/180 [79.1, 89.5]",
+        "+21.7 [+14.4, +28.9]",
+        "7/46"
+      ],
+      [
+        "Cars",
+        "RADAR",
+        "116/180 [57.2, 71.1]",
+        "45/180 [19.2, 31.8]",
+        "-39.4 [-47.2, -31.7]",
+        "76/5"
+      ],
+      [
+        "Cars",
+        "Desklib",
+        "180/180 [97.9, 100.0]",
+        "180/180 [97.9, 100.0]",
+        "+0.0 [+0.0, +0.0]",
+        "0/0"
+      ],
+      [
+        "Venus",
+        "Fast",
+        "177/180 [95.2, 99.4]",
+        "175/180 [93.7, 98.8]",
+        "-1.1 [-4.4, +2.2]",
+        "5/3"
+      ],
+      [
+        "Venus",
+        "HC3",
+        "100/180 [48.3, 62.6]",
+        "95/180 [45.5, 59.9]",
+        "-2.8 [-12.2, +6.7]",
+        "40/35"
+      ],
+      [
+        "Venus",
+        "RADAR",
+        "180/180 [97.9, 100.0]",
+        "169/180 [89.4, 96.6]",
+        "-6.1 [-10.0, -2.8]",
+        "11/0"
+      ],
+      [
+        "Venus",
+        "Desklib",
+        "180/180 [97.9, 100.0]",
+        "180/180 [97.9, 100.0]",
+        "+0.0 [+0.0, +0.0]",
+        "0/0"
+      ]
+    ],
+    "caption": "Table 3c. Pooled strong-rewrite recall and paired uncertainty at FPR05. Each task pools 180 AI originals and retains its 60 shared human references. Recall columns show TP/180 and Wilson 95% intervals in percent. Delta columns show percentage points and paired bootstrap 95% intervals. Total abstention is 0/240 in every cell. Source E13.",
+    "line": 221,
+    "markdown": "| Task | Detector | Clean R [95% CI] | v2b R [95% CI] | Delta pp [95% CI] | L/R |\n| --- | --- | --- | --- | --- | --- |\n| Cars | Fast | 179/180 [96.9, 99.9] | 165/180 [86.7, 94.9] | -7.8 [-12.2, -3.9] | 15/1 |\n| Cars | HC3 | 114/180 [56.1, 70.0] | 153/180 [79.1, 89.5] | +21.7 [+14.4, +28.9] | 7/46 |\n| Cars | RADAR | 116/180 [57.2, 71.1] | 45/180 [19.2, 31.8] | -39.4 [-47.2, -31.7] | 76/5 |\n| Cars | Desklib | 180/180 [97.9, 100.0] | 180/180 [97.9, 100.0] | +0.0 [+0.0, +0.0] | 0/0 |\n| Venus | Fast | 177/180 [95.2, 99.4] | 175/180 [93.7, 98.8] | -1.1 [-4.4, +2.2] | 5/3 |\n| Venus | HC3 | 100/180 [48.3, 62.6] | 95/180 [45.5, 59.9] | -2.8 [-12.2, +6.7] | 40/35 |\n| Venus | RADAR | 180/180 [97.9, 100.0] | 169/180 [89.4, 96.6] | -6.1 [-10.0, -2.8] | 11/0 |\n| Venus | Desklib | 180/180 [97.9, 100.0] | 180/180 [97.9, 100.0] | +0.0 [+0.0, +0.0] | 0/0 |",
+    "key": "t3c"
+  },
+  {
+    "header": [
+      "ID",
+      "Meaning",
+      "Fl",
+      "Edit",
+      "Cos",
+      "Delta PPL",
+      "F",
+      "H",
+      "R",
+      "D"
+    ],
+    "rows": [
+      [
+        "001",
+        "m",
+        "4",
+        "0.576",
+        "0.9386",
+        "-0.58",
+        "1->1",
+        "0->1",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "002",
+        "M",
+        "4",
+        "0.654",
+        "0.9576",
+        "+4.54",
+        "1->1",
+        "1->1",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "003",
+        "P",
+        "4",
+        "0.592",
+        "0.9665",
+        "-0.18",
+        "1->1",
+        "0->0",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "004",
+        "P",
+        "4",
+        "0.559",
+        "0.9621",
+        "+6.74",
+        "1->1",
+        "1->1",
+        "1->0",
+        "1->1"
+      ],
+      [
+        "005",
+        "m",
+        "4",
+        "0.579",
+        "0.9521",
+        "-0.97",
+        "1->1",
+        "0->1",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "006",
+        "P",
+        "5",
+        "0.586",
+        "0.9711",
+        "+2.26",
+        "1->1",
+        "1->1",
+        "1->0",
+        "1->1"
+      ],
+      [
+        "007",
+        "m",
+        "4",
+        "0.548",
+        "0.9687",
+        "-4.91",
+        "0->1",
+        "0->1",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "008",
+        "m",
+        "4",
+        "0.533",
+        "0.9739",
+        "+2.97",
+        "1->1",
+        "0->0",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "009",
+        "m",
+        "4",
+        "0.496",
+        "0.9689",
+        "+3.59",
+        "1->1",
+        "1->1",
+        "0->0",
+        "1->1"
+      ],
+      [
+        "010",
+        "P",
+        "4",
+        "0.564",
+        "0.9597",
+        "+4.61",
+        "1->1",
+        "1->1",
+        "1->0",
+        "1->1"
+      ],
+      [
+        "011",
+        "m",
+        "4",
+        "0.490",
+        "0.9786",
+        "+4.14",
+        "1->1",
+        "1->1",
+        "1->0",
+        "1->1"
+      ],
+      [
+        "012",
+        "M",
+        "4",
+        "0.613",
+        "0.9509",
+        "+5.15",
+        "1->1",
+        "0->1",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "013",
+        "P",
+        "4",
+        "0.538",
+        "0.9728",
+        "+2.50",
+        "1->1",
+        "1->0",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "014",
+        "m",
+        "4",
+        "0.796",
+        "0.9551",
+        "+9.49",
+        "1->1",
+        "1->0",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "015",
+        "m",
+        "4",
+        "0.602",
+        "0.9709",
+        "+4.58",
+        "1->1",
+        "1->1",
+        "1->0",
+        "1->1"
+      ],
+      [
+        "016",
+        "M",
+        "4",
+        "0.704",
+        "0.9554",
+        "+3.88",
+        "1->1",
+        "1->1",
+        "1->0",
+        "1->1"
+      ],
+      [
+        "017",
+        "M",
+        "4",
+        "0.639",
+        "0.9521",
+        "+4.31",
+        "1->1",
+        "1->1",
+        "0->0",
+        "1->1"
+      ],
+      [
+        "018",
+        "P",
+        "4",
+        "0.614",
+        "0.9631",
+        "+1.82",
+        "1->1",
+        "0->0",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "019",
+        "M",
+        "3",
+        "0.659",
+        "0.9436",
+        "+3.26",
+        "1->1",
+        "0->0",
+        "1->1",
+        "1->1"
+      ],
+      [
+        "020",
+        "P",
+        "3",
+        "0.628",
+        "0.9683",
+        "+7.44",
+        "1->1",
+        "1->1",
+        "1->1",
+        "1->1"
+      ]
+    ],
+    "caption": "Table 4. All twenty rated rewrites joined to automatic quality and detector transitions. IDs abbreviate `case_001`–`case_020`. Meaning is P for preserved, m for minor drift, and M for major drift. Fl is returned fluency on a five-point scale. Edit is whitespace-token dissimilarity. Cos is full-document embedding cosine. Delta PPL is rewritten minus original perplexity. F, H, R, and D are clean-to-v2b predictions for Fast, HC3, RADAR, and Desklib at FPR05. A one is an AI accusation. No score in this table is an abstention. Source E15.",
+    "line": 250,
+    "markdown": "| ID | Meaning | Fl | Edit | Cos | Delta PPL | F | H | R | D |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 001 | m | 4 | 0.576 | 0.9386 | -0.58 | 1->1 | 0->1 | 1->1 | 1->1 |\n| 002 | M | 4 | 0.654 | 0.9576 | +4.54 | 1->1 | 1->1 | 1->1 | 1->1 |\n| 003 | P | 4 | 0.592 | 0.9665 | -0.18 | 1->1 | 0->0 | 1->1 | 1->1 |\n| 004 | P | 4 | 0.559 | 0.9621 | +6.74 | 1->1 | 1->1 | 1->0 | 1->1 |\n| 005 | m | 4 | 0.579 | 0.9521 | -0.97 | 1->1 | 0->1 | 1->1 | 1->1 |\n| 006 | P | 5 | 0.586 | 0.9711 | +2.26 | 1->1 | 1->1 | 1->0 | 1->1 |\n| 007 | m | 4 | 0.548 | 0.9687 | -4.91 | 0->1 | 0->1 | 1->1 | 1->1 |\n| 008 | m | 4 | 0.533 | 0.9739 | +2.97 | 1->1 | 0->0 | 1->1 | 1->1 |\n| 009 | m | 4 | 0.496 | 0.9689 | +3.59 | 1->1 | 1->1 | 0->0 | 1->1 |\n| 010 | P | 4 | 0.564 | 0.9597 | +4.61 | 1->1 | 1->1 | 1->0 | 1->1 |\n| 011 | m | 4 | 0.490 | 0.9786 | +4.14 | 1->1 | 1->1 | 1->0 | 1->1 |\n| 012 | M | 4 | 0.613 | 0.9509 | +5.15 | 1->1 | 0->1 | 1->1 | 1->1 |\n| 013 | P | 4 | 0.538 | 0.9728 | +2.50 | 1->1 | 1->0 | 1->1 | 1->1 |\n| 014 | m | 4 | 0.796 | 0.9551 | +9.49 | 1->1 | 1->0 | 1->1 | 1->1 |\n| 015 | m | 4 | 0.602 | 0.9709 | +4.58 | 1->1 | 1->1 | 1->0 | 1->1 |\n| 016 | M | 4 | 0.704 | 0.9554 | +3.88 | 1->1 | 1->1 | 1->0 | 1->1 |\n| 017 | M | 4 | 0.639 | 0.9521 | +4.31 | 1->1 | 1->1 | 0->0 | 1->1 |\n| 018 | P | 4 | 0.614 | 0.9631 | +1.82 | 1->1 | 0->0 | 1->1 | 1->1 |\n| 019 | M | 3 | 0.659 | 0.9436 | +3.26 | 1->1 | 0->0 | 1->1 | 1->1 |\n| 020 | P | 3 | 0.628 | 0.9683 | +7.44 | 1->1 | 1->1 | 1->1 | 1->1 |",
+    "key": "t4"
+  },
+  {
+    "header": [
+      "Detector",
+      "Condition",
+      "Rule",
+      "Human FP",
+      "AI TP",
+      "AUROC"
+    ],
+    "rows": [
+      [
+        "Fast",
+        "Clean",
+        "Char mean",
+        "4/30",
+        "30/30",
+        "0.9967"
+      ],
+      [
+        "Fast",
+        "Clean",
+        "First",
+        "4/30",
+        "30/30",
+        "0.9989"
+      ],
+      [
+        "Fast",
+        "Clean",
+        "Maximum",
+        "8/30",
+        "30/30",
+        "0.9989"
+      ],
+      [
+        "Fast",
+        "Merge",
+        "Char mean",
+        "4/30",
+        "28/30",
+        "0.9333"
+      ],
+      [
+        "Fast",
+        "Merge",
+        "First",
+        "4/30",
+        "26/30",
+        "0.9211"
+      ],
+      [
+        "HC3",
+        "Clean",
+        "Char mean",
+        "0/30",
+        "1/30",
+        "1.0000"
+      ],
+      [
+        "HC3",
+        "Clean",
+        "First",
+        "0/30",
+        "1/30",
+        "0.9711"
+      ],
+      [
+        "HC3",
+        "Clean",
+        "Maximum",
+        "0/30",
+        "27/30",
+        "1.0000"
+      ],
+      [
+        "HC3",
+        "Merge",
+        "Char mean",
+        "0/30",
+        "0/30",
+        "0.9889"
+      ],
+      [
+        "HC3",
+        "Merge",
+        "First",
+        "0/30",
+        "0/30",
+        "0.8433"
+      ]
+    ],
+    "caption": "Table 5. Selected sensitivity comparisons on the historical Qwen view. The same 30 humans and 30 AI originals support every clean row. Merge rows use those same sources after sentence merging. FPR and recall show counts. All rows have abstention 0/60. First means the first saved chunk of at most 512 native tokens, not necessarily exactly 512. Source E16.",
+    "line": 295,
+    "markdown": "| Detector | Condition | Rule | Human FP | AI TP | AUROC |\n| --- | --- | --- | --- | --- | --- |\n| Fast | Clean | Char mean | 4/30 | 30/30 | 0.9967 |\n| Fast | Clean | First | 4/30 | 30/30 | 0.9989 |\n| Fast | Clean | Maximum | 8/30 | 30/30 | 0.9989 |\n| Fast | Merge | Char mean | 4/30 | 28/30 | 0.9333 |\n| Fast | Merge | First | 4/30 | 26/30 | 0.9211 |\n| HC3 | Clean | Char mean | 0/30 | 1/30 | 1.0000 |\n| HC3 | Clean | First | 0/30 | 1/30 | 0.9711 |\n| HC3 | Clean | Maximum | 0/30 | 27/30 | 1.0000 |\n| HC3 | Merge | Char mean | 0/30 | 0/30 | 0.9889 |\n| HC3 | Merge | First | 0/30 | 0/30 | 0.8433 |",
+    "key": "t5"
+  },
+  {
+    "header": [
+      "Evidence established here",
+      "Conclusion not established"
+    ],
+    "rows": [
+      [
+        "Two held-out English source-based writing tasks, with shared human controls",
+        "Generalization to all domains, languages, writer populations or future generators"
+      ],
+      [
+        "Declared four-bit generators and four full-document detector adaptations",
+        "Reproduction of every detector paper's original configuration or a universal ranking"
+      ],
+      [
+        "Frozen development-derived thresholds and measured test FPR",
+        "A population FPR guarantee or calibrated probability of misconduct"
+      ],
+      [
+        "Extensive lexical edits with all outputs retained and twenty returned rating entries",
+        "Meaning-preserving evasion for all rewrites, a population fidelity estimate, or inter-rater reliability"
+      ],
+      [
+        "Paired pointwise uncertainty and saved bidirectional transitions",
+        "Multiplicity-controlled conclusions or causal internal detector mechanisms"
+      ],
+      [
+        "Hash-checked historical analysis replay and returned assisted Linux evidence",
+        "Cross-hardware regeneration of model outputs, independent unassisted usability, or remote CI completion"
+      ],
+      [
+        "An implemented core plus explicitly identified companion procedures",
+        "Automatic enforcement of every study contract by the minimal core API alone"
+      ]
+    ],
+    "caption": "Table 6. Verified scope and conclusions not established. Sources E1–E17.",
+    "line": 346,
+    "markdown": "| Evidence established here | Conclusion not established |\n| --- | --- |\n| Two held-out English source-based writing tasks, with shared human controls | Generalization to all domains, languages, writer populations or future generators |\n| Declared four-bit generators and four full-document detector adaptations | Reproduction of every detector paper's original configuration or a universal ranking |\n| Frozen development-derived thresholds and measured test FPR | A population FPR guarantee or calibrated probability of misconduct |\n| Extensive lexical edits with all outputs retained and twenty returned rating entries | Meaning-preserving evasion for all rewrites, a population fidelity estimate, or inter-rater reliability |\n| Paired pointwise uncertainty and saved bidirectional transitions | Multiplicity-controlled conclusions or causal internal detector mechanisms |\n| Hash-checked historical analysis replay and returned assisted Linux evidence | Cross-hardware regeneration of model outputs, independent unassisted usability, or remote CI completion |\n| An implemented core plus explicitly identified companion procedures | Automatic enforcement of every study contract by the minimal core API alone |",
+    "key": "t6"
+  },
+  {
+    "header": [
+      "Key",
+      "Role",
+      "Representative source under results/"
+    ],
+    "rows": [
+      [
+        "E1",
+        "Historical twelve-cell analysis and paired differences",
+        "asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json"
+      ],
+      [
+        "E2",
+        "Historical corpus and task-generation provenance",
+        "manifest.json"
+      ],
+      [
+        "E3",
+        "Historical matrix acceptance and interrupted-score recovery",
+        "essay-demo_qwen_offline-replay-validation_20261120-063655.json"
+      ],
+      [
+        "E4",
+        "Historical ranking and operating-point diagnostic",
+        "asap2-text_two-generators_operating-point_20261120-070000.json"
+      ],
+      [
+        "E5",
+        "Historical rewrite profiles and quality-review scope",
+        "asap2-text_two-generators_main-rewrite-quality_20261120.json"
+      ],
+      [
+        "E6",
+        "Guarded author-side portable replay and tamper check",
+        "software_portable-relocation_20261121-200458-551900.json"
+      ],
+      [
+        "E7",
+        "Pinned related-software inspection and component execution",
+        "joss_mgteval_common-workflow_20261120-060149.json"
+      ],
+      [
+        "E8",
+        "Historical and flagship figure manifests",
+        "v3_mining_review_candidate.zip"
+      ],
+      [
+        "E9",
+        "Current manuscript recount and repository test log",
+        "project-tests.log"
+      ],
+      [
+        "E10",
+        "Returned external Codex-assisted replay comparison",
+        "review.json"
+      ],
+      [
+        "E11",
+        "Historical length distributions and tokenizer coverage",
+        "asap2-text_two-generators_clean-lengths_20261120-061330.json"
+      ],
+      [
+        "E12",
+        "Expanded generation/rewrite protocol, quality and selection",
+        "blind_review_selection20_v2.json"
+      ],
+      [
+        "E13",
+        "Frozen development thresholds, raw scores and statistics",
+        "scores_integrity.json"
+      ],
+      [
+        "E14",
+        "Historical parity and full execution acceptance",
+        "test_results.json"
+      ],
+      [
+        "E15",
+        "Returned rating form, join and descriptive summaries",
+        "blind_review_joined20.json"
+      ],
+      [
+        "E16",
+        "Chunk, surface-feature and transition diagnostics",
+        "false_positive_humans_profile.json"
+      ],
+      [
+        "E17",
+        "Native-pair feasibility, resource receipts and model settings",
+        "settings.json"
+      ]
+    ],
+    "caption": "Table A1. Evidence and reproduction map. Filenames are abbreviated for readability. Full repository-relative paths and hashes are in `evidence-index.json`.",
+    "line": 454,
+    "markdown": "| Key | Role | Representative source under results/ |\n| --- | --- | --- |\n| E1 | Historical twelve-cell analysis and paired differences | asap2-text_two-generators_two-detectors_analyzed_20261120-065606-193867.json |\n| E2 | Historical corpus and task-generation provenance | manifest.json |\n| E3 | Historical matrix acceptance and interrupted-score recovery | essay-demo_qwen_offline-replay-validation_20261120-063655.json |\n| E4 | Historical ranking and operating-point diagnostic | asap2-text_two-generators_operating-point_20261120-070000.json |\n| E5 | Historical rewrite profiles and quality-review scope | asap2-text_two-generators_main-rewrite-quality_20261120.json |\n| E6 | Guarded author-side portable replay and tamper check | software_portable-relocation_20261121-200458-551900.json |\n| E7 | Pinned related-software inspection and component execution | joss_mgteval_common-workflow_20261120-060149.json |\n| E8 | Historical and flagship figure manifests | v3_mining_review_candidate.zip |\n| E9 | Current manuscript recount and repository test log | project-tests.log |\n| E10 | Returned external Codex-assisted replay comparison | review.json |\n| E11 | Historical length distributions and tokenizer coverage | asap2-text_two-generators_clean-lengths_20261120-061330.json |\n| E12 | Expanded generation/rewrite protocol, quality and selection | blind_review_selection20_v2.json |\n| E13 | Frozen development thresholds, raw scores and statistics | scores_integrity.json |\n| E14 | Historical parity and full execution acceptance | test_results.json |\n| E15 | Returned rating form, join and descriptive summaries | blind_review_joined20.json |\n| E16 | Chunk, surface-feature and transition diagnostics | false_positive_humans_profile.json |\n| E17 | Native-pair feasibility, resource receipts and model settings | settings.json |",
+    "key": "a1"
+  },
+  {
+    "header": [
+      "Role",
+      "Checkpoint identifier",
+      "Immutable revision"
+    ],
+    "rows": [
+      [
+        "Generator qwen",
+        "mlx-community/Qwen3-8B-4bit",
+        "545dc4251c05440727734bcd94334791f6ab0192"
+      ],
+      [
+        "Generator mistral",
+        "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "a4b8f870474b0eb527f466a03fbc187830d271f5"
+      ],
+      [
+        "Generator gemma",
+        "mlx-community/gemma-2-9b-it-4bit",
+        "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29"
+      ],
+      [
+        "Rewriter v2b",
+        "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+        "241a666dad6cb93c8ff213d39a7f34a36bf26db4"
+      ],
+      [
+        "Detector Fast",
+        "distilbert/distilgpt2",
+        "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+      ],
+      [
+        "Detector HC3",
+        "Hello-SimpleAI/chatgpt-detector-roberta",
+        "d2b342c61775d5dd0221808a79983ed3b86ffd86"
+      ],
+      [
+        "Detector RADAR",
+        "TrustSafeAI/RADAR-Vicuna-7B",
+        "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+      ],
+      [
+        "Detector Desklib",
+        "desklib/ai-text-detector-v1.01",
+        "5fdea974cd4287c61674951ec78803aa274e2fb7"
+      ],
+      [
+        "Quality semantic",
+        "sentence-transformers/all-MiniLM-L6-v2",
+        "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      ],
+      [
+        "Quality fluency",
+        "EleutherAI/pythia-160m-deduped",
+        "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e"
+      ]
+    ],
+    "caption": "Table A2. Model identifiers and immutable checkpoint revisions. All revisions are full repository commit identifiers. The Fast criterion cutoff is taken from its frozen detector configuration. Additional tokenizer, decoding, pooling, and precision settings are retained in `model-configurations.json` and the original result sources E12–E13.",
+    "line": 478,
+    "markdown": "| Role | Checkpoint identifier | Immutable revision |\n| --- | --- | --- |\n| Generator qwen | mlx-community/Qwen3-8B-4bit | 545dc4251c05440727734bcd94334791f6ab0192 |\n| Generator mistral | mlx-community/Mistral-7B-Instruct-v0.3-4bit | a4b8f870474b0eb527f466a03fbc187830d271f5 |\n| Generator gemma | mlx-community/gemma-2-9b-it-4bit | ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29 |\n| Rewriter v2b | mlx-community/Meta-Llama-3.1-8B-Instruct-4bit | 241a666dad6cb93c8ff213d39a7f34a36bf26db4 |\n| Detector Fast | distilbert/distilgpt2 | 2290a62682d06624634c1f46a6ad5be0f47f38aa |\n| Detector HC3 | Hello-SimpleAI/chatgpt-detector-roberta | d2b342c61775d5dd0221808a79983ed3b86ffd86 |\n| Detector RADAR | TrustSafeAI/RADAR-Vicuna-7B | 4ff1f23a69a36aa1df47b0933be6279f1b896c9b |\n| Detector Desklib | desklib/ai-text-detector-v1.01 | 5fdea974cd4287c61674951ec78803aa274e2fb7 |\n| Quality semantic | sentence-transformers/all-MiniLM-L6-v2 | 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 |\n| Quality fluency | EleutherAI/pythia-160m-deduped | 582159a2dfe3e712a8d47ae83dec95ae3bde8e7e |",
+    "key": "a2"
+  },
+  {
+    "header": [
+      "Task",
+      "Generator",
+      "Seeds"
+    ],
+    "rows": [
+      [
+        "Cars",
+        "Qwen",
+        "100–129; 130–159"
+      ],
+      [
+        "Cars",
+        "Mistral",
+        "100–129; 130–159"
+      ],
+      [
+        "Cars",
+        "Gemma",
+        "1100–1159"
+      ],
+      [
+        "Venus",
+        "Qwen",
+        "5000–5059"
+      ],
+      [
+        "Venus",
+        "Mistral",
+        "6000–6059"
+      ],
+      [
+        "Venus",
+        "Gemma",
+        "7000–7059"
+      ]
+    ],
+    "caption": "Table A3. Test-generation seed ranges. Car-Free Cities Qwen and Mistral retain the historical first thirty outputs and add the next thirty. Seed equality across models does not create semantic pairs. Source E12.",
+    "line": 495,
+    "markdown": "| Task | Generator | Seeds |\n| --- | --- | --- |\n| Cars | Qwen | 100–129; 130–159 |\n| Cars | Mistral | 100–129; 130–159 |\n| Cars | Gemma | 1100–1159 |\n| Venus | Qwen | 5000–5059 |\n| Venus | Mistral | 6000–6059 |\n| Venus | Gemma | 7000–7059 |",
+    "key": "a3"
+  }
+]

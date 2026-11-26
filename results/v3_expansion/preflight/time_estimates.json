@@ -1,0 +1,106 @@
+{
+  "kind": "conditional_local_batch3_time_budget",
+  "utc_timestamp": "2026-11-21T22:49:13.429573+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "estimated_not_executed",
+  "actual_corpus_size": 3,
+  "device": {
+    "path": "results/v3_expansion/preflight/device.json",
+    "sha256": "30a1df855ad684d74312c7bd8dd0229669f5a86cf188dfa3eeacfb8f4d0ed942"
+  },
+  "measured": {
+    "pilot_rewrite_total_seconds": 93.63371341698803,
+    "pilot_per_essay_seconds": [
+      35.83895229100017,
+      25.59358320798492,
+      29.751408125041053
+    ],
+    "pilot_mean_seconds": 30.394647874675382,
+    "pilot_generation_tokens_per_second": [
+      25.426961999287066,
+      25.978801203621057,
+      25.600888188827373
+    ],
+    "pilot_peak_memory_gb": 5.30258764,
+    "quality_audit_total_seconds": 6.155098416958936,
+    "quality_mean_pair_compute_seconds": 0.4415001110173762,
+    "asset_download_total_seconds": 657.5703335829894,
+    "asset_download_bytes": 5013039104,
+    "historical_generation_seconds_per_essay": {
+      "qwen": 46.081369520832475,
+      "mistral": 50.28638887916847
+    },
+    "historical_legacy_rewrite_seconds_per_essay": 37.63803977088537
+  },
+  "conditional_full_batch3_seconds": {
+    "new_generation480": [
+      25730.191492800255,
+      40474.458528000396
+    ],
+    "strong_rewriting540": [
+      13130.487881859764,
+      29543.59773418447
+    ],
+    "quality_audit540": [
+      129.20502997469157,
+      725.2301798481494
+    ],
+    "legacy_control_expansion_if_included": [
+      12646.381363017485,
+      32519.26636204496
+    ],
+    "generation_plus_strong_plus_audit": [
+      38989.88440463471,
+      70743.28644203302
+    ],
+    "including_legacy_extension": [
+      51636.26576765219,
+      103262.55280407798
+    ]
+  },
+  "formula": "Qwen150 and Mistral150 at saved main-run means; Gemma180 at1.3–3.0 times their mean (unmeasured). V2 rewriting540 at0.8–1.8 times observed3-case mean. Quality540 at0.5–3.0 times measured pair compute plus10s load allowance. Legacy Qwen480 at0.7–1.8 times saved8-development-case mean; merge CPU negligible.",
+  "uncertainty": "Planning ranges, not confidence intervals or guarantees. Three development essays only; output length, task genre, thermal/memory pressure and concurrent apps can change runtime. Gemma inference not yet benchmarked. Downloads and human review are separate.",
+  "model_download_still_required": {
+    "model_id": "mlx-community/gemma-2-9b-it-4bit",
+    "bytes": 5199450666,
+    "rough_minutes": [
+      10,
+      30
+    ],
+    "basis": "Comparable public download throughput observed this session, network-dependent."
+  },
+  "sources": [
+    {
+      "path": "results/asap2-text_qwen_generation-main_20261120-002730-484448.json",
+      "sha256": "53ec252374a0dd034d06e9cde059f6a4a9de58df1a86befd4e45f88184f35e84"
+    },
+    {
+      "path": "results/asap2-text_mistral_generation-main_20261120-005132-250726.json",
+      "sha256": "3ae3972e3f1c0e1d908f2426e2e2f03b9a3a152198f9aa0b8bdbf4a7cc94afd9"
+    },
+    {
+      "path": "results/asap2-text_instruct_paraphrase_rewrite-pilot-v1.generations.jsonl",
+      "sha256": "4b78b88fecce1c8bdabb2fe67fe22a5339943de58b56cde1fd7937f0cca6c9ea"
+    },
+    {
+      "path": "results/v3_expansion/pilot/rewrite_run.json",
+      "sha256": "78606a13746e3de60dbaa5ad6a3d35624c9666d2c9a0405905f83945a519667d"
+    },
+    {
+      "path": "results/v3_expansion/pilot/quality_summary_compat.json",
+      "sha256": "a9cb98ff0049335d56549e700cf14fe2d24ac9352a2eec3f904c22763de97c54"
+    }
+  ],
+  "decision": "DO NOT LAUNCH on these estimates. Main approval and the failed effective-edit gate must be resolved first."
+}

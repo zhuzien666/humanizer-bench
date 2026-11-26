@@ -1,0 +1,7 @@
+\section{Software Verification and Reproducibility}\label{sec:6}
+
+The archived study snapshot passed 423 core tests alongside 34 expansion contract checks (17 corpus/rewrite, 9 preflight, and 8 execution checks) \evidence{E9, E14}. Before scoring new held-out essays in Section~\ref{sec:4}, an automated historical parity gate rescored all 150 unique inputs overlapping the nested 30-essay archive under Fast and HC3 (300 unique scores aligned to 480 historical view rows), achieving a maximum absolute score difference of 0.0 with exact agreement on decisions and chunk boundaries \evidence{E14}. Figure~\ref{fig:A3} further confirms directional stability between the nested 30-essay and expanded 60-essay Qwen/Mistral views.
+
+An independent offline recount verified all 4,800 flagship document scores, 7,547 chunk records, 504 statistical cells, 672 paired effects, and all 20 blinded rating joins with 0.0 reconstruction discrepancy \evidence{E9, E18}. Across the four detector runs, total recorded CPU inference time was 2,316.3 s (including parity-gate checks) \evidence{E17}.
+
+For portable no-inference replay, an isolated macOS relocation test installs the wheel outside the source tree, blocks model imports and sockets (python3 -I -S), reproduces all 630 historical summary values with 0.0 maximum difference, and rejects tampered inputs \evidence{E6}. A separately returned Linux replay matched 615/630 values bit-for-bit and the remaining 15 Wilson endpoints within \(1.11\times10^{-16}\) (tolerance \(10^{-12}\)) \evidence{E10}.

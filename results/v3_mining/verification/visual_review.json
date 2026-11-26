@@ -1,0 +1,45 @@
+{
+  "kind": "visual_review",
+  "status": "passed",
+  "utc_timestamp": "2026-11-21T21:53:56.951358+00:00",
+  "reviewer": "Codex visual inspection",
+  "images_viewed": [
+    "results/v3_mining/figures/fig2_score_distributions.png",
+    "results/v3_mining/figures/fig3_transitions_and_edit_intensity.png",
+    "results/v3_mining/figures/fig4_truncation_vs_fulltext.png"
+  ],
+  "figures": [
+    {
+      "path": "results/v3_mining/figures/fig2_score_distributions.pdf",
+      "sha256": "2cf8969a40faacd1092149a512919dc75e6c4ea352f09ef16736613f0f62b36a"
+    },
+    {
+      "path": "results/v3_mining/figures/fig2_score_distributions.png",
+      "sha256": "65a8c59c8c123649db126255821632eb3217a618484ce7ddfde34d5cc46b3a77"
+    },
+    {
+      "path": "results/v3_mining/figures/fig3_transitions_and_edit_intensity.pdf",
+      "sha256": "e5b4d2817d4bcfc850e18c075c6c1847266e262dec20629e0fe371bb96910dae"
+    },
+    {
+      "path": "results/v3_mining/figures/fig3_transitions_and_edit_intensity.png",
+      "sha256": "81f7367fc6022540aaeadce6fab1115902ac2ad650326ff1478b0b7daf6b94ab"
+    },
+    {
+      "path": "results/v3_mining/figures/fig4_truncation_vs_fulltext.pdf",
+      "sha256": "b0b92fda8d1bbc485bbd1c660623d8bc5626a0ba533fe767c90414ae83c93ed6"
+    },
+    {
+      "path": "results/v3_mining/figures/fig4_truncation_vs_fulltext.png",
+      "sha256": "3bd4e9d5a8670f38c23958645dfb7e9f6cc70cceb94f228b735b15afa69ed942"
+    }
+  ],
+  "checks": [
+    "All three final PNGs inspected: no clipped text, legend/data overlap or missing panels.",
+    "Figure2 shows clean distributions, fixed threshold and computed HC3-Qwen ranking gap.",
+    "Figure3 shared legend moved outside data panels; counts distinguish lost and recovered.",
+    "Figure4 retains unchanged cells and their uncertainty rather than exaggerating truncation differences.",
+    "Independent verification confirms 300DPI PNG metadata and zero embedded raster images in each PDF."
+  ],
+  "limitations": "Visual review by the executing agent, not external human design approval."
+}

@@ -1,0 +1,8 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+results/v3_expansion/batch4/scripts/test_b4_v5.py::Transformers5Lifecycle::test_custom_head_has_required_loading_lifecycle_and_published_parameter_paths
+  /Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 2.63s

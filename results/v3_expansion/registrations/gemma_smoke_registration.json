@@ -1,0 +1,108 @@
+{
+  "kind": "single_development_gemma_smoke_registration",
+  "utc_timestamp": "2026-11-22T05:28:47.276674+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 8000,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "frozen_before_inference",
+  "small_trial_authorized": true,
+  "full_batch_authorized": false,
+  "authorized_generations": 1,
+  "task_id": "asap2:23337",
+  "model": {
+    "model_id": "mlx-community/gemma-2-9b-it-4bit",
+    "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1536
+  },
+  "expected_weight_sha256": "48a7ecf7042ed2be8de55f9db624ef25848874a516e4080d29b0db35f4ec2a2c",
+  "frozen_files": [
+    {
+      "path": "results/v3_expansion/scripts/expansion_common.py",
+      "sha256": "8647a058550c4740352f5700a5fc94cd86b60b160f9d1cf87b6fa2957e6d7dac"
+    },
+    {
+      "path": "results/v3_expansion/scripts/v2b_protocol.py",
+      "sha256": "3450a4ba4af45a109776e8eb2f021f452daf7190166c462d722e984362188533"
+    },
+    {
+      "path": "results/v3_expansion/scripts/prepare_v2b_small.py",
+      "sha256": "b2917f5c787a741c7b0108247b77245bcb0c6f410f6ba307e3f2d45cbba3a30b"
+    },
+    {
+      "path": "results/v3_expansion/scripts/run_v2b_small.py",
+      "sha256": "3cc107c15bfe1e5441b4ceebd3000b6610bece470a5d2fd509fc887a4a848ec0"
+    },
+    {
+      "path": "results/v3_expansion/scripts/pilot_quality.py",
+      "sha256": "1e79e9c0def5fb7bceae4a29a3320440319e8219bcdd7b0bb20658e950526fcd"
+    },
+    {
+      "path": "results/v3_expansion/scripts/pilot_quality_compat.py",
+      "sha256": "7037af5634e66f3e80a723464249f379ec4826a657f5d1540688055ae22b78ef"
+    },
+    {
+      "path": "results/v3_expansion/scripts/test_v2b_protocol.py",
+      "sha256": "b9860323603d5558260433f5a8ae73edc76983f479abf0982c59652ba4d32ed7"
+    },
+    {
+      "path": "humanizer_bench/mlx_generation.py",
+      "sha256": "e5caf2e6eef2ad4c1879d5ebcbcaca64d7a4c5a349de101a2638ec62ca10040d"
+    },
+    {
+      "path": "humanizer_bench/_deps.py",
+      "sha256": "f28b00d0a9b794151233905465eb865d06724a91afde35d64b210f07c8ff5984"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/request.json",
+      "sha256": "3a9fb0ed58b35f9c8d6f307fdd6af2a524b5e989cf4f56022f99a617276cd3ee"
+    },
+    {
+      "path": "results/v3_expansion/corpora/tasks_v3.jsonl",
+      "sha256": "8ae0954893811eef1ac5be268eb764bf333fb2036b6080674446634582f163bd"
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/README.md",
+      "sha256": "6bb53e4ea2cb762a068e47c88d11c1879b9c302ba1cb3c5d6278a3e2e9934ac8",
+      "bytes": 945
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/config.json",
+      "sha256": "3b821ec4de220f280b933ad4ae3fcec37eac558e35dc26c5963b5039eb81e550",
+      "bytes": 993
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/model.safetensors.index.json",
+      "sha256": "ea25cc56620a9975028634746236dda5b1dff1a079134931e116d5ebbbc1f513",
+      "bytes": 75366
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/special_tokens_map.json",
+      "sha256": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+      "bytes": 636
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/tokenizer.json",
+      "sha256": "7da53ca29fb16f6b2489482fc0bc6a394162cdab14d12764a1755ebc583fea79",
+      "bytes": 17518525
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/tokenizer_config.json",
+      "sha256": "133af30b591c8b76e1fc15598e5f75423ef451af7d914dbb351cce84ed874312",
+      "bytes": 40609
+    }
+  ],
+  "exclusion": "Smoke is development-only and excluded from all300 planned test generations. Exactly one request; no quality-based retry.",
+  "memory_scope": "MLX peak allocated memory in decimal GB on unified memory; not separate physical VRAM or whole-system memory."
+}

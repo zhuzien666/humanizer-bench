@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "timestamp": "2026-11-24T00:18:05.146512+00:00",
+  "protected_files_checked": 1417,
+  "protected_file_changes": [],
+  "source_data_rewritten": false,
+  "manuscript_rewritten": false,
+  "versions_before_this_turn_unchanged": true,
+  "tests": "423 passed in 36.95s",
+  "browser_check": "passed",
+  "visual_review": "passed",
+  "outputs": [
+    {
+      "path": "paper/table_refinement/20261123_v1/build_comparison.py",
+      "sha256": "93411b0b93abbd1e18e9c58b3686018116f6d285822c81a45eb2e81d4e00e9c7"
+    },
+    {
+      "path": "paper/table_refinement/20261123_v1/comparison.html",
+      "sha256": "c8b48267986d153fba4744ea6a235bf9e76d99ca2e5d122b5675178c5bf4cfd3"
+    },
+    {
+      "path": "paper/table_refinement/20261123_v1/optimized_tables.html",
+      "sha256": "20ed4d90e55035fbc493ec4db85430c4c1a02b3e779fd223a4b91a85ca6f44c2"
+    },
+    {
+      "path": "paper/table_refinement/20261123_v1/review_notes.md",
+      "sha256": "6180e3c0e8b55ddfd239cfcf285d39d2476e7a2d4380ea17365e982787018c35"
+    }
+  ],
+  "tables": 12,
+  "data_rows": 124,
+  "current_versions": "Exact manuscript content, not Word screenshots",
+  "optimized_versions": "Layout and information hierarchy candidates; placements not applied",
+  "preserved_values_check": "All source data cells checked; historical Table 5 kept separate from expanded Figure 5"
+}

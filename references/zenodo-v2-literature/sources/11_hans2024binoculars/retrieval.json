@@ -1,0 +1,62 @@
+[
+  {
+    "requested_url": "https://proceedings.mlr.press/v235/hans24a.html",
+    "fetched_at_utc": "2026-11-23T06:13:28.231287+00:00",
+    "status": 200,
+    "resolved_url": "https://proceedings.mlr.press/v235/hans24a.html",
+    "content_type": "text/html; charset=utf-8",
+    "path": "references/zenodo-v2-literature/sources/11_hans2024binoculars/record.html",
+    "bytes": 16067,
+    "sha256": "602165eb2dbad47d13a4e827ca7d083b37f1c5c9854593fcbddf55df2d3c2e1e",
+    "citation_meta": {
+      "citation_publisher": [
+        "PMLR"
+      ],
+      "citation_title": [
+        "Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text"
+      ],
+      "citation_language": [
+        "en"
+      ],
+      "citation_abstract_html_url": [
+        "https://proceedings.mlr.press/v235/hans24a.html"
+      ],
+      "citation_pdf_url": [
+        "https://raw.githubusercontent.com/mlresearch/v235/main/assets/hans24a/hans24a.pdf"
+      ],
+      "citation_firstpage": [
+        "17519"
+      ],
+      "citation_lastpage": [
+        "17537"
+      ],
+      "citation_author": [
+        "Abhimanyu Hans",
+        "Avi Schwarzschild",
+        "Valeriia Cherepanova",
+        "Hamid Kazemi",
+        "Aniruddha Saha",
+        "Micah Goldblum",
+        "Jonas Geiping",
+        "Tom Goldstein"
+      ],
+      "citation_publication_date": [
+        "2024/07/08"
+      ],
+      "citation_inbook_title": [
+        "International Conference on Machine Learning"
+      ],
+      "citation_conference_title": [
+        "International Conference on Machine Learning"
+      ],
+      "citation_issn": [
+        "2640-3498"
+      ]
+    }
+  },
+  {
+    "requested_url": "https://proceedings.mlr.press/v235/hans24a/hans24a.pdf",
+    "fetched_at_utc": "2026-11-23T06:13:28.384281+00:00",
+    "error": "HTTPError: HTTP Error 404: Not Found"
+  }
+]

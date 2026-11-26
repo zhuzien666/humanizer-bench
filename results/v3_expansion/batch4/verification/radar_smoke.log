@@ -1,0 +1,23 @@
+W1122 10:49:28.708000 54463 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 56930.35it/s]
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/scripts/score_development.py", line 125, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/scripts/score_development.py", line 99, in main
+    row['record_sha256'] = sha_bytes(canonical(row))
+                                     ^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/expansion_common.py", line 40, in canonical
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode('utf-8')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type set is not JSON serializable

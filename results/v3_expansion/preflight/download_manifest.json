@@ -1,0 +1,209 @@
+{
+  "kind": "pinned_public_model_asset_download",
+  "utc_timestamp": "2026-11-21T22:20:39.269883+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "models": [
+    {
+      "role": "third_generator",
+      "model_id": "mlx-community/gemma-2-9b-it-4bit",
+      "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+      "local_directory": "results/v3_expansion/models/third_generator",
+      "files": [
+        {
+          "path": "results/v3_expansion/models/third_generator/README.md",
+          "sha256": "6bb53e4ea2cb762a068e47c88d11c1879b9c302ba1cb3c5d6278a3e2e9934ac8",
+          "bytes": 945
+        },
+        {
+          "path": "results/v3_expansion/models/third_generator/config.json",
+          "sha256": "3b821ec4de220f280b933ad4ae3fcec37eac558e35dc26c5963b5039eb81e550",
+          "bytes": 993
+        },
+        {
+          "path": "results/v3_expansion/models/third_generator/model.safetensors.index.json",
+          "sha256": "ea25cc56620a9975028634746236dda5b1dff1a079134931e116d5ebbbc1f513",
+          "bytes": 75366
+        },
+        {
+          "path": "results/v3_expansion/models/third_generator/special_tokens_map.json",
+          "sha256": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+          "bytes": 636
+        },
+        {
+          "path": "results/v3_expansion/models/third_generator/tokenizer.json",
+          "sha256": "7da53ca29fb16f6b2489482fc0bc6a394162cdab14d12764a1755ebc583fea79",
+          "bytes": 17518525
+        },
+        {
+          "path": "results/v3_expansion/models/third_generator/tokenizer_config.json",
+          "sha256": "133af30b591c8b76e1fc15598e5f75423ef451af7d914dbb351cce84ed874312",
+          "bytes": 40609
+        }
+      ],
+      "weights_downloaded": false,
+      "wall_clock_seconds": 10.025075834011659
+    },
+    {
+      "role": "strong_rewriter",
+      "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+      "local_directory": "results/v3_expansion/models/strong_rewriter",
+      "files": [
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/README.md",
+          "sha256": "a3b7619f21fd22c67f21c6bf6a37485e9856e65a1686f4a834d79e9a195887d6",
+          "bytes": 14433
+        },
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/config.json",
+          "sha256": "e809729d4bc2d0fa9a920c91165dfbf79875821c1b357df2aaf51bff07df382e",
+          "bytes": 1017
+        },
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/model.safetensors",
+          "sha256": "08eff50fa4eb1fe499ead69eaeb4c5177ae82f218da0b55e0e31d7a989debb92",
+          "bytes": 4517488999
+        },
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/model.safetensors.index.json",
+          "sha256": "9a76e05055778bb04cacb7aff616b378da0e57c87a181c932037a943efba5997",
+          "bytes": 52381
+        },
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/special_tokens_map.json",
+          "sha256": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+          "bytes": 296
+        },
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/tokenizer.json",
+          "sha256": "bbc1904d35169c542dffbe1f7589a5994ec7426d9e5b609d07bab876f32e97ab",
+          "bytes": 9084449
+        },
+        {
+          "path": "results/v3_expansion/models/strong_rewriter/tokenizer_config.json",
+          "sha256": "0514fcf4017bff6ac7bba1cd68247b841060f3d942c2d428d929d5a932477085",
+          "bytes": 55350
+        }
+      ],
+      "weights_downloaded": true,
+      "wall_clock_seconds": 657.4517459159833
+    },
+    {
+      "role": "semantic_encoder",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "local_directory": "results/v3_expansion/models/semantic_encoder",
+      "files": [
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/1_Pooling/config.json",
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+          "bytes": 190
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/README.md",
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+          "bytes": 10502
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/config.json",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+          "bytes": 612
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/model.safetensors",
+          "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+          "bytes": 90868376
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/sentence_bert_config.json",
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+          "bytes": 53
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/special_tokens_map.json",
+          "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "bytes": 112
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/tokenizer.json",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "bytes": 466247
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/tokenizer_config.json",
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+          "bytes": 350
+        },
+        {
+          "path": "results/v3_expansion/models/semantic_encoder/vocab.txt",
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "bytes": 231508
+        }
+      ],
+      "weights_downloaded": true,
+      "wall_clock_seconds": 40.416916249960195
+    },
+    {
+      "role": "fluency_reference",
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "local_directory": "results/v3_expansion/models/fluency_reference",
+      "files": [
+        {
+          "path": "results/v3_expansion/models/fluency_reference/README.md",
+          "sha256": "7fe6132bfdcd802b9acf6a59105795b1bb9d5857e33a7fe64809e5fd4aa3b26b",
+          "bytes": 13685
+        },
+        {
+          "path": "results/v3_expansion/models/fluency_reference/config.json",
+          "sha256": "76eb275107220e450d31258f792a2efcbee109d8b62ae0088260057dec06362f",
+          "bytes": 569
+        },
+        {
+          "path": "results/v3_expansion/models/fluency_reference/model.safetensors",
+          "sha256": "bbaae5c00917b163baa499fc8eb64859ee0c850c5fdecfc32f4d70dc07213575",
+          "bytes": 374998696
+        },
+        {
+          "path": "results/v3_expansion/models/fluency_reference/special_tokens_map.json",
+          "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+          "bytes": 99
+        },
+        {
+          "path": "results/v3_expansion/models/fluency_reference/tokenizer.json",
+          "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+          "bytes": 2113710
+        },
+        {
+          "path": "results/v3_expansion/models/fluency_reference/tokenizer_config.json",
+          "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+          "bytes": 396
+        }
+      ],
+      "weights_downloaded": true,
+      "wall_clock_seconds": 180.3494405830279
+    }
+  ],
+  "actual_corpus_size": 0,
+  "detectors": [],
+  "attacks": [],
+  "source_catalog": {
+    "path": "results/v3_expansion/preflight/model_catalog.json",
+    "sha256": "582edb63c22b75850863173c6532a89dd52ad7d8439ab64a16c4cb48bd6ddc1a"
+  },
+  "planned_download_bytes": 5013039104,
+  "available_disk_bytes_before": 28590080000,
+  "wall_clock_seconds": 657.5703335829894
+}

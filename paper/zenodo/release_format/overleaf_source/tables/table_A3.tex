@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Generator-specific Car-Free Cities AI recall at FPR05 (n = 60 per generator). Source: E13.}
+\label{tab:A3}
+\fontsize{9.3}{11.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l l Y Y Y@{}}
+\toprule
+Detector & Generator & Clean & v2b & Δpp \\
+\midrule
+Fast & Qwen & 60/60 & 60/60 & +0.0 \\
+Fast & Mistral & 60/60 & 51/60 & −15.0 \\
+Fast & Gemma & 59/60 & 54/60 & −8.3 \\
+\addlinespace[3pt]
+HC3 & Qwen & 59/60 & 56/60 & −5.0 \\
+HC3 & Mistral & 53/60 & 55/60 & +3.3 \\
+HC3 & Gemma & 2/60 & 42/60 & +66.7 \\
+\addlinespace[3pt]
+RADAR & Qwen & 33/60 & 9/60 & −40.0 \\
+RADAR & Mistral & 30/60 & 8/60 & −36.7 \\
+RADAR & Gemma & 53/60 & 28/60 & −41.7 \\
+\addlinespace[3pt]
+Desklib & Qwen & 60/60 & 60/60 & +0.0 \\
+Desklib & Mistral & 60/60 & 60/60 & +0.0 \\
+Desklib & Gemma & 60/60 & 60/60 & +0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}

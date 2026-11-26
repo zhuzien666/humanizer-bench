@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P36 modules: core, structure. Engineering gate versus semantic claim → hero count and distinct proxy readouts. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">结果⑥ · 360篇 v2b 全部原样保留</text><text x="56" y="138" font-size="42" font-weight="bold">v2b 确实改了，但没有被“认证保义”</text></g>
+<g id="effective-edit" data-pptx-bounds="56 206 722 188" fill="#17324D"><text x="56" y="246" font-size="26">通过冻结工程编辑门禁</text><text x="56" y="340" font-size="76" font-weight="bold">284/360</text><text x="494" y="332" font-size="44" font-weight="bold" fill="#087F8C">78.9%</text></g>
+<g id="gate-failures" data-pptx-bounds="864 206 360 188" fill="#C65D32"><text x="864" y="246" font-size="30" font-weight="bold">76 篇未过门禁</text><text x="864" y="308" font-size="24">全部是词数比超过1.2<tspan x="864" dy="38">仍然保留，不事后删掉</tspan></text></g>
+<g id="edit-median" data-pptx-bounds="56 428 360 126" fill="#17324D"><text x="56" y="460" font-size="24">Edit Dissimilarity 中位</text><text x="56" y="526" font-size="44" font-weight="bold">0.5900</text></g>
+<g id="cosine-median" data-pptx-bounds="460 428 360 126" fill="#17324D"><text x="460" y="460" font-size="24">MiniLM Cosine 中位</text><text x="460" y="526" font-size="44" font-weight="bold">0.9656</text></g>
+<g id="ppl-median" data-pptx-bounds="864 428 360 126" fill="#17324D"><text x="864" y="460" font-size="24">Pythia ΔPPL 中位</text><text x="864" y="526" font-size="44" font-weight="bold">+3.7353</text></g>
+<g id="quality-limit" data-pptx-bounds="56 590 1168 54" fill="#C65D32"><text x="56" y="624" font-size="24">有效编辑 ≠ 严格保义；整体向量接近，也可能改错一个事实或加强一句立场。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 3 numerical_summary.json / Batch 4 v2b_quality_context；门禁不用于过滤主分析</text><text x="1224" y="682" text-anchor="end">36 / 40</text></g>
+</svg>

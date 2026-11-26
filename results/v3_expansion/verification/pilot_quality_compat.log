@@ -1,0 +1,6 @@
+W1121 14:41:29.905000 3393 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 17005.05it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2450.41it/s]
+qwen_dev_seed0 effective_edit False cosine 0.9869621992111206
+qwen_dev_seed1 effective_edit False cosine 0.9897708892822266
+mistral_dev_seed0 effective_edit True cosine 0.9765269160270691

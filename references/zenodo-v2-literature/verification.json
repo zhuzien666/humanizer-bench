@@ -1,0 +1,90 @@
+{
+  "kind": "literature_preparation_verification_not_experiment",
+  "created_at_utc": "2026-11-23T06:20:14.794981+00:00",
+  "reference_entries": 35,
+  "scholarly_entries": 32,
+  "software_or_model_resources": 3,
+  "introduction_unique_references": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "word_external_source_links": 35,
+  "project_tests": {
+    "passed": 423,
+    "wall_clock_seconds": 58.72,
+    "log": "references/zenodo-v2-literature/project-tests.log"
+  },
+  "original_manuscript_modified": false,
+  "new_model_inference": false,
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "render_review": {
+    "status": "passed",
+    "pages": 5,
+    "all_pages_visually_inspected": true,
+    "render_directory": "/tmp/humanizer-v2-introduction-final",
+    "renderer": "packaged render_docx.py with bundled LibreOffice",
+    "issues_fixed": [
+      "Removed inherited title border",
+      "Eliminated short spillover page",
+      "Normalized bibliography punctuation"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "references/zenodo-v2-literature/catalogue.json",
+      "bytes": 152595,
+      "sha256": "5d657b649ac36098858744b722c5703b06fffae609d95eff4874da8981feddd6"
+    },
+    {
+      "path": "references/zenodo-v2-literature/references.bib",
+      "bytes": 15975,
+      "sha256": "9f81be494f15b4ea7206083a7235458128d01afc7c22491d1bc4625c788304fb"
+    },
+    {
+      "path": "paper/zenodo/introduction_v2.md",
+      "bytes": 7278,
+      "sha256": "d769db3f6977cf08317f0e2aae56f51a289998f56b185e61df4b640858b20cdd"
+    },
+    {
+      "path": "paper/zenodo/references_v2.md",
+      "bytes": 9238,
+      "sha256": "37e7e922d2af4934446ad87f342b8e726286df59f456b7ceb9f0e82088a3ec2b"
+    },
+    {
+      "path": "paper/zenodo/literature_support_zh.md",
+      "bytes": 32338,
+      "sha256": "4874f0974762890112b87ddcce520ce1a28caba73117fa67958cd3c5ba42a33a"
+    },
+    {
+      "path": "paper/zenodo/zenodo_v2_introduction_and_references.docx",
+      "bytes": 45941,
+      "sha256": "cc03000e65b0b3194474a5a4a2646ad74ece579b707d6d49301dbfdbcaef439c"
+    }
+  ],
+  "bibtex_check": {
+    "entries": 35,
+    "unique_keys": 35,
+    "balanced_braces": true
+  },
+  "available_local_full_text_scholarly_entries": 24
+}

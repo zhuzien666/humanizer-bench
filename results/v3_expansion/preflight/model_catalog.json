@@ -1,0 +1,600 @@
+{
+  "kind": "local_model_inventory_and_public_revision_catalog",
+  "utc_timestamp": "2026-11-21T22:19:46.282926+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "cached_snapshots": [
+    {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "c9badc6bd5c617034ab2eda64bb00b395399e557",
+      "file_count": 1,
+      "bytes": 498617024,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "file_count": 8,
+      "bytes": 502023709,
+      "weight_files": [
+        "pytorch_model.bin"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "revision": "c96fcd7f38a4c0d1ac9b61e255b47f3f7ff55e5e",
+      "file_count": 1,
+      "bytes": 300803256,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-en-fr",
+      "revision": "dd7f6540a7a48a7f4db59e5c0b9c42c8eea67f18",
+      "file_count": 7,
+      "bytes": 303749394,
+      "weight_files": [
+        "pytorch_model.bin"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-fr-en",
+      "revision": "c4aed37b318c763fd177aa449b44e3b783cc6c02",
+      "file_count": 7,
+      "bytes": 303725317,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+      "revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+      "file_count": 8,
+      "bytes": 464385282,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "Helsinki-NLP/opus-mt-tc-big-fr-en",
+      "revision": "5fa3b3c9fa3bcd65fbf31206c3ec7419c9d9cd7d",
+      "file_count": 8,
+      "bytes": 464385282,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "file_count": 7,
+      "bytes": 355679200,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "file_count": 6,
+      "bytes": 333767472,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "distilbert-base-uncased-finetuned-sst-2-english",
+      "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+      "file_count": 4,
+      "bytes": 268064743,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "file_count": 7,
+      "bytes": 355679200,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "humarin/chatgpt_paraphraser_on_T5_base",
+      "revision": "d3ab1136f6c3d3d2f8031d07551d2054a5372a50",
+      "file_count": 7,
+      "bytes": 894865166,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "file_count": 8,
+      "bytes": 4080221334,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    },
+    {
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "file_count": 9,
+      "bytes": 4623782544,
+      "weight_files": [
+        "model.safetensors"
+      ],
+      "location": "existing HuggingFace Hub cache, read only"
+    }
+  ],
+  "candidates": [
+    {
+      "role": "third_generator",
+      "model_id": "mlx-community/gemma-2-9b-it-4bit",
+      "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+      "gated": false,
+      "private": false,
+      "license": "gemma",
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "size": 1570,
+          "lfs_sha256": null,
+          "git_blob_id": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+        },
+        {
+          "filename": "README.md",
+          "size": 945,
+          "lfs_sha256": null,
+          "git_blob_id": "191efba7211547a43c82b01707affc01fb7bb870"
+        },
+        {
+          "filename": "config.json",
+          "size": 993,
+          "lfs_sha256": null,
+          "git_blob_id": "e1bc5303a4fef5ece3c8f0f6c6a8058b43439545"
+        },
+        {
+          "filename": "model.safetensors",
+          "size": 5199450666,
+          "lfs_sha256": "48a7ecf7042ed2be8de55f9db624ef25848874a516e4080d29b0db35f4ec2a2c",
+          "git_blob_id": "17bd11db3cccbc536acf22eddd429ad508d95079"
+        },
+        {
+          "filename": "model.safetensors.index.json",
+          "size": 75366,
+          "lfs_sha256": null,
+          "git_blob_id": "0552466ea4886154fa11f77efae7f1fac988a518"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "size": 636,
+          "lfs_sha256": null,
+          "git_blob_id": "8d6368f7e735fbe4781bf6e956b7c6ad0586df80"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size": 17518525,
+          "lfs_sha256": "7da53ca29fb16f6b2489482fc0bc6a394162cdab14d12764a1755ebc583fea79",
+          "git_blob_id": "5771f48b1e9b53a3865929ed27275c483186c9d7"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size": 40609,
+          "lfs_sha256": null,
+          "git_blob_id": "5f39fc3d4d18e8a1bb1bcbb8ecc187f2ec2d8551"
+        }
+      ],
+      "safetensors_bytes": 5199450666,
+      "config": {
+        "model_type": "gemma2",
+        "architectures": [
+          "Gemma2ForCausalLM"
+        ],
+        "max_position_embeddings": 8192,
+        "hidden_size": 3584,
+        "num_hidden_layers": 42,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        }
+      },
+      "metadata_url": "https://huggingface.co/api/models/mlx-community/gemma-2-9b-it-4bit?blobs=true",
+      "model_card_url": "https://huggingface.co/mlx-community/gemma-2-9b-it-4bit/blob/ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29/README.md",
+      "availability": "public metadata and pinned config downloaded without credentials",
+      "weight_download_status": "not downloaded by metadata catalog",
+      "queried_at_utc": "2026-11-21T22:19:46.277984+00:00"
+    },
+    {
+      "role": "strong_rewriter",
+      "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+      "gated": false,
+      "private": false,
+      "license": "llama3.1",
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "size": 1519,
+          "lfs_sha256": null,
+          "git_blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+        },
+        {
+          "filename": "README.md",
+          "size": 14433,
+          "lfs_sha256": null,
+          "git_blob_id": "f4949ccb9e65a22d34c842c9c28e4678d5a89f62"
+        },
+        {
+          "filename": "config.json",
+          "size": 1017,
+          "lfs_sha256": null,
+          "git_blob_id": "6d37edeb7623a2fd95ffe7f719a6475dc9a2b1ea"
+        },
+        {
+          "filename": "model.safetensors",
+          "size": 4517488999,
+          "lfs_sha256": "08eff50fa4eb1fe499ead69eaeb4c5177ae82f218da0b55e0e31d7a989debb92",
+          "git_blob_id": "adb36693fd4dd985d90e765a6e13ac25234cdc1a"
+        },
+        {
+          "filename": "model.safetensors.index.json",
+          "size": 52381,
+          "lfs_sha256": null,
+          "git_blob_id": "0d59c9018124a8b4aa9e54dfa89f962ee13af7aa"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "size": 296,
+          "lfs_sha256": null,
+          "git_blob_id": "02ee80b6196926a5ad790a004d9efd6ab1ba6542"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size": 9084449,
+          "lfs_sha256": null,
+          "git_blob_id": "412806596a1283ba83602123e49ec97da18e7f16"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size": 55350,
+          "lfs_sha256": null,
+          "git_blob_id": "e8389fe0cb68cd1cc9df3aec5fe181363b2980a5"
+        }
+      ],
+      "safetensors_bytes": 4517488999,
+      "config": {
+        "model_type": "llama",
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "max_position_embeddings": 131072,
+        "hidden_size": 4096,
+        "num_hidden_layers": 32,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4
+        }
+      },
+      "metadata_url": "https://huggingface.co/api/models/mlx-community/Meta-Llama-3.1-8B-Instruct-4bit?blobs=true",
+      "model_card_url": "https://huggingface.co/mlx-community/Meta-Llama-3.1-8B-Instruct-4bit/blob/241a666dad6cb93c8ff213d39a7f34a36bf26db4/README.md",
+      "availability": "public metadata and pinned config downloaded without credentials",
+      "weight_download_status": "not downloaded by metadata catalog",
+      "queried_at_utc": "2026-11-21T22:19:46.278041+00:00"
+    },
+    {
+      "role": "semantic_encoder",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "size": 1229,
+          "lfs_sha256": null,
+          "git_blob_id": "2bf99854609538f90af03c921c41a0cbde670b2f"
+        },
+        {
+          "filename": "1_Pooling/config.json",
+          "size": 190,
+          "lfs_sha256": null,
+          "git_blob_id": "d1514c3162bbe87b343f565fadc62e6c06f04f03"
+        },
+        {
+          "filename": "README.md",
+          "size": 10502,
+          "lfs_sha256": null,
+          "git_blob_id": "44af2e3b0fa3a0b6239e48422972bf755f28fde0"
+        },
+        {
+          "filename": "config.json",
+          "size": 612,
+          "lfs_sha256": null,
+          "git_blob_id": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+        },
+        {
+          "filename": "config_sentence_transformers.json",
+          "size": 116,
+          "lfs_sha256": null,
+          "git_blob_id": "fd1b291129c607e5d49799f87cb219b27f98acdf"
+        },
+        {
+          "filename": "data_config.json",
+          "size": 39265,
+          "lfs_sha256": null,
+          "git_blob_id": "2e85f0eac205cf444bdf97ede4935603ca6a0416"
+        },
+        {
+          "filename": "model.safetensors",
+          "size": 90868376,
+          "lfs_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+          "git_blob_id": "d49eff1e4a6f0e3ba5069f21c6d20aad156dd2c9"
+        },
+        {
+          "filename": "modules.json",
+          "size": 349,
+          "lfs_sha256": null,
+          "git_blob_id": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+        },
+        {
+          "filename": "onnx/model.onnx",
+          "size": 90405214,
+          "lfs_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "git_blob_id": "7d35d33d315a1ce897ce7cca38d42234e1d55add"
+        },
+        {
+          "filename": "onnx/model_O1.onnx",
+          "size": 90360328,
+          "lfs_sha256": "1391c6fc20b5530250bc15cbe1f47578ffeca55ab0551d335cc668b6299a88ec",
+          "git_blob_id": "bb5d763143bc774b6fe626f8b5dd0f2d685f3630"
+        },
+        {
+          "filename": "onnx/model_O2.onnx",
+          "size": 90326566,
+          "lfs_sha256": "1de3905029190b398c7d300b530e320cf4b5e7d3dfb9af1429ebd73fd9a16faf",
+          "git_blob_id": "c803cb30515cd7d6bc8dbeb0d009f879301450ec"
+        },
+        {
+          "filename": "onnx/model_O3.onnx",
+          "size": 90326497,
+          "lfs_sha256": "a44f671e364dddbac31f203f07b91be6b0a35e51936e5ebfab65b6d9538b83ff",
+          "git_blob_id": "d4830defad5eb263b76329aa305b449071004e9c"
+        },
+        {
+          "filename": "onnx/model_O4.onnx",
+          "size": 45212349,
+          "lfs_sha256": "1667d7f3ba669048b13a96ee3a44456d5e42c8f44588ae8b603430e16160c485",
+          "git_blob_id": "676970039029655289c386687790ed7bfc7fb919"
+        },
+        {
+          "filename": "onnx/model_qint8_arm64.onnx",
+          "size": 23026053,
+          "lfs_sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "git_blob_id": "31cb234cd3ea9b17b5806bad552fa59d7d05929b"
+        },
+        {
+          "filename": "onnx/model_qint8_avx512.onnx",
+          "size": 23026053,
+          "lfs_sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "git_blob_id": "31cb234cd3ea9b17b5806bad552fa59d7d05929b"
+        },
+        {
+          "filename": "onnx/model_qint8_avx512_vnni.onnx",
+          "size": 23026053,
+          "lfs_sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "git_blob_id": "31cb234cd3ea9b17b5806bad552fa59d7d05929b"
+        },
+        {
+          "filename": "onnx/model_quint8_avx2.onnx",
+          "size": 23046789,
+          "lfs_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+          "git_blob_id": "7e0ad450c70c457e3d1fb2164d5efd251939d8cb"
+        },
+        {
+          "filename": "openvino/openvino_model.bin",
+          "size": 90265744,
+          "lfs_sha256": "8b86cab4722e2aefab310cf96d4d5a9eb3b187f7d9670a082afc55c7fa0d392a",
+          "git_blob_id": "b706c3c25989b3595ebf22cfbb565e0e619dcb6b"
+        },
+        {
+          "filename": "openvino/openvino_model.xml",
+          "size": 211315,
+          "lfs_sha256": null,
+          "git_blob_id": "5d24a16700f0198908929370f59330fb8d486b1b"
+        },
+        {
+          "filename": "openvino/openvino_model_qint8_quantized.bin",
+          "size": 22933664,
+          "lfs_sha256": "c92ea4af3c6bc7b4a0f3b3d61b147c850f4dbdd7c9e7beee0c0c70dc12da289b",
+          "git_blob_id": "7a3e2ea667afee1712b24ac4096126e029de7fdc"
+        },
+        {
+          "filename": "openvino/openvino_model_qint8_quantized.xml",
+          "size": 368006,
+          "lfs_sha256": null,
+          "git_blob_id": "7152d195a075cf3f3dc3c3d6308d845f88e0117f"
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "size": 90888945,
+          "lfs_sha256": "c3a85f238711653950f6a79ece63eb0ea93d76f6a6284be04019c53733baf256",
+          "git_blob_id": "3417920b056b9a3d4257fba7a8bae5c5ae2910d6"
+        },
+        {
+          "filename": "rust_model.ot",
+          "size": 90887379,
+          "lfs_sha256": "2d98d96d278348988f2744e6445b8bc16d921c3f6e17c667362f3cb353007aea",
+          "git_blob_id": "7c3e117e015025bc605669cc11546708105b6f97"
+        },
+        {
+          "filename": "sentence_bert_config.json",
+          "size": 53,
+          "lfs_sha256": null,
+          "git_blob_id": "59d594003bf59880a884c574bf88ef7555bb0202"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "size": 112,
+          "lfs_sha256": null,
+          "git_blob_id": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+        },
+        {
+          "filename": "tf_model.h5",
+          "size": 91005696,
+          "lfs_sha256": "24c06a7429b843d46e40c6b167122053921bf94dce2e5550ea5c07fabc597646",
+          "git_blob_id": "9cc46352c6e0729b6d9a3ce65e4603a16a63a9f9"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size": 466247,
+          "lfs_sha256": null,
+          "git_blob_id": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size": 350,
+          "lfs_sha256": null,
+          "git_blob_id": "c79f2b6a0cea6f4b564fed1938984bace9d30ff0"
+        },
+        {
+          "filename": "train_script.py",
+          "size": 13156,
+          "lfs_sha256": null,
+          "git_blob_id": "82b47b6277499b8f17d139d0c651a6f961c06124"
+        },
+        {
+          "filename": "vocab.txt",
+          "size": 231508,
+          "lfs_sha256": null,
+          "git_blob_id": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+        }
+      ],
+      "safetensors_bytes": 90868376,
+      "config": {
+        "model_type": "bert",
+        "architectures": [
+          "BertModel"
+        ],
+        "max_position_embeddings": 512,
+        "hidden_size": 384,
+        "num_hidden_layers": 6,
+        "quantization": null
+      },
+      "metadata_url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2?blobs=true",
+      "model_card_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+      "availability": "public metadata and pinned config downloaded without credentials",
+      "weight_download_status": "not downloaded by metadata catalog",
+      "queried_at_utc": "2026-11-21T22:19:46.256019+00:00"
+    },
+    {
+      "role": "fluency_reference",
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "size": 1477,
+          "lfs_sha256": null,
+          "git_blob_id": "c7d9f3332a950355d5a77d85000f05e6f45435ea"
+        },
+        {
+          "filename": "README.md",
+          "size": 13685,
+          "lfs_sha256": null,
+          "git_blob_id": "d79bdb9ef40c1d314d1c744d6f50a2ab4dad9247"
+        },
+        {
+          "filename": "config.json",
+          "size": 569,
+          "lfs_sha256": null,
+          "git_blob_id": "b8368ff94f3bcf3088de5e9912251fc0208ae524"
+        },
+        {
+          "filename": "model.safetensors",
+          "size": 374998696,
+          "lfs_sha256": "bbaae5c00917b163baa499fc8eb64859ee0c850c5fdecfc32f4d70dc07213575",
+          "git_blob_id": "03754f4a689d27279e545e13815a31f9cf9159ca"
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "size": 375036845,
+          "lfs_sha256": "99f46ea77004069e1a95dfc4e3aab35846c09e6c861b372a7213f759c9e1a7da",
+          "git_blob_id": "c922476643708ac22687a98093b10dadb0fbe2ce"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "size": 99,
+          "lfs_sha256": null,
+          "git_blob_id": "0204ed10c186a4c7c68f55dff8f26087a45898d6"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size": 2113710,
+          "lfs_sha256": null,
+          "git_blob_id": "f74dfbfab8f97770a87769c739fb080c21c8bacc"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size": 396,
+          "lfs_sha256": null,
+          "git_blob_id": "f1860edb10f80bcaf7b023fce47c68a23b724c23"
+        }
+      ],
+      "safetensors_bytes": 374998696,
+      "config": {
+        "model_type": "gpt_neox",
+        "architectures": [
+          "GPTNeoXForCausalLM"
+        ],
+        "max_position_embeddings": 2048,
+        "hidden_size": 768,
+        "num_hidden_layers": 12,
+        "quantization": null
+      },
+      "metadata_url": "https://huggingface.co/api/models/EleutherAI/pythia-160m-deduped?blobs=true",
+      "model_card_url": "https://huggingface.co/EleutherAI/pythia-160m-deduped/blob/582159a2dfe3e712a8d47ae83dec95ae3bde8e7e/README.md",
+      "availability": "public metadata and pinned config downloaded without credentials",
+      "weight_download_status": "not downloaded by metadata catalog",
+      "queried_at_utc": "2026-11-21T22:19:46.255942+00:00"
+    }
+  ],
+  "actual_corpus_size": 0,
+  "detectors": [],
+  "attacks": [],
+  "scope": "No inference, weight conversion, license-gate acceptance or paid endpoint. Public model metadata/config only; download weights separately and verify immutable hashes before pilot.",
+  "wall_clock_seconds": 0.5785723330336623
+}

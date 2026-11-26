@@ -1,0 +1,51 @@
+{
+  "utc_timestamp": "2026-11-25T23:29:11.347086+00:00",
+  "kind": "authorized_local_cleanup_plan",
+  "repository": "/Users/zienzhu/Developer/humanizer-bench",
+  "repository_allocated_bytes_before": 25111064576,
+  "estimated_unlinked_allocated_bytes": 8473772032,
+  "deleted_file_count_planned": 864,
+  "preserved_file_count": 32866,
+  "delete_reason_counts": {
+    "regenerable_cache_or_os_metadata": 158,
+    "superseded_manuscript_or_editorial_note": 16,
+    "superseded_review_or_deposit_package": 8,
+    "obsolete_figure_review_preview": 67,
+    "superseded_manuscript_version": 175,
+    "obsolete_typesetting_log_or_preview": 304,
+    "regenerable_plotting_cache": 9,
+    "byte_verified_model_download_fragment": 126,
+    "redundant_model_download_hardlink": 1
+  },
+  "model_fragment_verification": [
+    {
+      "model": "results/v3_expansion/models/third_generator/model.safetensors",
+      "sha256": "48a7ecf7042ed2be8de55f9db624ef25848874a516e4080d29b0db35f4ec2a2c",
+      "bytes": 5199450666,
+      "fragment_count": 78,
+      "complete_range_coverage_and_bytes_equal": true
+    },
+    {
+      "model": "results/v3_expansion/batch4/models/radar/pytorch_model.bin",
+      "sha256": "4ea32c4a31b7004364df4fe672c5c763f3d5f32b7514aaeb2b5e47653bc89792",
+      "bytes": 1421627665,
+      "fragment_count": 22,
+      "complete_range_coverage_and_bytes_equal": true
+    },
+    {
+      "model": "results/v3_expansion/batch4/models/desklib/model.safetensors",
+      "sha256": "c024a1704c65f5a4bffeda58745c58fc0ed67d6ca07b158b068a257238815265",
+      "bytes": 1736100972,
+      "fragment_count": 26,
+      "complete_range_coverage_and_bytes_equal": true
+    }
+  ],
+  "evidence_index_entries": 18,
+  "evidence_file_count": 52,
+  "excluded_untouched_trees": [
+    ".cache",
+    ".git",
+    ".venv"
+  ],
+  "git_status_before": " M docs/architecture.md\n M docs/decisions.md\n M docs/python_workflow.md\n M humanizer_bench/detectors/__init__.py\n M humanizer_bench/detectors/base.py\n M humanizer_bench/detectors/fulltext.py\n M humanizer_bench/detectors/heuristic.py\n M humanizer_bench/detectors/perplexity.py\n M humanizer_bench/runner.py\n?? docs/input_validation.md\n?? humanizer_bench/detectors/validated.py\n?? paper/figure_candidates/\n?? paper/figure_refinement/\n?? paper/review_packages/\n?? paper/table_refinement/\n?? paper/zenodo/introduction_v2.md\n?? paper/zenodo/literature_support_zh.md\n?? paper/zenodo/references_v2.md\n?? paper/zenodo/release_format/\n?? paper/zenodo/v2_draft/\n?? paper/zenodo/v2_review/\n?? paper/zenodo/v3_integrated/\n?? paper/zenodo/v4_latex/\n?? paper/zenodo/v5_clarified/\n?? paper/zenodo/v6_input_guard/\n?? paper/zenodo/zenodo_v2_introduction_and_references.docx\n?? references/zenodo-v2-literature/\n?? results/figure_redesign/\n?? results/latex_packaging/\n?? results/latex_revision/\n?? results/manuscript_integration/\n?? results/manuscript_revision/\n?? results/release_format/\n?? results/review_packages/\n?? results/table_redesign/\n?? results/v3_expansion/\n?? results/v3_mining/\n?? results/zenodo_v2_draft/\n?? results/zenodo_v2_review/\n?? tests/test_input_validation.py\n"
+}

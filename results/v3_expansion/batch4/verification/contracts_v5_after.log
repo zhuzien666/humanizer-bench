@@ -1,0 +1,8 @@
+........W1122 10:55:35.961000 54919 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+.
+----------------------------------------------------------------------
+Ran 9 tests in 2.539s
+
+OK

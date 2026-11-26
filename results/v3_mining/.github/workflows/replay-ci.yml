@@ -1,0 +1,55 @@
+name: Offline essay archive replay
+
+# Staged only. Copy to the repository .github/workflows directory only after
+# maintainer approval. No remote run or public green check is claimed here.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'results/portable/20261121-200424-844356/**'
+      - '.github/workflows/replay-ci.yml'
+  pull_request:
+    paths:
+      - 'results/portable/20261121-200424-844356/**'
+      - '.github/workflows/replay-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify and unpack the frozen demonstration
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, os, zipfile
+          archive = Path('results/portable/20261121-200424-844356/humanizer-essay-demo.zip')
+          expected = archive.with_suffix('.zip.sha256').read_text().split()[0]
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected
+          with zipfile.ZipFile(archive) as bundle:
+              bundle.extractall(Path(os.environ['RUNNER_TEMP']) / 'essay-replay')
+          PY
+      - name: Install only the bundled wheel, offline
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/essay-replay/humanizer-essay-demo"
+          python3 -m pip install --disable-pip-version-check --no-index --no-deps --no-compile --target installed wheels/*.whl
+      - name: Recompute with site packages disabled
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/essay-replay/humanizer-essay-demo"
+          python3 -I -S trial.py
+      # Raw historical summaries/receipts contain author/runtime paths. Do not
+      # upload them as public artifacts. Review log sanitization before release.

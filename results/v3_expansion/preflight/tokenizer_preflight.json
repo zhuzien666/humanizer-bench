@@ -1,0 +1,170 @@
+{
+  "kind": "source_and_chat_template_tokenizer_preflight",
+  "utc_timestamp": "2026-11-21T22:35:12.585987+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "passed",
+  "actual_corpus_size": 3,
+  "generation_message_budgets": [
+    {
+      "generator": "qwen",
+      "task_id": "asap2:23337",
+      "input_tokens": 3474,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 40960,
+      "input_truncation": false,
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192"
+    },
+    {
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "input_tokens": 3352,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 40960,
+      "input_truncation": false,
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192"
+    },
+    {
+      "generator": "qwen",
+      "task_id": "asap2:IN3_exploring_venus",
+      "input_tokens": 1279,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 40960,
+      "input_truncation": false,
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192"
+    },
+    {
+      "generator": "mistral",
+      "task_id": "asap2:23337",
+      "input_tokens": 3824,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 32768,
+      "input_truncation": false,
+      "tokenizer_revision": "a4b8f870474b0eb527f466a03fbc187830d271f5"
+    },
+    {
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "input_tokens": 3724,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 32768,
+      "input_truncation": false,
+      "tokenizer_revision": "a4b8f870474b0eb527f466a03fbc187830d271f5"
+    },
+    {
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "input_tokens": 1428,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 32768,
+      "input_truncation": false,
+      "tokenizer_revision": "a4b8f870474b0eb527f466a03fbc187830d271f5"
+    },
+    {
+      "generator": "gemma",
+      "task_id": "asap2:23337",
+      "input_tokens": 3545,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 8192,
+      "input_truncation": false,
+      "tokenizer_revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29"
+    },
+    {
+      "generator": "gemma",
+      "task_id": "asap2:23349",
+      "input_tokens": 3400,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 8192,
+      "input_truncation": false,
+      "tokenizer_revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29"
+    },
+    {
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "input_tokens": 1270,
+      "reserved_output_tokens": 1536,
+      "native_context_tokens": 8192,
+      "input_truncation": false,
+      "tokenizer_revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29"
+    }
+  ],
+  "pilot_rewrite_budgets": [
+    {
+      "pilot_id": "qwen_dev_seed0",
+      "input_tokens": 1055,
+      "max_input_tokens": 4096,
+      "truncation": false,
+      "source_model_family": "qwen",
+      "rewriter_family": "llama"
+    },
+    {
+      "pilot_id": "qwen_dev_seed1",
+      "input_tokens": 930,
+      "max_input_tokens": 4096,
+      "truncation": false,
+      "source_model_family": "qwen",
+      "rewriter_family": "llama"
+    },
+    {
+      "pilot_id": "mistral_dev_seed0",
+      "input_tokens": 962,
+      "max_input_tokens": 4096,
+      "truncation": false,
+      "source_model_family": "mistral",
+      "rewriter_family": "llama"
+    }
+  ],
+  "cached_assets": {
+    "path": "results/v3_expansion/preflight/cached_generation_assets.json",
+    "sha256": "3082a4e5c9fb6fc7f719a6bfd120b309a348c8b62e32aa41c2081c844ff8fc75"
+  },
+  "models": {
+    "qwen": {
+      "family": "qwen",
+      "parameters": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "mistral": {
+      "family": "mistral",
+      "parameters": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "gemma": {
+      "family": "gemma",
+      "parameters": {
+        "model_id": "mlx-community/gemma-2-9b-it-4bit",
+        "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    }
+  },
+  "detectors": [],
+  "model_forward_passes": 0,
+  "scope": "Tokenizers only, all nine generator/task prompts and three development rewrite messages; no new test output or detector score read.",
+  "wall_clock_seconds": 7.179826749954373
+}

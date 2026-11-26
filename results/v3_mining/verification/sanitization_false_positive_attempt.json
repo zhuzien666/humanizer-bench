@@ -1,0 +1,115 @@
+{
+  "status": "failed",
+  "warning_count": 8,
+  "scanned_file_count": 14,
+  "files": [
+    {
+      "path": "results/v3_mining/case_study_excerpts.md",
+      "sha256": "127def4a1c1fdc901c33300d1760f3e5dbc7dbd63016837e7b3b3dad8a4067b0"
+    },
+    {
+      "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+      "sha256": "80ba9636cbe3eeac4c385a14353120c2d7ac0e57274151250cea486c83a559bd"
+    },
+    {
+      "path": "results/v3_mining/chunk_aggregation_summary.md",
+      "sha256": "d6f982684ae4d5b9afbe382cb7848baa04e924e7252d208cca54dd7f1372f070"
+    },
+    {
+      "path": "results/v3_mining/confounder_audit.json",
+      "sha256": "448cc59874186f82bcd6dfc6aa26463db1c4d503632fa871df864355b28f7b2a"
+    },
+    {
+      "path": "results/v3_mining/execution_scope.json",
+      "sha256": "73c27056a5e854db4d8ce34acb88cdfd2e7f24b40083de3a0f28bdf60bca27e8"
+    },
+    {
+      "path": "results/v3_mining/false_positive_humans_profile.json",
+      "sha256": "500b331a4c1043472c50098ce8b35897f397a22e2c510b1f5ba5ada8664f99bf"
+    },
+    {
+      "path": "results/v3_mining/figure_manifest.json",
+      "sha256": "ebac9aa2ffb2ba2d21e8f567e96d01ec348bb206399b4289d9ec11cdf07a9a19"
+    },
+    {
+      "path": "results/v3_mining/figure_sources.json",
+      "sha256": "52fb1c0d71a0a84783a062d586631a513850473f30038bc00264685a02b30a3b"
+    },
+    {
+      "path": "results/v3_mining/transition_anatomy.json",
+      "sha256": "68287e13f31686cdaf85f1e171c35733041cf498fa98b25bc932ffc985fba30e"
+    },
+    {
+      "path": "results/v3_mining/verification/deliverable_checks.json",
+      "sha256": "6096e1d737d4cd9ac9d55b3fb9fdf47f790c0ba145a2f97c68f02b2d39ed08b9"
+    },
+    {
+      "path": "results/v3_mining/verification/development_issues.json",
+      "sha256": "5ede6e7b25cc79cb752b2b32dc15459200122fd9fd9ede3cb1d4b5874509f8b4"
+    },
+    {
+      "path": "results/v3_mining/verification/local_replay.json",
+      "sha256": "1d1ac714f34ba8dcd539caefc643170793b2872794000e77fd99280eb45ae5e7"
+    },
+    {
+      "path": "results/v3_mining/verification/preexisting_files.json",
+      "sha256": "1fd5180913d22284538214dd7c867ceb7008124f7ddd9890955f24b41c15cf5b"
+    },
+    {
+      "path": "results/v3_mining/verification/test_results.json",
+      "sha256": "9633931afcf136fc64f70d3ca762c0313897665ecd78e79e7d170ad461c1f0af"
+    }
+  ],
+  "issues": [
+    {
+      "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/confounder_audit.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/false_positive_humans_profile.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/figure_manifest.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/transition_anatomy.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/verification/deliverable_checks.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/verification/local_replay.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    },
+    {
+      "path": "results/v3_mining/verification/test_results.json",
+      "rules": [
+        "windows_local_absolute_path"
+      ]
+    }
+  ],
+  "scope": "Candidate JSON, JSONL and Markdown only; paths and host identifiers, not a general privacy/license/PII certification.",
+  "utc_timestamp": "2026-11-21T21:52:02.853281+00:00"
+}

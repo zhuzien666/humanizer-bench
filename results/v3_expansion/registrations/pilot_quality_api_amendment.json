@@ -1,0 +1,48 @@
+{
+  "kind": "prospective_same_output_quality_api_compatibility_amendment",
+  "utc_timestamp": "2026-11-21T22:41:25.264967+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "frozen_before_quality_rerun",
+  "original_registration": {
+    "path": "results/v3_expansion/registrations/pilot3_registration.json",
+    "sha256": "3d16c5c106d2815cd0a7fee1379ee138b9623de271028279a50c29e02008c299"
+  },
+  "failed_audit": {
+    "path": "results/v3_expansion/pilot/quality_summary.json",
+    "sha256": "8b8011774b8c99a2a8d1de903095df51d018e59b4359bfb47752ab7061ab404f"
+  },
+  "reason": "Installed Transformers5.20.2 BertTokenizer lacks the former prepare_for_model API. First audit failed during input packaging before any per-essay quality row was produced.",
+  "frozen_files": [
+    {
+      "path": "results/v3_expansion/scripts/pilot_quality_compat.py",
+      "sha256": "7037af5634e66f3e80a723464249f379ec4826a657f5d1540688055ae22b78ef"
+    },
+    {
+      "path": "results/v3_expansion/scripts/test_quality_compat.py",
+      "sha256": "dd9d5f4b06b016178a581122ce4d308bc0b7d8c5d0dcfdb803e4b7e34f8a7856"
+    },
+    {
+      "path": "results/v3_expansion/pilot/rewrites3.jsonl",
+      "sha256": "c1d04891af25a3cdae4a600943d30fa4610863a74aed9d49041a19d06d5b7628"
+    },
+    {
+      "path": "results/v3_expansion/pilot/quality_summary.json",
+      "sha256": "8b8011774b8c99a2a8d1de903095df51d018e59b4359bfb47752ab7061ab404f"
+    }
+  ],
+  "allowed_change": "Construct single-sequence BERT input with native CLS/content/SEP IDs and masks, verified against tokenizer native encoding of a technical fixture. Same pretrained encoder, pooling,254 content tokens, no truncation; all statistical definitions unchanged.",
+  "additional_rewrite_generations_authorized": 0,
+  "same_raw_outputs_n": 3,
+  "outcome_rule": "Keep original failure and empty archive unchanged; write separately named quality outputs. Do not change the failed or passed engineering coverage outcome or tune any prompt."
+}

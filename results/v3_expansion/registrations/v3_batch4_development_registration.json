@@ -1,0 +1,282 @@
+{
+  "kind": "prospective_batch4_development_only_registration",
+  "utc_timestamp": "2026-11-22T18:48:56.250104+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "frozen_before_any_new_development_model_score",
+  "development_scoring_authorized": true,
+  "test_scoring_authorized": false,
+  "development": {
+    "n": 60,
+    "source": {
+      "path": "results/v3_expansion/corpora/dev23337_humans60.jsonl",
+      "sha256": "ac938e360ac1796ee5efd6ae71adb623f302c861fb020e8fbd887a96e40631d5"
+    },
+    "minimal_copy": {
+      "path": "results/v3_expansion/batch4/dev_humans60.jsonl",
+      "sha256": "a0a8d040024057d59982379f7dd85af857b84c22f733b81ae40c2e06d57f7ca2"
+    },
+    "task_id": "asap2:23337",
+    "smoke_sample_ids": [
+      "ASAP2:5150134",
+      "ASAP2:5178301",
+      "ASAP2:5064333"
+    ],
+    "smoke_rule": "First3 in preexisting frozen developer cohort file order, before any new score."
+  },
+  "detectors": {
+    "fast": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "parameters": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    },
+    "hc3": {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "parameters": {
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "max_tokens": 512
+      }
+    },
+    "radar": {
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+    },
+    "desklib": {
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+    }
+  },
+  "score_contract": {
+    "adaptation": "Existing FullTextDetector fulltext_charmean_v1 unchanged",
+    "max_tokens": 512,
+    "special_tokens_included_in_budget": true,
+    "overlap": 0,
+    "aggregation": "Python-character-weighted arithmetic mean including neutral chunks; exact opposing-evidence aggregate tie handled by unchanged core wrapper.",
+    "native_truncation": "No omitted text; Fast native truncation option is inert because all chunks are prevalidated<=512.",
+    "device": "cpu",
+    "dtype": "float32 model forward; unchanged Fast float64 analytic moment reduction",
+    "torch_threads": 4,
+    "seed": 0,
+    "trust_remote_code": false,
+    "loading_gate": "All trainable classifier weights loaded, no missing/mismatched keys; only legacy RADAR position_ids buffer may be ignored.",
+    "radar_ai_class": "Author official Space exp(log_softmax(logits)[:,0])",
+    "desklib_head": "Published local wrapper, DeBERTa-v3-large masked mean pooling plus linear1-logit sigmoid; not an AutoSequenceClassification pooler replacement."
+  },
+  "threshold_rule_frozen_before_scores": {
+    "space": "Final adapted full-document score, never native criterion/logit",
+    "cal_fpr_strict": "Ascending S_(1)<=...<=S_(60), tau=S_(60), zero development accusations under strict>tau.",
+    "cal_fpr05": "tau=S_(57) (zero-based sorted[56]); at most3/60 strictly greater, ties may give fewer; never interpolate, jitter, force exactly3, or extrapolate1%FPR.",
+    "default_0.5": 0.5,
+    "neutral": "score==0.5 is always abstention and never accusation at ANY threshold, including tau<0.5. Keep all60 in FPR denominator.",
+    "decision": "score!=0.5 AND score>tau",
+    "population_scope": "Empirical developer operating points, not population FPR guarantees. Report actual counts, Wilson95% and abstention beside FPR."
+  },
+  "smoke": {
+    "new_detectors": [
+      "radar",
+      "desklib"
+    ],
+    "n_each": 3,
+    "sample_rule": "First3 fixed developer IDs, not selected by score.",
+    "technical_gate_only": {
+      "max_peak_process_rss_gib": 12,
+      "max_mean_seconds_per_document": 15
+    },
+    "reuse": "Save3 scores once and reuse as part of60; exactly240 distinct development document scores total, not246. No quality/FPR-based detector selection."
+  },
+  "binoculars_decision": {
+    "path": "results/v3_expansion/batch4/binoculars_feasibility.json",
+    "sha256": "768730343ab9181d1948bdce4318dac50d9d8c28d2c2ca72ab7a8e9d66b32ada"
+  },
+  "test_input_plan": {
+    "path": "results/v3_expansion/batch4/input_manifest.json",
+    "sha256": "a4df007bdc341a4498b8efbd6887863798e98121bab9ad3e9da0bda679a10c0e"
+  },
+  "test_scores_permitted_now": 0,
+  "model_policy": "No training, threshold tuning on test, score-based sample filtering, precision changes or weight substitution.",
+  "failure_policy": "Save failed report/partial state and stop; compatible API recovery requires an append-only pre-score amendment. Never overwrite prior scores or existing archives.",
+  "future_registration": "results/v3_expansion/registrations/v3_batch4_registration.json with actual development thresholds and execution_authorized=false.",
+  "frozen_files": [
+    {
+      "path": "results/v3_expansion/batch4/model_catalog.json",
+      "sha256": "a3b3c7e296c6e614c3a3890a56be78b3058d862525ed2bed258492e31a889434"
+    },
+    {
+      "path": "results/v3_expansion/batch4/download_manifest.json",
+      "sha256": "cc72a726db4dc757f18010629310c8b5061cceb51e0e95a408a2618f0ec48c35"
+    },
+    {
+      "path": "results/v3_expansion/batch4/legacy_cached_assets.json",
+      "sha256": "3b4677fc19e9100a850c74eb109546f136b86e27b9b4b7a95f8ae3926d5c31e6"
+    },
+    {
+      "path": "results/v3_expansion/batch4/input_manifest.json",
+      "sha256": "a4df007bdc341a4498b8efbd6887863798e98121bab9ad3e9da0bda679a10c0e"
+    },
+    {
+      "path": "results/v3_expansion/batch4/dev_humans60.jsonl",
+      "sha256": "a0a8d040024057d59982379f7dd85af857b84c22f733b81ae40c2e06d57f7ca2"
+    },
+    {
+      "path": "results/v3_expansion/batch4/test1200_manifest.jsonl",
+      "sha256": "294d6f4530b45f20a71ae6d82e483417d4bb7c9a8cca5f9eb6c08ee8cb20e1cf"
+    },
+    {
+      "path": "results/v3_expansion/batch4/legacy_overlap_plan.json",
+      "sha256": "7a6136b82fdcf2c1b1d43b9d3b9ff5717ab8ba58fc0f2ab3d45dbd20ecec396a"
+    },
+    {
+      "path": "results/v3_expansion/batch4/binoculars_feasibility.json",
+      "sha256": "768730343ab9181d1948bdce4318dac50d9d8c28d2c2ca72ab7a8e9d66b32ada"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/b4_contract.py",
+      "sha256": "3849599ff83aea82ef349f6fb08aaf44eed668360ad684268acb6ee55b6b9d11"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/prepare_b4_inputs.py",
+      "sha256": "8640e7495c2d2dc96e70832ca064b6d4766f6c82a8512729b87d3d94f409cb8a"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/freeze_development_registration.py",
+      "sha256": "82fd4e7221c4dc64a546ea6d9ed1d96def54bab545f72f1fcbe8beae2db66005"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/download_detectors.py",
+      "sha256": "39c435fa7e97ce0bc4356902258c81124da5425445f8bdf6ff7fd3c01a1872ee"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/test_b4_contract.py",
+      "sha256": "f12c2bec2771a5bb3481fa54e99838d931878447f3985ffa54016b818288050c"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/score_development.py",
+      "sha256": "869048f7d9db892bbde727023ccd1e3098fc2191fc21be3525252b43e9f77cbe"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/catalog_detectors.py",
+      "sha256": "ac6b9fa2d0b4dd1e7760539531e05310f1823380e392d472007d25c4a363f5fd"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/b4_common.py",
+      "sha256": "15cd65528e5a3f17eeb173a96a62fbb913734587b309c495b7a3fc89075d0ec1"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/b4_detectors.py",
+      "sha256": "e6a43605412fdda456665313f9e0bfa235ec266d0cc5663440b4e43daac79cfb"
+    },
+    {
+      "path": "humanizer_bench/detectors/base.py",
+      "sha256": "196547923cc0e7c47a32ef838b2a49de4e9c3fb1aed7ae37bba32431ca9d0924"
+    },
+    {
+      "path": "humanizer_bench/detectors/fulltext.py",
+      "sha256": "9df58dc54a1b9da74cca469638d4f8d0615c81b70ee05397f14ea54081f20615"
+    },
+    {
+      "path": "humanizer_bench/detectors/fast_detect_gpt.py",
+      "sha256": "5c3fd13a002bb4faf88cdb6997b12496ee6b5a926061e974e604944e6588d93c"
+    },
+    {
+      "path": "humanizer_bench/detectors/hc3_roberta.py",
+      "sha256": "4fa7784da7a1e7cf48216b56509fbd3a6b3174c28324d8f970c50508ac8c9472"
+    },
+    {
+      "path": "humanizer_bench/_deps.py",
+      "sha256": "f28b00d0a9b794151233905465eb865d06724a91afde35d64b210f07c8ff5984"
+    },
+    {
+      "path": "results/v3_expansion/scripts/expansion_common.py",
+      "sha256": "8647a058550c4740352f5700a5fc94cd86b60b160f9d1cf87b6fa2957e6d7dac"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/mlx_lm/utils.py",
+      "sha256": "2803ff8d2298b0854797d78b16387c394801d16c57bfb30cf42ac4efbdee2873"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/radar/README.md",
+      "sha256": "37ef71defa9ce6be9ec16f21ca021748e82ca517de3d91a67d640de86475dd97"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/radar/config.json",
+      "sha256": "b0c3b797790df0d4e7cb9482091b77daa362d7f8f52929b43c651c94f76384e1"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/radar/merges.txt",
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/radar/pytorch_model.bin",
+      "sha256": "4ea32c4a31b7004364df4fe672c5c763f3d5f32b7514aaeb2b5e47653bc89792"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/radar/tokenizer.json",
+      "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/radar/vocab.json",
+      "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/README.md",
+      "sha256": "a9d2aee79852340b6420838fe2af0864f16245c950a128c428f842bca41181ff"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/added_tokens.json",
+      "sha256": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/config.json",
+      "sha256": "a9512ad54a256ca2e26bb16336cfcaa7c93d071a8667c659044003ef3973a9e2"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/model.safetensors",
+      "sha256": "c024a1704c65f5a4bffeda58745c58fc0ed67d6ca07b158b068a257238815265"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/special_tokens_map.json",
+      "sha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/spm.model",
+      "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/tokenizer.json",
+      "sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+    },
+    {
+      "path": "results/v3_expansion/batch4/models/desklib/tokenizer_config.json",
+      "sha256": "e6c4c771911c211618a2d46488dc7e9e499f051773cd4ff4faeca6fe55fdf569"
+    },
+    {
+      "path": "results/v3_expansion/batch4/references/radar_space_app.py",
+      "sha256": "5a325af3b8d96831ca4661abeb9b3c50a593cfc12a5cb856dce30d6c321235d3"
+    },
+    {
+      "path": "results/v3_expansion/batch4/references/desklib_README.md",
+      "sha256": "a9d2aee79852340b6420838fe2af0864f16245c950a128c428f842bca41181ff"
+    }
+  ],
+  "preservation_baseline": {
+    "path": "results/v3_expansion/batch4/verification/preexisting_research_files.json",
+    "sha256": "9b30e5553c4d6dbd1f96794d1871207e59d89ad09cb1a533abf0d74c111168c0"
+  }
+}

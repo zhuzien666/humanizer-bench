@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P28 modules: core, structure. Pre-test commitment → one forward path, no feedback edge → numbered stages. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">实验设计 · 防止 Test Leakage</text><text x="56" y="138" font-size="42" font-weight="bold">先冻结，再看 Test Set</text></g>
+<g id="freeze-flow" data-pptx-bounds="56 224 1168 300">
+<line x1="84" y1="262" x2="1190" y2="262" stroke="#D7DFE3" stroke-width="3"/>
+<g id="dev-step"><circle cx="84" cy="262" r="28" fill="#17324D"/><text x="84" y="271" text-anchor="middle" font-size="24" fill="#FFFFFF">1</text><text x="56" y="340" font-size="30" font-weight="bold" fill="#17324D">Dev 标定</text><text x="56" y="402" fill="#1E293B">只用60真人<tspan x="56" dy="42">确定工作点</tspan></text></g>
+<g id="freeze-step"><circle cx="392" cy="262" r="28" fill="#17324D"/><text x="392" y="271" text-anchor="middle" font-size="24" fill="#FFFFFF">2</text><text x="364" y="340" font-size="30" font-weight="bold" fill="#17324D">本地登记冻结</text><text x="364" y="402" fill="#1E293B">模型、阈值、脚本<tspan x="364" dy="42">输入清单与哈希</tspan></text></g>
+<g id="test-step"><circle cx="700" cy="262" r="28" fill="#087F8C"/><text x="700" y="271" text-anchor="middle" font-size="24" fill="#FFFFFF">3</text><text x="672" y="340" font-size="30" font-weight="bold" fill="#17324D">Test 评分</text><text x="672" y="402" fill="#1E293B">迁移冻结规则<tspan x="672" dy="42">逐条增量归档</tspan></text></g>
+<g id="analysis-step"><circle cx="1008" cy="262" r="28" fill="#087F8C"/><text x="1008" y="271" text-anchor="middle" font-size="24" fill="#FFFFFF">4</text><text x="980" y="340" font-size="30" font-weight="bold" fill="#17324D">离线分析</text><text x="980" y="402" fill="#1E293B">复用同一批分数<tspan x="980" dy="42">报告误差与限制</tspan></text></g>
+</g>
+<g id="leakage-guard" data-pptx-bounds="56 564 1168 80" fill="#C65D32"><text x="56" y="606" font-size="30" font-weight="bold">不能看完 Test 分数，再改 Prompt、Threshold 或挑掉“不好看”的样本。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · 整合稿 §4.1；本地预设方案，不代表外部公开预注册；旧Cars探索历史单列</text><text x="1224" y="682" text-anchor="end">28 / 40</text></g>
+</svg>

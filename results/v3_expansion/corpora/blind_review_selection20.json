@@ -1,0 +1,109 @@
+{
+  "selection_rule": "First20 of SHA256(blind-review-v3,NUL,seed0,NUL,source_request_id) rank; determined before new outputs or scores.",
+  "n": 20,
+  "cases": [
+    {
+      "generator_key": "qwen",
+      "request_id": "0b8f43abf5a83271929e01f5c73c82e409d6fae8f54ccc61108f8aca323feb4a",
+      "task_id": "asap2:IN3_exploring_venus"
+    },
+    {
+      "generator_key": "gemma",
+      "request_id": "13e370ca14324af45717fa89ef7584055201869a3f6065dbcbe28663e1811a59",
+      "task_id": "asap2:23337"
+    },
+    {
+      "generator_key": "mistral",
+      "request_id": "a95e7240bd8a4b5beb5cdd7ea3d65f3557bfd15afc0dc76d57a1320980f1cc22",
+      "task_id": "asap2:23337"
+    },
+    {
+      "generator_key": "gemma",
+      "request_id": "2f8b175c56cd94075861abbc0e00d51e0bbeeabcedd2369a8c8235bdf1143103",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "bdca55bd47f9e301e478df6def1a80c3d1005e6d32669ba74a726e0e168596fe",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "mistral",
+      "request_id": "d1ecef9fa1c26ef5b987e747b27ce5e038a28d601920325ff95c715417a132b5",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "mistral",
+      "request_id": "cb2510fc817a340127a5c2280069f9e02688590702d44b2d1aa897a9970052a2",
+      "task_id": "asap2:23337"
+    },
+    {
+      "generator_key": "gemma",
+      "request_id": "789bc9f92c27948295118282247fc53b960402f9072e79ae1adc56e5c0b1cb06",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "8faa30115010d13a19053c61dd632802090417e6f633d0575a5b87938628b4b8",
+      "task_id": "asap2:IN3_exploring_venus"
+    },
+    {
+      "generator_key": "mistral",
+      "request_id": "052e91ccaaa04db46b94b971a359cae7abc169775c6a27de68096a4723b4155c",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "eed34e9bacf0a6ed8a6e631df4dd5515f27788c765cda02eeb61c0426a347e0c",
+      "task_id": "asap2:23337"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "e6270aa839f5702aa5ab5d403dc9770ed4487d0c8c45b7cfc51147702350c691",
+      "task_id": "asap2:IN3_exploring_venus"
+    },
+    {
+      "generator_key": "gemma",
+      "request_id": "d09c2e8fc50cbee6561f2f2b62cdb77924de67e237b1219e01f7624d726afa8a",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "mistral",
+      "request_id": "7bbc3501ffc2825fe5d25c538cb6ffddfbf91cda2aece6c79fef97052cd6c130",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "fb2d9e0b1610307274cbaa5eab4a979e17e449f888274110dcf653265441e9ed",
+      "task_id": "asap2:IN3_exploring_venus"
+    },
+    {
+      "generator_key": "mistral",
+      "request_id": "95687307e4957063f8e87d3beb8c8d495e3364db58b9f93dbbe561c8fd1c163b",
+      "task_id": "asap2:23337"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "2b54c2a81efe5360291add51c494b9ca9d747b55bc06d34e4c594f36cff1eea0",
+      "task_id": "asap2:23337"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "4c47421e2dcec246fe0072d3b9f9ff347e1d8c1ceecf9908ff351f0c8cc6e366",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "qwen",
+      "request_id": "700b26ff31ec470736f5fd5e0f80678d6999904185699fe177c7a6def44775eb",
+      "task_id": "asap2:23349"
+    },
+    {
+      "generator_key": "gemma",
+      "request_id": "9ae19e2c1cf92832544fa561e9320f2573394925299523b5e31900f8f28c0ebb",
+      "task_id": "asap2:23349"
+    }
+  ],
+  "scores_hidden_from_reviewer": true,
+  "human_ratings": null,
+  "scope": "Prospective blind-review sample identities only, not completed human review."
+}

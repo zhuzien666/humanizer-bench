@@ -1,0 +1,5549 @@
+{
+  "cells": [
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9988888888888889,
+            "bootstrap_95": [
+              0.9933333333333333,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 899.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9966666666666667,
+            "bootstrap_95": [
+              0.9866666666666667,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 897.0000000000001
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 52,
+            "denominator": 60,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7583484032350039,
+              0.9308589051941303
+            ],
+            "bootstrap_95": [
+              0.7833333333333333,
+              0.95
+            ]
+          },
+          "fpr": {
+            "numerator": 8,
+            "denominator": 30,
+            "estimate": 0.26666666666666666,
+            "wilson_95": [
+              0.14182663319596325,
+              0.44447961695188887
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.43333333333333335
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ]
+          },
+          "auc": {
+            "estimate": 0.9988888888888889,
+            "bootstrap_95": [
+              0.9933333333333333,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 899.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 57,
+            "denominator": 60,
+            "estimate": 0.95,
+            "wilson_95": [
+              0.8629948352365148,
+              0.9828504978356042
+            ],
+            "bootstrap_95": [
+              0.9,
+              1.0
+            ]
+          },
+          "fpr": {
+            "numerator": 3,
+            "denominator": 30,
+            "estimate": 0.1,
+            "wilson_95": [
+              0.034599888747334204,
+              0.2562108257918408
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 59,
+            "denominator": 60,
+            "estimate": 0.9833333333333333,
+            "wilson_95": [
+              0.9114487027240993,
+              0.9970518402052136
+            ]
+          },
+          "auc": {
+            "estimate": 0.9822222222222222,
+            "bootstrap_95": [
+              0.9466666666666667,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 884.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": 0.0022222222222222365,
+          "paired_bootstrap_95": [
+            0.0,
+            0.010000000000000009
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 52,
+            "denominator": 60,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7583484032350039,
+              0.9308589051941303
+            ],
+            "bootstrap_95": [
+              0.7833333333333333,
+              0.95
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 26,
+            "denominator": 30,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7031867331796372,
+              0.9469034451594526
+            ],
+            "bootstrap_95": [
+              0.7333333333333333,
+              0.9666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 58,
+            "denominator": 60,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.886362257256914,
+              0.9908106807438021
+            ]
+          },
+          "auc": {
+            "estimate": 0.9211111111111111,
+            "bootstrap_95": [
+              0.8344444444444444,
+              0.9888888888888889
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 829.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 54,
+            "denominator": 60,
+            "estimate": 0.9,
+            "wilson_95": [
+              0.7985053527602123,
+              0.9533571655261158
+            ],
+            "bootstrap_95": [
+              0.8166666666666667,
+              0.9666666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 28,
+            "denominator": 30,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.7867654163738309,
+              0.9815229762087296
+            ],
+            "bootstrap_95": [
+              0.8333333333333334,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9333333333333333,
+            "bootstrap_95": [
+              0.8455555555555555,
+              0.9955555555555555
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 840.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 51,
+            "denominator": 60,
+            "estimate": 0.85,
+            "wilson_95": [
+              0.7388541093022145,
+              0.9190255941983225
+            ],
+            "bootstrap_95": [
+              0.7666666666666667,
+              0.9333333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 8,
+            "denominator": 30,
+            "estimate": 0.26666666666666666,
+            "wilson_95": [
+              0.14182663319596325,
+              0.44447961695188887
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.43333333333333335
+            ]
+          },
+          "recall": {
+            "numerator": 29,
+            "denominator": 30,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.8332960900859084,
+              0.9940914096183876
+            ],
+            "bootstrap_95": [
+              0.9,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ]
+          },
+          "auc": {
+            "estimate": 0.9322222222222222,
+            "bootstrap_95": [
+              0.8533333333333334,
+              0.99
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 839.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 52,
+            "denominator": 60,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7583484032350039,
+              0.9308589051941303
+            ],
+            "bootstrap_95": [
+              0.7833333333333333,
+              0.95
+            ]
+          },
+          "fpr": {
+            "numerator": 3,
+            "denominator": 30,
+            "estimate": 0.1,
+            "wilson_95": [
+              0.034599888747334204,
+              0.2562108257918408
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall": {
+            "numerator": 25,
+            "denominator": 30,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.6643564949358398,
+              0.9266345762815145
+            ],
+            "bootstrap_95": [
+              0.7,
+              0.9666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ]
+          },
+          "auc": {
+            "estimate": 0.9244444444444444,
+            "bootstrap_95": [
+              0.83,
+              0.9955555555555555
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 831.9999999999999
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": -0.033333333333333326,
+          "paired_bootstrap_95": [
+            -0.08333333333333337,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": -0.06666666666666665,
+          "paired_bootstrap_95": [
+            -0.16666666666666663,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.012222222222222245,
+          "paired_bootstrap_95": [
+            -0.0344444444444445,
+            0.004444444444444473
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": -0.033333333333333326,
+          "paired_bootstrap_95": [
+            -0.08333333333333337,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9977777777777778,
+            "bootstrap_95": [
+              0.99,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 898.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9955555555555555,
+            "bootstrap_95": [
+              0.9822222222222222,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 896.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 52,
+            "denominator": 60,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7583484032350039,
+              0.9308589051941303
+            ],
+            "bootstrap_95": [
+              0.7833333333333333,
+              0.95
+            ]
+          },
+          "fpr": {
+            "numerator": 8,
+            "denominator": 30,
+            "estimate": 0.26666666666666666,
+            "wilson_95": [
+              0.14182663319596325,
+              0.44447961695188887
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.43333333333333335
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ]
+          },
+          "auc": {
+            "estimate": 0.9988888888888889,
+            "bootstrap_95": [
+              0.9933333333333333,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 899.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 57,
+            "denominator": 60,
+            "estimate": 0.95,
+            "wilson_95": [
+              0.8629948352365148,
+              0.9828504978356042
+            ],
+            "bootstrap_95": [
+              0.9,
+              1.0
+            ]
+          },
+          "fpr": {
+            "numerator": 3,
+            "denominator": 30,
+            "estimate": 0.1,
+            "wilson_95": [
+              0.034599888747334204,
+              0.2562108257918408
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 59,
+            "denominator": 60,
+            "estimate": 0.9833333333333333,
+            "wilson_95": [
+              0.9114487027240993,
+              0.9970518402052136
+            ]
+          },
+          "auc": {
+            "estimate": 0.9788888888888889,
+            "bootstrap_95": [
+              0.9377777777777778,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 881.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": 0.0022222222222222365,
+          "paired_bootstrap_95": [
+            0.0,
+            0.010000000000000009
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 31,
+            "denominator": 60,
+            "estimate": 0.5166666666666667,
+            "wilson_95": [
+              0.393078100325925,
+              0.6382495046026722
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.55
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 30,
+            "estimate": 0.03333333333333333,
+            "wilson_95": [
+              0.005908590381612441,
+              0.16670390991409167
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.1
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9711111111111111,
+            "bootstrap_95": [
+              0.9266666666666666,
+              0.9977777777777778
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 874.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 31,
+            "denominator": 60,
+            "estimate": 0.5166666666666667,
+            "wilson_95": [
+              0.393078100325925,
+              0.6382495046026722
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.55
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 30,
+            "estimate": 0.03333333333333333,
+            "wilson_95": [
+              0.005908590381612441,
+              0.16670390991409167
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.1
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 900.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 57,
+            "denominator": 60,
+            "estimate": 0.95,
+            "wilson_95": [
+              0.8629948352365148,
+              0.9828504978356042
+            ],
+            "bootstrap_95": [
+              0.8833333333333333,
+              1.0
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 27,
+            "denominator": 30,
+            "estimate": 0.9,
+            "wilson_95": [
+              0.7437891742081593,
+              0.9654001112526658
+            ],
+            "bootstrap_95": [
+              0.7666666666666667,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 34,
+            "denominator": 60,
+            "estimate": 0.5666666666666667,
+            "wilson_95": [
+              0.4410343877612557,
+              0.6842760319531322
+            ]
+          },
+          "auc": {
+            "estimate": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 900.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 31,
+            "denominator": 60,
+            "estimate": 0.5166666666666667,
+            "wilson_95": [
+              0.393078100325925,
+              0.6382495046026722
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.55
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 30,
+            "estimate": 0.03333333333333333,
+            "wilson_95": [
+              0.005908590381612441,
+              0.16670390991409167
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.1
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 900.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.028888888888888853,
+          "paired_bootstrap_95": [
+            -0.07333333333333336,
+            -0.0022222222222222365
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 30,
+            "denominator": 60,
+            "estimate": 0.5,
+            "wilson_95": [
+              0.37735024241555776,
+              0.6226497575844423
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.5
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.8433333333333334,
+            "bootstrap_95": [
+              0.7233333333333334,
+              0.94
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 759.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 30,
+            "denominator": 60,
+            "estimate": 0.5,
+            "wilson_95": [
+              0.37735024241555776,
+              0.6226497575844423
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.5
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9888888888888889,
+            "bootstrap_95": [
+              0.96,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 890.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ],
+            "bootstrap_95": [
+              0.85,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 25,
+            "denominator": 30,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.6643564949358398,
+              0.9266345762815145
+            ],
+            "bootstrap_95": [
+              0.7,
+              0.9666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 35,
+            "denominator": 60,
+            "estimate": 0.5833333333333334,
+            "wilson_95": [
+              0.4572808102264012,
+              0.6993572144165838
+            ]
+          },
+          "auc": {
+            "estimate": 0.9888888888888889,
+            "bootstrap_95": [
+              0.96,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 890.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 30,
+            "denominator": 60,
+            "estimate": 0.5,
+            "wilson_95": [
+              0.37735024241555776,
+              0.6226497575844423
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.5
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9733333333333334,
+            "bootstrap_95": [
+              0.93,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 876.0000000000001
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.14555555555555555,
+          "paired_bootstrap_95": [
+            -0.26111111111111107,
+            -0.05222222222222217
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 32,
+            "denominator": 60,
+            "estimate": 0.5333333333333333,
+            "wilson_95": [
+              0.40893427027157897,
+              0.653720939585615
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.5833333333333334
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 30,
+            "estimate": 0.06666666666666667,
+            "wilson_95": [
+              0.018477023791270406,
+              0.21323458362616915
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.16666666666666666
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9577777777777777,
+            "bootstrap_95": [
+              0.9044444444444445,
+              0.9955555555555555
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 861.9999999999999
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 32,
+            "denominator": 60,
+            "estimate": 0.5333333333333333,
+            "wilson_95": [
+              0.40893427027157897,
+              0.653720939585615
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.5833333333333334
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 30,
+            "estimate": 0.06666666666666667,
+            "wilson_95": [
+              0.018477023791270406,
+              0.21323458362616915
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.16666666666666666
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 900.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 57,
+            "denominator": 60,
+            "estimate": 0.95,
+            "wilson_95": [
+              0.8629948352365148,
+              0.9828504978356042
+            ],
+            "bootstrap_95": [
+              0.8833333333333333,
+              1.0
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 27,
+            "denominator": 30,
+            "estimate": 0.9,
+            "wilson_95": [
+              0.7437891742081593,
+              0.9654001112526658
+            ],
+            "bootstrap_95": [
+              0.7666666666666667,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 35,
+            "denominator": 60,
+            "estimate": 0.5833333333333334,
+            "wilson_95": [
+              0.4572808102264012,
+              0.6993572144165838
+            ]
+          },
+          "auc": {
+            "estimate": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 900.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 32,
+            "denominator": 60,
+            "estimate": 0.5333333333333333,
+            "wilson_95": [
+              0.40893427027157897,
+              0.653720939585615
+            ],
+            "bootstrap_95": [
+              0.5,
+              0.5833333333333334
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 30,
+            "estimate": 0.06666666666666667,
+            "wilson_95": [
+              0.018477023791270406,
+              0.21323458362616915
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.16666666666666666
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.99,
+            "bootstrap_95": [
+              0.9688888888888889,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 891.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.04222222222222227,
+          "paired_bootstrap_95": [
+            -0.0955555555555555,
+            -0.004444444444444473
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9933333333333333,
+            "bootstrap_95": [
+              0.9766666666666667,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 893.9999999999999
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9933333333333333,
+            "bootstrap_95": [
+              0.9766666666666667,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 893.9999999999999
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 52,
+            "denominator": 60,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7583484032350039,
+              0.9308589051941303
+            ],
+            "bootstrap_95": [
+              0.7833333333333333,
+              0.95
+            ]
+          },
+          "fpr": {
+            "numerator": 8,
+            "denominator": 30,
+            "estimate": 0.26666666666666666,
+            "wilson_95": [
+              0.14182663319596325,
+              0.44447961695188887
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.43333333333333335
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ]
+          },
+          "auc": {
+            "estimate": 0.9944444444444445,
+            "bootstrap_95": [
+              0.98,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 895.0000000000001
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 56,
+            "denominator": 60,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.8407464268680284,
+              0.9737713012754937
+            ],
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 3,
+            "denominator": 30,
+            "estimate": 0.1,
+            "wilson_95": [
+              0.034599888747334204,
+              0.2562108257918408
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall": {
+            "numerator": 29,
+            "denominator": 30,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.8332960900859084,
+              0.9940914096183876
+            ],
+            "bootstrap_95": [
+              0.9,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 58,
+            "denominator": 60,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.886362257256914,
+              0.9908106807438021
+            ]
+          },
+          "auc": {
+            "estimate": 0.9755555555555555,
+            "bootstrap_95": [
+              0.93,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 878.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            -0.004444444444444473,
+            0.004444444444444473
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 51,
+            "denominator": 60,
+            "estimate": 0.85,
+            "wilson_95": [
+              0.7388541093022145,
+              0.9190255941983225
+            ],
+            "bootstrap_95": [
+              0.75,
+              0.9333333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 25,
+            "denominator": 30,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.6643564949358398,
+              0.9266345762815145
+            ],
+            "bootstrap_95": [
+              0.7,
+              0.9666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9266666666666666,
+            "bootstrap_95": [
+              0.8488888888888889,
+              0.9855555555555555
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 834.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 51,
+            "denominator": 60,
+            "estimate": 0.85,
+            "wilson_95": [
+              0.7388541093022145,
+              0.9190255941983225
+            ],
+            "bootstrap_95": [
+              0.75,
+              0.9333333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 25,
+            "denominator": 30,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.6643564949358398,
+              0.9266345762815145
+            ],
+            "bootstrap_95": [
+              0.7,
+              0.9666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9277777777777778,
+            "bootstrap_95": [
+              0.8466666666666667,
+              0.99
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 835.0000000000001
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 50,
+            "denominator": 60,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.7196838683638547,
+              0.9068682302080855
+            ],
+            "bootstrap_95": [
+              0.7333333333333333,
+              0.9166666666666666
+            ]
+          },
+          "fpr": {
+            "numerator": 8,
+            "denominator": 30,
+            "estimate": 0.26666666666666666,
+            "wilson_95": [
+              0.14182663319596325,
+              0.44447961695188887
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.43333333333333335
+            ]
+          },
+          "recall": {
+            "numerator": 28,
+            "denominator": 30,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.7867654163738309,
+              0.9815229762087296
+            ],
+            "bootstrap_95": [
+              0.8333333333333334,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 1,
+            "denominator": 60,
+            "estimate": 0.016666666666666666,
+            "wilson_95": [
+              0.0029481597947862495,
+              0.08855129727590058
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.05
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 53,
+            "denominator": 60,
+            "estimate": 0.8833333333333333,
+            "wilson_95": [
+              0.7782121197582914,
+              0.9423227935994396
+            ]
+          },
+          "auc": {
+            "estimate": 0.9044444444444445,
+            "bootstrap_95": [
+              0.8177777777777778,
+              0.9722222222222222
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 814.0000000000001
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 46,
+            "denominator": 60,
+            "estimate": 0.7666666666666667,
+            "wilson_95": [
+              0.6456372962239805,
+              0.8556043826335717
+            ],
+            "bootstrap_95": [
+              0.6666666666666666,
+              0.8666666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 3,
+            "denominator": 30,
+            "estimate": 0.1,
+            "wilson_95": [
+              0.034599888747334204,
+              0.2562108257918408
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall": {
+            "numerator": 19,
+            "denominator": 30,
+            "estimate": 0.6333333333333333,
+            "wilson_95": [
+              0.45513563654794875,
+              0.7812607919389928
+            ],
+            "bootstrap_95": [
+              0.4666666666666667,
+              0.8
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 53,
+            "denominator": 60,
+            "estimate": 0.8833333333333333,
+            "wilson_95": [
+              0.7782121197582914,
+              0.9423227935994396
+            ]
+          },
+          "auc": {
+            "estimate": 0.8944444444444445,
+            "bootstrap_95": [
+              0.8022222222222222,
+              0.9722222222222222
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 805.0000000000001
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.0011111111111111738,
+          "paired_bootstrap_95": [
+            -0.023333333333333317,
+            0.01777777777777778
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "detector_index": 0,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ],
+            "bootstrap_95": [
+              0.85,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 29,
+            "denominator": 30,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.8332960900859084,
+              0.9940914096183876
+            ],
+            "bootstrap_95": [
+              0.9,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9711111111111111,
+            "bootstrap_95": [
+              0.9255555555555556,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 874.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ],
+            "bootstrap_95": [
+              0.85,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 4,
+            "denominator": 30,
+            "estimate": 0.13333333333333333,
+            "wilson_95": [
+              0.053096554840547455,
+              0.2968132668203629
+            ],
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.26666666666666666
+            ]
+          },
+          "recall": {
+            "numerator": 29,
+            "denominator": 30,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.8332960900859084,
+              0.9940914096183876
+            ],
+            "bootstrap_95": [
+              0.9,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9711111111111111,
+            "bootstrap_95": [
+              0.92,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 874.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 52,
+            "denominator": 60,
+            "estimate": 0.8666666666666667,
+            "wilson_95": [
+              0.7583484032350039,
+              0.9308589051941303
+            ],
+            "bootstrap_95": [
+              0.7833333333333333,
+              0.95
+            ]
+          },
+          "fpr": {
+            "numerator": 8,
+            "denominator": 30,
+            "estimate": 0.26666666666666666,
+            "wilson_95": [
+              0.14182663319596325,
+              0.44447961695188887
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.43333333333333335
+            ]
+          },
+          "recall": {
+            "numerator": 30,
+            "denominator": 30,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.8864866068260314,
+              1.0
+            ],
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ]
+          },
+          "auc": {
+            "estimate": 0.9622222222222222,
+            "bootstrap_95": [
+              0.9133333333333333,
+              0.9944444444444445
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 866.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ],
+            "bootstrap_95": [
+              0.85,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 3,
+            "denominator": 30,
+            "estimate": 0.1,
+            "wilson_95": [
+              0.034599888747334204,
+              0.2562108257918408
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall": {
+            "numerator": 28,
+            "denominator": 30,
+            "estimate": 0.9333333333333333,
+            "wilson_95": [
+              0.7867654163738309,
+              0.9815229762087296
+            ],
+            "bootstrap_95": [
+              0.8333333333333334,
+              1.0
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 58,
+            "denominator": 60,
+            "estimate": 0.9666666666666667,
+            "wilson_95": [
+              0.886362257256914,
+              0.9908106807438021
+            ]
+          },
+          "auc": {
+            "estimate": 0.9511111111111111,
+            "bootstrap_95": [
+              0.8833333333333333,
+              0.9977777777777778
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 856.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            -0.008888888888888946,
+            0.011111111111111183
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "clean",
+      "attack_index": null,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 44,
+            "denominator": 60,
+            "estimate": 0.7333333333333333,
+            "wilson_95": [
+              0.6099128690331636,
+              0.8286735999671945
+            ],
+            "bootstrap_95": [
+              0.65,
+              0.8166666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 14,
+            "denominator": 30,
+            "estimate": 0.4666666666666667,
+            "wilson_95": [
+              0.3023238890769976,
+              0.638577003801267
+            ],
+            "bootstrap_95": [
+              0.3,
+              0.6333333333333333
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9877777777777778,
+            "bootstrap_95": [
+              0.9644444444444444,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 889.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 44,
+            "denominator": 60,
+            "estimate": 0.7333333333333333,
+            "wilson_95": [
+              0.6099128690331636,
+              0.8286735999671945
+            ],
+            "bootstrap_95": [
+              0.65,
+              0.8166666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 14,
+            "denominator": 30,
+            "estimate": 0.4666666666666667,
+            "wilson_95": [
+              0.3023238890769976,
+              0.638577003801267
+            ],
+            "bootstrap_95": [
+              0.3,
+              0.6333333333333333
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9955555555555555,
+            "bootstrap_95": [
+              0.9822222222222222,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 896.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 55,
+            "denominator": 60,
+            "estimate": 0.9166666666666666,
+            "wilson_95": [
+              0.8193105798166558,
+              0.9638795433982692
+            ],
+            "bootstrap_95": [
+              0.85,
+              0.9833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 25,
+            "denominator": 30,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.6643564949358398,
+              0.9266345762815145
+            ],
+            "bootstrap_95": [
+              0.7,
+              0.9666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 49,
+            "denominator": 60,
+            "estimate": 0.8166666666666667,
+            "wilson_95": [
+              0.7008024625353195,
+              0.8944220311080235
+            ]
+          },
+          "auc": {
+            "estimate": 0.9944444444444445,
+            "bootstrap_95": [
+              0.98,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 895.0000000000001
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 43,
+            "denominator": 60,
+            "estimate": 0.7166666666666667,
+            "wilson_95": [
+              0.5923271483560882,
+              0.8149317157156729
+            ],
+            "bootstrap_95": [
+              0.6333333333333333,
+              0.8166666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 13,
+            "denominator": 30,
+            "estimate": 0.43333333333333335,
+            "wilson_95": [
+              0.2737748557646653,
+              0.6080269299918639
+            ],
+            "bootstrap_95": [
+              0.26666666666666666,
+              0.6333333333333333
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 59,
+            "denominator": 60,
+            "estimate": 0.9833333333333333,
+            "wilson_95": [
+              0.9114487027240993,
+              0.9970518402052136
+            ]
+          },
+          "auc": {
+            "estimate": 0.9566666666666667,
+            "bootstrap_95": [
+              0.8888888888888888,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 861.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.007777777777777772,
+          "paired_bootstrap_95": [
+            -0.026666666666666727,
+            0.0022222222222222365
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "sentence_merge",
+      "attack_index": 0,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 37,
+            "denominator": 60,
+            "estimate": 0.6166666666666667,
+            "wilson_95": [
+              0.49017595824099935,
+              0.7291172762591797
+            ],
+            "bootstrap_95": [
+              0.55,
+              0.7
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 7,
+            "denominator": 30,
+            "estimate": 0.23333333333333334,
+            "wilson_95": [
+              0.11792388144489505,
+              0.40928326158122164
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.4
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9477777777777778,
+            "bootstrap_95": [
+              0.8922222222222222,
+              0.9866666666666667
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 853.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 37,
+            "denominator": 60,
+            "estimate": 0.6166666666666667,
+            "wilson_95": [
+              0.49017595824099935,
+              0.7291172762591797
+            ],
+            "bootstrap_95": [
+              0.55,
+              0.7
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 7,
+            "denominator": 30,
+            "estimate": 0.23333333333333334,
+            "wilson_95": [
+              0.11792388144489505,
+              0.40928326158122164
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.4
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9811111111111112,
+            "bootstrap_95": [
+              0.9477777777777778,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 883.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 47,
+            "denominator": 60,
+            "estimate": 0.7833333333333333,
+            "wilson_95": [
+              0.6637997242680522,
+              0.8687695595180969
+            ],
+            "bootstrap_95": [
+              0.7,
+              0.8666666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 17,
+            "denominator": 30,
+            "estimate": 0.5666666666666667,
+            "wilson_95": [
+              0.3919730700081361,
+              0.7262251442353347
+            ],
+            "bootstrap_95": [
+              0.4,
+              0.7333333333333333
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 50,
+            "denominator": 60,
+            "estimate": 0.8333333333333334,
+            "wilson_95": [
+              0.7196838683638547,
+              0.9068682302080855
+            ]
+          },
+          "auc": {
+            "estimate": 0.9822222222222222,
+            "bootstrap_95": [
+              0.9488888888888889,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 884.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 37,
+            "denominator": 60,
+            "estimate": 0.6166666666666667,
+            "wilson_95": [
+              0.49017595824099935,
+              0.7291172762591797
+            ],
+            "bootstrap_95": [
+              0.55,
+              0.7
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 7,
+            "denominator": 30,
+            "estimate": 0.23333333333333334,
+            "wilson_95": [
+              0.11792388144489505,
+              0.40928326158122164
+            ],
+            "bootstrap_95": [
+              0.1,
+              0.4
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.96,
+            "bootstrap_95": [
+              0.8988888888888888,
+              0.9966666666666667
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 863.9999999999999
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.033333333333333326,
+          "paired_bootstrap_95": [
+            -0.07999999999999996,
+            -0.0022222222222222365
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector": "hc3_roberta_fulltext_charmean",
+      "detector_index": 1,
+      "condition": "instruct_paraphrase",
+      "attack_index": 1,
+      "n": 60,
+      "human_n": 30,
+      "ai_n": 30,
+      "strategies": {
+        "first_chunk_only": {
+          "accuracy": {
+            "numerator": 42,
+            "denominator": 60,
+            "estimate": 0.7,
+            "wilson_95": [
+              0.5749129205308552,
+              0.8010183386123089
+            ],
+            "bootstrap_95": [
+              0.6166666666666667,
+              0.7833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 12,
+            "denominator": 30,
+            "estimate": 0.4,
+            "wilson_95": [
+              0.24590628116801858,
+              0.5767963974667751
+            ],
+            "bootstrap_95": [
+              0.23333333333333334,
+              0.5666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9455555555555556,
+            "bootstrap_95": [
+              0.8666666666666667,
+              0.9955555555555555
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 851.0
+          }
+        },
+        "char_weighted_mean": {
+          "accuracy": {
+            "numerator": 42,
+            "denominator": 60,
+            "estimate": 0.7,
+            "wilson_95": [
+              0.5749129205308552,
+              0.8010183386123089
+            ],
+            "bootstrap_95": [
+              0.6166666666666667,
+              0.7833333333333333
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 12,
+            "denominator": 30,
+            "estimate": 0.4,
+            "wilson_95": [
+              0.24590628116801858,
+              0.5767963974667751
+            ],
+            "bootstrap_95": [
+              0.23333333333333334,
+              0.5666666666666667
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 60,
+            "denominator": 60,
+            "estimate": 1.0,
+            "wilson_95": [
+              0.93982814785791,
+              1.0
+            ]
+          },
+          "auc": {
+            "estimate": 0.9888888888888889,
+            "bootstrap_95": [
+              0.96,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 890.0
+          }
+        },
+        "max_chunk": {
+          "accuracy": {
+            "numerator": 54,
+            "denominator": 60,
+            "estimate": 0.9,
+            "wilson_95": [
+              0.7985053527602123,
+              0.9533571655261158
+            ],
+            "bootstrap_95": [
+              0.8166666666666667,
+              0.9666666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 24,
+            "denominator": 30,
+            "estimate": 0.8,
+            "wilson_95": [
+              0.6269430358685175,
+              0.9049489282271013
+            ],
+            "bootstrap_95": [
+              0.6333333333333333,
+              0.9333333333333333
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 48,
+            "denominator": 60,
+            "estimate": 0.8,
+            "wilson_95": [
+              0.6821819419437212,
+              0.881714946771025
+            ]
+          },
+          "auc": {
+            "estimate": 0.99,
+            "bootstrap_95": [
+              0.9633333333333334,
+              1.0
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 891.0
+          }
+        },
+        "min_chunk": {
+          "accuracy": {
+            "numerator": 41,
+            "denominator": 60,
+            "estimate": 0.6833333333333333,
+            "wilson_95": [
+              0.5576623297382323,
+              0.7869413244763347
+            ],
+            "bootstrap_95": [
+              0.6,
+              0.7666666666666667
+            ]
+          },
+          "fpr": {
+            "numerator": 0,
+            "denominator": 30,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.11351339317396869
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "numerator": 11,
+            "denominator": 30,
+            "estimate": 0.36666666666666664,
+            "wilson_95": [
+              0.21873920806100716,
+              0.5448643634520511
+            ],
+            "bootstrap_95": [
+              0.2,
+              0.5333333333333333
+            ]
+          },
+          "abstention_rate": {
+            "numerator": 0,
+            "denominator": 60,
+            "estimate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.06017185214208982
+            ],
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "decision_agreement": {
+            "numerator": 59,
+            "denominator": 60,
+            "estimate": 0.9833333333333333,
+            "wilson_95": [
+              0.9114487027240993,
+              0.9970518402052136
+            ]
+          },
+          "auc": {
+            "estimate": 0.9222222222222223,
+            "bootstrap_95": [
+              0.8322222222222222,
+              0.9911111111111112
+            ],
+            "pairwise_denominator": 900,
+            "tie_adjusted_concordant_pairs": 830.0
+          }
+        }
+      },
+      "first_minus_fulltext": {
+        "accuracy": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fpr": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "auc": {
+          "estimate": -0.043333333333333335,
+          "paired_bootstrap_95": [
+            -0.12111111111111106,
+            0.0033333333333332993
+          ]
+        },
+        "abstention_rate": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "decision_agreement": {
+          "estimate": 0.0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "weighted_validation": [
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": null,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": 0,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 0,
+      "attack_index": 1,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": null,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": 0,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "qwen",
+      "detector_index": 1,
+      "attack_index": 1,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": null,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": 0,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 0,
+      "attack_index": 1,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": null,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": 0,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "generator": "mistral",
+      "detector_index": 1,
+      "attack_index": 1,
+      "max_score_abs_error": 0.0,
+      "metric_abs_errors": {
+        "accuracy": 0.0,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "auc": 0.0,
+        "abstention_rate": 0.0,
+        "accuracy_bootstrap_95": 0.0,
+        "auc_bootstrap_95": 0.0,
+        "fpr_wilson_95": 0.0,
+        "tpr_wilson_95": 0.0
+      },
+      "prediction_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "abstention_agreement": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson_95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    }
+  ],
+  "chunk_position_drift": [
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.003655978989469316,
+        "q1": 0.035428560164508176,
+        "median": 0.14020640689211983,
+        "q3": 0.3359243734875691,
+        "iqr": 0.3004958133230609,
+        "max": 0.8871816609464181
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "2",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.03122624475620536,
+        "q1": 0.09707433762963218,
+        "median": 0.1687959355519123,
+        "q3": 0.30838342642240585,
+        "iqr": 0.21130908879277366,
+        "max": 0.8332515136637905
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "2+",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 28,
+        "min": 0.03122624475620536,
+        "q1": 0.1418714838737318,
+        "median": 0.2739606212672936,
+        "q3": 0.41225096407945894,
+        "iqr": 0.2703794802057271,
+        "max": 0.8332515136637905
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "3",
+      "unique_documents": 6,
+      "chunk_scores": {
+        "n": 6,
+        "min": 0.3032005333338728,
+        "q1": 0.318729203519334,
+        "median": 0.4074940096608006,
+        "q3": 0.6556186680420286,
+        "iqr": 0.33688946452269464,
+        "max": 0.7306849143601102
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "4",
+      "unique_documents": 1,
+      "chunk_scores": {
+        "n": 1,
+        "min": 0.40536510817718835,
+        "q1": 0.40536510817718835,
+        "median": 0.40536510817718835,
+        "q3": 0.40536510817718835,
+        "iqr": 0.0,
+        "max": 0.40536510817718835
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "clean",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.7642240933528838,
+        "q1": 0.9160056117484422,
+        "median": 0.9573187846758038,
+        "q3": 0.9848445907931761,
+        "iqr": 0.0688389790447339,
+        "max": 0.9906082283468874
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "clean",
+      "chunk_index": "2",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.41556097836873457,
+        "q1": 0.8059177461059306,
+        "median": 0.8466644952263624,
+        "q3": 0.9273364088831545,
+        "iqr": 0.1214186627772239,
+        "max": 0.9571521855115384
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "clean",
+      "chunk_index": "2+",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.41556097836873457,
+        "q1": 0.8059177461059306,
+        "median": 0.8466644952263624,
+        "q3": 0.9273364088831545,
+        "iqr": 0.1214186627772239,
+        "max": 0.9571521855115384
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.48865044191685797,
+        "q1": 0.8051216189701269,
+        "median": 0.8815803179452172,
+        "q3": 0.9458301319779393,
+        "iqr": 0.1407085130078124,
+        "max": 0.9906082283468874
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2",
+      "unique_documents": 20,
+      "chunk_scores": {
+        "n": 20,
+        "min": 0.18947486434701605,
+        "q1": 0.7963141560383415,
+        "median": 0.8437041718592807,
+        "q3": 0.9068953296253812,
+        "iqr": 0.11058117358703967,
+        "max": 0.9635753013361107
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2+",
+      "unique_documents": 20,
+      "chunk_scores": {
+        "n": 20,
+        "min": 0.18947486434701605,
+        "q1": 0.7963141560383415,
+        "median": 0.8437041718592807,
+        "q3": 0.9068953296253812,
+        "iqr": 0.11058117358703967,
+        "max": 0.9635753013361107
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "sentence_merge",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.2952967225159263,
+        "q1": 0.6087444235447463,
+        "median": 0.7873659548040159,
+        "q3": 0.8588899591356107,
+        "iqr": 0.2501455355908644,
+        "max": 0.9514714530918534
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "sentence_merge",
+      "chunk_index": "2",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.1226092363400518,
+        "q1": 0.4535350404302462,
+        "median": 0.6228865850365798,
+        "q3": 0.8232559760229821,
+        "iqr": 0.3697209355927359,
+        "max": 0.9628481396437556
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "sentence_merge",
+      "chunk_index": "2+",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.1226092363400518,
+        "q1": 0.4535350404302462,
+        "median": 0.6228865850365798,
+        "q3": 0.8232559760229821,
+        "iqr": 0.3697209355927359,
+        "max": 0.9628481396437556
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "clean",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.8270760931861468,
+        "q1": 0.9481156362080059,
+        "median": 0.9669050696769699,
+        "q3": 0.9790062457630209,
+        "iqr": 0.03089060955501499,
+        "max": 0.9880763279920747
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "clean",
+      "chunk_index": "2",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.6403483158954023,
+        "q1": 0.846568995597734,
+        "median": 0.9090385182999783,
+        "q3": 0.9366516996921431,
+        "iqr": 0.0900827040944091,
+        "max": 0.9722182716440351
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "clean",
+      "chunk_index": "2+",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.6403483158954023,
+        "q1": 0.846568995597734,
+        "median": 0.9090385182999783,
+        "q3": 0.9366516996921431,
+        "iqr": 0.0900827040944091,
+        "max": 0.9722182716440351
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.8227994486690157,
+        "q1": 0.920497143156918,
+        "median": 0.9606276008748242,
+        "q3": 0.9719249173466364,
+        "iqr": 0.051427774189718445,
+        "max": 0.9880012445488368
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.6338330662171547,
+        "q1": 0.8357220943013987,
+        "median": 0.8980013511955862,
+        "q3": 0.9311368706031977,
+        "iqr": 0.09541477630179906,
+        "max": 0.973671731032701
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2+",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.6338330662171547,
+        "q1": 0.8357220943013987,
+        "median": 0.8980013511955862,
+        "q3": 0.9311368706031977,
+        "iqr": 0.09541477630179906,
+        "max": 0.973671731032701
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "sentence_merge",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.2530412092936888,
+        "q1": 0.6084964575808411,
+        "median": 0.7083983076426994,
+        "q3": 0.8009422225347447,
+        "iqr": 0.19244576495390353,
+        "max": 0.9076276608393585
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "sentence_merge",
+      "chunk_index": "2",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.3576040639917377,
+        "q1": 0.6940584331048746,
+        "median": 0.8210305505413718,
+        "q3": 0.8491934138683377,
+        "iqr": 0.1551349807634631,
+        "max": 0.9464669855625559
+      }
+    },
+    {
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "sentence_merge",
+      "chunk_index": "2+",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.3576040639917377,
+        "q1": 0.6940584331048746,
+        "median": 0.8210305505413718,
+        "q3": 0.8491934138683377,
+        "iqr": 0.1551349807634631,
+        "max": 0.9464669855625559
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0002507962635718286,
+        "q1": 0.0003123986825812608,
+        "median": 0.0003744899877347052,
+        "q3": 0.0007772832177579403,
+        "iqr": 0.0004648845351766795,
+        "max": 0.01050004456192255
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "2",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.00024862494319677353,
+        "q1": 0.0002616920683067292,
+        "median": 0.0002800691581796855,
+        "q3": 0.00037885672645643353,
+        "iqr": 0.00011716465814970434,
+        "max": 0.00662861717864871
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "2+",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 28,
+        "min": 0.00024862494319677353,
+        "q1": 0.00025861359608825296,
+        "median": 0.0002786164986900985,
+        "q3": 0.0003571321431081742,
+        "iqr": 9.851854701992124e-05,
+        "max": 0.00662861717864871
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "3",
+      "unique_documents": 6,
+      "chunk_scores": {
+        "n": 6,
+        "min": 0.000255100050708279,
+        "q1": 0.0002581083099357784,
+        "median": 0.0002637189463712275,
+        "q3": 0.00027576994034461677,
+        "iqr": 1.766163040883839e-05,
+        "max": 0.0004357971192803234
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Human",
+      "condition": "clean",
+      "chunk_index": "4",
+      "unique_documents": 1,
+      "chunk_scores": {
+        "n": 1,
+        "min": 0.0002517569519113749,
+        "q1": 0.0002517569519113749,
+        "median": 0.0002517569519113749,
+        "q3": 0.0002517569519113749,
+        "iqr": 0.0,
+        "max": 0.0002517569519113749
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "clean",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0013903849758207798,
+        "q1": 0.03608351293951273,
+        "median": 0.26202332228422165,
+        "q3": 0.9963968098163605,
+        "iqr": 0.9603132968768477,
+        "max": 0.9992311000823975
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "clean",
+      "chunk_index": "2",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.00025238635134883225,
+        "q1": 0.3061710000038147,
+        "median": 0.9748916029930115,
+        "q3": 0.9990205764770508,
+        "iqr": 0.6928495764732361,
+        "max": 0.9992436170578003
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "clean",
+      "chunk_index": "2+",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.00025238635134883225,
+        "q1": 0.3061710000038147,
+        "median": 0.9748916029930115,
+        "q3": 0.9990205764770508,
+        "iqr": 0.6928495764732361,
+        "max": 0.9992436170578003
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0002687148516997695,
+        "q1": 0.012922270921990275,
+        "median": 0.15228384733200073,
+        "q3": 0.9938808083534241,
+        "iqr": 0.9809585374314338,
+        "max": 0.999159574508667
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2",
+      "unique_documents": 20,
+      "chunk_scores": {
+        "n": 20,
+        "min": 0.0002531848440412432,
+        "q1": 0.07048517977818847,
+        "median": 0.9982334673404694,
+        "q3": 0.9992030411958694,
+        "iqr": 0.928717861417681,
+        "max": 0.999245285987854
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2+",
+      "unique_documents": 20,
+      "chunk_scores": {
+        "n": 20,
+        "min": 0.0002531848440412432,
+        "q1": 0.07048517977818847,
+        "median": 0.9982334673404694,
+        "q3": 0.9992030411958694,
+        "iqr": 0.928717861417681,
+        "max": 0.999245285987854
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "sentence_merge",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0006061496678739786,
+        "q1": 0.008442877093330026,
+        "median": 0.0396158816292882,
+        "q3": 0.28052982687950134,
+        "iqr": 0.2720869497861713,
+        "max": 0.9984563589096069
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "sentence_merge",
+      "chunk_index": "2",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.00025818482390604913,
+        "q1": 0.011447231285274029,
+        "median": 0.23852132260799408,
+        "q3": 0.9990754127502441,
+        "iqr": 0.9876281814649701,
+        "max": 0.9992431402206421
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Mistral",
+      "condition": "sentence_merge",
+      "chunk_index": "2+",
+      "unique_documents": 21,
+      "chunk_scores": {
+        "n": 21,
+        "min": 0.00025818482390604913,
+        "q1": 0.011447231285274029,
+        "median": 0.23852132260799408,
+        "q3": 0.9990754127502441,
+        "iqr": 0.9876281814649701,
+        "max": 0.9992431402206421
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "clean",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0013998381327837706,
+        "q1": 0.006574048427864909,
+        "median": 0.015466111712157726,
+        "q3": 0.028345488477498293,
+        "iqr": 0.021771440049633384,
+        "max": 0.9669966697692871
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "clean",
+      "chunk_index": "2",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.004008198622614145,
+        "q1": 0.995154082775116,
+        "median": 0.9988400042057037,
+        "q3": 0.9991834610700607,
+        "iqr": 0.004029378294944763,
+        "max": 0.999232292175293
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "clean",
+      "chunk_index": "2+",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.004008198622614145,
+        "q1": 0.995154082775116,
+        "median": 0.9988400042057037,
+        "q3": 0.9991834610700607,
+        "iqr": 0.004029378294944763,
+        "max": 0.999232292175293
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0003578985342755914,
+        "q1": 0.009741552639752626,
+        "median": 0.024159916676580906,
+        "q3": 0.07229718565940857,
+        "iqr": 0.06255563301965594,
+        "max": 0.9950065612792969
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.004008198622614145,
+        "q1": 0.9953626096248627,
+        "median": 0.9988478124141693,
+        "q3": 0.9991715401411057,
+        "iqr": 0.003808930516242981,
+        "max": 0.9992305040359497
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "instruct_paraphrase",
+      "chunk_index": "2+",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.004008198622614145,
+        "q1": 0.9953626096248627,
+        "median": 0.9988478124141693,
+        "q3": 0.9991715401411057,
+        "iqr": 0.003808930516242981,
+        "max": 0.9992305040359497
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "sentence_merge",
+      "chunk_index": "1",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0004973639734089375,
+        "q1": 0.0009745961287990212,
+        "median": 0.001389089971780777,
+        "q3": 0.0024056523689068854,
+        "iqr": 0.0014310562401078641,
+        "max": 0.012411178089678288
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "sentence_merge",
+      "chunk_index": "2",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0007162562105804682,
+        "q1": 0.9828133285045624,
+        "median": 0.9978203177452087,
+        "q3": 0.9986800849437714,
+        "iqr": 0.015866756439208984,
+        "max": 0.9992154836654663
+      }
+    },
+    {
+      "detector": "hc3_roberta_fulltext_charmean",
+      "group": "Qwen",
+      "condition": "sentence_merge",
+      "chunk_index": "2+",
+      "unique_documents": 30,
+      "chunk_scores": {
+        "n": 30,
+        "min": 0.0007162562105804682,
+        "q1": 0.9828133285045624,
+        "median": 0.9978203177452087,
+        "q3": 0.9986800849437714,
+        "iqr": 0.015866756439208984,
+        "max": 0.9992154836654663
+      }
+    }
+  ],
+  "position_scope": "Unweighted descriptive chunk-score medians/IQR, not independent observations. Chunk2+ pools later chunks; long essays contribute more chunks. Human clean references deduplicated across generators and conditions.",
+  "aggregation_definitions": {
+    "first_chunk_only": "First saved contiguous chunk, <=512 native tokens including special tokens; not exactly first512 for every essay.",
+    "char_weighted_mean": "fsum((end-start)*score)/covered characters; mixed-evidence exact0.5 shifted one ULP toward0 to preserve non-abstention tie rule.",
+    "max_chunk": "Maximum saved chunk score; exact0.5 treated operationally as neutral.",
+    "min_chunk": "Minimum saved chunk score; exact0.5 treated operationally as neutral."
+  },
+  "difference_direction": "first_chunk_only minus char_weighted_mean; paired class-stratified bootstrap4000 seed0",
+  "scope": "Posthoc sensitivity only, no preferred rule selected from test scores; fixed0.5 unchanged.",
+  "provenance": {
+    "kind": "offline_chunk_aggregation_sensitivity",
+    "status": "completed",
+    "utc_timestamp": "2026-11-21T21:52:47.161097+00:00",
+    "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+    "dataset": "ASAP2 task23349",
+    "split": "frozen held-out test",
+    "actual_corpus_size": 90,
+    "group_sizes": {
+      "Human": 30,
+      "Qwen": 30,
+      "Mistral": 30
+    },
+    "score_rows": 720,
+    "rewrite_rows": 120,
+    "threshold": 0.5,
+    "threshold_rule": "strict >",
+    "seed": 0,
+    "n_bootstrap": 4000,
+    "bootstrap_strata": "label; shared indices within each paired comparison",
+    "uncertainty_scope": "Pointwise descriptive 95% intervals, fixed single task; not simultaneous tests. Degenerate bootstrap boundaries are not population certainty. Shared humans are not independent replications.",
+    "bundle": {
+      "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1"
+    },
+    "archive_members": [
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/summary.json",
+        "role": "qwen:summary",
+        "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/scores.jsonl",
+        "role": "qwen:scores",
+        "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/rewrites.jsonl",
+        "role": "qwen:rewrites",
+        "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/input.jsonl",
+        "role": "qwen:input",
+        "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/summary.json",
+        "role": "mistral:summary",
+        "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/scores.jsonl",
+        "role": "mistral:scores",
+        "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/rewrites.jsonl",
+        "role": "mistral:rewrites",
+        "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/input.jsonl",
+        "role": "mistral:input",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    ],
+    "models": [
+      {
+        "component": "fast_detect_gpt_fulltext_charmean",
+        "underlying": {
+          "name": "fast_detect_gpt",
+          "model_id": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_input_tokens": 512
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "hc3_roberta_fulltext_charmean",
+        "underlying": {
+          "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "trust_remote_code": false,
+          "max_tokens": 512,
+          "truncation": false,
+          "score_class": "ChatGPT",
+          "ai_class_index": 1,
+          "training": "Published HC3 checkpoint; no additional training",
+          "device": "cpu",
+          "threshold": 0.5,
+          "threshold_rule": "strict >; fixed before test",
+          "empty_input_policy": "neutral 0.5 without inference"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "instruct_paraphrase",
+        "attack_index": 1,
+        "role": "single-candidate local instruction-model paraphraser",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "trust_remote_code": false,
+        "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+        "user_prefix": "Paraphrase this passage:\n\n",
+        "max_input_tokens": 4096,
+        "tokenization": {
+          "add_special_tokens": false,
+          "truncation": false
+        },
+        "chat_template_options": {
+          "tokenize": false,
+          "add_generation_prompt": true,
+          "enable_thinking": false
+        },
+        "chat_template_sha256": null,
+        "generation_settings": {
+          "temperature": 0.0,
+          "sampler": "argmax",
+          "seed": 0,
+          "max_tokens": 2048,
+          "num_return_sequences": 1,
+          "draft_model": null,
+          "logits_processors": null,
+          "prompt_cache": null,
+          "max_kv_size": null,
+          "kv_bits": null,
+          "prefill_step_size": 2048
+        },
+        "model_config": null,
+        "quantization": null,
+        "device": null,
+        "device_info": null,
+        "runtime_versions": null,
+        "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+        "loaded_in_current_run": false
+      }
+    ],
+    "generators": {
+      "qwen": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      },
+      "mistral": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "source_library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "optional_library_versions_note": "Metadata only; optional model libraries never imported. Null if isolated runtime cannot see site packages.",
+    "producer_sources": [
+      {
+        "path": "results/v3_mining/scripts/analyze_chunk_aggregation.py",
+        "sha256": "7b61902f6e7f57c4d7f29a58a74a829c13164c2fd03fe633ddc7709a65aaff8c"
+      },
+      {
+        "path": "results/v3_mining/scripts/audit_surface_confounders.py",
+        "sha256": "93291a83ededad3cc33e491143aa24dc3884c46d1f1207e2585ba4864d4adaf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_public_candidate.py",
+        "sha256": "e5cb7c8744bf340961bdd02ed466878df1e0feaff92d9c2ad587d6680f9da52f"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_review_summary.py",
+        "sha256": "b151e6a169755805ca3ff8687277c549c4752eb3f7259678d32b4c86ca36e571"
+      },
+      {
+        "path": "results/v3_mining/scripts/check_public_sanitization.py",
+        "sha256": "9e6ec2a0632a8f8528f5777c99fbefe2cb3f2b2f82d41a6929d3148cf10a15b2"
+      },
+      {
+        "path": "results/v3_mining/scripts/extract_transition_cases.py",
+        "sha256": "3a96f7153cdcbee27e8f951d95b81227a1da3139a36c4be2b3fce267dbd4ee62"
+      },
+      {
+        "path": "results/v3_mining/scripts/mining_common.py",
+        "sha256": "b46efa2b590fc2ca3f56a72532ef2d5206b7fe5311178562bafcff1be19b5261"
+      },
+      {
+        "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+        "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_replay_check.py",
+        "sha256": "83ab227829ad3aabd1c51f9ce53f19cef6519980c1429b61c2949ec57470097a"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_verification_tests.py",
+        "sha256": "56c134848c889c590e45e3cb3256965f95d9266f04fd66da5bae6f234da65cf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/test_mining.py",
+        "sha256": "c4f0f3e3ed1e73d4eebccfebb4cef6bd3537ac2788c2f95b521b5582b0251a2c"
+      },
+      {
+        "path": "results/v3_mining/scripts/verify_deliverables.py",
+        "sha256": "a8a1e8df5777b7acfa8a9478fd1adf008348808ae91c1ca715a0bc9b6195216c"
+      },
+      {
+        "path": "humanizer_bench/metrics/core.py",
+        "sha256": "249ad85ee8c5d72bb995c462eada90c862df34bcc417737cd8bbe598f9643dc4"
+      }
+    ],
+    "zero_inference_guard": {
+      "model_import_attempts": 0,
+      "network_attempts": 0
+    },
+    "guard_scope": "Current archive-analysis process only. Child processes, including the separately disclosed existing project regression suite, are not instrumented by this guard.",
+    "wall_clock_seconds": 9.116626207949594
+  }
+}

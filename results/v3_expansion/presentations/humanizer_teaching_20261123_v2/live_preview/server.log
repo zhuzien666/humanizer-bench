@@ -1,0 +1,11 @@
+[10:26:23] [INFO] svg_editor: running at http://127.0.0.1:6060 (live preview (auto-startup))
+[10:26:23] [INFO] svg_editor: project: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2
+[10:26:23] [INFO] svg_editor: svg_output: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output (40 slides)
+[10:26:23] [INFO] svg_editor: idle timeout: 7200s (0 = disabled)
+ * Serving Flask app 'server'
+ * Debug mode: off
+[10:26:23] [INFO] svg_editor: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:6060
+[10:26:23] [INFO] svg_editor: [33mPress CTRL+C to quit[0m
+[10:26:23] [INFO] svg_editor: 127.0.0.1 - - [24/Nov/2026 10:26:23] "GET /api/health HTTP/1.1" 200 -
+[12:26:26] [INFO] svg_editor: idle for 7200s, shutting down

@@ -1,0 +1,2714 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "4383c1ed04e94bd80486bec875dadb3025813a4105d302f7aff1278b67bb4533",
+    "file_count": 40,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "5d224bd6564766218ec02f4b2e5435786412615557ec1980adb4bcc485c3246a"
+      },
+      {
+        "file": "02_two_errors.svg",
+        "sha256": "c0511592e774a6107a4a19630497f5dba6cc8da10f597ea0efb3a5398ffd7a22"
+      },
+      {
+        "file": "03_accuracy_not_enough.svg",
+        "sha256": "8af2491b7c52eaf55d3289dafa4eebb94635e217574392b18e4abe174c0cb2d6"
+      },
+      {
+        "file": "04_thinking_timeline.svg",
+        "sha256": "f061444d650a6df4d764eead38f92be9e496d617692227f6a1f6cf1cc7c94ec5"
+      },
+      {
+        "file": "05_llm_tokens.svg",
+        "sha256": "2f3faa0d46f416ac93299ca5649cec57af945281b19234e936986ea84cc58076"
+      },
+      {
+        "file": "06_three_roles.svg",
+        "sha256": "fa8621afbde5fbaa83fa50fff414ad8fa1dbc647e028049dbc76eb993528664c"
+      },
+      {
+        "file": "07_score_threshold.svg",
+        "sha256": "7e94e075296bf4c6beaaade943f170c1d79a61bede1a59a4f29c9cc47dcfafbe"
+      },
+      {
+        "file": "08_confusion_matrix.svg",
+        "sha256": "a58144b1a67f02ad771ce8948279778b494a593924bb04cdeebd7f513dd726b8"
+      },
+      {
+        "file": "09_fpr_recall.svg",
+        "sha256": "12b51d55a7274a850492f135f92dcacbff0bccb22235215f4a6ee3405964584f"
+      },
+      {
+        "file": "10_all_ai_thought_experiment.svg",
+        "sha256": "8cd788bf873b6f915c5683feb086af64e1ae80b4b08c304e1d4c323877ff1d4d"
+      },
+      {
+        "file": "11_auroc_example.svg",
+        "sha256": "b9584971526033627c0c95e84eea28ad07ed61dacdf3eb59d8ef3781e1c9dc18"
+      },
+      {
+        "file": "12_abstention.svg",
+        "sha256": "940e935a06d2bbd2bbfd6ff3d8f53eb545a730c2ef653264b2c693de09a486dd"
+      },
+      {
+        "file": "13_confounding.svg",
+        "sha256": "c139510a44fb7f3726d5a9f2f89b01f9d5c92466d18be1cee7684ab890b0e12f"
+      },
+      {
+        "file": "14_research_questions.svg",
+        "sha256": "fc99eed1a41f0026c6ffa725d7463cb27078fed0f471fb620135f958a5b13cbc"
+      },
+      {
+        "file": "15_project_contribution.svg",
+        "sha256": "7ed42809ae9680edb154dadfe1d5baf3e67b2ba6af12e0283a56e0c69274f3c5"
+      },
+      {
+        "file": "16_four_interfaces.svg",
+        "sha256": "7bbe5a80369cab25bd39a98bae5b977db37cca3b49fa988b08197a3b11937251"
+      },
+      {
+        "file": "17_one_essay_pipeline.svg",
+        "sha256": "d032bfeabe94c1ca88b74782c83eb10c927524f3dccee194032272d61cb1654a"
+      },
+      {
+        "file": "18_reproducibility.svg",
+        "sha256": "e2f386e7c5a96184c91e71961e18678d58768844680ec7f757b99fbbd431949e"
+      },
+      {
+        "file": "19_fulltext_chunks.svg",
+        "sha256": "80827bdd51da0d432155be959d388e5d36340a5438d64b21dbf9e5ffcccf66d7"
+      },
+      {
+        "file": "20_replay_integrity.svg",
+        "sha256": "f953e334643357c81d0c410171e17ca63a33d86b4fa577cb30d8f93e3a62e7f5"
+      },
+      {
+        "file": "21_dataset_roles.svg",
+        "sha256": "dd074c3a9f4003edc90969389a4dca4326dc6e5b7c59da9a108c50af091c3481"
+      },
+      {
+        "file": "22_generator_choice.svg",
+        "sha256": "60112488465cf5a02c122f1f627dc4b087432ad02c8cae6995319650e6c051e2"
+      },
+      {
+        "file": "23_detector_choice.svg",
+        "sha256": "622dbb262996ec9e6e1fdb1db7a995045fd8b8a8179dd361b7baccd8333a853c"
+      },
+      {
+        "file": "24_rewrite_conditions.svg",
+        "sha256": "d6f268001af4d758dad4f5e3974619c00c104318669fe279cb983c69410b0da0"
+      },
+      {
+        "file": "25_sample_accounting.svg",
+        "sha256": "43b45f9d8760dc2e75d476116ff59313c42a0a7f7116e0b595955dbc2112ea47"
+      },
+      {
+        "file": "26_calibration_rules.svg",
+        "sha256": "7f04a0f91eeef3324247e71cf3c6bfd1be734414b7add3447c436dedfd03cd2e"
+      },
+      {
+        "file": "27_hc3_calibration.svg",
+        "sha256": "fc50ccb72f8a0a9cf0af7fbc1ceeec9aef55ad94864550902579c4967f788e0a"
+      },
+      {
+        "file": "28_freeze_before_test.svg",
+        "sha256": "75f323f60781f081cf86bf399b846f8d1e7e743742f66183d55836756d9f74ae"
+      },
+      {
+        "file": "29_quality_axes.svg",
+        "sha256": "27ecec49f12226e99eb8da6eeb9f3d162e7dcab0535243d1f4a3586bc8c4f728"
+      },
+      {
+        "file": "30_paired_comparison.svg",
+        "sha256": "0306dbc6b0c50f8d47b1dbe29f33c7129262f78592fd3867e9bd9bab37b22748"
+      },
+      {
+        "file": "31_threshold_transfer.svg",
+        "sha256": "40d291fcbb36a2f1d70d0b69475621bfc12a15c08a71bdf163d962454727529a"
+      },
+      {
+        "file": "32_joint_fpr_recall.svg",
+        "sha256": "2b7767f3b41433f404f25ad03c69d9ee6105ae585495f73744bc7087cd557862"
+      },
+      {
+        "file": "33_rewrite_heterogeneity.svg",
+        "sha256": "41f39682d6d7ec36fd2acbb4289d0d3dfbefec22dda4ec10859e4ff84a97b19c"
+      },
+      {
+        "file": "34_generator_strata.svg",
+        "sha256": "f0bd1ebd23113c4b80638e370a82ab4367985e8624726dc0c7905df3a27c9d67"
+      },
+      {
+        "file": "35_bidirectional_flips.svg",
+        "sha256": "27fdc3cc281affe151807268eb52197fa4223b3ce368d574071fa04e33100faf"
+      },
+      {
+        "file": "36_automatic_quality.svg",
+        "sha256": "adc4d9c5a0e6ee2ba17b74aabdf228977b7c5b322ea175838f4e10bc229f630f"
+      },
+      {
+        "file": "37_human_review.svg",
+        "sha256": "c9bb869f7e1de9400e841981daec158ad518941408a992c287f419c17aa7821f"
+      },
+      {
+        "file": "38_desklib_ceiling.svg",
+        "sha256": "19fe733fe141b9fe6c2d52907fe348ebf079bd8aa481b0e47ff96218f90f1533"
+      },
+      {
+        "file": "39_findings_connected.svg",
+        "sha256": "712ceef8ee1faf749eb92aa3ec302d898044a5a607e9a3890608ebbf2092e76b"
+      },
+      {
+        "file": "40_conclusions.svg",
+        "sha256": "81a5847cd7f7824e502be681abb9407a0ec1c0254ff9bd4682643782faabe992"
+      }
+    ]
+  },
+  "summary": {
+    "total": 40,
+    "passed": 23,
+    "warnings": 17,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 20,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[22]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "03_accuracy_not_enough.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[14]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "08_confusion_matrix.svg",
+          "message": "data-pptx-replace-with marker confusion-grid: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'TP · True Positive正确检出', 'FN · False Negative漏检', 'FP · False Positive误报', 'TN · True Negative未误报' (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "08_confusion_matrix.svg",
+          "message": "data-pptx-replace-with marker confusion-grid: Native PPTX table header style not projected from fallback: columns[].align \"l\" (header cells export centred unless align is set) (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "08_confusion_matrix.svg",
+          "message": "data-pptx-replace-with marker confusion-grid: Native PPTX table first-column text style not projected from fallback: bold (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "19_fulltext_chunks.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): context-limit:font-size None -> '20'; text[24]:font-size '20' -> None; text[25]:font-size '20' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "20_replay_integrity.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): postselection-caution:font-size None -> '20'; text[17]:font-size '20' -> None; text[18]:font-size '20' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "20_replay_integrity.svg",
+          "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"selected-coverage-case\"> x=972.0, y=224.0..260.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        },
+        {
+          "file": "23_detector_choice.svg",
+          "message": "data-pptx-replace-with marker detector-roster: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'Fast-DetectGPT 风格，非原论文配置' (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "25_sample_accounting.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[9]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "27_hc3_calibration.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "31_threshold_transfer.svg",
+          "message": "data-pptx-replace-with marker fpr-transport: Native PPTX chart visible text not projected: '3/60', '2/60', '11/60', '真人误报篇数（各60篇）'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "32_joint_fpr_recall.svg",
+          "message": "data-pptx-replace-with marker joint-errors: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '5/60 · 8.3%', '165/180 · 91.7%', '2/60 · 3.3%', '175/180 · 97.2%', 'CI [3.6,18.1]%', and 27 more (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "33_rewrite_heterogeneity.svg",
+          "message": "data-pptx-replace-with marker cars-condition-recall: Native PPTX chart visible text not projected: '检出数 / 180 AI'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "34_generator_strata.svg",
+          "message": "data-pptx-replace-with marker hc3-generator-recall: Native PPTX chart visible text not projected: '检出数 / 各60 AI'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "35_bidirectional_flips.svg",
+          "message": "data-pptx-replace-with marker venus-transitions: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '45', '仍未指控', '35', 'Recovered · 0→1', '40', and 3 more (blocks --native-charts-and-tables export)"
+        },
+        {
+          "file": "36_automatic_quality.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "37_human_review.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "38_desklib_ceiling.svg",
+          "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"auroc-reading\"> x=928.0, y=292.0..338.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        },
+        {
+          "file": "40_conclusions.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[19]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 40,
+    "totals": {
+      "text_elements": 671,
+      "image_placements": 2,
+      "icons": 0,
+      "svg_geometry_elements": 173,
+      "preset_shapes": 6,
+      "page_frame_elements": 41,
+      "marker_uses": 6,
+      "inline_emphasis_runs": 1,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 2,
+      "icons": 0,
+      "presets": 2,
+      "charts": 4,
+      "tables": 8,
+      "formulas": 0,
+      "inline_emphasis_runs": 1,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 0,
+    "geometry_elements": {
+      "circle": 12,
+      "ellipse": 0,
+      "line": 48,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 113
+    },
+    "preset_names": {
+      "chevron": 5,
+      "foldedCorner": 1
+    },
+    "native_objects": {
+      "chart": 4,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 8
+    },
+    "image_page_max_frame_share_range": [
+      0.2762,
+      0.3661
+    ]
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[22]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 11,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 1,
+            "preset_names": {
+              "foldedCorner": 1
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 11,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "5d224bd6564766218ec02f4b2e5435786412615557ec1980adb4bcc485c3246a"
+    },
+    {
+      "file": "02_two_errors.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/02_two_errors.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "c0511592e774a6107a4a19630497f5dba6cc8da10f597ea0efb3a5398ffd7a22"
+    },
+    {
+      "file": "03_accuracy_not_enough.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/03_accuracy_not_enough.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[14]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 8,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 8,
+        "tspan_elements": 2
+      },
+      "passed": true,
+      "source_sha256": "8af2491b7c52eaf55d3289dafa4eebb94635e217574392b18e4abe174c0cb2d6"
+    },
+    {
+      "file": "04_thinking_timeline.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/04_thinking_timeline.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 25,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 5,
+            "preset_names": {
+              "chevron": 5
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 25,
+        "tspan_elements": 5
+      },
+      "passed": true,
+      "source_sha256": "f061444d650a6df4d764eead38f92be9e496d617692227f6a1f6cf1cc7c94ec5"
+    },
+    {
+      "file": "05_llm_tokens.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/05_llm_tokens.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 12,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 2
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 12,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "2f3faa0d46f416ac93299ca5649cec57af945281b19234e936986ea84cc58076"
+    },
+    {
+      "file": "06_three_roles.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/06_three_roles.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 2
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "fa8621afbde5fbaa83fa50fff414ad8fa1dbc647e028049dbc76eb993528664c"
+    },
+    {
+      "file": "07_score_threshold.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/07_score_threshold.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "7e94e075296bf4c6beaaade943f170c1d79a61bede1a59a4f29c9cc47dcfafbe"
+    },
+    {
+      "file": "08_confusion_matrix.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/08_confusion_matrix.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker confusion-grid: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'TP · True Positive正确检出', 'FN · False Negative漏检', 'FP · False Positive误报', 'TN · True Negative未误报' (blocks --native-charts-and-tables export)",
+        "data-pptx-replace-with marker confusion-grid: Native PPTX table header style not projected from fallback: columns[].align \"l\" (header cells export centred unless align is set) (blocks --native-charts-and-tables export)",
+        "data-pptx-replace-with marker confusion-grid: Native PPTX table first-column text style not projected from fallback: bold (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 4
+      },
+      "passed": true,
+      "source_sha256": "a58144b1a67f02ad771ce8948279778b494a593924bb04cdeebd7f513dd726b8"
+    },
+    {
+      "file": "09_fpr_recall.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/09_fpr_recall.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "12b51d55a7274a850492f135f92dcacbff0bccb22235215f4a6ee3405964584f"
+    },
+    {
+      "file": "10_all_ai_thought_experiment.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/10_all_ai_thought_experiment.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 15,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "8cd788bf873b6f915c5683feb086af64e1ae80b4b08c304e1d4c323877ff1d4d"
+    },
+    {
+      "file": "11_auroc_example.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/11_auroc_example.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 25,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 25,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "b9584971526033627c0c95e84eea28ad07ed61dacdf3eb59d8ef3781e1c9dc18"
+    },
+    {
+      "file": "12_abstention.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/12_abstention.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 1,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "940e935a06d2bbd2bbfd6ff3d8f53eb545a730c2ef653264b2c693de09a486dd"
+    },
+    {
+      "file": "13_confounding.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/13_confounding.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "c139510a44fb7f3726d5a9f2f89b01f9d5c92466d18be1cee7684ab890b0e12f"
+    },
+    {
+      "file": "14_research_questions.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/14_research_questions.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "fc99eed1a41f0026c6ffa725d7463cb27078fed0f471fb620135f958a5b13cbc"
+    },
+    {
+      "file": "15_project_contribution.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/15_project_contribution.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 9,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 9,
+        "tspan_elements": 4
+      },
+      "passed": true,
+      "source_sha256": "7ed42809ae9680edb154dadfe1d5baf3e67b2ba6af12e0283a56e0c69274f3c5"
+    },
+    {
+      "file": "16_four_interfaces.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/16_four_interfaces.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 4,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "7bbe5a80369cab25bd39a98bae5b977db37cca3b49fa988b08197a3b11937251"
+    },
+    {
+      "file": "17_one_essay_pipeline.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/17_one_essay_pipeline.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 6,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 10,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "d032bfeabe94c1ca88b74782c83eb10c927524f3dccee194032272d61cb1654a"
+    },
+    {
+      "file": "18_reproducibility.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/18_reproducibility.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 15,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "e2f386e7c5a96184c91e71961e18678d58768844680ec7f757b99fbbd431949e"
+    },
+    {
+      "file": "19_fulltext_chunks.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/19_fulltext_chunks.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): context-limit:font-size None -> '20'; text[24]:font-size '20' -> None; text[25]:font-size '20' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 15,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "80827bdd51da0d432155be959d388e5d36340a5438d64b21dbf9e5ffcccf66d7"
+    },
+    {
+      "file": "20_replay_integrity.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/20_replay_integrity.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): postselection-caution:font-size None -> '20'; text[17]:font-size '20' -> None; text[18]:font-size '20' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"selected-coverage-case\"> x=972.0, y=224.0..260.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 12,
+          "images": {
+            "placements": 1,
+            "files": [
+              "paper_figure_A2.png"
+            ],
+            "max_frame_share": 0.3661
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 12,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "f953e334643357c81d0c410171e17ca63a33d86b4fa577cb30d8f93e3a62e7f5"
+    },
+    {
+      "file": "21_dataset_roles.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/21_dataset_roles.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 15,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 2
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "dd074c3a9f4003edc90969389a4dca4326dc6e5b7c59da9a108c50af091c3481"
+    },
+    {
+      "file": "22_generator_choice.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/22_generator_choice.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "60112488465cf5a02c122f1f627dc4b087432ad02c8cae6995319650e6c051e2"
+    },
+    {
+      "file": "23_detector_choice.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/23_detector_choice.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker detector-roster: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'Fast-DetectGPT 风格，非原论文配置' (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 20,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 20,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "622dbb262996ec9e6e1fdb1db7a995045fd8b8a8179dd361b7baccd8333a853c"
+    },
+    {
+      "file": "24_rewrite_conditions.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/24_rewrite_conditions.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 12,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 5,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 12,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "d6f268001af4d758dad4f5e3974619c00c104318669fe279cb983c69410b0da0"
+    },
+    {
+      "file": "25_sample_accounting.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/25_sample_accounting.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[9]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "43b45f9d8760dc2e75d476116ff59313c42a0a7f7116e0b595955dbc2112ea47"
+    },
+    {
+      "file": "26_calibration_rules.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/26_calibration_rules.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 20,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 20,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "7f04a0f91eeef3324247e71cf3c6bfd1be734414b7add3447c436dedfd03cd2e"
+    },
+    {
+      "file": "27_hc3_calibration.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/27_hc3_calibration.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 25,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 25,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "fc50ccb72f8a0a9cf0af7fbc1ceeec9aef55ad94864550902579c4967f788e0a"
+    },
+    {
+      "file": "28_freeze_before_test.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/28_freeze_before_test.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 4,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 4
+      },
+      "passed": true,
+      "source_sha256": "75f323f60781f081cf86bf399b846f8d1e7e743742f66183d55836756d9f74ae"
+    },
+    {
+      "file": "29_quality_axes.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/29_quality_axes.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 6
+      },
+      "passed": true,
+      "source_sha256": "27ecec49f12226e99eb8da6eeb9f3d162e7dcab0535243d1f4a3586bc8c4f728"
+    },
+    {
+      "file": "30_paired_comparison.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/30_paired_comparison.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "0306dbc6b0c50f8d47b1dbe29f33c7129262f78592fd3867e9bd9bab37b22748"
+    },
+    {
+      "file": "31_threshold_transfer.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/31_threshold_transfer.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker fpr-transport: Native PPTX chart visible text not projected: '3/60', '2/60', '11/60', '真人误报篇数（各60篇）'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 1,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "40d291fcbb36a2f1d70d0b69475621bfc12a15c08a71bdf163d962454727529a"
+    },
+    {
+      "file": "32_joint_fpr_recall.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/32_joint_fpr_recall.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker joint-errors: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '5/60 · 8.3%', '165/180 · 91.7%', '2/60 · 3.3%', '175/180 · 97.2%', 'CI [3.6,18.1]%', and 27 more (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 46,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 46,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "2b7767f3b41433f404f25ad03c69d9ee6105ae585495f73744bc7087cd557862"
+    },
+    {
+      "file": "33_rewrite_heterogeneity.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/33_rewrite_heterogeneity.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker cars-condition-recall: Native PPTX chart visible text not projected: '检出数 / 180 AI'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 37,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 16,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 1,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 37,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "41f39682d6d7ec36fd2acbb4289d0d3dfbefec22dda4ec10859e4ff84a97b19c"
+    },
+    {
+      "file": "34_generator_strata.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/34_generator_strata.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker hc3-generator-recall: Native PPTX chart visible text not projected: '检出数 / 各60 AI'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 25,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 9,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 1,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 25,
+        "tspan_elements": 2
+      },
+      "passed": true,
+      "source_sha256": "f0bd1ebd23113c4b80638e370a82ab4367985e8624726dc0c7905df3a27c9d67"
+    },
+    {
+      "file": "35_bidirectional_flips.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/35_bidirectional_flips.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "data-pptx-replace-with marker venus-transitions: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '45', '仍未指控', '35', 'Recovered · 0→1', '40', and 3 more (blocks --native-charts-and-tables export)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 24,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 24,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "27fdc3cc281affe151807268eb52197fa4223b3ce368d574071fa04e33100faf"
+    },
+    {
+      "file": "36_automatic_quality.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/36_automatic_quality.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 16,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "adc4d9c5a0e6ee2ba17b74aabdf228977b7c5b322ea175838f4e10bc229f630f"
+    },
+    {
+      "file": "37_human_review.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/37_human_review.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 16,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 1,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "c9bb869f7e1de9400e841981daec158ad518941408a992c287f419c17aa7821f"
+    },
+    {
+      "file": "38_desklib_ceiling.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/38_desklib_ceiling.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"auroc-reading\"> x=928.0, y=292.0..338.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 12,
+          "images": {
+            "placements": 1,
+            "files": [
+              "paper_figure_4.png"
+            ],
+            "max_frame_share": 0.2762
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 12,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "19fe733fe141b9fe6c2d52907fe348ebf079bd8aa481b0e47ff96218f90f1533"
+    },
+    {
+      "file": "39_findings_connected.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/39_findings_connected.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 4,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 4
+      },
+      "passed": true,
+      "source_sha256": "712ceef8ee1faf749eb92aa3ec302d898044a5a607e9a3890608ebbf2092e76b"
+    },
+    {
+      "file": "40_conclusions.svg",
+      "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/svg_output/40_conclusions.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[19]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "81a5847cd7f7824e502be681abb9407a0ec1c0254ff9bd4682643782faabe992"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "independent_batch4_developer_preflight_integrity_checks",
+  "utc_timestamp": "2026-11-22T19:00:19.941045+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "passed",
+  "protected_preexisting_research_files_checked": 14687,
+  "changed": [],
+  "completed_distinct_development_scores": 240,
+  "test_scores_computed": 0,
+  "input_test_manifest_count": 1200,
+  "historical_input_overlap_texts": 150,
+  "all_character_means_and_neutral_fractions_recomputed": true,
+  "order_statistics": "max=s_(60),5%point=s_(57),60 humans retained; exact0.5 abstention guarded at every threshold.",
+  "compatibility_events": "One retained RADAR serialization-failure data forward repeated at zero score difference; Desklib init failure before any development forward. All failed evidence immutable.",
+  "registration": {
+    "path": "results/v3_expansion/registrations/v3_batch4_registration.json",
+    "sha256": "ed7504eb81c24c1ce5f33a2ea3c3091d8d51de2b5a61bbb882cfbc24389b53bb"
+  }
+}

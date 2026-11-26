@@ -1,0 +1,144 @@
+{
+  "kind": "agent_design_decisions_under_explicit_user_delegation",
+  "user_reply": "采用推荐，后续设计由你决定",
+  "surface": "chat_after_page_timeout",
+  "not_a_ui_receipt": true,
+  "stage1": {
+    "canvas": "ppt169",
+    "pages": 40,
+    "appendices": 0,
+    "template_mode": "free_design",
+    "language": "zh-CN",
+    "delivery": "75–90分钟课堂主讲",
+    "notes": true,
+    "page4_timeline_animation": true
+  },
+  "directions": [
+    {
+      "name": "一篇作文的证据旅程",
+      "intent": "从作文判定冲突进入，以学习阶梯补齐概念，再沿同一篇文本理解架构、实验和证据，最后连接发现。",
+      "mode": "custom",
+      "mode_references": [
+        "instructional",
+        "narrative"
+      ],
+      "mode_behavior": "每页解决一个前置问题，先用具体例子再给规则；各章以作文判定中的新疑问衔接，结果页先读数再解释条件，结尾回收全课问题。",
+      "visual_style": "custom",
+      "visual_style_references": [
+        "editorial",
+        "swiss-minimal"
+      ],
+      "visual_style_behavior": "浅纸色页面，深色大标题和分栏细线建立层级，图示占主要阅读面积；正交流程、同基线数据和少量大数字交替，章首以大色域重置注意力，正文留出充分呼吸空间。",
+      "palette": {
+        "background": "#F7F5EF",
+        "secondary_bg": "#FFFFFF",
+        "primary": "#17324D",
+        "accent": "#087F8C",
+        "secondary_accent": "#C65D32",
+        "body_text": "#1E293B"
+      },
+      "typography": {
+        "heading": "Microsoft YaHei, Arial",
+        "body": "Microsoft YaHei, Arial",
+        "body_size": 26
+      },
+      "image_strategy": {
+        "name": "编辑信息图",
+        "rendering": "custom",
+        "references": [
+          "editorial"
+        ],
+        "visual": "精确线条与平面色块，信息层次来自比例和留白。",
+        "mood": "像一本教师在现场逐步讲解的研究读本。",
+        "behavior": "线条精确，表面平整，色块只标明语义分组。没有模拟材料的厚重纹理，层次来自对齐与局部叠放，气质克制而耐读。"
+      }
+    },
+    {
+      "name": "实验室控制台",
+      "intent": "把全课组织为一个实验控制台，从输入、控制、观测到验证逐层点亮，学生从操作者角度理解。",
+      "mode": "custom",
+      "mode_references": [
+        "instructional"
+      ],
+      "mode_behavior": "以实验操作为学习线索，先输入再控制变量，最后查看误差和审计，概念在对应操作首次出现时定义。",
+      "visual_style": "custom",
+      "visual_style_references": [
+        "blueprint"
+      ],
+      "visual_style_behavior": "深色底配细线框和醒目路径，流程关系成为页面骨架；组件标签紧邻连接线，数据面板局部放大，当前讲解路径高亮。",
+      "palette": {
+        "background": "#102638",
+        "secondary_bg": "#17394C",
+        "primary": "#E4F2F5",
+        "accent": "#4DD6B1",
+        "secondary_accent": "#F7BD69",
+        "body_text": "#E4F2F5"
+      },
+      "typography": {
+        "heading": "Microsoft YaHei, Arial",
+        "body": "Microsoft YaHei, Consolas",
+        "body_size": 26
+      },
+      "image_strategy": {
+        "name": "工程示意",
+        "rendering": "custom",
+        "references": [
+          "blueprint"
+        ],
+        "visual": "细线示意和低对比网格。",
+        "mood": "像实验台上的系统说明图。",
+        "behavior": "统一细线和少量标注构成几何示意，表面没有纸纹。深度来自层级关系而非阴影，材料感保持抽象，氛围是清晰的实验室操作。"
+      }
+    },
+    {
+      "name": "一题一判断",
+      "intent": "每个概念以判断题开场，随后用最小数值例子揭示答案，再用真实结果检验直觉。",
+      "mode": "custom",
+      "mode_references": [
+        "instructional",
+        "narrative"
+      ],
+      "mode_behavior": "疑问—预测—反例—规则构成局部教学节拍，章节末用真实结果回验同一个判断，重点保留课堂停顿。",
+      "visual_style": "custom",
+      "visual_style_references": [
+        "swiss-minimal"
+      ],
+      "visual_style_behavior": "纯白大空白、单轴大字和等比例简图，题目与揭示分占强弱区；每页仅一个视觉重心，颜色指向需要比较的差异。",
+      "palette": {
+        "background": "#FFFFFF",
+        "secondary_bg": "#F0F2F5",
+        "primary": "#191919",
+        "accent": "#3155C6",
+        "secondary_accent": "#CE553A",
+        "body_text": "#242424"
+      },
+      "typography": {
+        "heading": "Microsoft YaHei, Arial Black",
+        "body": "Microsoft YaHei, Arial",
+        "body_size": 28
+      },
+      "image_strategy": {
+        "name": "极简概念图",
+        "rendering": "custom",
+        "references": [
+          "minimalist-swiss"
+        ],
+        "visual": "少量精确几何和整块留白。",
+        "mood": "像设计清楚的课堂白板。",
+        "behavior": "统一轮廓构成平面概念图，完全没有纹理或透视深度。材料是纯色印刷面，情绪集中在问题和答案本身，留白成为观察差异的空间。"
+      }
+    }
+  ],
+  "selected": 0,
+  "selection_reason": "保留已确认教学顺序，兼顾零基础课堂可读性与课后讲者备注，流程与证据图可用原生对象编辑；控制台对新生较陌生，逐题揭示会弱化完整实验主线。",
+  "production": {
+    "generation_mode": "continuous",
+    "design_spec_depth": "brief",
+    "refine_spec": false,
+    "speaker_notes": true,
+    "custom_animations": true,
+    "narration_audio": false,
+    "image_usage": "none",
+    "image_need_review": "全课的主要对象是指标、流程、样本关系和统计结果。无需辨识真实人物或天体外观；Venus是写作题名，不是天文学图像教学。全部图解采用可编辑形状，不选装饰图片、插画或文字艺术。"
+  }
+}

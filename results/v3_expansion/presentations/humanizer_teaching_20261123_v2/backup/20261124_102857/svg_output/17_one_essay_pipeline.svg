@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P17 modules: core, structure. One frozen original → fork three shared versions → identical detector inputs. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">软件架构 · 一篇文本的旅程</text><text x="56" y="138" font-size="42" font-weight="bold">跟着 A001，走完一次实验</text></g>
+<g id="essay-pipeline" data-pptx-bounds="56 206 1168 326">
+<line x1="302" y1="360" x2="358" y2="360" stroke="#087F8C" stroke-width="2"/><line x1="358" y1="250" x2="358" y2="470" stroke="#087F8C" stroke-width="2"/><line x1="358" y1="250" x2="422" y2="250" stroke="#087F8C" stroke-width="2"/><line x1="358" y1="360" x2="422" y2="360" stroke="#087F8C" stroke-width="2"/><line x1="358" y1="470" x2="422" y2="470" stroke="#087F8C" stroke-width="2"/>
+<line x1="710" y1="250" x2="772" y2="250" stroke="#087F8C" stroke-width="2"/><line x1="710" y1="360" x2="772" y2="360" stroke="#087F8C" stroke-width="2"/><line x1="710" y1="470" x2="772" y2="470" stroke="#087F8C" stroke-width="2"/><line x1="772" y1="250" x2="772" y2="470" stroke="#087F8C" stroke-width="2"/><line x1="772" y1="360" x2="840" y2="360" stroke="#087F8C" stroke-width="2"/>
+<rect x="56" y="282" width="246" height="156" fill="#17324D"/><text x="82" y="330" font-size="30" font-weight="bold" fill="#FFFFFF">AI 原文 A001</text><text x="82" y="384" font-size="24" fill="#FFFFFF">先冻结 SHA-256</text>
+<g fill="#FFFFFF"><rect x="422" y="206" width="288" height="88"/><rect x="422" y="316" width="288" height="88"/><rect x="422" y="426" width="288" height="88"/></g><g fill="#17324D" font-size="30" font-weight="bold"><text x="450" y="261">clean</text><text x="450" y="371">sentence_merge</text><text x="450" y="481">v2b</text></g>
+<rect x="840" y="260" width="384" height="200" fill="#EAF0F0"/><text x="868" y="308" font-size="30" font-weight="bold" fill="#17324D">同一份版本给四个检测器</text><text x="868" y="364" font-size="24" fill="#1E293B">Fast · HC3 · RADAR · Desklib</text><text x="868" y="416" font-size="24" fill="#526475">不为每个 Detector 重新改写</text>
+</g>
+<g id="reuse-rule" data-pptx-bounds="56 574 1168 66" fill="#17324D"><text x="56" y="614" font-size="30" font-weight="bold">先存分数，再离线套用多个冻结 Threshold；不用重复跑模型。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · architecture.md / Batch 3–4；A001为教学标识，非真实受试者身份</text><text x="1224" y="682" text-anchor="end">17 / 40</text></g>
+</svg>

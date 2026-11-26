@@ -1,0 +1,57 @@
+\section{Software Architecture and Evidence Workflow}\label{sec:3}
+
+\subsection{Four interfaces and frozen shared inputs}\label{sec:3.1}
+
+The evaluation core defines four interfaces. A repeatable Dataset provides text, binary labels, and source IDs, while an Attack transforms a string. A Detector returns a finite machine-oriented score in [0, 1], and metric functions summarize labels, scores, and decisions. Transformations modify only machine-labeled texts under our laundering threat model. Human reference essays remain unchanged, keeping the human denominator fixed across attack conditions.
+
+Figure~\ref{fig:1} illustrates how frozen preparation feeds into the scoring core and downstream offline replay. Generation is deliberately separated from scoring: each task archive records the writing prompt, reading materials, provider request, decoding parameters, actual output, and SHA-256 digests. Changing a detector never regenerates the corpus. Within each matrix run, every transformation executes once per AI essay, and all detectors score the exact same transformed bytes. Companion runners write append-only checkpoints that preserve the partial state of interrupted jobs. These records implement reproducibility and dataset-documentation principles within the evaluation workflow \citep{pineau2021reproducibility,gebru2021datasheets}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{figure_1.png}
+\caption{Architecture and evidence flow of humanizer-bench. Frozen task inputs and responses enter the Dataset interface. AI transformations execute once and are shared byte-for-byte across detectors while human and clean AI texts bypass editing. Full-document adapters preserve chunk spans and scores in hash-checked archives, enabling offline replay and separate joins with frozen thresholds and quality records (E3, E9, E12--E14, E18).}
+\label{fig:1}
+\end{figure}
+
+
+\subsection{Full-document coverage and operational decisions}\label{sec:3.2}
+
+Many widely used detectors enforce a 512-token input ceiling. Rather than silently truncating multi-paragraph essays, our adapted detectors partition each document using its native tokenizer into contiguous, non-overlapping character spans fitting within the 512-token budget (special tokens included). Every character is covered, and the archive records exact chunk text, character offsets, token counts, underlying scores, and adapter diagnostic fields. For chunk lengths \(l_j\) and scores \(s_j\) across m chunks, the full-document score is the character-weighted arithmetic mean:
+
+\begin{equation}\label{eq:document-score} S(x)=\frac{\sum_{j=1}^{m}l_js_j}{\sum_{j=1}^{m}l_j}.\end{equation}
+
+Document decisions use the frozen thresholds described below, with equality assigned to the negative side of the boundary. All chunk scores remain in the character-weighted mean. The archived adapters also specify fallback scores for fragments that could not be scored. Appendix~\ref{app:historical-input} identifies the historical implementation and its relationship to the current input-validation interface.
+
+To separate threshold selection from testing, we fix two empirical operating points strictly on the 60 development human essays without interpolation or tie-jittering: cal\_fpr\_strict equals the maximum development human score (\(S_{(60)}\), yielding 0/60 exceedances), and cal\_fpr05 equals the 57th ascending score (\(S_{(57)}\), allowing at most 3/60 = 5.0\% exceedances). Full double-precision thresholds are applied unchanged to held-out tasks. The 0/60 and 3/60 constraints describe the Electoral College development sample only. Held-out Car-Free Cities or Exploring Venus human scores can exceed either threshold \evidence{E13}.
+
+\subsection{Paired uncertainty and transition accounting}\label{sec:3.3}
+
+Human FPR and AI recall are reported with their exact numerators, denominators, and Wilson 95\% confidence intervals \citep{wilson1927inference}, avoiding degenerate zero-width intervals at 0/n or n/n boundaries. AUROC is computed with half credit for ties \citep{fawcett2006roc}.
+
+For paired clean-versus-rewritten comparisons, we run 4,000 class-stratified percentile bootstrap draws (seed=0), resampling human and AI documents independently within each class while keeping each clean AI essay paired with its transformed counterpart \citep{dror2018hitchhiker}. Shared human references are never double-counted as independent replications across generator views. In pooled summaries, AI rows are resampled across the combined generator pool with thresholds held fixed. Reported intervals are pointwise and conditional on the frozen tasks and operating points.
+
+Because net shifts obscure opposite-direction flips, we track full 2 × 2 transition matrices and count Lost (detected → missed) and Recovered (missed → detected) transitions separately:
+
+\begin{equation}\label{eq:recall-change}\Delta\mathrm{Recall}=\frac{\mathrm{Recovered}-\mathrm{Lost}}{N_{\mathrm{AI}}}.\end{equation}
+
+Signed empirical changes throughout Section~\ref{sec:4} follow after − before (positive values indicate higher recall after rewriting), whereas conditional attack success divides Lost by the number of initially detected AI passages.
+
+\subsection{Minimal Python API and offline replay}\label{sec:3.4}
+
+The core library relies strictly on the Python standard library. Optional model dependencies load lazily inside individual adapters. The ten-line snippet below illustrates the core entry point on a synthetic dataset without loading neural weights:
+
+\begin{lstlisting}[language=Python]
+from humanizer_bench.runner import run_matrix
+from humanizer_bench.datasets.toy import ToyDataset
+from humanizer_bench.attacks.sentence_merge import SentenceMergeAttack
+from humanizer_bench.detectors.heuristic import HeuristicDetector
+
+results = run_matrix(
+    detectors=[HeuristicDetector()], attacks=[SentenceMergeAttack()],
+    dataset=ToyDataset(), threshold=0.5, with_ci=True,
+    n_bootstrap=4000, ci_seed=0,
+)
+print(results[0].as_dict())
+\end{lstlisting}
+
+Companion scripts layer frozen generation, multi-threshold analysis, and quality joins on top of this core. For inference-free verification, our portable demonstration packages a local wheel with immutable score archives and runs python3 -I -S trial.py, verifying SHA-256 text hashes, reconstructing full-document scores from raw chunks, and comparing all statistics against archived references. Any tampering or hash mismatch causes an explicit verification failure \evidence{E6}.

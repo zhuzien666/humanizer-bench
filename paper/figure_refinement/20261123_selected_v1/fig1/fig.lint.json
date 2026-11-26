@@ -1,0 +1,87 @@
+{
+ "svg": "paper/figure_refinement/20261123_selected_v1/fig1/fig.svg",
+ "spec": "paper/figure_refinement/20261123_selected_v1/fig1/spec.json",
+ "width": 504.0,
+ "height": 320.0,
+ "errors": 0,
+ "warnings": 6,
+ "findings": [
+  {
+   "severity": "warn",
+   "code": "centre.x",
+   "message": "label of n:prepared is -28.2 pt off the box centre horizontally",
+   "elements": [
+    "n:prepared"
+   ],
+   "bbox": [
+    67,
+    31.8,
+    132.5625,
+    41.0751953125
+   ]
+  },
+  {
+   "severity": "warn",
+   "code": "centre.x",
+   "message": "label of n:settings is -8.0 pt off the box centre horizontally",
+   "elements": [
+    "n:settings"
+   ],
+   "bbox": [
+    339,
+    24.5,
+    417.015625,
+    46.7
+   ]
+  },
+  {
+   "severity": "warn",
+   "code": "centre.x",
+   "message": "label of n:dataset is -5.1 pt off the box centre horizontally",
+   "elements": [
+    "n:dataset"
+   ],
+   "bbox": [
+    33.1015625,
+    112.8,
+    94.78125,
+    174.1
+   ]
+  },
+  {
+   "severity": "warn",
+   "code": "centre.x",
+   "message": "label of n:archive is -5.1 pt off the box centre horizontally",
+   "elements": [
+    "n:archive"
+   ],
+   "bbox": [
+    82,
+    265.8,
+    163.71875,
+    291.1
+   ]
+  },
+  {
+   "severity": "warn",
+   "code": "centre.x",
+   "message": "label of n:analysis is -15.0 pt off the box centre horizontally",
+   "elements": [
+    "n:analysis"
+   ],
+   "bbox": [
+    339,
+    265.8,
+    402.90625,
+    292.7
+   ]
+  },
+  {
+   "severity": "warn",
+   "code": "stroke.widths",
+   "message": "4 distinct stroke widths [0.75, 1.0, 1.25, 1.5]; use 2 (box 0.5–0.75, main path 1–1.5)",
+   "elements": [],
+   "bbox": null
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "manuscript_archive_recount_not_new_inference",
+  "status": "passed",
+  "utc_timestamp": "2026-11-23T08:49:27.446717+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "Frozen development and held-out archives",
+  "detectors": [
+    "fast",
+    "hc3",
+    "radar",
+    "desklib"
+  ],
+  "attacks": [
+    "sentence_merge",
+    "instruct_paraphrase_v2b"
+  ],
+  "seed": 0,
+  "threshold": "All three original full-precision frozen operating points",
+  "library_versions": {
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "torch": "2.14.1",
+    "transformers": "5.20.2"
+  },
+  "model_identifiers": {
+    "fast": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "parameters": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    },
+    "hc3": {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "parameters": {
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "max_tokens": 512
+      }
+    },
+    "radar": {
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+    },
+    "desklib": {
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+    }
+  },
+  "actual_corpus_size": 1200,
+  "unique_input_text_hashes": 1200,
+  "original_ai_documents": 360,
+  "original_human_documents": 120,
+  "transformed_ai_documents": 720,
+  "score_rows_checked": 4800,
+  "chunk_records_checked": 7547,
+  "maximum_chunk_aggregate_error": 0.0,
+  "point_cells_recounted": 504,
+  "paired_point_effects_and_matrices_recounted": 672,
+  "independently_recomputed_displayed_pooled_paired_recall_intervals": 8,
+  "human_rating_rows_joined_and_checked": 20,
+  "historical_score_rows_reanalyzed": 720,
+  "historical_aggregation_cells_independently_recounted": 48,
+  "human_rater_independence_or_double_blind_verified": false,
+  "core_api_scope_note": "run_matrix uses strict score>threshold. The companion calibrated analysis explicitly excludes score==0.5 at every threshold; these are not identical for tau<0.5.",
+  "recorded_expansion_contract_tests": 34,
+  "outline_corrections": [
+    "34 recorded expansion checks, not38",
+    "No confirmed independent or double-blind rater design",
+    "Desklib strict merge recall includes174/180, or96.7%",
+    "1200 text instances include720 transformed views of360 AI originals"
+  ],
+  "figure_files_hash_checked": 14,
+  "historical_figures_resolved_from_matching_archive": 6,
+  "wall_clock_seconds": 1.0715922910021618,
+  "new_model_inference": false
+}

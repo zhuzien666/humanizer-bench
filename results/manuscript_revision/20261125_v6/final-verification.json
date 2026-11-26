@@ -1,0 +1,71 @@
+{
+  "kind": "v6_manuscript_and_input_validation_delivery_verification",
+  "utc_timestamp": "2026-11-25T21:36:42.646290+00:00",
+  "outputs": [
+    {
+      "path": "paper/zenodo/v6_input_guard/humanizer_bench_v6_overleaf.zip",
+      "bytes": 670725,
+      "sha256": "80e92cbcb29b3df4b060e82168ca49a3bf0e8121dbe432df588650d00b6f442e"
+    },
+    {
+      "path": "paper/zenodo/v6_input_guard/humanizer_bench_v6_preprint.pdf",
+      "bytes": 833998,
+      "sha256": "03b037743cbd333968fbc71d9e76b943521ceae75785c74b20366c04674ab23a"
+    }
+  ],
+  "pdf_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "independent_zip_extraction_compile": true,
+  "compiler": "pdfLaTeX / BibTeX (TeX Live 2026)",
+  "latex_warnings": 0,
+  "undefined_citations_or_references": 0,
+  "new_input_validation_tests": 21,
+  "initial_regression_tests_failed_before_implementation": 19,
+  "full_suite_passed": 444,
+  "full_suite_seconds": 37.65,
+  "historical_tests_count_in_paper_is_explicitly_archival": 423,
+  "all_8_figure_assets_unchanged": true,
+  "all_7_numerical_table_matrices_unchanged": true,
+  "references_unchanged_in_original_order": 35,
+  "historical_evidence_index_and_model_configuration_unchanged": true,
+  "verified_immutable_experimental_files": [
+    "results/v3_expansion/batch4/frozen_thresholds.json",
+    "results/v3_expansion/batch4/batch4_statistics.json",
+    "results/v3_expansion/batch4/test1200_manifest.jsonl",
+    "results/v3_expansion/batch4/execution/test_scores4800.jsonl",
+    "results/v3_expansion/batch4/execution/scores_integrity.json",
+    "results/v3_expansion/batch4/scripts/b4x_stats.py",
+    "results/v3_expansion/batch4/scripts/b4x_analysis.py",
+    "results/v3_expansion/batch4/review_packages/review_20261122T214723Z/human_review_summary.json",
+    "results/v3_expansion/batch4/review_packages/review_20261122T214723Z/ratings.csv",
+    "results/v3_expansion/batch4/review_packages/review_20261122T214723Z/blind_review_analysis/blind_review_joined20.json"
+  ],
+  "prose_em_dashes": 0,
+  "prose_semicolons_excluding_citation_separator": 0,
+  "numeric_abstention_claim_removed_from_paper": true,
+  "historical_fallback_policy_documented": true,
+  "research_experiments_rerun": false,
+  "frozen_thresholds_or_results_changed": false,
+  "hosted_overleaf_upload_performed": false
+}

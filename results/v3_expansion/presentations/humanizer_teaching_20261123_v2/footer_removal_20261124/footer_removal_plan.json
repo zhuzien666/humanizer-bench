@@ -1,0 +1,209 @@
+{
+  "user_approved_scope": "Remove only the lower-left small footer on all 40 slides; preserve every other object, notes and animation. Explicit user request fixes the entire plan.",
+  "page_order": "identity 1–40",
+  "notes": "preserve",
+  "motion": "preserve",
+  "other_changes": false,
+  "removed": [
+    {
+      "slide": 1,
+      "shape_id": 19,
+      "text": "基于冻结结果与20例回填评分（来源过程未独立核实） · 40页正文，无附录"
+    },
+    {
+      "slide": 2,
+      "shape_id": 18,
+      "text": "来源 · 项目研究问题与 architecture.md；本页场景为教学概括"
+    },
+    {
+      "slide": 3,
+      "shape_id": 12,
+      "text": "概念引入 · Accuracy = 所有正确决策 / 全部实例"
+    },
+    {
+      "slide": 4,
+      "shape_id": 37,
+      "text": "教学重构 · 无真实日期，不主张这是项目发生的严格先后顺序"
+    },
+    {
+      "slide": 5,
+      "shape_id": 24,
+      "text": "概念示意 · 模型与生成配置以冻结注册为准"
+    },
+    {
+      "slide": 6,
+      "shape_id": 25,
+      "text": "来源 · architecture.md；Batch 3 / Batch 4 冻结设计"
+    },
+    {
+      "slide": 7,
+      "shape_id": 20,
+      "text": "来源 · 整合稿 §3.2；此处为 companion 分析规则，不等同于核心 API 的全部能力"
+    },
+    {
+      "slide": 8,
+      "shape_id": 22,
+      "text": "概念定义 · 本项目 Abstention 归入“未指控”，并另外报告弃权率"
+    },
+    {
+      "slide": 9,
+      "shape_id": 19,
+      "text": "分母包括 Abstention；此处为指标定义，不是对总体风险的保证"
+    },
+    {
+      "slide": 10,
+      "shape_id": 21,
+      "text": "教学构造，不是本项目任何检测器的实测结果"
+    },
+    {
+      "slide": 11,
+      "shape_id": 33,
+      "text": "教学构造 · 固定分数只改Threshold，AUROC不变；有同分时每对计半个胜出"
+    },
+    {
+      "slide": 12,
+      "shape_id": 14,
+      "text": "来源 · 整合稿 §3.2；core默认用严格 >，低阈值时须由 companion 另加0.5排除规则"
+    },
+    {
+      "slide": 13,
+      "shape_id": 23,
+      "text": "来源 · 项目 matched-control 原则与冻结写作任务设计"
+    },
+    {
+      "slide": 14,
+      "shape_id": 17,
+      "text": "教学组织 · 三个问题贯穿后续设计与结果分析"
+    },
+    {
+      "slide": 15,
+      "shape_id": 13,
+      "text": "来源 · architecture.md；已冻结实验设计与结果"
+    },
+    {
+      "slide": 16,
+      "shape_id": 29,
+      "text": "来源 · architecture.md；核心接口与研究执行层分开"
+    },
+    {
+      "slide": 17,
+      "shape_id": 33,
+      "text": "来源 · architecture.md / Batch 3–4；A001为教学标识，非真实受试者身份"
+    },
+    {
+      "slide": 18,
+      "shape_id": 19,
+      "text": "来源 · architecture.md；Batch 3 / 4 registrations 与增量归档契约"
+    },
+    {
+      "slide": 19,
+      "shape_id": 25,
+      "text": "来源 · FullTextDetector 契约；示例值为教学构造，不是实际评分"
+    },
+    {
+      "slide": 20,
+      "shape_id": 17,
+      "text": "来源 · 最新整合稿 Figure A2原图副本 / §5.2；case_analysis.json，无新增模型评分"
+    },
+    {
+      "slide": 21,
+      "shape_id": 26,
+      "text": "来源 · 整合稿 §4.1；Dev/Test 是研究任务划分，均取自发行方 train release"
+    },
+    {
+      "slide": 22,
+      "shape_id": 24,
+      "text": "来源 · Batch 3 精简注册与模型 Preflight；revision 的完整值保存在注册中"
+    },
+    {
+      "slide": 23,
+      "shape_id": 26,
+      "text": "来源 · Batch 4 Preflight / registration；16GiB单模型顺序运行"
+    },
+    {
+      "slide": 24,
+      "shape_id": 23,
+      "text": "来源 · Batch 3 v2b 注册与 execution addendum；未在扩充语料重跑旧版指令改写"
+    },
+    {
+      "slide": 25,
+      "shape_id": 15,
+      "text": "来源 · Batch 3 completion / Batch 4 actual_corpus_size；两个测试题均为3家Generator各60篇"
+    },
+    {
+      "slide": 26,
+      "shape_id": 27,
+      "text": "来源 · frozen_thresholds.json / Batch 4 registration；决策采用严格 >，另有neutral guard"
+    },
+    {
+      "slide": 27,
+      "shape_id": 33,
+      "text": "来源 · Dev60 HC3冻结得分；执行保留完整浮点精度，不用显示舍入值重算"
+    },
+    {
+      "slide": 28,
+      "shape_id": 29,
+      "text": "来源 · 整合稿 §4.1；本地预设方案，不代表外部公开预注册；旧Cars探索历史单列"
+    },
+    {
+      "slide": 29,
+      "shape_id": 20,
+      "text": "来源 · 整合稿 §4.1 / §4.4；审阅包做了遮蔽，不等于评分身份、独立性和过程已核实"
+    },
+    {
+      "slide": 30,
+      "shape_id": 18,
+      "text": "来源 · Batch 4 bootstrap / rewrite_effects；N为参与比较的AI原文数"
+    },
+    {
+      "slide": 31,
+      "shape_id": 35,
+      "text": "来源 · frozen_thresholds.json / batch4_statistics.json，pooled full60；Dev值用于选阈值"
+    },
+    {
+      "slide": 32,
+      "shape_id": 57,
+      "text": "来源 · batch4_statistics.json；full60 / pooled / v2b / cal_fpr05"
+    },
+    {
+      "slide": 33,
+      "shape_id": 68,
+      "text": "来源 · batch4_statistics.json / rewrite_effects；三条件相同原文，非独立样本"
+    },
+    {
+      "slide": 34,
+      "shape_id": 47,
+      "text": "来源 · batch4_statistics.json，cars_full60的Generator分层；不是不同生成器之间的语义配对"
+    },
+    {
+      "slide": 35,
+      "shape_id": 31,
+      "text": "来源 · batch4_statistics.json / rewrite_effects.ai_transitions；0/1为是否发出指控"
+    },
+    {
+      "slide": 36,
+      "shape_id": 23,
+      "text": "来源 · Batch 3 numerical_summary.json / Batch 4 v2b_quality_context；门禁不用于过滤主分析"
+    },
+    {
+      "slide": 37,
+      "shape_id": 28,
+      "text": "来源 · 整合稿 §4.4 / Figure 5；17例流畅度为4/5；未核实评分者数量、独立性或AI辅助"
+    },
+    {
+      "slide": 38,
+      "shape_id": 17,
+      "text": "来源 · 最新整合稿 Figure 4 / §4.3 / batch4_statistics.json；Bootstrap按作文与类别重抽，非独立排序对"
+    },
+    {
+      "slide": 39,
+      "shape_id": 29,
+      "text": "课程综合 · 与最新整合稿一致；回填评分是条件性补充证据，非独立验证的保义认证"
+    },
+    {
+      "slide": 40,
+      "shape_id": 19,
+      "text": "回到开场 · 一篇作文需要证据，而不只需要一个分数"
+    }
+  ]
+}

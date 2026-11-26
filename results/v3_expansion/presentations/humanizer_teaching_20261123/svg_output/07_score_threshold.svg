@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P07 modules: core, structure. Score plus policy → decision → separate conceptual levels rather than numeric chart. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · 分数与决策</text><text x="56" y="138" font-size="42" font-weight="bold">分数不是判决，还要一条 Threshold</text></g>
+<g id="score" data-pptx-bounds="56 218 354 276" fill="#17324D"><text x="56" y="266" font-size="32" font-weight="bold">Score</text><text x="56" y="336">模型给出的有界分数<tspan x="56" dy="42">越高，越偏向机器文本</tspan></text><text x="56" y="456" font-size="24" fill="#C65D32">不自动等于“AI 概率”</text></g>
+<g id="threshold" data-pptx-bounds="456 218 344 276" fill="#17324D"><text x="456" y="266" font-size="32" font-weight="bold">Threshold</text><text x="456" y="336">使用者设定的门槛<tspan x="456" dy="42">写作 τ，读作 tau</tspan></text><text x="456" y="456" font-size="24" fill="#087F8C">决定如何使用这个分数</text></g>
+<g id="decision" data-pptx-bounds="848 218 376 276" fill="#17324D"><text x="848" y="266" font-size="32" font-weight="bold">Decision</text><text x="848" y="336">是否发出 AI 指控<tspan x="848" dy="42">不是作者身份的证明</tspan></text><text x="848" y="456" font-size="24" fill="#C65D32">错误有实际代价</text></g>
+<g id="rule" data-pptx-bounds="56 540 1168 96"><rect x="56" y="540" width="1168" height="96" fill="#EAF0F0"/><text x="84" y="600" font-size="32" font-weight="bold" fill="#17324D">本项目发出 AI 指控 ⇔ Score ≠ 0.5 AND Score &gt; τ</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 4 冻结 decision_rule；Score=0.5 的特殊意义见第12页</text><text x="1224" y="682" text-anchor="end">07 / 40</text></g>
+</svg>

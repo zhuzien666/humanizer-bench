@@ -1,0 +1,113 @@
+{
+  "kind": "pinned_batch4_detector_download",
+  "utc_timestamp": "2026-11-22T18:40:01.944013+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "source_catalog": {
+    "path": "results/v3_expansion/batch4/model_catalog.json",
+    "sha256": "a3b3c7e296c6e614c3a3890a56be78b3058d862525ed2bed258492e31a889434"
+  },
+  "actual_corpus_size": 0,
+  "models": [
+    {
+      "role": "radar",
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b",
+      "files": [
+        {
+          "path": "results/v3_expansion/batch4/models/radar/README.md",
+          "sha256": "37ef71defa9ce6be9ec16f21ca021748e82ca517de3d91a67d640de86475dd97",
+          "bytes": 2972
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/radar/config.json",
+          "sha256": "b0c3b797790df0d4e7cb9482091b77daa362d7f8f52929b43c651c94f76384e1",
+          "bytes": 498
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/radar/merges.txt",
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "bytes": 456318
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/radar/pytorch_model.bin",
+          "sha256": "4ea32c4a31b7004364df4fe672c5c763f3d5f32b7514aaeb2b5e47653bc89792",
+          "bytes": 1421627665
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/radar/tokenizer.json",
+          "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "bytes": 1355863
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/radar/vocab.json",
+          "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "bytes": 898823
+        }
+      ],
+      "wall_clock_seconds": 133.67707229201915
+    },
+    {
+      "role": "desklib",
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7",
+      "files": [
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/README.md",
+          "sha256": "a9d2aee79852340b6420838fe2af0864f16245c950a128c428f842bca41181ff",
+          "bytes": 6856
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/added_tokens.json",
+          "sha256": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f",
+          "bytes": 23
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/config.json",
+          "sha256": "a9512ad54a256ca2e26bb16336cfcaa7c93d071a8667c659044003ef3973a9e2",
+          "bytes": 890
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/model.safetensors",
+          "sha256": "c024a1704c65f5a4bffeda58745c58fc0ed67d6ca07b158b068a257238815265",
+          "bytes": 1736100972
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/special_tokens_map.json",
+          "sha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9",
+          "bytes": 286
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/spm.model",
+          "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+          "bytes": 2464616
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/tokenizer.json",
+          "sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "bytes": 8656624
+        },
+        {
+          "path": "results/v3_expansion/batch4/models/desklib/tokenizer_config.json",
+          "sha256": "e6c4c771911c211618a2d46488dc7e9e499f051773cd4ff4faeca6fe55fdf569",
+          "bytes": 1315
+        }
+      ],
+      "wall_clock_seconds": 156.36070275004022
+    }
+  ],
+  "automatic_safetensors_conversion": false,
+  "scope": "Public exact-revision files only; no remote code, model conversion, Hub PR or authentication.",
+  "wall_clock_seconds": 156.3803853749996
+}

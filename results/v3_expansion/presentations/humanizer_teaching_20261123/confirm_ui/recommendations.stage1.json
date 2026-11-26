@@ -1,0 +1,20 @@
+{
+  "stage": "stage1",
+  "lang": "zh",
+  "primary_language": "zh-CN",
+  "recommend": {"canvas": "ppt169"},
+  "audience": {"value": "没有AI与统计基础的学生；不预设编程经验。中文讲解，专业术语使用English并在首次出现时解释。"},
+  "communication_intent": {"value": "先通过作文检测的直观场景建立动机，再用小例子讲清必备概念，解释软件架构与实验设计，最后把真实结果串成结论和启发。目的为教学理解，不宣传通用Detector排名或严格保义规避。"},
+  "audience_outcome": {"value": "学生能区分Generator、Rewriter和Detector，手算基本FPR与Recall并理解AUROC，解释60篇真人如何确定Threshold，读懂1200个文本实例和4800条评分的来源，并能区分观察结果、可能解释和证据边界。"},
+  "core_message": {"value": "一个好看的Score或Accuracy不足以支持可靠判断；必须把Threshold、错误类型、实验可比性、改写质量和证据可追溯性一起检查。"},
+  "delivery_context": {"value": "有教师主讲的入门课堂，建议约75–90分钟；40页正文、不含附录。第4页用不含真实日期的动画时间轴展示研究思路深化；最后两页串联发现，总结结论与启发。"},
+  "artifact_afterlife": {"value": "可编辑PowerPoint，供后续授课、复习与研究沟通使用；保留Speaker Notes、数据出处与必要局限。旧科研归档和定稿图保持不变。"},
+  "content_divergence": {"value": ""},
+  "template_options": {
+    "schema_version": 1,
+    "phase": "template",
+    "lang": "zh",
+    "default_mode": "free_design",
+    "explicit_workspace_roots": []
+  }
+}

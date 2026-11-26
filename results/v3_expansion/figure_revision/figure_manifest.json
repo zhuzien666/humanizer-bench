@@ -1,0 +1,141 @@
+{
+  "kind": "requested_presentation_only_figure_revision",
+  "utc_timestamp": "2026-11-21T22:36:52.632210+00:00",
+  "figures": {
+    "fig2_score_distributions": {
+      "inputs": [
+        {
+          "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+          "sha256": "e8264b8d14b90bead5aabf45a87e74582719abd42f1e13315eae0700b3a3a57c"
+        },
+        {
+          "path": "results/v3_mining/transition_anatomy.json",
+          "sha256": "62764c60c16427424947d5eeb8399b521f996d3f07da124ec01d31c1794f3a5f"
+        },
+        {
+          "path": "results/v3_expansion/scripts/revise_diagnostic_figures.py",
+          "sha256": "b52db89717c90133aade9f46335f59419f43de196a299ad88d0ec027cbbaeb0d"
+        },
+        {
+          "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+          "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+        },
+        {
+          "path": "results/v3_mining/figure_manifest.json",
+          "sha256": "79d650a28db0dab3592e0fdac579a44bf5ef4e3283981dbc7fac508ac6f12dee"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v3_mining/figures/fig2_score_distributions.png",
+          "sha256": "c07c66a1f515ca4aa1b9fedacf03344b300a0d3501caa40d0b39402cb9faaf6b"
+        },
+        {
+          "path": "results/v3_mining/figures/fig2_score_distributions.pdf",
+          "sha256": "1072991cd2eef02afed26ae717e3db1f52178ef0339daa6157a292262c08678a"
+        }
+      ],
+      "previous_outputs": [
+        {
+          "path": "results/v3_expansion/figure_revision/before/fig2_score_distributions.png",
+          "sha256": "65a8c59c8c123649db126255821632eb3217a618484ce7ddfde34d5cc46b3a77"
+        },
+        {
+          "path": "results/v3_expansion/figure_revision/before/fig2_score_distributions.pdf",
+          "sha256": "2cf8969a40faacd1092149a512919dc75e6c4ea352f09ef16736613f0f62b36a"
+        }
+      ]
+    },
+    "fig3_transitions_and_edit_intensity": {
+      "inputs": [
+        {
+          "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+          "sha256": "e8264b8d14b90bead5aabf45a87e74582719abd42f1e13315eae0700b3a3a57c"
+        },
+        {
+          "path": "results/v3_mining/transition_anatomy.json",
+          "sha256": "62764c60c16427424947d5eeb8399b521f996d3f07da124ec01d31c1794f3a5f"
+        },
+        {
+          "path": "results/v3_expansion/scripts/revise_diagnostic_figures.py",
+          "sha256": "b52db89717c90133aade9f46335f59419f43de196a299ad88d0ec027cbbaeb0d"
+        },
+        {
+          "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+          "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+        },
+        {
+          "path": "results/v3_mining/figure_manifest.json",
+          "sha256": "79d650a28db0dab3592e0fdac579a44bf5ef4e3283981dbc7fac508ac6f12dee"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v3_mining/figures/fig3_transitions_and_edit_intensity.png",
+          "sha256": "ae275d3f0fd71c7380eeeefb91e3b24bf2be29a58a50684c5070d7ae6bc8cfef"
+        },
+        {
+          "path": "results/v3_mining/figures/fig3_transitions_and_edit_intensity.pdf",
+          "sha256": "ea6fbf32be0350377e1e0292a76ea866bc119127a80df196e65a462a091f48dd"
+        }
+      ],
+      "previous_outputs": [
+        {
+          "path": "results/v3_expansion/figure_revision/before/fig3_transitions_and_edit_intensity.png",
+          "sha256": "81f7367fc6022540aaeadce6fab1115902ac2ad650326ff1478b0b7daf6b94ab"
+        },
+        {
+          "path": "results/v3_expansion/figure_revision/before/fig3_transitions_and_edit_intensity.pdf",
+          "sha256": "e5b4d2817d4bcfc850e18c075c6c1847266e262dec20629e0fe371bb96910dae"
+        }
+      ]
+    },
+    "fig4_truncation_vs_fulltext": {
+      "inputs": [
+        {
+          "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+          "sha256": "e8264b8d14b90bead5aabf45a87e74582719abd42f1e13315eae0700b3a3a57c"
+        },
+        {
+          "path": "results/v3_mining/transition_anatomy.json",
+          "sha256": "62764c60c16427424947d5eeb8399b521f996d3f07da124ec01d31c1794f3a5f"
+        },
+        {
+          "path": "results/v3_expansion/scripts/revise_diagnostic_figures.py",
+          "sha256": "b52db89717c90133aade9f46335f59419f43de196a299ad88d0ec027cbbaeb0d"
+        },
+        {
+          "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+          "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+        },
+        {
+          "path": "results/v3_mining/figure_manifest.json",
+          "sha256": "79d650a28db0dab3592e0fdac579a44bf5ef4e3283981dbc7fac508ac6f12dee"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v3_mining/figures/fig4_truncation_vs_fulltext.png",
+          "sha256": "e28893e644bc10f87c1e16883a95dda68112d83e7399006df7be153ecefcdc64"
+        },
+        {
+          "path": "results/v3_mining/figures/fig4_truncation_vs_fulltext.pdf",
+          "sha256": "79c50c87ab286e5f28caae3db4ddb091aaa4e1eb84d080122fa2ba04578a88a4"
+        }
+      ],
+      "previous_outputs": [
+        {
+          "path": "results/v3_expansion/figure_revision/before/fig4_truncation_vs_fulltext.png",
+          "sha256": "3bd4e9d5a8670f38c23958645dfb7e9f6cc70cceb94f228b735b15afa69ed942"
+        },
+        {
+          "path": "results/v3_expansion/figure_revision/before/fig4_truncation_vs_fulltext.pdf",
+          "sha256": "b0b92fda8d1bbc485bbd1c660623d8bc5626a0ba533fe767c90414ae83c93ed6"
+        }
+      ]
+    }
+  },
+  "numeric_source_policy": "All plotted counts, rates and intervals read from accepted archive/JSON; no resampling, scoring, retuning or sample changes.",
+  "supersession_note": "Original mining figure manifests and review ZIP remain unchanged records of the previous revision. This manifest describes only the six explicitly authorized updated figure files.",
+  "scope_boundary": "Accepted test-score files are used here only for requested presentation. This process is separate from corpus/model/prompt preflight and supplies no choices to the new rewrite protocol."
+}

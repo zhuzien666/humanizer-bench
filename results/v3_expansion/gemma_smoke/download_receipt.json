@@ -1,0 +1,33 @@
+{
+  "kind": "approved_pinned_gemma_weight_download",
+  "utc_timestamp": "2026-11-22T05:25:34.085242+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "failed",
+  "model_id": "mlx-community/gemma-2-9b-it-4bit",
+  "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+  "source_catalog": {
+    "path": "results/v3_expansion/preflight/model_catalog.json",
+    "sha256": "582edb63c22b75850863173c6532a89dd52ad7d8439ab64a16c4cb48bd6ddc1a"
+  },
+  "actual_corpus_size": 0,
+  "detectors": [],
+  "attacks": [],
+  "files": [],
+  "available_disk_bytes_before": 22200320000,
+  "error": {
+    "type": "KeyboardInterrupt",
+    "message": ""
+  },
+  "wall_clock_seconds": 451.9179068329977
+}

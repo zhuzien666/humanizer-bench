@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P10 modules: core, structure. Predict → reveal failure despite high total; numeric text not geometry. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#17324D"/>
+<g id="title" data-pptx-bounds="56 48 1168 126" fill="#FFFFFF"><text x="56" y="78" font-size="20">互动① · 情景数据 Scenario</text><text x="56" y="142" font-size="42" font-weight="bold">把所有作文都判成 AI，会怎样？</text></g>
+<g id="scenario" data-pptx-bounds="56 210 1168 94" fill="#FFFFFF"><text x="56" y="262" font-size="32">60 篇真人 + 180 篇 AI，全部发出 AI 指控。</text></g>
+<g id="answer-accuracy" data-pptx-bounds="56 352 338 170" fill="#FFFFFF"><text x="56" y="386" font-size="24">Accuracy</text><text x="56" y="478" font-size="76" font-weight="bold">75%</text><text x="56" y="514" font-size="20">180 / 240</text></g>
+<g id="answer-recall" data-pptx-bounds="458 352 338 170" fill="#FFFFFF"><text x="458" y="386" font-size="24">Recall</text><text x="458" y="478" font-size="76" font-weight="bold">100%</text><text x="458" y="514" font-size="20">180 / 180</text></g>
+<g id="answer-fpr" data-pptx-bounds="860 352 364 170" fill="#FFFFFF"><text x="860" y="386" font-size="24">FPR</text><text x="860" y="478" font-size="76" font-weight="bold">100%</text><text x="860" y="514" font-size="20">60 / 60</text></g>
+<g id="lesson" data-pptx-bounds="56 568 1168 66" fill="#FFFFFF"><text x="56" y="610" font-size="30" font-weight="bold">一个完全不保护真人的规则，也能拿到75%“总正确率”。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#FFFFFF"><text x="56" y="682">教学构造，不是本项目任何检测器的实测结果</text><text x="1224" y="682" text-anchor="end">10 / 40</text></g>
+</svg>

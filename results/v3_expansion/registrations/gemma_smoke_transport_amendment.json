@@ -1,0 +1,73 @@
+{
+  "kind": "gemma_download_transport_only_pre_smoke_amendment",
+  "utc_timestamp": "2026-11-22T05:39:35.662111+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 8000,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "frozen_before_any_gemma_inference",
+  "small_trial_authorized": true,
+  "full_batch_authorized": false,
+  "authorized_gemma_requests": 1,
+  "model": {
+    "model_id": "mlx-community/gemma-2-9b-it-4bit",
+    "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1536
+  },
+  "task_id": "asap2:23337",
+  "reason": "Initial download interrupted after low throughput; exact pinned file fetched using8 checked HTTP Range requests at a time. Complete size/SHA256 verified. No prompt, model, decoding parameter, task or seed change; no previous Gemma generation consumed.",
+  "original_registration": {
+    "path": "results/v3_expansion/registrations/gemma_smoke_registration.json",
+    "sha256": "c10d66798498204bfb2757741ceded3619a8143fdaf2515b2c083f8047c8b86f"
+  },
+  "frozen_files": [
+    {
+      "path": "results/v3_expansion/registrations/gemma_smoke_registration.json",
+      "sha256": "c10d66798498204bfb2757741ceded3619a8143fdaf2515b2c083f8047c8b86f"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/request.json",
+      "sha256": "3a9fb0ed58b35f9c8d6f307fdd6af2a524b5e989cf4f56022f99a617276cd3ee"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/download_receipt_parallel.json",
+      "sha256": "ed348bcf70bfc0c15e1b5269ea6137bb8a8dbb3ce7dd5d7f781a9c93bd9ac35e"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/download_receipt.json",
+      "sha256": "a7b263ddae6159bacc7b7a72a042ee82b4d01e21575d6b1a1ec8cdbc1bebeaf8"
+    },
+    {
+      "path": "results/v3_expansion/scripts/run_gemma_smoke_transport.py",
+      "sha256": "9b7bdd0c175a9f96f12c2d35b4ac2758a89e6bf4689b2f584a38383522f5e8d2"
+    },
+    {
+      "path": "results/v3_expansion/scripts/download_gemma_ranges.py",
+      "sha256": "808815d7ea905afd661e0f211df96856e951f05c4c197d4491349e85268397d9"
+    },
+    {
+      "path": "results/v3_expansion/scripts/run_v2b_small.py",
+      "sha256": "3cc107c15bfe1e5441b4ceebd3000b6610bece470a5d2fd509fc887a4a848ec0"
+    },
+    {
+      "path": "results/v3_expansion/scripts/expansion_common.py",
+      "sha256": "8647a058550c4740352f5700a5fc94cd86b60b160f9d1cf87b6fa2957e6d7dac"
+    },
+    {
+      "path": "results/v3_expansion/models/third_generator/model.safetensors",
+      "sha256": "48a7ecf7042ed2be8de55f9db624ef25848874a516e4080d29b0db35f4ec2a2c"
+    }
+  ],
+  "boundary": "Exactly the one original development smoke. No retry, filtering, full inference or detector scoring."
+}

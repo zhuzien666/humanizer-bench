@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P38 modules: core, structure, image. Paper Figure 4 retains ranking uncertainty; editable readout links it to the frozen operating point. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">结果⑧ · 排序与门槛分开看 · 最新整合稿 Figure 4</text><text x="56" y="138" font-size="42" font-weight="bold">Desklib 很强，但不能说“完美可靠”</text></g>
+<g id="auroc-paper-figure" data-pptx-bounds="56 196 820 312"><image href="../images/paper_figure_4.png" x="56" y="196" width="820" height="310.428571" preserveAspectRatio="xMidYMid meet"/></g>
+<g id="auroc-reading" data-pptx-bounds="928 194 296 320" fill="#17324D"><text x="928" y="232" font-size="30" font-weight="bold">先读排序</text><text x="928" y="292" font-size="24">AUROC 的纵轴从0.5起</text><text x="928" y="338" font-size="24">点与区间来自冻结归档</text><text x="928" y="408" font-size="24" fill="#C65D32">边际区间重叠<tspan x="928" dy="38">不是配对显著性检验</tspan></text><text x="928" y="498" font-size="20">每题60 Human + 180 AI</text></g>
+<g id="desklib-working-point" data-pptx-bounds="56 538 1168 110" fill="#17324D"><text x="56" y="570" font-size="30" font-weight="bold">再读门槛：cal_fpr05 的 v2b Recall 两题均为180/180。</text><text x="56" y="610" font-size="24">Human FPR：Cars 1/60 [0.3,8.9]% · Venus 6/60 [4.7,20.1]%（Wilson95% CI）</text><text x="56" y="642" font-size="20" fill="#526475">v2b AUROC两题均1；Recall CI [97.9,100]%；各题弃权0/240。样本内零漏检不保证未知环境零风险。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 670 1168 26" font-size="16" fill="#526475"><text x="56" y="690">来源 · 最新整合稿 Figure 4 / §4.3 / batch4_statistics.json；Bootstrap按作文与类别重抽，非独立排序对</text><text x="1224" y="690" text-anchor="end">38 / 40</text></g>
+</svg>

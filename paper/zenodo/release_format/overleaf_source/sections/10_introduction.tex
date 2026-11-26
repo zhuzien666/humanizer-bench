@@ -1,0 +1,51 @@
+\section{Introduction}\label{sec:1}
+
+AI-text detection aims to determine whether a passage carries statistical evidence of machine generation. Early work visualized token-level generation artifacts to aid human inspection, and follow-up studies demonstrated that decoding strategies and excerpt length substantially shape what both humans and automated classifiers detect \citep{gehrmann2019gltr,ippolito2020automatic}. Modern detectors span supervised classifiers trained on human--model comparison corpora, probability-based zero-shot estimators, and models adversarially trained to resist paraphrasing \citep{bao2024fastdetectgpt,guo2023hc3,mitchell2023detectgpt,hu2023radar,hans2024binoculars}. Because these methods rely on different training distributions, model-access assumptions, and textual signals, a detector score is meaningful only within a clearly specified experimental context.
+
+The practical stakes are asymmetric and consequential. Missing machine-generated text undermines screening integrity, whereas a false positive can wrongly accuse a human writer. Prior audits documented elevated false-positive rates on non-native English essays among historical commercial tools \citep{liang2023biased} and highlighted error asymmetries under translation and obfuscation in educational settings \citep{weberwulff2023testing}. These findings call for reporting error rates by population and condition. A detector score alone is insufficient evidence of academic misconduct.
+
+\subsection{Five validity traps in aggregate detector benchmarks}\label{sec:1.1}
+
+Comprehensive benchmarks such as MGTBench, RAID, MAGE, and MULTITuDE have established that detection performance varies sharply across generators, domains, languages, and adversarial settings \citep{he2024mgtbench,dugan2024raid,li2024mage,macko2023multitude}. In particular, RAID and MAGE show that detectors degrade under shifted decoding settings or unseen text sources \citep{dugan2024raid,li2024mage}. We therefore evaluate how a detector behaves at a fixed operating point on a specified text population under a defined intervention.
+
+Rewriting makes this sensitivity especially acute. Paraphrasing systems such as DIPPER can evade multiple detectors even under low-FPR constraints, though retrieval-based defenses can recover signal \citep{krishna2023paraphrasing}, and recursive paraphrasing narrows the gap between human and machine distributions \citep{sadasivan2025reliably}. Crucially, editing is not a monolithic operation: Beemo demonstrates that expert human edits and LLM edits affect detectors in distinct ways \citep{artemova2025beemo}. Evaluating robustness therefore requires archiving the exact rewritten text, its editing procedure, and its quality, rather than treating a prompt like ``humanize this passage'' as a reproducible condition.
+
+Across existing studies, five recurring evaluation pitfalls motivate a stricter archival workflow:
+
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+
+\item \textbf{Conflating ranking with thresholded decisions.} AUROC summarizes score ordering across all cutoffs, whereas recall and human FPR measure concrete decisions at a frozen threshold \citep{fawcett2006roc}. A detector can rank every machine text above every human text yet miss almost all machine texts under a mismatched threshold. Moreover, distribution shift is well known to degrade predictive uncertainty in general classification \citep{ovadia2019uncertainty}, making empirical cross-prompt verification of transported thresholds essential.
+
+\item \textbf{Silent input truncation and unstated chunk aggregation.} Excerpt length strongly affects detection \citep{ippolito2020automatic}, yet long-document scores also depend on tokenizer budgets, truncation points, and how chunk scores are combined. Silently changing truncation or aggregation alters the detector being evaluated, just as regenerating stochastic model outputs across runs alters the test set itself.
+
+\item \textbf{Masking bidirectional flips behind net changes.} Reporting only the net change in accuracy or recall conceals cases where previously detected AI texts become misses while previously missed texts become detectable.
+
+\item \textbf{Mistaking weak or format-only edits for detector robustness.} Without auditing edit intensity, a rewrite that alters only whitespace or Markdown formatting can create the illusion that a detector resisted paraphrasing.
+
+\item \textbf{Treating automatic similarity as proof of meaning preservation.} Paraphrase-evaluation studies show that standard automatic metrics often diverge from human judgments \citep{shen2022parascore}, and summarization research similarly demonstrates that fluent outputs frequently violate factual consistency \citep{kryscinski2020factcc}. Editing intensity, embedding similarity, fluency, and factual preservation must therefore be tracked separately.
+
+\end{enumerate}
+
+\subsection{Software contracts and empirical scope}\label{sec:1.2}
+
+We introduce humanizer-bench, a standard-library Python evaluation core paired with an archival workflow designed to make these experimental choices transparent and auditable. Building on established multi-method benchmarks \citep{he2024mgtbench,dugan2024raid} and broader reproducibility and dataset-documentation principles \citep{pineau2021reproducibility,gebru2021datasheets}, the software enforces a direct link between frozen inputs, byte-identical shared transformations, full-document chunk records, and hash-verified offline replay.
+
+Throughout this paper, we separate software contracts from empirical findings. The software layer guarantees input identity, document coverage, decision conventions, failure retention, and replayability across four independently replaceable research objects: human corpus, text generator, detector, and transformation. The empirical layer measures how specific detectors behave under those contracts on real essays, without claiming that heterogeneous detector scores are calibrated probabilities or that matching prompts eliminates every stylistic confounder.
+
+\subsection{Contributions}\label{sec:1.3}
+
+Our work makes three contributions:
+
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+
+\item \textbf{A contract-driven, auditable evaluation core.} We provide a zero-dependency Python library and companion archival pipeline that enforce frozen inputs, byte-identical shared transformations, chunk-level score preservation, and paired uncertainty estimation.
+
+\item \textbf{A cross-prompt empirical study with blinded quality auditing.} Using source-based 10th-grade essays across three prompts, three generator families, and four detectors (4,800 full-text scores), we quantify cross-prompt FPR drift, expose how controlling human FPR alters strong-rewrite robustness across detector families, and pair automated quality proxies with a 20-case blinded author audit.
+
+\item \textbf{Offline diagnostic counterexamples.} Using nested archived records without running new model inference, we show concretely how relaxing operating-point, truncation, aggregation, or edit-intensity contracts distorts conclusions, including through sensitivity to a single formatting token.
+
+\end{enumerate}
+
+The remainder of the paper presents related software (Section~\ref{sec:2}) and the humanizer-bench architecture (Section~\ref{sec:3}), reports our flagship cross-prompt study (Section~\ref{sec:4}), examines diagnostic counterexamples from nested archives (Section~\ref{sec:5}), and concludes with verification, limitations, and availability (Sections~\ref{sec:6}--\ref{sec:8}).
+
+Evidence labels E1--E18 denote archived project records, distinct from literature citations. Appendix~\ref{app:A.6} maps the labels to their contents. The companion \texttt{evidence-index.json} supplies file paths and SHA-256 digests.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P02 modules: core, structure. Two errors → opposing text fields, not ranked → shared baseline / divider. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 106" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">背景 · 为什么要研究</text><text x="56" y="138" font-size="42" font-weight="bold">同一声“像 AI”，可能造成两种错误</text></g>
+<g id="human-error" data-pptx-bounds="56 202 548 316">
+<text x="56" y="248" font-size="32" font-weight="bold" fill="#17324D">学生真的自己写了</text>
+<text x="56" y="320" fill="#1E293B">Detector 却发出 AI 指控</text>
+<text x="56" y="408" font-size="44" font-weight="bold" fill="#C65D32">False Positive</text>
+<text x="56" y="468" fill="#526475">误报 · 人类作者被错判</text>
+</g>
+<g id="ai-error" data-pptx-bounds="676 202 548 316">
+<text x="676" y="248" font-size="32" font-weight="bold" fill="#17324D">文章实际来自 AI</text>
+<text x="676" y="320" fill="#1E293B">改写后没有被检出</text>
+<text x="676" y="408" font-size="44" font-weight="bold" fill="#087F8C">False Negative</text>
+<text x="676" y="468" fill="#526475">漏检 · 机器文本被放过</text>
+</g>
+<line id="split" data-pptx-role="decoration" x1="640" y1="210" x2="640" y2="500" stroke="#D7DFE3" stroke-width="2"/>
+<g id="takeaway" data-pptx-bounds="56 558 1168 78" fill="#17324D"><text x="56" y="606" font-size="30" font-weight="bold">研究目标是同时看见两种风险，而不是只追求“抓得多”。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · 项目研究问题与 architecture.md；本页场景为教学概括</text><text x="1224" y="682" text-anchor="end">02 / 40</text></g>
+</svg>

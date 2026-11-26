@@ -1,0 +1,215 @@
+{
+  "status": "complete",
+  "timestamp": "2026-11-24T02:02:46.758674+00:00",
+  "source": {
+    "path": "paper/zenodo/v2_review/manuscript.md",
+    "sha256": "6cf067019d3fa0b3b2718dd025247ff2331628044747a54b83458895cfb7b5bd"
+  },
+  "main_figures": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "appendix_figures": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "main_tables": [
+    "1",
+    "2"
+  ],
+  "appendix_tables": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "table_mapping": {
+    "1": "1",
+    "2": "A1",
+    "3a": "A2",
+    "3b": "A3",
+    "3c": "2",
+    "4": "local-only; important findings retained in prose",
+    "5": "local-only; sensitivity findings retained in prose",
+    "6": "limitations prose only",
+    "A1": "local evidence-index.json",
+    "A2": "A4",
+    "A3": "A5",
+    "unnumbered": "interfaces prose and Figure 1"
+  },
+  "figure_mapping": {
+    "1": "2",
+    "2": "3",
+    "3": "4",
+    "4": "A1",
+    "5": "A2",
+    "6": "5",
+    "A1": "A3",
+    "new architecture": "1"
+  },
+  "figures": [
+    {
+      "figure": "1",
+      "selected_source": "paper/figure_refinement/20261123_selected_v1/fig1/fig.png",
+      "sha256": "17d6016eb6427e8eabc0dd1703ed2e7229fbb77d8beff1e0e0d66bdd5fb81d21",
+      "destination": "figures/figure_1.png"
+    },
+    {
+      "figure": "2",
+      "selected_source": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.png",
+      "sha256": "63e458fc0d2d56ff213c6359d1a215ef610f9d48829093f52c31e1dfef49bc03",
+      "destination": "figures/figure_2.png"
+    },
+    {
+      "figure": "3",
+      "selected_source": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.png",
+      "sha256": "c8c5b4e17cd1958dd8244de2558000625806986fbe8e5cab342a1a9461a9877b",
+      "destination": "figures/figure_3.png"
+    },
+    {
+      "figure": "4",
+      "selected_source": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.png",
+      "sha256": "092cee3f1dfd1c6ad22ca6f2d8075a0fc566ceb8e5d5ee33ce9b6a8451b7bb05",
+      "destination": "figures/figure_4.png"
+    },
+    {
+      "figure": "5",
+      "selected_source": "paper/figure_refinement/20261123_selected_v6/old_fig6/fig.png",
+      "sha256": "8653cf181e1a4d2a5ae701ef5d29e55f755f0d9728334a6d52a3438342a1086e",
+      "destination": "figures/figure_5.png"
+    },
+    {
+      "figure": "A1",
+      "selected_source": "paper/figure_refinement/20261123_selected_v4/old_fig4/fig.png",
+      "sha256": "c7662dabdf9a87813fbd8df0df8023880fdfa67e9b5d8dd71842977cb69c74db",
+      "destination": "figures/figure_A1.png"
+    },
+    {
+      "figure": "A2",
+      "selected_source": "paper/figure_refinement/20261123_selected_v5/old_fig5/fig.png",
+      "sha256": "60fda378bf1eef132b3914cb8cae124635661c130635a2a9c3005d262e98f000",
+      "destination": "figures/figure_A2.png"
+    },
+    {
+      "figure": "A3",
+      "selected_source": "paper/figure_refinement/20261123_selected_v5/figA1/fig.png",
+      "sha256": "ed55f5fc4dc6ddbb0efcd50d62caf844c7ca108b53c524d3327e14b02645cf74",
+      "destination": "figures/figure_A3.png"
+    }
+  ],
+  "omission_basis": "Redundancy and record-level detail; adverse results and material limitations retained.",
+  "new_inference": false,
+  "source_data_modified": false,
+  "previous_manuscripts_modified": false,
+  "pages": 21,
+  "verification": {
+    "status": "passed",
+    "pages": 21,
+    "figures": [
+      {
+        "figure": "1",
+        "page": 4,
+        "horizontal_dpi": 299.7,
+        "caption_same_page": true
+      },
+      {
+        "figure": "2",
+        "page": 8,
+        "horizontal_dpi": 299.9,
+        "caption_same_page": true
+      },
+      {
+        "figure": "3",
+        "page": 10,
+        "horizontal_dpi": 299.7,
+        "caption_same_page": true
+      },
+      {
+        "figure": "4",
+        "page": 10,
+        "horizontal_dpi": 299.9,
+        "caption_same_page": true
+      },
+      {
+        "figure": "5",
+        "page": 11,
+        "horizontal_dpi": 300.0,
+        "caption_same_page": true
+      },
+      {
+        "figure": "A1",
+        "page": 20,
+        "horizontal_dpi": 299.7,
+        "caption_same_page": true
+      },
+      {
+        "figure": "A2",
+        "page": 20,
+        "horizontal_dpi": 299.9,
+        "caption_same_page": true
+      },
+      {
+        "figure": "A3",
+        "page": 21,
+        "horizontal_dpi": 299.7,
+        "caption_same_page": true
+      }
+    ],
+    "word_internal_references": 27,
+    "valid_pdf_link_rectangles": 28,
+    "pdf_fonts_embedded": true,
+    "text_outside_page": false,
+    "visual_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "last_changed_pages_reopened": [
+      17,
+      19
+    ],
+    "other_final_pages_byte_identical_to_reviewed_images": true,
+    "protected_files_checked": 1458,
+    "protected_file_changes": [],
+    "source_table_cells_checked": 335,
+    "native_editable_equations": 2,
+    "pytest": "423 passed in 37.94s"
+  },
+  "outputs": [
+    {
+      "path": "paper/zenodo/v3_integrated/manuscript.md",
+      "sha256": "0b8836649eb6b4939bbbe8cb58036e9f4f968b0773d2117113013b39204ffcf9"
+    },
+    {
+      "path": "paper/zenodo/v3_integrated/humanizer_bench_integrated_v3.docx",
+      "sha256": "fb72a97fef68e6d7434fadc08ac7183cfa976920790603cbe14dca756d92d017"
+    },
+    {
+      "path": "paper/zenodo/v3_integrated/humanizer_bench_integrated_v3.pdf",
+      "sha256": "4bf82bea69e949b8f329d574295d89c3f873dbd530a6bf351e0e7b15d7a53a0d"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+
+=== 2026-11-23T08:18:02.447Z NOTE id=a074856b3caa ===
+Project initialized: profile=default; path=/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123
+
+=== 2026-11-23T08:18:16.483Z PYTHON run=1bf70536e7d6 ===
+cwd: /private/tmp
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/project_manager.py", "import-sources", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "/Users/zienzhu/Developer/humanizer-bench/docs/architecture.md", "/Users/zienzhu/Developer/humanizer-bench/results/v3_mining/review_summary.md", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch3_completion_summary.md", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch3/numerical_summary.json", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/batch4_results_summary.md", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/batch4_statistics.json", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/frozen_thresholds.json", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/review_packages/review_20261122T214723Z/README_review.md", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/review_packages/review_20261122T214723Z/blind_review_analysis/blind_review_joined20.json", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/preflight_report.md", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/registrations/v3_batch3_registration_v2.json", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/registrations/v3_batch4_registration.json", "--copy"]
+stdout:
+  [OK] Imported sources into: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123
+=== 2026-11-23T08:18:17.269Z END run=1bf70536e7d6 elapsed_ms=785 output_lines=28 retained=1 omitted=27 ===
+
+=== 2026-11-23T08:19:08.350Z PYTHON run=9dca87f14852 ===
+cwd: /private/tmp
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/confirm_ui/server.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--daemon"]
+stderr:
+  [00:19:08] [INFO] confirm_ui: log: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/confirm_ui/server.log
+  [00:19:13] [INFO] confirm_ui: started confirm UI in background: http://127.0.0.1:5050 (pid=92959)
+  [00:19:14] [WARNING] confirm_ui: browser launch failed: no browser accepted the URL; open http://127.0.0.1:5050 manually
+=== 2026-11-23T08:19:14.480Z END run=9dca87f14852 elapsed_ms=6129 output_lines=3 retained=3 omitted=0 ===
+
+=== 2026-11-23T08:19:34.531Z PYTHON run=dc913d17a5f0 ===
+cwd: /private/tmp
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/confirm_ui/server.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--wait-only", "--wait-stage", "stage1", "--wait-timeout", "180"]
+stderr:
+  [00:19:34] [INFO] confirm_ui: waiting for browser confirmation stage=stage1...
+  [00:22:35] [ERROR] confirm_ui: timed out waiting for confirmation stage=stage1 — the page may still be open; re-check /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/confirm_ui/result.json before falling back to chat
+=== 2026-11-23T08:22:35.247Z END run=dc913d17a5f0 elapsed_ms=180714 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-11-23T08:23:28.628Z PYTHON run=a487e1075988 ===
+cwd: /private/tmp
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/confirm_ui/server.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--shutdown"]
+stderr:
+  [00:23:29] [INFO] confirm_ui: confirm server stopped (pid=92959)
+=== 2026-11-23T08:23:29.284Z END run=a487e1075988 elapsed_ms=656 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-11-23T08:23:29.429Z NOTE id=70374168b636 ===
+Source intake complete:12 copies hash-verified; latest human review included;40 pages/no appendices and user amendments retained. Stage1 browser auto-open failed;180-second wait timed out with no receipts. Confirm service shut down; switch to chat confirmation before any page authoring. Project tests423 passed.
+
+=== 2026-11-23T08:46:18.703Z PYTHON run=8d6c17b7d34a ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/project_manager.py", "validate", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+stdout:
+  [WARN]
+  [OK] Project structure is valid, with warnings.
+=== 2026-11-23T08:46:19.620Z END run=8d6c17b7d34a elapsed_ms=916 output_lines=5 retained=2 omitted=3 ===
+
+=== 2026-11-23T08:46:27.561Z PYTHON run=783dc7bab78a ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/text_measure.py", "calibrate", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--outline"]
+=== 2026-11-23T08:46:27.915Z END run=783dc7bab78a elapsed_ms=354 output_lines=19 retained=0 omitted=19 ===
+
+=== 2026-11-23T08:46:28.187Z PYTHON run=e9e4d5d6df80 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/svg_editor/server.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--live", "--daemon"]
+stderr:
+  [00:46:28] [INFO] svg_editor: started live preview in background: http://127.0.0.1:6060 (pid=94384)
+  [00:46:28] [INFO] svg_editor: log: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/live_preview/server.log
+  [00:46:30] [WARNING] svg_editor: browser launch failed: no browser accepted the URL; open http://127.0.0.1:6060 manually
+  [00:46:30] [INFO] svg_editor: browser did not auto-open; open http://127.0.0.1:6060 manually
+=== 2026-11-23T08:46:30.036Z END run=e9e4d5d6df80 elapsed_ms=1848 output_lines=4 retained=4 omitted=0 ===
+
+=== 2026-11-23T08:46:43.179Z PYTHON run=589642ea3044 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/text_measure.py", "calibrate", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--outline", "--role", "title:Microsoft YaHei, Arial:42:bold", "--role", "display:Microsoft YaHei, Arial:76:bold", "--role", "data:Microsoft YaHei, Arial:44:bold", "--role", "lead:Microsoft YaHei, Arial:30:bold"]
+=== 2026-11-23T08:46:43.456Z END run=589642ea3044 elapsed_ms=277 output_lines=18 retained=0 omitted=18 ===
+
+=== 2026-11-23T08:49:21.607Z PYTHON run=fb1b32e94c7d ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/svg_quality_checker.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[22]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [OK] 02_two_errors.svg - Passed
+  [WARN] 03_accuracy_not_enough.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[14]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 2 (40%)
+    [WARN] With warnings: 3 (60%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 5        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 69 | images: 0 | icons: 0
+    Geometry: SVG elements 15 | native presets 6 | page-frame elements 6 | marker uses 2
+  [REPORT] JSON quality report exported: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/validation/svg_quality_early_report.json
+=== 2026-11-23T08:49:23.012Z END run=fb1b32e94c7d elapsed_ms=1404 output_lines=43 retained=19 omitted=24 ===
+
+=== 2026-11-23T08:51:22.548Z PYTHON run=e35f7bcf0f5b ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output/08_confusion_matrix.svg", "--write"]
+=== 2026-11-23T08:51:22.553Z END run=e35f7bcf0f5b elapsed_ms=4 output_lines=2 retained=0 omitted=2 ===
+
+=== 2026-11-23T08:52:58.146Z PYTHON run=3f77a7041c9a ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output/11_auroc_example.svg", "--write"]
+=== 2026-11-23T08:52:58.150Z END run=3f77a7041c9a elapsed_ms=4 output_lines=2 retained=0 omitted=2 ===
+
+=== 2026-11-23T08:56:48.935Z PYTHON run=4acaf7ba50a0 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output", "--write"]
+=== 2026-11-23T08:56:48.954Z END run=4acaf7ba50a0 elapsed_ms=19 output_lines=26 retained=0 omitted=26 ===
+
+=== 2026-11-23T08:58:56.248Z PYTHON run=fa6289d63ee8 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output/26_calibration_rules.svg", "--write"]
+=== 2026-11-23T08:58:56.252Z END run=fa6289d63ee8 elapsed_ms=4 output_lines=2 retained=0 omitted=2 ===
+
+=== 2026-11-23T08:58:56.712Z PYTHON run=f46596cd48be ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output/27_hc3_calibration.svg", "--write"]
+=== 2026-11-23T08:58:56.716Z END run=f46596cd48be elapsed_ms=4 output_lines=2 retained=0 omitted=2 ===
+
+=== 2026-11-23T09:02:23.318Z PYTHON run=e5854e236711 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output", "--write"]
+=== 2026-11-23T09:02:23.351Z END run=e5854e236711 elapsed_ms=32 output_lines=36 retained=0 omitted=36 ===
+
+=== 2026-11-23T09:04:54.508Z PYTHON run=48b4c2c92381 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/stamp_native_fallbacks.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/svg_output", "--write"]
+=== 2026-11-23T09:04:54.549Z END run=48b4c2c92381 elapsed_ms=40 output_lines=41 retained=0 omitted=41 ===
+
+=== 2026-11-23T09:04:54.704Z PYTHON run=08dbb5d63340 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/svg_quality_checker.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[22]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [OK] 02_two_errors.svg - Passed
+  [WARN] 03_accuracy_not_enough.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[14]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [SUMMARY] Check Summary
+  Total files: 40
+    [OK] Fully passed: 23 (57%)
+    [WARN] With warnings: 17 (42%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 20       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 40 | text: 679 | images: 0 | icons: 0
+    Geometry: SVG elements 176 | native presets 6 | page-frame elements 41 | marker uses 6
+  [REPORT] JSON quality report exported: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/validation/svg_quality_report.json
+=== 2026-11-23T09:04:56.957Z END run=08dbb5d63340 elapsed_ms=2252 output_lines=128 retained=19 omitted=109 ===
+
+=== 2026-11-23T09:12:24.057Z PYTHON run=fd9df99cd06c ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/svg_quality_checker.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[22]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [OK] 02_two_errors.svg - Passed
+  [WARN] 03_accuracy_not_enough.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[14]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [SUMMARY] Check Summary
+  Total files: 40
+    [OK] Fully passed: 25 (62%)
+    [WARN] With warnings: 15 (37%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 17       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 40 | text: 679 | images: 0 | icons: 0
+    Geometry: SVG elements 176 | native presets 6 | page-frame elements 41 | marker uses 6
+  [REPORT] JSON quality report exported: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/validation/svg_quality_report.json
+=== 2026-11-23T09:12:26.514Z END run=fd9df99cd06c elapsed_ms=2456 output_lines=125 retained=19 omitted=106 ===
+
+=== 2026-11-23T09:17:04.117Z PYTHON run=4c87e6e1115f ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/animation_config.py", "list-groups", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+=== 2026-11-23T09:17:04.901Z END run=4c87e6e1115f elapsed_ms=783 output_lines=40 retained=0 omitted=40 ===
+
+=== 2026-11-23T09:17:32.224Z PYTHON run=7a027e40efbf ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/animation_config.py", "validate", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+=== 2026-11-23T09:17:32.956Z END run=7a027e40efbf elapsed_ms=732 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-11-23T09:17:33.090Z PYTHON run=803959746648 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/project_manager.py", "validate", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+stdout:
+  [OK] Project structure is complete.
+=== 2026-11-23T09:17:33.822Z END run=803959746648 elapsed_ms=731 output_lines=3 retained=1 omitted=2 ===
+
+=== 2026-11-23T09:17:40.979Z PYTHON run=36cb0a1523e6 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/total_md_split.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 40/40 file(s)
+  [Done] Notes splitting complete
+=== 2026-11-23T09:17:40.991Z END run=36cb0a1523e6 elapsed_ms=11 output_lines=49 retained=3 omitted=46 ===
+
+=== 2026-11-23T09:17:45.445Z PYTHON run=20f6ebb807d5 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/finalize_svg.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+stdout:
+  [OK] Done!
+=== 2026-11-23T09:17:45.966Z END run=20f6ebb807d5 elapsed_ms=520 output_lines=12 retained=1 omitted=11 ===
+
+=== 2026-11-23T09:17:51.432Z PYTHON run=87ece3a54ea3 ===
+cwd: /Users/zienzhu/Developer/humanizer-bench
+argv: ["/Users/zienzhu/.agents/skill-envs/presentation/bin/python", "/Users/zienzhu/.agents/skills/ppt-master/scripts/svg_to_pptx.py", "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123"]
+stdout:
+  [Done] Saved: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/exports/humanizer_teaching_20261123_011752.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=40 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=17
+    [PPTX] /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/exports/humanizer_teaching_20261123_011752.pptx
+    [REPORT] /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123/validation/humanizer_teaching_20261123_011752.report.json
+=== 2026-11-23T09:17:54.226Z END run=87ece3a54ea3 elapsed_ms=2793 output_lines=124 retained=5 omitted=119 ===
+
+=== 2026-11-23T09:24:53.347Z NOTE id=b39f34c5430f ===
+Completed 40 editable slides, no appendices,40 notes; delegated design in chat without UI receipts.4 quantitative charts and16 joint error cells source-checked.Three animated slides4/10/27 structurally verified, not live-played in PowerPoint.423 tests passed.12 source archive hashes unchanged.0 blocking errors; editable-shape export retains17 advisory warnings.40-page static SVG PDF has no missing text. No research inference or archive changes. Deliverables in exports and notes/total.md.

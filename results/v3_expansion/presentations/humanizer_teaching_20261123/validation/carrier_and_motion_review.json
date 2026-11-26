@@ -1,0 +1,19 @@
+{
+  "status": "reviewed_against_page_jobs",
+  "pages": 40,
+  "quantitative_figures": 4,
+  "tables": 9,
+  "presets": "foldedCorner supports actual essay object; chevron supports page4 thought progression; no preset inventory added for decoration",
+  "absence_reasons": {
+    "gradients": "颜色编码条件与风险的离散类别；渐变会引入并未定义的连续强度，尤其会干扰不同条件的比较。",
+    "filters": "前后条件与同题对照必须在同一视觉平面；投影式层次会引入并不存在的主次和遮挡关系。用共享基线与明确连接显示所属。",
+    "fewer_preset_connector_pages_than_relationships": "共享版本和Dev→Test多为分叉或单向依赖，直线在端点身份处终止即可保存关系；连续实心箭头可能把并列派生版本误画成串行步骤。行列交叉结果用表，数量关系用精确柱长，而非另加关系轮廓。"
+  },
+  "native_object_delivery": "Deliver standard native DrawingML shapes and editable text from SVG-first artwork, without --native-charts-and-tables. Opt-in substitution advisory parity findings do not affect the delivered route. No table/chart text is dropped.",
+  "motion_audit": {
+    "04_thinking_timeline": "五个问题—改进阶段为五个独立教学运动单元，现有stage-*根组恰好对应；标题常驻，结语随最后阶段后出现。",
+    "10_all_ai_thought_experiment": "问题与情景常驻；三个指标属于同一答案节拍，一次点击同步出现；结论随后淡入。",
+    "27_hc3_calibration": "数值表和问题常驻；答案单独点击揭示。"
+  },
+  "no_group_rewrite_needed": true
+}

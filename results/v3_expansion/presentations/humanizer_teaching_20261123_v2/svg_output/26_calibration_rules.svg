@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P26 modules: core, native-data, table. Human-only order statistics → predeclared operating points. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">实验设计 · Threshold Calibration</text><text x="56" y="138" font-size="42" font-weight="bold">只用真人，怎样标定 Threshold？</text></g>
+<g id="sort-rule" data-pptx-bounds="56 194 1168 96" fill="#17324D"><text x="56" y="232" font-size="30" font-weight="bold">把60篇 Dev Human 的分数从小到大排好</text><text x="56" y="274">s(1) ≤ s(2) ≤ … ≤ s(57) ≤ s(58) ≤ s(59) ≤ s(60)</text></g>
+<g id="calibration-rules" data-pptx-bounds="56 314 1168 240" data-pptx-replace-with="table" data-pptx-fallback-sha256="d830addd5009072848bf59d0ca92b9ccb5351876f1c674e0be9fdefd29bbc5ac">
+<metadata type="application/json">{"schema":"ppt-master.semantic-table.v2","name":"calibration-rules","x":56,"y":314,"width":1168,"height":240,"column_widths":[372,390,406],"defaults":{"cell":{"font_size":26,"color":"#17324D","fill":"#FFFFFF","padding":20,"valign":"middle"}},"columns":["Working Point","Threshold τ","开发集真人误报"],"rows":[["default_0.5","0.5（非拟合）","由实际分布决定"],["cal_fpr_strict","s(60)，最高分","0/60"],["cal_fpr05","s(57)，第四高分","至多3/60 = 5%"]]}</metadata>
+<rect x="56" y="314" width="1168" height="240" fill="#FFFFFF"/><rect x="56" y="314" width="1168" height="60" fill="#EAF0F0"/>
+<g fill="#17324D"><text x="80" y="354" font-weight="bold">Working Point</text><text x="452" y="354" font-weight="bold">Threshold τ</text><text x="842" y="354" font-weight="bold">开发集真人误报</text><text x="80" y="414">default_0.5</text><text x="452" y="414">0.5（非拟合）</text><text x="842" y="414">由实际分布决定</text><text x="80" y="474">cal_fpr_strict</text><text x="452" y="474">s(60)，最高分</text><text x="842" y="474">0/60</text><text x="80" y="534">cal_fpr05</text><text x="452" y="534">s(57)，第四高分</text><text x="842" y="534">至多3/60 = 5%</text></g>
+</g>
+<g id="human-only-limit" data-pptx-bounds="56 576 1168 72" fill="#C65D32"><text x="56" y="610" font-size="24">真人足以计算 FPR 的分子和分母；没有 AI，就不能用它选择 Recall 或 AUROC。</text><text x="56" y="642" font-size="20" fill="#526475">遇同分或0.5弃权时误报可更少；Dev拟合0/60并不保证未来总体零误报。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · frozen_thresholds.json / Batch 4 registration；决策采用严格 &gt;，另有neutral guard</text><text x="1224" y="682" text-anchor="end">26 / 40</text></g>
+</svg>

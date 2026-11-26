@@ -1,0 +1,82 @@
+{
+  "detectors": {
+    "fast": "#26739B",
+    "hc3": "#B35C14",
+    "radar": "#2E7D59",
+    "desklib": "#9457A4"
+  },
+  "working_points": {
+    "default_0.5": {
+      "label": "Default",
+      "marker": "o",
+      "fill": "filled"
+    },
+    "cal_fpr_strict": {
+      "label": "Strict",
+      "marker": "s",
+      "fill": "open"
+    },
+    "cal_fpr05": {
+      "label": "FPR05",
+      "marker": "^",
+      "fill": "filled"
+    }
+  },
+  "input_origin_icons": {
+    "human": "#697782",
+    "ai": "#148D9A"
+  },
+  "workflow": {
+    "structural": "#213547",
+    "muted": "#5B6B78",
+    "evidence": "#177F7D"
+  },
+  "rules": [
+    "Each detector keeps its color in every regenerated figure, including the example detector tiles in Fig1.",
+    "Working point uses marker shape/fill, not a competing color assignment.",
+    "Task uses facet position and title, not color.",
+    "Workflow fills are neutral or pale teal. Saturated detector colors are reserved for detector identities.",
+    "Any later generator-specific plot must register its distinct semantic mapping before drawing."
+  ],
+  "axes": {
+    "grid": false,
+    "ticks": "in",
+    "all_spines": true,
+    "spine_width_pt": 1.1
+  },
+  "font": {
+    "family": "Arimo",
+    "license": "SIL OFL 1.1"
+  },
+  "rollout": "Applies to the selected refinements and subsequent regenerated figures. Frozen old manuscript images are not recolored in place.",
+  "generator_encoding": {
+    "qwen": {
+      "marker": "o"
+    },
+    "mistral": {
+      "marker": "^"
+    },
+    "color": "AI origin cyan or detector color; no generator color reassignment"
+  },
+  "edit_class_faces": {
+    "unchanged": "white",
+    "format_only": "#C6CFD6",
+    "substantive_edit": "#148D9A"
+  },
+  "edit_class_alternative_markers": {
+    "unchanged": "o",
+    "format_only": "s",
+    "substantive_edit": "D"
+  },
+  "paired_strategy": {
+    "first_chunk_only": "open circle",
+    "char_weighted_mean": "filled square"
+  },
+  "detector_markers_in_grouped_panels": {
+    "fast": "o",
+    "hc3": "s",
+    "radar": "^",
+    "desklib": "D"
+  },
+  "marker_scope": "Detector shapes supplement colors where working points are faceted or absent. Working-point, cohort, metric and edit-category markers are defined by each figure legend. Detector color identity never changes."
+}

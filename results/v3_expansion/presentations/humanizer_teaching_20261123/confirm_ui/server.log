@@ -1,0 +1,11 @@
+[00:19:09] [INFO] confirm_ui: running at http://127.0.0.1:5050
+[00:19:09] [INFO] confirm_ui: project: /Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123
+[00:19:09] [INFO] confirm_ui: idle timeout: 900s (0 = disabled)
+ * Serving Flask app 'server'
+ * Debug mode: off
+[00:19:11] [INFO] confirm_ui: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5050
+[00:19:11] [INFO] confirm_ui: [33mPress CTRL+C to quit[0m
+[00:19:12] [INFO] confirm_ui: 127.0.0.1 - - [23/Nov/2026 00:19:12] "GET /api/health HTTP/1.1" 200 -
+[00:23:28] [INFO] confirm_ui: 127.0.0.1 - - [23/Nov/2026 00:23:28] "POST /api/shutdown HTTP/1.1" 200 -
+[00:23:29] [INFO] confirm_ui: shutting down (step4-cleanup)

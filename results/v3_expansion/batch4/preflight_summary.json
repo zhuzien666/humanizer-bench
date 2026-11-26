@@ -1,0 +1,342 @@
+{
+  "kind": "batch4_preflight_complete_waiting_test_authorization",
+  "utc_timestamp": "2026-11-22T19:05:03.503097+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed_development_only",
+  "execution_authorized": false,
+  "registration": {
+    "path": "results/v3_expansion/registrations/v3_batch4_registration.json",
+    "sha256": "ed7504eb81c24c1ce5f33a2ea3c3091d8d51de2b5a61bbb882cfbc24389b53bb"
+  },
+  "report": {
+    "path": "results/v3_expansion/batch4/preflight_report.md",
+    "sha256": "f12f5c1b895b88544740852962dc4661d153a0be3988ee7b369a794b9b960bf9"
+  },
+  "developer_document_scores": 240,
+  "additional_retained_radar_failed_serialization_forward": 1,
+  "test_document_scores": 0,
+  "thresholds": {
+    "fast": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 4,
+          "denominator": 60,
+          "estimate": 0.06666666666666667,
+          "wilson95": [
+            0.026228698724506214,
+            0.1592535731319717
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.7177799670808953,
+        "threshold_hex": "0x1.6f80db18ac3cep-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.5532738062374477,
+        "threshold_hex": "0x1.1b46b44f0beb3p-1",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    },
+    "hc3": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.0834447844158183,
+        "threshold_hex": "0x1.55ca32c16742bp-4",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.026041447088835837,
+        "threshold_hex": "0x1.aaa9bee592764p-6",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    },
+    "radar": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 17,
+          "denominator": 60,
+          "estimate": 0.2833333333333333,
+          "wilson95": [
+            0.18506828428432714,
+            0.4076728516439118
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.9319074749946594,
+        "threshold_hex": "0x1.dd22fa0000000p-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.7964963912963867,
+        "threshold_hex": "0x1.97ce600000000p-1",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    },
+    "desklib": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 6,
+          "denominator": 60,
+          "estimate": 0.1,
+          "wilson95": [
+            0.04664283447388416,
+            0.20149464723978772
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.9560732841491699,
+        "threshold_hex": "0x1.e982700000000p-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.603147566318512,
+        "threshold_hex": "0x1.34cfc20000000p-1",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    }
+  },
+  "detector_time_memory_budget": {
+    "path": "results/v3_expansion/batch4/time_and_memory_budget.json",
+    "sha256": "f0192c9dc6e275b6a6e147400de2dd72c371458cd25d5162894c53b00321cfbc"
+  },
+  "tests": {
+    "project": 423,
+    "legacy_contracts": 17,
+    "batch4_contracts": 9
+  },
+  "test_logs": {
+    "project": {
+      "path": "results/v3_expansion/batch4/verification/project_tests_after.log",
+      "sha256": "717c3e91f4537a6828cbae17a0bc5e25ff6eaea03b30656569fa424f0535067a"
+    },
+    "legacy_contracts": {
+      "path": "results/v3_expansion/batch4/verification/legacy_contracts_after.log",
+      "sha256": "69da22b767d84d9aae117c610a05b5b2fb085e1ed5ce53809c8d7dfb1ce1affe"
+    },
+    "batch4_contracts": {
+      "path": "results/v3_expansion/batch4/verification/batch4_contracts_after.log",
+      "sha256": "16479fc13acdf9e94dabd735606bf16e103a8f12679616298da956cc99e02ca2"
+    }
+  },
+  "preserved_research_files_checked": 14687,
+  "preservation_changes": [],
+  "old_detector_cache_files_checked": 15,
+  "historical_numeric_replay_performed": false
+}

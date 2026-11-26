@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/verify_v2b_preflight.py", line 133, in <module>
+    main()
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/verify_v2b_preflight.py", line 15, in main
+    raise ValueError('Preexisting evidence changed: ' + str(changed))
+ValueError: Preexisting evidence changed: ['results/.DS_Store', 'results/external-codex-trial/.DS_Store', 'results/v3_mining/.DS_Store']

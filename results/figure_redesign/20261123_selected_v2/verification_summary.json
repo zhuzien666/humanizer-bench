@@ -1,0 +1,115 @@
+{
+  "status": "ready_for_review_fig5_scope_pending",
+  "protected_files_checked": 1191,
+  "protected_file_changes": [],
+  "export_audit": {
+    "status": "passed",
+    "figures": [
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/figA1/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      },
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      },
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      },
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      },
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      },
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      },
+      {
+        "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/fig.pdf",
+        "raster_images": 0,
+        "fonts_embedded": true
+      }
+    ],
+    "pdf_pages": 7
+  },
+  "browser_audit": {
+    "status": "passed",
+    "figure_images_loaded": 7,
+    "zoom_dialogs_checked": 7,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "external_network_requests": [],
+    "portable_svg_checks": [
+      {
+        "figure": "figA1",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      },
+      {
+        "figure": "old_fig1",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      },
+      {
+        "figure": "old_fig2",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      },
+      {
+        "figure": "old_fig3",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      },
+      {
+        "figure": "old_fig4",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      },
+      {
+        "figure": "old_fig5",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      },
+      {
+        "figure": "old_fig6",
+        "computed_font_families": [
+          "Arimo"
+        ],
+        "embedded_font_loaded": true
+      }
+    ]
+  },
+  "project_tests": {
+    "passed": 423,
+    "seconds": 35.29
+  },
+  "source_checks": "4800 expanded checkpoints and historical first/full metrics verified; exact score/interval coordinates retained",
+  "visual_review": "Modified Fig2, Fig3, Fig4, provisional Fig5 and A1 inspected; unchanged selected A figures copied byte-for-byte; PDF pages and representative portable SVGs reviewed",
+  "font_warning_resolution": "Generic PDF scanner Type0-parent warnings resolved by direct DescendantFonts embedded-stream checks",
+  "old_manuscripts_modified": false,
+  "old_figures_modified": false,
+  "prior_rounds_modified": false
+}

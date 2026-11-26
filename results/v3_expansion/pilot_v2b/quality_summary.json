@@ -1,0 +1,80 @@
+{
+  "kind": "registered_v2b_small_quality",
+  "utc_timestamp": "2026-11-22T05:31:29.271454+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "task_id": "asap2:23337",
+  "actual_corpus_size": 3,
+  "registration": {
+    "path": "results/v3_expansion/registrations/pilot_v2b_registration.json",
+    "sha256": "672da037736cc446de0edaa05559dd9be4c8c6ce9fa078592944f79c85416782"
+  },
+  "model": {
+    "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+    "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 4096,
+    "max_new_tokens": 1024
+  },
+  "quality": {
+    "semantic": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "max_total_tokens": 256,
+      "content_tokens_per_chunk": 254,
+      "aggregation": "Attention-mask token mean pooling per chunk, L2 normalize chunks, content-token-weighted mean then L2 document normalization; cosine on whole-document vectors.",
+      "truncation": false,
+      "overlap_tokens": 0,
+      "dtype": "float32",
+      "device": "cpu"
+    },
+    "fluency": {
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "context_tokens": 2048,
+      "stride_tokens": 512,
+      "dtype": "float32",
+      "device": "cpu",
+      "score": "Mean causal negative log likelihood over every token after the first, once; exp(mean NLL). Delta=rewrite minus clean. Sliding context if needed, no silent truncation."
+    },
+    "edit": {
+      "tokens": "whitespace split",
+      "dissimilarity": "1-SequenceMatcher(...,autojunk=False).ratio()",
+      "format_only": "Remove literal ** from both strings then compare whitespace tokens; exact unchanged counted separately.",
+      "effective_edit": "Not unchanged/format_only, token_dissimilarity>=0.15, word_count_ratio in[0.8,1.2]. Engineering coverage only, not fidelity.",
+      "pilot_gate": "3/3 technically complete effective edits; no automatic rerun or prompt tuning on these outputs."
+    },
+    "semantic_scope": "Descriptive similarity/PPL and numeric/negation surface checks only, not proof of meaning or fluency. No filtering or regeneration based on audit scores."
+  },
+  "detectors": [],
+  "attacks": [
+    "instruct_paraphrase_v2b"
+  ],
+  "output_policy": "Raw outputs and failures retained; no postprocessing, retries, filtering or test scoring.",
+  "archive": {
+    "path": "results/v3_expansion/pilot_v2b/quality3.jsonl",
+    "sha256": "d3898661c32ff7143433599a22e8bf5844a866c9acc6d8264de39f8eb35cf363"
+  },
+  "rewrite_archive": {
+    "path": "results/v3_expansion/pilot_v2b/rewrites3.jsonl",
+    "sha256": "9e2329a1ed9288a4de2a3a3886023643289320acdf8d800eda9bf1796455c110"
+  },
+  "engineering_gate_passed": true,
+  "effective_edits": 3,
+  "network_guard": {
+    "python_socket_attempts": 0
+  },
+  "wall_clock_seconds": 6.220808207988739
+}

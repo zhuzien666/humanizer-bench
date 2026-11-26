@@ -1,0 +1,13 @@
+........F...
+======================================================================
+FAIL: test_sanitization_does_not_mistake_json_newline_for_windows_drive (test_mining.MiningProperties.test_sanitization_does_not_mistake_json_newline_for_windows_drive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_mining/scripts/test_mining.py", line 89, in test_sanitization_does_not_mistake_json_newline_for_windows_drive
+    self.assertFalse(find_issues(content))
+AssertionError: ['windows_local_absolute_path'] is not false
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.144s
+
+FAILED (failures=1)

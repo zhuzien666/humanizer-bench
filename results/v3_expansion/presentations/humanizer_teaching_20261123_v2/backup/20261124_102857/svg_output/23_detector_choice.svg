@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P23 modules: core, native-data, table. Detector × method × boundary → four-row record table. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">实验设计 · Detector selection</text><text x="56" y="138" font-size="42" font-weight="bold">四个 Detector，覆盖哪些路线？</text></g>
+<g id="detector-roster" data-pptx-bounds="56 206 1168 354" data-pptx-replace-with="table" font-size="24" data-pptx-fallback-sha256="111632d45fe8c11d74da34db7c314b58039453988011605fa5c0ffdd8fca85c8">
+<metadata type="application/json">{"schema":"ppt-master.semantic-table.v2","name":"detector-roster","x":56,"y":206,"width":1168,"height":354,"column_widths":[244,406,518],"defaults":{"cell":{"font_size":24,"color":"#17324D","fill":"#FFFFFF","padding":20,"valign":"middle"}},"columns":["Detector","代表路线","选用价值 / 边界"],"rows":[["Fast-fulltext","distilgpt2 单模型统计代理","Fast-DetectGPT风格，非原论文配置"],["HC3-fulltext","监督训练的 RoBERTa","常规分类器对照"],["RADAR","抗改写训练 RoBERTa-large","检验抗改写训练能否迁移"],["Desklib","DeBERTa-v3-large 分类器","增加监督架构 / 训练来源差异"]]}</metadata>
+<rect x="56" y="206" width="1168" height="354" fill="#FFFFFF"/><rect x="56" y="206" width="1168" height="66" fill="#EAF0F0"/>
+<g fill="#17324D"><text x="78" y="250" font-weight="bold">Detector</text><text x="322" y="250" font-weight="bold">代表路线</text><text x="728" y="250" font-weight="bold">选用价值 / 边界</text>
+<text x="78" y="320">Fast-fulltext</text><text x="322" y="320">distilgpt2 单模型统计代理</text><text x="728" y="308">Fast-DetectGPT 风格，<tspan x="728" dy="32">非原论文配置</tspan></text>
+<text x="78" y="394">HC3-fulltext</text><text x="322" y="394">监督训练的 RoBERTa</text><text x="728" y="394">常规分类器对照</text>
+<text x="78" y="466">RADAR</text><text x="322" y="466">抗改写训练 RoBERTa-large</text><text x="728" y="466">检验抗改写训练能否迁移</text>
+<text x="78" y="538">Desklib</text><text x="322" y="538">DeBERTa-v3-large 分类器</text><text x="728" y="538">增加监督架构 / 训练来源差异</text></g>
+</g>
+<g id="detector-boundary" data-pptx-bounds="56 590 1168 54" fill="#C65D32"><text x="56" y="624" font-size="24">它们不是四套完全独立的理论；统一采用全文分块契约和0.5弃权规则。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 4 Preflight / registration；16GiB单模型顺序运行</text><text x="1224" y="682" text-anchor="end">23 / 40</text></g>
+</svg>

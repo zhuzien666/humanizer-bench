@@ -1,0 +1,94 @@
+{
+  "status": "completed",
+  "utc_timestamp": "2026-11-23T22:12:43.683718+00:00",
+  "case_analysis": {
+    "path": "results/figure_redesign/20261123_selected_v3/case_analysis.json",
+    "sha256": "046930bd3f7b6751edb0044ed71c1ae50995deae4148c578054c6ba349aa65c2"
+  },
+  "source_scores_unchanged": true,
+  "selection_request": "Use the maximum-difference data group to illustrate possible large truncation impact, not a generator comparison",
+  "previous_fig5_question": "resolved by user clarification; no longer limited to historical Qwen",
+  "protected_files_checked": 1278,
+  "protected_file_changes": [],
+  "other_six_review_pages": "pixel-identical at 72dpi",
+  "outputs": [
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/build_fig5.py",
+      "sha256": "1636d25e5b6e3359f045c995e65e3aa20755708966e5a382e10f8b2c15ab51dd"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/captions.md",
+      "sha256": "ceca6e3b77fe7dfa3d69609cc599f23d582c02d61ddf24f2b481755f42184f4d"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/fig5_caption.md",
+      "sha256": "a64fc4423d265b0d715e36b87a19529f9fdecbc83a3af1f27690aa20737f4910"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/figure_intent.md",
+      "sha256": "3eb713fd76130004b610d18dc2686e7f3c20167afe3f300737b86591b81b29c7"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/old_fig5/fig.embedded.svg",
+      "sha256": "948d9a3745fcd9a06a32984200c73b7a9c395a366fff2134b28c80ae739fa45b"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/old_fig5/fig.pdf",
+      "sha256": "b8cd152a2e091b39acf97068658a0d8e7f8eba57e3906c49441206bae2c7fe9d"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/old_fig5/fig.png",
+      "sha256": "8316abb6ad45b88935781650c6b2e3e771263f30f35f5ce359f9bade221071da"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/old_fig5/fig.svg",
+      "sha256": "4f181b5daede9b036ee14a5516f1e2be9e03d033cdd1ea4457266d803c52f4b3"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/old_fig5/grayscale.png",
+      "sha256": "789489f892b85b22cb32c65b5ade6ae1e2bd17a9df02555f9f5c1f6760532bd7"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/review.html",
+      "sha256": "2801299cb32e562c49cb0820794db19ab9d66daa3ef0004bc0139206db20c5c7"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v3/selected_figures_review.pdf",
+      "sha256": "4b1bd86c6e166633216f339affa1a68f170ce1f2c77727e23789fc552b3e6a97"
+    }
+  ],
+  "finished_utc_timestamp": "2026-11-23T22:14:32.546081+00:00",
+  "user_scope": "Resolved: illustrate possible large truncation impact using the observed maximum recall-gap group, not a generator comparison",
+  "source_library_versions": {
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "torch": "2.14.1",
+    "transformers": "5.20.2"
+  },
+  "verification": {
+    "gemma_tested_and_in_search_pool": true,
+    "unique_max_recall_case": true,
+    "two_plotted_points_match_unchanged_saved_scores": true,
+    "all_previous_files_checked": 1278,
+    "previous_file_changes": [],
+    "other_six_review_pages": "pixel-identical to previous review",
+    "visual_review": "single-column PNG, grayscale, captioned PDF and portable SVG checked; no overlap or clipping",
+    "export": "True vector PDF, embedded Arimo SVG, 300dpi PNG; 3.5 × 1.85 inches; no grid; inward ticks; 1.1pt full frame",
+    "project_tests": {
+      "passed": 423,
+      "seconds": 36.79
+    },
+    "browser": {
+      "status": "passed",
+      "figure_images_loaded": 7,
+      "zoom_dialogs_checked": 7,
+      "horizontal_overflow": false,
+      "no_pending_scope_question": true,
+      "page_errors": [],
+      "external_requests": [],
+      "embedded_font_loaded": true
+    }
+  },
+  "overall_wall_clock_seconds": 391.27
+}

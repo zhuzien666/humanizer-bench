@@ -1,0 +1,647 @@
+{
+  "kind": "all_task_text_modality_and_human_pool_audit",
+  "utc_timestamp": "2026-11-21T22:18:42.488651+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "actual_corpus_size": 17307,
+  "models": [],
+  "detectors": [],
+  "attacks": [],
+  "source_zip": {
+    "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap2_ASAP_2_Final_github_train.zip",
+    "sha256": "aec01e98eb16cc3bc3828010ca053a09daecc2821dd2105f8a7333089271beb4"
+  },
+  "csv_member": "ASAP_2_Final_github_train.csv",
+  "csv_member_sha256": "ff4e86d460c7a5309317d57b9463cc9d532d613866f9c250ba3df03aeddf1cb4",
+  "source_material_zip": {
+    "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap2_ASAP_2_source_texts.zip",
+    "sha256": "8655d7df4f78871cba6b8afc83a6a9df796be89f86d93c54f10dd61dd1d65d71"
+  },
+  "tasks": [
+    {
+      "task_id": "asap2:23337",
+      "prompt_name": "Does the electoral college work?",
+      "status": "existing_development",
+      "publisher_numeric_task_id": "23337",
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 2046,
+      "eligible_human_n": 1795,
+      "enough_for_n60": true,
+      "rejected": {
+        "anonymization_marker": 251
+      },
+      "grade_levels": {
+        "9": 2046
+      },
+      "assignment_variants": [
+        {
+          "text": "Write a letter to your state senator in which you argue in favor of keeping the Electoral College or changing to election by popular vote for the president of the United States. Use the information from the texts in your essay. Manage your time carefully so that you can read the passages; plan your response; write your response; and revise and edit your response. Be sure to include a claim; address counterclaims; use evidence from multiple sources; and avoid overly relying on one source. Your response should be in the form of a multiparagraph essay. Write your response in the space provided.",
+          "sha256": "822ff16421fc2f13137c895cf9eba93d3004e8d333d3b740cdeec837dd5ebbae"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/FL1_does_the_electoral_college_work.pdf",
+        "sha256": "854e80945aff097131f93cfdb541a30d3cd7f65a504af37cd2a10f1ff65b2e8c"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image       1    10  rgb     3   8  jpeg   no        36  0 0.106    96  673B 2243%",
+        "   1     1 smask       1    10  gray    1   8  image  no        36  0 0.106    96   18B 180%",
+        "   1     2 image       1    10  rgb     3   8  jpeg   no        38  0 0.106    96  673B 2243%",
+        "   1     3 smask       1    10  gray    1   8  image  no        38  0 0.106    96   18B 180%",
+        "   1     4 image      10     1  rgb     3   8  jpeg   no        40  0    96 0.132  669B 2230%",
+        "   1     5 smask      10     1  gray    1   8  image  no        40  0    96 0.132   18B 180%",
+        "   1     6 image      10     1  rgb     3   8  jpeg   no        42  0    96 0.132  664B 2213%",
+        "   1     7 smask      10     1  gray    1   8  image  no        42  0    96 0.132   18B 180%",
+        "   1     8 image      10    10  rgb     3   8  jpeg   no        44  0    96    96  703B 234%",
+        "   1     9 smask      10    10  gray    1   8  image  no        44  0    96    96   97B  97%",
+        "   1    10 image      10    10  rgb     3   8  jpeg   no        46  0    96    96  683B 228%",
+        "   1    11 smask      10    10  gray    1   8  image  no        46  0    96    96   97B  97%",
+        "   1    12 image      10    10  rgb     3   8  jpeg   no        48  0    96    96  664B 221%",
+        "   1    13 smask      10    10  gray    1   8  image  no        48  0    96    96   99B  99%",
+        "   1    14 image      10    10  rgb     3   8  jpeg   no        50  0    96    96  680B 227%",
+        "   1    15 smask      10    10  gray    1   8  image  no        50  0    96    96   99B  99%",
+        "   7    16 image       1     6  rgb     3   8  jpeg   no       171  0 0.112    96  631B 3506%",
+        "   7    17 smask       1     6  gray    1   8  image  no       171  0 0.112    96   14B 233%",
+        "   7    18 image       1     6  rgb     3   8  jpeg   no       189  0 0.112    96  631B 3506%",
+        "   7    19 smask       1     6  gray    1   8  image  no       189  0 0.112    96   14B 233%",
+        "   7    20 image       6     1  rgb     3   8  jpeg   no       209  0    96 0.477  631B 3506%",
+        "   7    21 smask       6     1  gray    1   8  image  no       209  0    96 0.477   14B 233%",
+        "   7    22 image       6     1  rgb     3   8  jpeg   no       227  0    96 0.477  631B 3506%",
+        "   7    23 smask       6     1  gray    1   8  image  no       227  0    96 0.477   14B 233%",
+        "   7    24 image       6     6  rgb     3   8  jpeg   no       247  0    96    96  631B 584%",
+        "   7    25 smask       6     6  gray    1   8  image  no       247  0    96    96   39B 108%",
+        "   7    26 image       6     6  rgb     3   8  jpeg   no       267  0    96    96  631B 584%",
+        "   7    27 smask       6     6  gray    1   8  image  no       267  0    96    96   41B 114%",
+        "   7    28 image       6     6  rgb     3   8  jpeg   no       269  0    96    96  631B 584%",
+        "   7    29 smask       6     6  gray    1   8  image  no       269  0    96    96   38B 106%",
+        "   7    30 image       6     6  rgb     3   8  jpeg   no       271  0    96    96  631B 584%",
+        "   7    31 smask       6     6  gray    1   8  image  no       271  0    96    96   40B 111%",
+        "   7    32 image       1     6  rgb     3   8  jpeg   no       273  0 0.923    96  645B 3583%",
+        "   7    33 smask       1     6  gray    1   8  image  no       273  0 0.923    96   14B 233%",
+        "   7    34 image       1     6  rgb     3   8  jpeg   no       275  0 0.923    96  647B 3594%",
+        "   7    35 smask       1     6  gray    1   8  image  no       275  0 0.923    96   14B 233%",
+        "   7    36 image       6     1  rgb     3   8  jpeg   no       277  0    96     6  643B 3572%",
+        "   7    37 smask       6     1  gray    1   8  image  no       277  0    96     6   14B 233%",
+        "   7    38 image       6     1  rgb     3   8  jpeg   no       279  0    96     6  649B 3606%",
+        "   7    39 smask       6     1  gray    1   8  image  no       279  0    96     6   14B 233%",
+        "   7    40 image       6     6  rgb     3   8  jpeg   no       281  0    96    96  682B 631%",
+        "   7    41 smask       6     6  gray    1   8  image  no       281  0    96    96   44B 122%",
+        "   7    42 image       6     6  rgb     3   8  jpeg   no       283  0    96    96  689B 638%",
+        "   7    43 smask       6     6  gray    1   8  image  no       283  0    96    96   42B 117%",
+        "   7    44 image       6     6  rgb     3   8  jpeg   no       285  0    96    96  684B 633%",
+        "   7    45 smask       6     6  gray    1   8  image  no       285  0    96    96   44B 122%",
+        "   7    46 image       6     6  rgb     3   8  jpeg   no       287  0    96    96  684B 633%",
+        "   7    47 smask       6     6  gray    1   8  image  no       287  0    96    96   42B 117%",
+        "   7    48 image      16    16  rgb     3   8  jpeg   no       289  0    96    96  858B 112%",
+        "   7    49 smask      16    16  gray    1   8  image  no       289  0    96    96  123B  48%",
+        "   7    50 image      16    16  rgb     3   8  jpeg   no       291  0    96    96  868B 113%",
+        "   7    51 smask      16    16  gray    1   8  image  no       291  0    96    96  106B  41%",
+        "   7    52 image      16    16  rgb     3   8  jpeg   no       293  0    96    96  834B 109%",
+        "   7    53 smask      16    16  gray    1   8  image  no       293  0    96    96  107B  42%",
+        "   7    54 image      16    16  rgb     3   8  jpeg   no       295  0    96    96  869B 113%",
+        "   7    55 smask      16    16  gray    1   8  image  no       295  0    96    96  161B  63%",
+        "   7    56 image       1     6  rgb     3   8  jpeg   no       173  0 0.935    96  645B 3583%",
+        "   7    57 smask       1     6  gray    1   8  image  no       173  0 0.935    96   14B 233%",
+        "   7    58 image       1     6  rgb     3   8  jpeg   no       175  0 0.935    96  647B 3594%",
+        "   7    59 smask       1     6  gray    1   8  image  no       175  0 0.935    96   14B 233%",
+        "   7    60 image       6     1  rgb     3   8  jpeg   no       177  0    96     6  643B 3572%",
+        "   7    61 smask       6     1  gray    1   8  image  no       177  0    96     6   14B 233%",
+        "   7    62 image       6     1  rgb     3   8  jpeg   no       179  0    96     6  649B 3606%",
+        "   7    63 smask       6     1  gray    1   8  image  no       179  0    96     6   14B 233%",
+        "   7    64 image       6     6  rgb     3   8  jpeg   no       181  0    96    96  682B 631%",
+        "   7    65 smask       6     6  gray    1   8  image  no       181  0    96    96   44B 122%",
+        "   7    66 image       6     6  rgb     3   8  jpeg   no       183  0    96    96  689B 638%",
+        "   7    67 smask       6     6  gray    1   8  image  no       183  0    96    96   42B 117%",
+        "   7    68 image       6     6  rgb     3   8  jpeg   no       185  0    96    96  684B 633%",
+        "   7    69 smask       6     6  gray    1   8  image  no       185  0    96    96   44B 122%",
+        "   7    70 image       6     6  rgb     3   8  jpeg   no       187  0    96    96  684B 633%",
+        "   7    71 smask       6     6  gray    1   8  image  no       187  0    96    96   42B 117%",
+        "   7    72 image      16    16  rgb     3   8  jpeg   no       191  0    96    96  881B 115%",
+        "   7    73 smask      16    16  gray    1   8  image  no       191  0    96    96   80B  31%",
+        "   7    74 image      16    16  rgb     3   8  jpeg   no       193  0    96    96  863B 112%",
+        "   7    75 smask      16    16  gray    1   8  image  no       193  0    96    96   64B  25%",
+        "   7    76 image      16    16  rgb     3   8  jpeg   no       195  0    96    96  867B 113%",
+        "   7    77 smask      16    16  gray    1   8  image  no       195  0    96    96   97B  38%",
+        "   7    78 image       1     6  rgb     3   8  jpeg   no       197  0 0.735    96  645B 3583%",
+        "   7    79 smask       1     6  gray    1   8  image  no       197  0 0.735    96   14B 233%",
+        "   7    80 image       1     6  rgb     3   8  jpeg   no       199  0 0.735    96  647B 3594%",
+        "   7    81 smask       1     6  gray    1   8  image  no       199  0 0.735    96   14B 233%",
+        "   7    82 image       6     1  rgb     3   8  jpeg   no       201  0    96     6  643B 3572%",
+        "   7    83 smask       6     1  gray    1   8  image  no       201  0    96     6   14B 233%",
+        "   7    84 image       6     1  rgb     3   8  jpeg   no       203  0    96     6  649B 3606%",
+        "   7    85 smask       6     1  gray    1   8  image  no       203  0    96     6   14B 233%",
+        "   7    86 image       6     6  rgb     3   8  jpeg   no       205  0    96    96  682B 631%",
+        "   7    87 smask       6     6  gray    1   8  image  no       205  0    96    96   44B 122%",
+        "   7    88 image       6     6  rgb     3   8  jpeg   no       207  0    96    96  689B 638%",
+        "   7    89 smask       6     6  gray    1   8  image  no       207  0    96    96   42B 117%",
+        "   7    90 image       6     6  rgb     3   8  jpeg   no       211  0    96    96  684B 633%",
+        "   7    91 smask       6     6  gray    1   8  image  no       211  0    96    96   44B 122%",
+        "   7    92 image       6     6  rgb     3   8  jpeg   no       213  0    96    96  684B 633%",
+        "   7    93 smask       6     6  gray    1   8  image  no       213  0    96    96   42B 117%",
+        "   7    94 image       1     6  rgb     3   8  jpeg   no       215  0     5    96  645B 3583%",
+        "   7    95 smask       1     6  gray    1   8  image  no       215  0     5    96   14B 233%",
+        "   7    96 image       1     6  rgb     3   8  jpeg   no       217  0     5    96  647B 3594%",
+        "   7    97 smask       1     6  gray    1   8  image  no       217  0     5    96   14B 233%",
+        "   7    98 image       6     1  rgb     3   8  jpeg   no       219  0    96     6  643B 3572%",
+        "   7    99 smask       6     1  gray    1   8  image  no       219  0    96     6   14B 233%",
+        "   7   100 image       6     1  rgb     3   8  jpeg   no       221  0    96     6  649B 3606%",
+        "   7   101 smask       6     1  gray    1   8  image  no       221  0    96     6   14B 233%",
+        "   7   102 image       6     6  rgb     3   8  jpeg   no       223  0    96    96  682B 631%",
+        "   7   103 smask       6     6  gray    1   8  image  no       223  0    96    96   44B 122%",
+        "   7   104 image       6     6  rgb     3   8  jpeg   no       225  0    96    96  689B 638%",
+        "   7   105 smask       6     6  gray    1   8  image  no       225  0    96    96   42B 117%",
+        "   7   106 image       6     6  rgb     3   8  jpeg   no       229  0    96    96  684B 633%",
+        "   7   107 smask       6     6  gray    1   8  image  no       229  0    96    96   44B 122%",
+        "   7   108 image       6     6  rgb     3   8  jpeg   no       231  0    96    96  684B 633%",
+        "   7   109 smask       6     6  gray    1   8  image  no       231  0    96    96   42B 117%",
+        "   7   110 image      16    14  rgb     3   8  jpeg   no       233  0    96    96  848B 126%",
+        "   7   111 mask       16    14  -       1   1  image  no       233  0    96    96   39B 139%",
+        "   7   112 image       1     6  rgb     3   8  jpeg   no       235  0     5    96  645B 3583%",
+        "   7   113 smask       1     6  gray    1   8  image  no       235  0     5    96   14B 233%",
+        "   7   114 image       1     6  rgb     3   8  jpeg   no       237  0     5    96  647B 3594%",
+        "   7   115 smask       1     6  gray    1   8  image  no       237  0     5    96   14B 233%",
+        "   7   116 image       6     1  rgb     3   8  jpeg   no       239  0    96     6  643B 3572%",
+        "   7   117 smask       6     1  gray    1   8  image  no       239  0    96     6   14B 233%",
+        "   7   118 image       6     1  rgb     3   8  jpeg   no       241  0    96     6  649B 3606%",
+        "   7   119 smask       6     1  gray    1   8  image  no       241  0    96     6   14B 233%",
+        "   7   120 image       6     6  rgb     3   8  jpeg   no       243  0    96    96  682B 631%",
+        "   7   121 smask       6     6  gray    1   8  image  no       243  0    96    96   44B 122%",
+        "   7   122 image       6     6  rgb     3   8  jpeg   no       245  0    96    96  689B 638%",
+        "   7   123 smask       6     6  gray    1   8  image  no       245  0    96    96   42B 117%",
+        "   7   124 image       6     6  rgb     3   8  jpeg   no       249  0    96    96  684B 633%",
+        "   7   125 smask       6     6  gray    1   8  image  no       249  0    96    96   44B 122%",
+        "   7   126 image       6     6  rgb     3   8  jpeg   no       251  0    96    96  684B 633%",
+        "   7   127 smask       6     6  gray    1   8  image  no       251  0    96    96   42B 117%",
+        "   7   128 image      16    16  rgb     3   8  jpeg   no       253  0    96    96  880B 115%",
+        "   7   129 smask      16    16  gray    1   8  image  no       253  0    96    96  202B  79%",
+        "   7   130 image      14    14  rgb     3   8  jpeg   no       255  0    72    72  825B 140%",
+        "   7   131 smask      14    14  gray    1   8  image  no       255  0    72    72   67B  34%",
+        "   7   132 image      14    14  rgb     3   8  jpeg   no       257  0    72    72  862B 147%",
+        "   7   133 smask      14    14  gray    1   8  image  no       257  0    72    72  123B  63%",
+        "   7   134 image      14    14  rgb     3   8  jpeg   no       259  0    72    72  857B 146%",
+        "   7   135 smask      14    14  gray    1   8  image  no       259  0    72    72   48B  24%",
+        "   7   136 image      14    14  rgb     3   8  jpeg   no       261  0    72    72  855B 145%",
+        "   7   137 smask      14    14  gray    1   8  image  no       261  0    72    72   79B  40%",
+        "   7   138 image      14    14  rgb     3   8  jpeg   no       263  0    72    72  810B 138%",
+        "   7   139 smask      14    14  gray    1   8  image  no       263  0    72    72   74B  38%",
+        "   7   140 image      14    14  rgb     3   8  jpeg   no       265  0    72    72  820B 139%",
+        "   7   141 smask      14    14  gray    1   8  image  no       265  0    72    72   69B  35%"
+      ],
+      "visual_modality_review": "Native text PDF; existing accepted source.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": []
+    },
+    {
+      "task_id": "asap2:23349",
+      "prompt_name": "Car-free cities",
+      "status": "existing_test",
+      "publisher_numeric_task_id": "23349",
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 1959,
+      "eligible_human_n": 1949,
+      "enough_for_n60": true,
+      "rejected": {
+        "anonymization_marker": 6,
+        "missing_assignment": 4
+      },
+      "grade_levels": {
+        "10": 1959
+      },
+      "assignment_variants": [
+        {
+          "text": "Write an explanatory essay to inform fellow citizens about the advantages of limiting car usage. Your essay must be based on ideas and information that can be found in the passage set. Manage your time carefully so that you can read the passages; plan your response; write your response; and revise and edit your response. Be sure to use evidence from multiple sources; and avoid overly relying on one source. Your response should be in the form of a multiparagraph essay. Write your essay in the space provided.",
+          "sha256": "5092004d0108d852f0b9cb68869c19e6b773bd0223ae9844504980a265df3447"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/FL2_car-free_cities.pdf",
+        "sha256": "f0ebe24a85e52385b67fdb90d7715ceae43e05b68323647f855cfbd9121728af"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image       1    10  rgb     3   8  jpeg   no        36  0 0.106    96  673B 2243%",
+        "   1     1 smask       1    10  gray    1   8  image  no        36  0 0.106    96   18B 180%",
+        "   1     2 image       1    10  rgb     3   8  jpeg   no        38  0 0.106    96  673B 2243%",
+        "   1     3 smask       1    10  gray    1   8  image  no        38  0 0.106    96   18B 180%",
+        "   1     4 image      10     1  rgb     3   8  jpeg   no        40  0    96 0.132  669B 2230%",
+        "   1     5 smask      10     1  gray    1   8  image  no        40  0    96 0.132   18B 180%",
+        "   1     6 image      10     1  rgb     3   8  jpeg   no        42  0    96 0.132  664B 2213%",
+        "   1     7 smask      10     1  gray    1   8  image  no        42  0    96 0.132   18B 180%",
+        "   1     8 image      10    10  rgb     3   8  jpeg   no        44  0    96    96  703B 234%",
+        "   1     9 smask      10    10  gray    1   8  image  no        44  0    96    96   97B  97%",
+        "   1    10 image      10    10  rgb     3   8  jpeg   no        46  0    96    96  683B 228%",
+        "   1    11 smask      10    10  gray    1   8  image  no        46  0    96    96   97B  97%",
+        "   1    12 image      10    10  rgb     3   8  jpeg   no        48  0    96    96  664B 221%",
+        "   1    13 smask      10    10  gray    1   8  image  no        48  0    96    96   99B  99%",
+        "   1    14 image      10    10  rgb     3   8  jpeg   no        50  0    96    96  680B 227%",
+        "   1    15 smask      10    10  gray    1   8  image  no        50  0    96    96   99B  99%",
+        "   8    16 image       1     6  rgb     3   8  jpeg   no       177  0 0.112    96  631B 3506%",
+        "   8    17 smask       1     6  gray    1   8  image  no       177  0 0.112    96   14B 233%",
+        "   8    18 image       1     6  rgb     3   8  jpeg   no       195  0 0.112    96  631B 3506%",
+        "   8    19 smask       1     6  gray    1   8  image  no       195  0 0.112    96   14B 233%",
+        "   8    20 image       6     1  rgb     3   8  jpeg   no       215  0    96 0.480  631B 3506%",
+        "   8    21 smask       6     1  gray    1   8  image  no       215  0    96 0.480   14B 233%",
+        "   8    22 image       6     1  rgb     3   8  jpeg   no       233  0    96 0.480  631B 3506%",
+        "   8    23 smask       6     1  gray    1   8  image  no       233  0    96 0.480   14B 233%",
+        "   8    24 image       6     6  rgb     3   8  jpeg   no       253  0    96    96  631B 584%",
+        "   8    25 smask       6     6  gray    1   8  image  no       253  0    96    96   39B 108%",
+        "   8    26 image       6     6  rgb     3   8  jpeg   no       273  0    96    96  631B 584%",
+        "   8    27 smask       6     6  gray    1   8  image  no       273  0    96    96   41B 114%",
+        "   8    28 image       6     6  rgb     3   8  jpeg   no       275  0    96    96  631B 584%",
+        "   8    29 smask       6     6  gray    1   8  image  no       275  0    96    96   38B 106%",
+        "   8    30 image       6     6  rgb     3   8  jpeg   no       277  0    96    96  631B 584%",
+        "   8    31 smask       6     6  gray    1   8  image  no       277  0    96    96   40B 111%",
+        "   8    32 image       1     6  rgb     3   8  jpeg   no       279  0 0.923    96  645B 3583%",
+        "   8    33 smask       1     6  gray    1   8  image  no       279  0 0.923    96   14B 233%",
+        "   8    34 image       1     6  rgb     3   8  jpeg   no       281  0 0.923    96  647B 3594%",
+        "   8    35 smask       1     6  gray    1   8  image  no       281  0 0.923    96   14B 233%",
+        "   8    36 image       6     1  rgb     3   8  jpeg   no       283  0    96     5  643B 3572%",
+        "   8    37 smask       6     1  gray    1   8  image  no       283  0    96     5   14B 233%",
+        "   8    38 image       6     1  rgb     3   8  jpeg   no       285  0    96     5  649B 3606%",
+        "   8    39 smask       6     1  gray    1   8  image  no       285  0    96     5   14B 233%",
+        "   8    40 image       6     6  rgb     3   8  jpeg   no       287  0    96    96  682B 631%",
+        "   8    41 smask       6     6  gray    1   8  image  no       287  0    96    96   44B 122%",
+        "   8    42 image       6     6  rgb     3   8  jpeg   no       289  0    96    96  689B 638%",
+        "   8    43 smask       6     6  gray    1   8  image  no       289  0    96    96   42B 117%",
+        "   8    44 image       6     6  rgb     3   8  jpeg   no       291  0    96    96  684B 633%",
+        "   8    45 smask       6     6  gray    1   8  image  no       291  0    96    96   44B 122%",
+        "   8    46 image       6     6  rgb     3   8  jpeg   no       293  0    96    96  684B 633%",
+        "   8    47 smask       6     6  gray    1   8  image  no       293  0    96    96   42B 117%",
+        "   8    48 image      16    16  rgb     3   8  jpeg   no       295  0    96    96  858B 112%",
+        "   8    49 smask      16    16  gray    1   8  image  no       295  0    96    96  123B  48%",
+        "   8    50 image      16    16  rgb     3   8  jpeg   no       297  0    96    96  868B 113%",
+        "   8    51 smask      16    16  gray    1   8  image  no       297  0    96    96  106B  41%",
+        "   8    52 image      16    16  rgb     3   8  jpeg   no       299  0    96    96  834B 109%",
+        "   8    53 smask      16    16  gray    1   8  image  no       299  0    96    96  107B  42%",
+        "   8    54 image      16    16  rgb     3   8  jpeg   no       301  0    96    96  869B 113%",
+        "   8    55 smask      16    16  gray    1   8  image  no       301  0    96    96  161B  63%",
+        "   8    56 image       1     6  rgb     3   8  jpeg   no       179  0 0.935    96  645B 3583%",
+        "   8    57 smask       1     6  gray    1   8  image  no       179  0 0.935    96   14B 233%",
+        "   8    58 image       1     6  rgb     3   8  jpeg   no       181  0 0.935    96  647B 3594%",
+        "   8    59 smask       1     6  gray    1   8  image  no       181  0 0.935    96   14B 233%",
+        "   8    60 image       6     1  rgb     3   8  jpeg   no       183  0    96     5  643B 3572%",
+        "   8    61 smask       6     1  gray    1   8  image  no       183  0    96     5   14B 233%",
+        "   8    62 image       6     1  rgb     3   8  jpeg   no       185  0    96     5  649B 3606%",
+        "   8    63 smask       6     1  gray    1   8  image  no       185  0    96     5   14B 233%",
+        "   8    64 image       6     6  rgb     3   8  jpeg   no       187  0    96    96  682B 631%",
+        "   8    65 smask       6     6  gray    1   8  image  no       187  0    96    96   44B 122%",
+        "   8    66 image       6     6  rgb     3   8  jpeg   no       189  0    96    96  689B 638%",
+        "   8    67 smask       6     6  gray    1   8  image  no       189  0    96    96   42B 117%",
+        "   8    68 image       6     6  rgb     3   8  jpeg   no       191  0    96    96  684B 633%",
+        "   8    69 smask       6     6  gray    1   8  image  no       191  0    96    96   44B 122%",
+        "   8    70 image       6     6  rgb     3   8  jpeg   no       193  0    96    96  684B 633%",
+        "   8    71 smask       6     6  gray    1   8  image  no       193  0    96    96   42B 117%",
+        "   8    72 image      16    16  rgb     3   8  jpeg   no       197  0    96    96  881B 115%",
+        "   8    73 smask      16    16  gray    1   8  image  no       197  0    96    96   80B  31%",
+        "   8    74 image      16    16  rgb     3   8  jpeg   no       199  0    96    96  863B 112%",
+        "   8    75 smask      16    16  gray    1   8  image  no       199  0    96    96   64B  25%",
+        "   8    76 image      16    16  rgb     3   8  jpeg   no       201  0    96    96  867B 113%",
+        "   8    77 smask      16    16  gray    1   8  image  no       201  0    96    96   97B  38%",
+        "   8    78 image       1     6  rgb     3   8  jpeg   no       203  0 0.735    96  645B 3583%",
+        "   8    79 smask       1     6  gray    1   8  image  no       203  0 0.735    96   14B 233%",
+        "   8    80 image       1     6  rgb     3   8  jpeg   no       205  0 0.735    96  647B 3594%",
+        "   8    81 smask       1     6  gray    1   8  image  no       205  0 0.735    96   14B 233%",
+        "   8    82 image       6     1  rgb     3   8  jpeg   no       207  0    96     5  643B 3572%",
+        "   8    83 smask       6     1  gray    1   8  image  no       207  0    96     5   14B 233%",
+        "   8    84 image       6     1  rgb     3   8  jpeg   no       209  0    96     5  649B 3606%",
+        "   8    85 smask       6     1  gray    1   8  image  no       209  0    96     5   14B 233%",
+        "   8    86 image       6     6  rgb     3   8  jpeg   no       211  0    96    96  682B 631%",
+        "   8    87 smask       6     6  gray    1   8  image  no       211  0    96    96   44B 122%",
+        "   8    88 image       6     6  rgb     3   8  jpeg   no       213  0    96    96  689B 638%",
+        "   8    89 smask       6     6  gray    1   8  image  no       213  0    96    96   42B 117%",
+        "   8    90 image       6     6  rgb     3   8  jpeg   no       217  0    96    96  684B 633%",
+        "   8    91 smask       6     6  gray    1   8  image  no       217  0    96    96   44B 122%",
+        "   8    92 image       6     6  rgb     3   8  jpeg   no       219  0    96    96  684B 633%",
+        "   8    93 smask       6     6  gray    1   8  image  no       219  0    96    96   42B 117%",
+        "   8    94 image       1     6  rgb     3   8  jpeg   no       221  0     5    96  645B 3583%",
+        "   8    95 smask       1     6  gray    1   8  image  no       221  0     5    96   14B 233%",
+        "   8    96 image       1     6  rgb     3   8  jpeg   no       223  0     5    96  647B 3594%",
+        "   8    97 smask       1     6  gray    1   8  image  no       223  0     5    96   14B 233%",
+        "   8    98 image       6     1  rgb     3   8  jpeg   no       225  0    96     5  643B 3572%",
+        "   8    99 smask       6     1  gray    1   8  image  no       225  0    96     5   14B 233%",
+        "   8   100 image       6     1  rgb     3   8  jpeg   no       227  0    96     5  649B 3606%",
+        "   8   101 smask       6     1  gray    1   8  image  no       227  0    96     5   14B 233%",
+        "   8   102 image       6     6  rgb     3   8  jpeg   no       229  0    96    96  682B 631%",
+        "   8   103 smask       6     6  gray    1   8  image  no       229  0    96    96   44B 122%",
+        "   8   104 image       6     6  rgb     3   8  jpeg   no       231  0    96    96  689B 638%",
+        "   8   105 smask       6     6  gray    1   8  image  no       231  0    96    96   42B 117%",
+        "   8   106 image       6     6  rgb     3   8  jpeg   no       235  0    96    96  684B 633%",
+        "   8   107 smask       6     6  gray    1   8  image  no       235  0    96    96   44B 122%",
+        "   8   108 image       6     6  rgb     3   8  jpeg   no       237  0    96    96  684B 633%",
+        "   8   109 smask       6     6  gray    1   8  image  no       237  0    96    96   42B 117%",
+        "   8   110 image      16    14  rgb     3   8  jpeg   no       239  0    96    96  848B 126%",
+        "   8   111 mask       16    14  -       1   1  image  no       239  0    96    96   39B 139%",
+        "   8   112 image       1     6  rgb     3   8  jpeg   no       241  0     5    96  645B 3583%",
+        "   8   113 smask       1     6  gray    1   8  image  no       241  0     5    96   14B 233%",
+        "   8   114 image       1     6  rgb     3   8  jpeg   no       243  0     5    96  647B 3594%",
+        "   8   115 smask       1     6  gray    1   8  image  no       243  0     5    96   14B 233%",
+        "   8   116 image       6     1  rgb     3   8  jpeg   no       245  0    96     5  643B 3572%",
+        "   8   117 smask       6     1  gray    1   8  image  no       245  0    96     5   14B 233%",
+        "   8   118 image       6     1  rgb     3   8  jpeg   no       247  0    96     5  649B 3606%",
+        "   8   119 smask       6     1  gray    1   8  image  no       247  0    96     5   14B 233%",
+        "   8   120 image       6     6  rgb     3   8  jpeg   no       249  0    96    96  682B 631%",
+        "   8   121 smask       6     6  gray    1   8  image  no       249  0    96    96   44B 122%",
+        "   8   122 image       6     6  rgb     3   8  jpeg   no       251  0    96    96  689B 638%",
+        "   8   123 smask       6     6  gray    1   8  image  no       251  0    96    96   42B 117%",
+        "   8   124 image       6     6  rgb     3   8  jpeg   no       255  0    96    96  684B 633%",
+        "   8   125 smask       6     6  gray    1   8  image  no       255  0    96    96   44B 122%",
+        "   8   126 image       6     6  rgb     3   8  jpeg   no       257  0    96    96  684B 633%",
+        "   8   127 smask       6     6  gray    1   8  image  no       257  0    96    96   42B 117%",
+        "   8   128 image      16    16  rgb     3   8  jpeg   no       259  0    96    96  880B 115%",
+        "   8   129 smask      16    16  gray    1   8  image  no       259  0    96    96  202B  79%",
+        "   8   130 image      14    14  rgb     3   8  jpeg   no       261  0    72    72  875B 149%",
+        "   8   131 smask      14    14  gray    1   8  image  no       261  0    72    72   67B  34%",
+        "   8   132 image      14    14  rgb     3   8  jpeg   no       263  0    72    72  865B 147%",
+        "   8   133 smask      14    14  gray    1   8  image  no       263  0    72    72  130B  66%",
+        "   8   134 image      14    14  rgb     3   8  jpeg   no       265  0    72    72  858B 146%",
+        "   8   135 smask      14    14  gray    1   8  image  no       265  0    72    72   49B  25%",
+        "   8   136 image      14    14  rgb     3   8  jpeg   no       267  0    72    72  858B 146%",
+        "   8   137 smask      14    14  gray    1   8  image  no       267  0    72    72   85B  43%",
+        "   8   138 image      14    14  rgb     3   8  jpeg   no       269  0    72    72  828B 141%",
+        "   8   139 smask      14    14  gray    1   8  image  no       269  0    72    72   81B  41%",
+        "   8   140 image      14    14  rgb     3   8  jpeg   no       271  0    72    72  828B 141%",
+        "   8   141 smask      14    14  gray    1   8  image  no       271  0    72    72   73B  37%"
+      ],
+      "visual_modality_review": "Native text PDF; existing accepted source.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": []
+    },
+    {
+      "task_id": "asap2:IN2_driverless_cars",
+      "prompt_name": "Driverless cars",
+      "status": "eligible_text_candidate",
+      "publisher_numeric_task_id": null,
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 3500,
+      "eligible_human_n": 3496,
+      "enough_for_n60": true,
+      "rejected": {
+        "missing_assignment": 2,
+        "anonymization_marker": 2
+      },
+      "grade_levels": {
+        "10": 3500
+      },
+      "assignment_variants": [
+        {
+          "text": "In the article “Driverless Cars are Coming,” the author presents both positive and negative aspects of driverless cars. Using details from the article, create an argument for or against the development of these cars.  Be sure to include: your position on driverless cars; appropriate details from the article that support your position; an introduction, a body, and a conclusion to your argumentative essay.",
+          "sha256": "9ea33be04ea971d810d6fc83a72da826dee942f1b752df45043487d0faa629a3"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars.pdf",
+        "sha256": "7c9684f4430f012daad05a58827475bf2e83156feb485b919cb719c6086a4163"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image     550  2670  rgb     3   8  image  no         3  0   261   261  361K 8.4%",
+        "   1     1 smask     550  2670  gray    1   8  image  no         3  0   261   261 1445B 0.1%",
+        "   2     2 image     550   423  rgb     3   8  image  no         8  0    55    55 20.9K 3.1%",
+        "   2     3 smask     550   423  gray    1   8  image  no         8  0    55    55  248B 0.1%",
+        "   3     4 image     550   312  rgb     3   8  image  no        12  0    52    52 23.7K 4.7%",
+        "   3     5 smask     550   312  gray    1   8  image  no        12  0    52    52  189B 0.1%",
+        "   4     6 image    1170   547  rgb     3   8  image  no        16  0   111   111 88.8K 4.7%",
+        "   4     7 smask    1170   547  gray    1   8  image  no        16  0   111   111  643B 0.1%"
+      ],
+      "visual_modality_review": "Complete article is prose, no chart, photograph or diagram; later pages are planning/checklist/task.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars_ocr300/page-1.png",
+          "sha256": "eeac5c8fb580621df18d755eacc78576f98d3e453c4b0f8b4f34ee02e04ccf70"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars_ocr300/page-2.png",
+          "sha256": "c80b23c3bed7fec32bbb4b92d4bd4acfb8306c1986d6f24426fafb9a9cc4cd7e"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars_ocr300/page-3.png",
+          "sha256": "0b6666a3beebf29f1ceb0c36ee2e17c385010817ec0f27b2db9d0cdb93df9410"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN2_driverless_cars_ocr300/page-4.png",
+          "sha256": "852c2b8d348bf9b738d01ea4db8297f8d276f55a8390211745966d942cca6191"
+        }
+      ]
+    },
+    {
+      "task_id": "asap2:IN3_exploring_venus",
+      "prompt_name": "Exploring Venus",
+      "status": "recommended_second_test",
+      "publisher_numeric_task_id": null,
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 3017,
+      "eligible_human_n": 3011,
+      "enough_for_n60": true,
+      "rejected": {
+        "missing_assignment": 4,
+        "anonymization_marker": 2
+      },
+      "grade_levels": {
+        "10": 3017
+      },
+      "assignment_variants": [
+        {
+          "text": "In \"The Challenge of Exploring Venus,\" the author suggests studying Venus is a worthy pursuit despite the dangers it presents. Using details from the article, write an essay evaluating how well the author supports this idea. Be sure to include: a claim that evaluates how well the author supports the idea that studying Venus is a worthy pursuit despite the dangers; an explanation of the evidence from the article that supports your claim; an introduction, a body, and a conclusion to your essay.",
+          "sha256": "ed98d4d3b7d4b4770c7938988195588cbf4c65208ad490955babe5fc91972421"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus.pdf",
+        "sha256": "7810b59fc22e5a2b46da468087cbc32ea74f34e548c1ba470b9870863d8f2c8c"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image     550  2212  rgb     3   8  image  no         3  0   216   216  315K 8.8%",
+        "   1     1 smask     550  2212  gray    1   8  image  no         3  0   216   216 1202B 0.1%",
+        "   2     2 image     550   422  rgb     3   8  image  no         8  0    55    55 20.7K 3.0%",
+        "   2     3 smask     550   422  gray    1   8  image  no         8  0    55    55  248B 0.1%",
+        "   3     4 image     550   312  rgb     3   8  image  no        12  0    52    52 23.7K 4.7%",
+        "   3     5 smask     550   312  gray    1   8  image  no        12  0    52    52  189B 0.1%",
+        "   4     6 image    1170   547  rgb     3   8  image  no        16  0   111   111 92.3K 4.9%",
+        "   4     7 smask    1170   547  gray    1   8  image  no        16  0   111   111  643B 0.1%"
+      ],
+      "visual_modality_review": "Complete article is prose, no chart, photograph or diagram. Distinct science topic; evaluates evidence rather than explaining car policy.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus_ocr300/page-1.png",
+          "sha256": "761bd9e30512f0405d549ada3d5dedb15a2e65ef47edd501a25987b5760d7552"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus_ocr300/page-2.png",
+          "sha256": "c71cb202afc37379e6314dd674f002417beb1f94ae3d9473b794e19355447954"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus_ocr300/page-3.png",
+          "sha256": "02dd471cdbf1374170872a2512d25b6892557f3acdcc56f81f782732bf6f4f42"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN3_exploring_venus_ocr300/page-4.png",
+          "sha256": "601298a8df7e1faa7e15ccd184f7614ce1d8c74c8b02be759beea9bc117636e8"
+        }
+      ]
+    },
+    {
+      "task_id": "asap2:IN5_a_cowboy_who_rode_the_waves",
+      "prompt_name": "\"A Cowboy Who Rode the Waves\"",
+      "status": "eligible_text_candidate",
+      "publisher_numeric_task_id": null,
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 1648,
+      "eligible_human_n": 1641,
+      "enough_for_n60": true,
+      "rejected": {
+        "anonymization_marker": 7
+      },
+      "grade_levels": {
+        "6": 1648
+      },
+      "assignment_variants": [
+        {
+          "text": "You have just read the article, 'A Cowboy Who Rode the Waves.' Luke's participation in the Seagoing Cowboys program allowed him to experience adventures and visit many unique places. Using information from the article, write an argument from Luke's point of view convincing others to participate in the Seagoing Cowboys program. Be sure to include: reasons to join the program; details from the article to support Luke's claims; an introduction, a body, and a conclusion to your essay.",
+          "sha256": "17e7577e8359ca55e3083663a93b3b931853390a5621b5c6d047f8df6d04741b"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN5_a_cowboy_who_rode_the_waves.pdf",
+        "sha256": "a374f5ff36cea02763227cdf94764ce63820a522f1f678839f8c63a043095005"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image    1170  2388  rgb     3   8  image  no        41  0   234   234  142K 1.7%",
+        "   1     1 smask    1170  2388  gray    1   8  image  no        41  0   234   234 2730B 0.1%"
+      ],
+      "visual_modality_review": "Single-page prose article and writing task; no chart, photograph or diagram. Grade6 differs from existing grade10 task.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN5_a_cowboy_who_rode_the_waves_ocr300/page-1.png",
+          "sha256": "d5dbea36c6a62ade424e568b9453e631c98b6ce6e98e34089565bcf45a4b0491"
+        }
+      ]
+    },
+    {
+      "task_id": "asap2:IN1_facial_action_coding_system",
+      "prompt_name": "Facial action coding system",
+      "status": "excluded_visual_material",
+      "publisher_numeric_task_id": null,
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 3043,
+      "eligible_human_n": 3035,
+      "enough_for_n60": true,
+      "rejected": {
+        "anonymization_marker": 5,
+        "missing_assignment": 3
+      },
+      "grade_levels": {
+        "10": 3043
+      },
+      "assignment_variants": [
+        {
+          "text": "In the article \"Making Mona Lisa Smile,\" the author describes how a new technology called the Facial Action Coding System enables computers to identify human emotions. Using details from the article, write an essay arguing whether the use of this technology to read the emotional expressions of students in a classroom is valuable.",
+          "sha256": "503599e9c22ffd8940489c20738f46358f70edf20eab5a47d90ee14bbf95d006"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system.pdf",
+        "sha256": "1c855ec182f2693fd35321910c7dde867819fd042a285df2b07c811150aba984"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image     550  2694  rgb     3   8  image  no         3  0   264   264  460K  11%",
+        "   1     1 smask     550  2694  gray    1   8  image  no         3  0   264   264 1458B 0.1%",
+        "   2     2 image     550   422  rgb     3   8  image  no         8  0    55    55 20.7K 3.0%",
+        "   2     3 smask     550   422  gray    1   8  image  no         8  0    55    55  248B 0.1%",
+        "   3     4 image     550   312  rgb     3   8  image  no        12  0    52    52 23.7K 4.7%",
+        "   3     5 smask     550   312  gray    1   8  image  no        12  0    52    52  189B 0.1%",
+        "   4     6 image    1170   547  rgb     3   8  image  no        16  0   111   111  175K 9.3%",
+        "   4     7 smask    1170   547  gray    1   8  image  no        16  0   111   111  643B 0.1%"
+      ],
+      "visual_modality_review": "Mona Lisa image appears in the supplied article; not certified equal-modality text-only input.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system_ocr300/page-1.png",
+          "sha256": "561b1e120b1f59c87dfcf0d60828ce9b3fe7b2e07174b4c0431d757977b3ec7b"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system_ocr300/page-2.png",
+          "sha256": "ecf639faaf90a2fbb25852178ea7e7ba8bf055cb698f90b49acb892d64e47d5a"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system_ocr300/page-3.png",
+          "sha256": "78a856af03196ba647667679f06243d0b02d4d5a80e5d76ab71431f6dfb72db1"
+        },
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN1_facial_action_coding_system_ocr300/page-4.png",
+          "sha256": "c896e0ceeb6495f19def8cfeff320deba30d34dad7b0bdf66c0b47255063658c"
+        }
+      ]
+    },
+    {
+      "task_id": "asap2:IN6_the_face_on_mars",
+      "prompt_name": "The Face on Mars",
+      "status": "excluded_visual_material",
+      "publisher_numeric_task_id": null,
+      "id_scope": "Existing FL numeric task ID, otherwise stable source-PDF stem; no invented233xx identifier.",
+      "source_rows": 2094,
+      "eligible_human_n": 2083,
+      "enough_for_n60": true,
+      "rejected": {
+        "missing_assignment": 5,
+        "anonymization_marker": 6
+      },
+      "grade_levels": {
+        "8": 2094
+      },
+      "assignment_variants": [
+        {
+          "text": "You have read the article 'Unmasking the Face on Mars.' Imagine you are a scientist at NASA discussing the Face with someone who thinks it was created by aliens. Using information in the article, write an argumentative essay to convince someone that the Face is just a natural landform.Be sure to include: claims to support your argument that the Face is a natural landform; evidence from the article to support your claims; an introduction, a body, and a conclusion to your argumentative essay.",
+          "sha256": "2288605bc60149352d2b3f35f7d25ebc9c29da09da26d9f80cb7f358eb221538"
+        }
+      ],
+      "source_pdf": {
+        "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN6_the_face_on_mars.pdf",
+        "sha256": "aa2b48654a68d4f28d96226245d3c97e1fc3be956b7473b585cc6677250a8922"
+      },
+      "pdf_image_inventory": [
+        "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio",
+        "--------------------------------------------------------------------------------------------",
+        "   1     0 image    1170  3146  rgb     3   8  image  no        24  0   308   308  396K 3.7%",
+        "   1     1 smask    1170  3146  gray    1   8  image  no        24  0   308   308 3590B 0.1%"
+      ],
+      "visual_modality_review": "Multiple Mars photographs compare visual appearances, directly relevant to the argument.",
+      "important_limitation": "PDF raster object counts do not distinguish a scanned text page from an informative picture. Eligibility is based on inspected page content, not presence/absence of raster objects.",
+      "review_page_images": [
+        {
+          "path": ".cache/corpora/essay_sources/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/source_materials/IN6_the_face_on_mars_ocr300/page-1.png",
+          "sha256": "bb06967be23e7f7c70eecb654a66c9c23fad9fe1b81b9ff780a3be761177f612"
+        }
+      ]
+    }
+  ],
+  "recommended_task_id": "asap2:IN3_exploring_venus",
+  "recommendation_basis": "No visual information required, ample human pool, different topic from both existing tasks, and grade10 cohort. No detector scores or sample quality ratings used.",
+  "transcription_policy": "Scanned IN prose requires a separately frozen, visually corrected transcript. Old OCR is retained unchanged and is not silently promoted as exact source.",
+  "human_filter": "Original task/assignment available, nonblank text, no publisher PROPER_NAME marker, exact-text deduplication. No grade/length/quality/detector-score filter.",
+  "wall_clock_seconds": 0.5106864170520566
+}

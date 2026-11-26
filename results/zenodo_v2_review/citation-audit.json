@@ -1,0 +1,637 @@
+{
+  "kind": "targeted_claim_to_primary_source_review_not_systematic_review",
+  "date_utc": "2026-11-23T08:51:43.255874+00:00",
+  "references": 35,
+  "primary_source_receipts_hash_checked": 60,
+  "rows": [
+    {
+      "number": 1,
+      "key": "gehrmann2019gltr",
+      "current_title": "GLTR: Statistical Detection and Visualization of Generated Text",
+      "resource_kind": "paper",
+      "claim_support_checked": "以 token 统计和可视化辅助人类检查生成痕迹，建立检测研究的早期背景。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/07_gehrmann2019gltr/record.html",
+          "sha256": "09e1ffba12a15dc9a3205632850366deb8cb72250aba8f505f365df922b98662"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/07_gehrmann2019gltr/paper.pdf",
+          "sha256": "a808b16b86d96866f16fb8635055a84d8fb3b629f6644197f720f75a20dd88fd"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/P19-3019/"
+    },
+    {
+      "number": 2,
+      "key": "ippolito2020automatic",
+      "current_title": "Automatic Detection of Generated Text is Easiest when Humans are Fooled",
+      "resource_kind": "paper",
+      "claim_support_checked": "采样策略及文本长度影响检测，人类与机器还可能依赖不同线索。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/08_ippolito2020automatic/record.html",
+          "sha256": "4700eebab680d4c69e3512dda7275e6f2c2737434f0f90de1eecbc347f6869af"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/08_ippolito2020automatic/paper.pdf",
+          "sha256": "9ef2725a12e6cd8d29159fa8bf76bfed3f0682860e889715f796d201c8e5756f"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/2020.acl-main.164/"
+    },
+    {
+      "number": 3,
+      "key": "bao2024fastdetectgpt",
+      "current_title": "Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature",
+      "resource_kind": "paper",
+      "claim_support_checked": "用条件概率曲率/条件采样差异实现高效零样本检测，属于统计检测方法谱系。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/05_bao2024fastdetectgpt/record.html",
+          "sha256": "9320a817eaec738563c746bae3343db3628ca75fb65d0f73f8bacded83cc29f9"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/05_bao2024fastdetectgpt/paper.pdf",
+          "sha256": "4cb2f768f8b815cdce2bf2ceba61722d015cd6b7644ca147177270f5e6a42415"
+        }
+      ],
+      "review_action": "Published ICLR proceedings landing page",
+      "current_primary_record": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/6b8c6f846c3575e1d1ad496abea28826-Abstract-Conference.html"
+    },
+    {
+      "number": 4,
+      "key": "guo2023hc3",
+      "current_title": "How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection",
+      "resource_kind": "paper",
+      "claim_support_checked": "HC3 提供人类专家与 ChatGPT 回答对照及训练检测器的背景。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/06_guo2023hc3/record.html",
+          "sha256": "f1ddd6a5abe5b5f92018652c3a454b94d832e3e664f614da832333db3719ea99"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/06_guo2023hc3/paper.pdf",
+          "sha256": "84a92c9aea84e7bdb42c619db778c40cf12530d0df1c009e35fffededab67b28"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/2301.07597v1"
+    },
+    {
+      "number": 5,
+      "key": "mitchell2023detectgpt",
+      "current_title": "DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature",
+      "resource_kind": "paper",
+      "claim_support_checked": "用原文和扰动文本的对数概率差近似局部曲率，无须训练独立分类器。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/09_mitchell2023detectgpt/record.html",
+          "sha256": "00e08c78c3ba03a01708e5c1b2653e62658aca5730365f29586b5fe0009e141e"
+        },
+        {
+          "path": "references/background-liang-detectgpt/detectgpt/mitchell23a.pdf",
+          "sha256": "9308930c0fe31b344c6fd017ea327696b185158b3b517c9d8631f0581a9d0081"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.mlr.press/v202/mitchell23a.html"
+    },
+    {
+      "number": 6,
+      "key": "hu2023radar",
+      "current_title": "RADAR: Robust AI-Text Detection via Adversarial Learning",
+      "resource_kind": "paper",
+      "claim_support_checked": "改写器与检测器联合对抗训练，说明针对改写的鲁棒检测已有专门研究。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/10_hu2023radar/record.html",
+          "sha256": "193cd8f2d4011db3f06838834e7a3f443f23abea78fa4de597934c4467e1a170"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/10_hu2023radar/paper.pdf",
+          "sha256": "e84b2fc44bd9915c4d592cc2a038495fa7c89da8b2c6b8ed51d9a46ff37fbfb7"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/30e15e5941ae0cdab7ef58cc8d59a4ca-Abstract-Conference.html"
+    },
+    {
+      "number": 7,
+      "key": "hans2024binoculars",
+      "current_title": "Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text",
+      "resource_kind": "paper",
+      "claim_support_checked": "比较相关模型的交叉熵/困惑度统计以执行零样本检测，并重视低误报工作点。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/11_hans2024binoculars/record.html",
+          "sha256": "602165eb2dbad47d13a4e827ca7d083b37f1c5c9854593fcbddf55df2d3c2e1e"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/11_hans2024binoculars/paper.pdf",
+          "sha256": "827d781add4578b5a49ccf07e69c0816b137767a62a87536f80aff4806269b73"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.mlr.press/v235/hans24a.html"
+    },
+    {
+      "number": 8,
+      "key": "liang2023biased",
+      "current_title": "GPT detectors are biased against non-native English writers",
+      "resource_kind": "paper",
+      "claim_support_checked": "被测历史检测工具在非英语母语作文中产生较多误报，措辞改写会改变判定。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/12_liang2023biased/record.html",
+          "sha256": "4549aaf1be5de07466d99b0db0667b5f656399f27a051ed24047ccce22bb7fd5"
+        },
+        {
+          "path": "references/background-liang-detectgpt/liang/pmc_article.html",
+          "sha256": "9912c3042b3f8112132c8f5108c84b1695a505f0f757a50a962049c4ad72c203"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/"
+    },
+    {
+      "number": 9,
+      "key": "weberwulff2023testing",
+      "current_title": "Testing of detection tools for AI-generated text",
+      "resource_kind": "paper",
+      "claim_support_checked": "对教育场景检测工具实测，检查错误类型、翻译和内容混淆，支持谨慎解读工具输出。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/13_weberwulff2023testing/record.html",
+          "sha256": "03bc8b102f1fb4dc5079fcf13aad2a642a02ce3df26ba052f9bceaa4734b15f0"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/13_weberwulff2023testing/paper.pdf",
+          "sha256": "7e919100822680b1c902370f53df45222d9316673091a69316e40f721ec714c2"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://link.springer.com/article/10.1007/s40979-023-00146-z"
+    },
+    {
+      "number": 10,
+      "key": "he2024mgtbench",
+      "current_title": "MGTBench: Benchmarking Machine-Generated Text Detection",
+      "resource_kind": "paper",
+      "claim_support_checked": "跨检测器、语料和攻击的通用基准已经存在，模块化矩阵不是本项目首次提出。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/01_he2024mgtbench/record.html",
+          "sha256": "53f9ce07df7b2552f75f7a94c455122665a40d101dfa6211cd36ad3aa3404841"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/01_he2024mgtbench/paper.pdf",
+          "sha256": "7edc1550f08b034e0f3b4168e84497ad419a82ae451e108da554c2cde63609a6"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/2303.14822v3"
+    },
+    {
+      "number": 11,
+      "key": "dugan2024raid",
+      "current_title": "RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors",
+      "resource_kind": "paper",
+      "claim_support_checked": "未见生成器、采样设置和攻击条件会改变检测表现；鲁棒性必须按条件检验。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/02_dugan2024raid/record.html",
+          "sha256": "c40f976580b3e95dae22aa482102ed5259a7c3c0e9c3f4c697cbef2ca3a77547"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/02_dugan2024raid/paper.pdf",
+          "sha256": "830c6b045d5c66f0c82f51f758274d38d00757382942da60c315689b97424189"
+        }
+      ],
+      "review_action": "Author spelling Trhlík matched to ACL record",
+      "current_primary_record": "https://aclanthology.org/2024.acl-long.674/"
+    },
+    {
+      "number": 12,
+      "key": "li2024mage",
+      "current_title": "MAGE: Machine-generated Text Detection in the Wild",
+      "resource_kind": "paper",
+      "claim_support_checked": "跨领域、未见生成器和开放来源检测较难，且难度不意味着完全不可检测。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/17_li2024mage/record.html",
+          "sha256": "29e5c44de71eac6f7ce327d2f83299e9b507d7df7a346b4005f1c477b4a25d94"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/17_li2024mage/paper.pdf",
+          "sha256": "88e037fe50932fe7f0881e9ffd2953d0ced5f13f598c0c8c4d99623f95ce9e6a"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/2024.acl-long.3/"
+    },
+    {
+      "number": 13,
+      "key": "macko2023multitude",
+      "current_title": "MULTITuDE: Large-Scale Multilingual Machine-Generated Text Detection Benchmark",
+      "resource_kind": "paper",
+      "claim_support_checked": "以多语言及未见语言/生成器测试刻画泛化，补足英语单任务研究的外部边界。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/18_macko2023multitude/record.html",
+          "sha256": "c2257c00edccaaabcf9c1bae9981f59441f219a6260d1369b009689605274274"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/18_macko2023multitude/paper.pdf",
+          "sha256": "21b718ec7f0f5fcd67fbec6009a27ba2620ef76e527637e14bdd14d8bcd1e691"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/2023.emnlp-main.616/"
+    },
+    {
+      "number": 14,
+      "key": "krishna2023paraphrasing",
+      "current_title": "Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense",
+      "resource_kind": "paper",
+      "claim_support_checked": "DIPPER 在多检测器及固定误报约束下演示改写规避，改写攻击不是新问题。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/15_krishna2023paraphrasing/record.html",
+          "sha256": "144b7fcc82ed9c1d2a000773d14e721d980ff67a6bcfe445d1f5558685c5348c"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/15_krishna2023paraphrasing/paper.pdf",
+          "sha256": "4514adafc86c7c85f1217991d95dec4831c306bdb8e148f6034835057189aa9c"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/575c450013d0e99e4b0ecf82bd1afaa4-Abstract-Conference.html"
+    },
+    {
+      "number": 15,
+      "key": "sadasivan2025reliably",
+      "current_title": "Can AI-Generated Text be Reliably Detected? Stress Testing AI Text Detectors Under Various Attacks",
+      "resource_kind": "paper",
+      "claim_support_checked": "递归改写可降低多种检测器表现；理论将最佳检测器 AUROC 与人类/机器分布的总变差距离联系起来。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/14_sadasivan2025reliably/record.html",
+          "sha256": "d6b3e07c91339588170a0906b9749fa4687a101f23c222bf10851b4cd5b9df6b"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/14_sadasivan2025reliably/paper.pdf",
+          "sha256": "b351d56fbef0c7d918eefe9301487b18e0af173bc764b3b0e20cedd5c66717e3"
+        }
+      ],
+      "review_action": "Complete TMLR published title and official record",
+      "current_primary_record": "https://openreview.net/forum?id=00gsAZdF0t"
+    },
+    {
+      "number": 16,
+      "key": "artemova2025beemo",
+      "current_title": "Beemo: Benchmark of Expert-edited Machine-generated Outputs",
+      "resource_kind": "paper",
+      "claim_support_checked": "区分专家编辑和 LLM 编辑，发现两者对检测的影响不同，支持按编辑来源报告而非假定改写必然降分。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/16_artemova2025beemo/record.html",
+          "sha256": "9306bad1d50e2fd4fc9ec899f79ee3a6d790adaee7ff9c55f707a098bdfc6756"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/16_artemova2025beemo/paper.pdf",
+          "sha256": "16bb4cf9a0d29ab912c721dfcba972a4865fc808b34cad72e607d769616b6bad"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/2025.naacl-long.357/"
+    },
+    {
+      "number": 17,
+      "key": "fawcett2006roc",
+      "current_title": "An introduction to ROC analysis",
+      "resource_kind": "paper",
+      "claim_support_checked": "ROC/AUROC 概括排序与工作点权衡，不能单独给出冻结阈值上的召回/FPR。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/19_fawcett2006roc/paper.pdf",
+          "sha256": "f912f86f834709216519d743a29e6457a24ed4ba5bc115d6f8497d9c44018de6"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://www.sciencedirect.com/science/article/pii/S016786550500303X"
+    },
+    {
+      "number": 18,
+      "key": "ovadia2019uncertainty",
+      "current_title": "Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift",
+      "resource_kind": "paper",
+      "claim_support_checked": "一般分类研究表明分布转移会损害不确定性和校准，支持另行检验迁移后的工作点。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/20_ovadia2019uncertainty/record.html",
+          "sha256": "4b1088a9b9730ea1a3197d48f6d48e113fb1dd380e15d4ed0703d2eca9d1ec08"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/20_ovadia2019uncertainty/paper.pdf",
+          "sha256": "b35489681c8bc2b3bae1f9122a97a0b7acd4e2bff604591cb36b7e6bbba612ec"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html"
+    },
+    {
+      "number": 19,
+      "key": "shen2022parascore",
+      "current_title": "On the Evaluation Metrics for Paraphrase Generation",
+      "resource_kind": "paper",
+      "claim_support_checked": "常用改写评估指标与人类判断的对齐有限，词汇差异需要显式建模。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/21_shen2022parascore/record.html",
+          "sha256": "711533d877e4852527854dace78447c56652a868a51d4516d56daf11059a9de6"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/21_shen2022parascore/paper.pdf",
+          "sha256": "ff4883a6434add828c0007a808adf42eba5841b4ebd167a2d54fa029b047ec74"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/2022.emnlp-main.208/"
+    },
+    {
+      "number": 20,
+      "key": "kryscinski2020factcc",
+      "current_title": "Evaluating the Factual Consistency of Abstractive Text Summarization",
+      "resource_kind": "paper",
+      "claim_support_checked": "摘要评估显示常用质量指标未覆盖源文事实一致性，应单独检查内容保真。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/22_kryscinski2020factcc/record.html",
+          "sha256": "ed337e059919a24662b940f1e505f3915677b7589bf640412202061001dc5bbf"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/22_kryscinski2020factcc/paper.pdf",
+          "sha256": "8aca9a3d0abab0078c4f1736ccd00376ea4bc04ee16077f8f0e3db064e10b776"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/2020.emnlp-main.750/"
+    },
+    {
+      "number": 21,
+      "key": "pineau2021reproducibility",
+      "current_title": "Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)",
+      "resource_kind": "paper",
+      "claim_support_checked": "代码、数据与复现清单提高可核查性，支持记录可重用证据链的研究动机。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/23_pineau2021reproducibility/record.html",
+          "sha256": "31455f7b094e852992ceb4b0cd1f0829f1031cd3036150fed7467213777dc4b4"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/23_pineau2021reproducibility/paper.pdf",
+          "sha256": "09e3ba1d1c3dc7111bc3dc112f40c5d0f3d9dbc4b8198ef8bdc48eb852f4da29"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://www.jmlr.org/papers/v22/20-303.html"
+    },
+    {
+      "number": 22,
+      "key": "gebru2021datasheets",
+      "current_title": "Datasheets for Datasets",
+      "resource_kind": "paper",
+      "claim_support_checked": "记录数据动机、组成、采集和适用范围有助透明度与可问责性。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/24_gebru2021datasheets/record.html",
+          "sha256": "a797ae3b75d7bd60adb85a2175ed4bcac98b8fec91082a37edf5d4f43da2584e"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/24_gebru2021datasheets/paper.pdf",
+          "sha256": "c7f595988ee2c109631d5173fdae37ff1774c68ec17add51bd012f2a6e8792d0"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/1803.09010"
+    },
+    {
+      "number": 23,
+      "key": "mgteval91cd8d4",
+      "current_title": "MGT-Eval",
+      "resource_kind": "software",
+      "claim_support_checked": "为公平的软件功能比较保留已检查版本，沿用 E7 的组件核对边界。",
+      "archived_primary_sources": [
+        {
+          "path": "references/joss_scope/mgteval-source-91cd8d4/manifest.json",
+          "sha256": "7f7ade83f86340db10c68b76f6b68d2571471d7c1c3b79f6ec4c70d360b868f1"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://github.com/Liyuuuu111/MGT-Eval/tree/91cd8d492b7243a5855cccec37e461bfdc1e9d7e"
+    },
+    {
+      "number": 24,
+      "key": "wilson1927inference",
+      "current_title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "resource_kind": "paper",
+      "claim_support_checked": "Wilson 二项比例区间的原始方法来源，用于 FPR/Recall 的分子分母区间。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/26_wilson1927inference/record_jstor.html",
+          "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1927.10502953"
+    },
+    {
+      "number": 25,
+      "key": "dror2018hitchhiker",
+      "current_title": "The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing",
+      "resource_kind": "paper",
+      "claim_support_checked": "显著性方法须服从任务、指标与配对结构；为配对重采样选择提供方法学来源。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/25_dror2018hitchhiker/record.html",
+          "sha256": "b928545a6b51774770538955a0df0f9f7535197c195390d4d35f507abe585949"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/25_dror2018hitchhiker/paper.pdf",
+          "sha256": "e3b6e07cf7e404443e4b516db9b2a72c5d24a38285a9a6691ed2e3b01b02235b"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/P18-1128/"
+    },
+    {
+      "number": 26,
+      "key": "crossley2025asap2",
+      "current_title": "A large-scale corpus for assessing source-based writing quality: ASAP 2.0",
+      "resource_kind": "paper",
+      "claim_support_checked": "提供同源写作任务、阅读材料和人类作文的语料出处。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/04_crossley2025asap2/record.html",
+          "sha256": "8627a5dac7e16634bca25701f845d8bc552affb35278c208415e5b50c7cec1e1"
+        },
+        {
+          "path": "references/essay_sources/asap2/asap_2_paper_preprint.pdf",
+          "sha256": "67331d12785d4342b6f536b21a54af6a801dfee7651dd360399e20eb2b7148f7"
+        }
+      ],
+      "review_action": "Published Assessing Writing65 (2025),100954; DOI10.1016/j.asw.2025.100954",
+      "current_primary_record": "https://doi.org/10.1016/j.asw.2025.100954"
+    },
+    {
+      "number": 27,
+      "key": "yang2025qwen3",
+      "current_title": "Qwen3 Technical Report",
+      "resource_kind": "paper",
+      "claim_support_checked": "Qwen3 系列技术报告，为 Qwen3-8B 家族归属和设计提供出处。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/30_yang2025qwen3/record.html",
+          "sha256": "2d65e4e15e6de89bd7eca7329348dd74ec866b1c344e3a5246b16ba91292e86a"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/2505.09388"
+    },
+    {
+      "number": 28,
+      "key": "jiang2023mistral",
+      "current_title": "Mistral 7B",
+      "resource_kind": "paper",
+      "claim_support_checked": "Mistral 7B 家族的架构和原始模型报告。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/29_jiang2023mistral/record.html",
+          "sha256": "0149ce291b37bc49e1fa0e338f8d5dc94780dcadf1a3a8ec9e09ea894e5d6279"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/2310.06825"
+    },
+    {
+      "number": 29,
+      "key": "gemmateam2024gemma2",
+      "current_title": "Gemma 2: Improving Open Language Models at a Practical Size",
+      "resource_kind": "paper",
+      "claim_support_checked": "Gemma 2 模型家族及蒸馏/注意力设计的来源。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/31_gemmateam2024gemma2/record.html",
+          "sha256": "85af21e44e8bda480e40b99792401633c5f894f6f080c4c7c183f600b878b07b"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/2408.00118"
+    },
+    {
+      "number": 30,
+      "key": "desklibdetector101",
+      "current_title": "ai-text-detector-v1.01",
+      "resource_kind": "model_card",
+      "claim_support_checked": "检测器检查点、DeBERTa 基座、用法及许可的一手资源。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/33_desklibdetector101/model_info.json",
+          "sha256": "204bd0df7ee8cc3a409b47c2e6812b59fe8a8b9a6d13b649a6fb0a6c885507b9"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/33_desklibdetector101/README.md",
+          "sha256": "a9d2aee79852340b6420838fe2af0864f16245c950a128c428f842bca41181ff"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://huggingface.co/desklib/ai-text-detector-v1.01"
+    },
+    {
+      "number": 31,
+      "key": "dubey2024llama3v2",
+      "current_title": "The Llama 3 Herd of Models",
+      "resource_kind": "paper",
+      "claim_support_checked": "Llama 3.1 模型系列技术背景；固定 2024 v2 版本以使作者首位与版本一致。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/32_dubey2024llama3v2/record.html",
+          "sha256": "c468d4dec570e9991a968088205e852f7b504e3f372f6d7d4d35d9bee2be96b3"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://arxiv.org/abs/2407.21783v2"
+    },
+    {
+      "number": 32,
+      "key": "wang2020minilm",
+      "current_title": "MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers",
+      "resource_kind": "paper",
+      "claim_support_checked": "MiniLM 架构与蒸馏方法的来源。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/27_wang2020minilm/record.html",
+          "sha256": "b154fcb2f0cf219ed515f3e7d79b808674d9f90f5d092631a43d53fee14fd18d"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"
+    },
+    {
+      "number": 33,
+      "key": "reimers2019sbert",
+      "current_title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "resource_kind": "paper",
+      "claim_support_checked": "句向量和余弦相似度用作语义相似性代理的方法出处。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/34_reimers2019sbert/record.html",
+          "sha256": "202d7704c7975af191402ddba12affadde0453c9e2606e0ecf702a5ef947b151"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://aclanthology.org/D19-1410/"
+    },
+    {
+      "number": 34,
+      "key": "allminilml6v2",
+      "current_title": "all-MiniLM-L6-v2",
+      "resource_kind": "model_card",
+      "claim_support_checked": "实际使用的句向量检查点、训练用途和默认 256 word-piece 截断说明的一手出处。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/35_allminilml6v2/model_info.json",
+          "sha256": "32958b4070f54556ed108741f21e13cc9ca79ee1139d2a414ac6f3623633ae1a"
+        },
+        {
+          "path": "references/zenodo-v2-literature/sources/35_allminilml6v2/README.md",
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    {
+      "number": 35,
+      "key": "biderman2023pythia",
+      "current_title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+      "resource_kind": "paper",
+      "claim_support_checked": "Pythia 模型系列和公开检查点的来源。",
+      "archived_primary_sources": [
+        {
+          "path": "references/zenodo-v2-literature/sources/28_biderman2023pythia/record.html",
+          "sha256": "f2ef1680b9bbb2e2ff09733e4acb50c652f51b08eb31f08b5be9d1c7168241f1"
+        }
+      ],
+      "review_action": "Retained; claim scope checked against archived primary source",
+      "current_primary_record": "https://proceedings.mlr.press/v202/biderman23a.html"
+    }
+  ],
+  "access_limits": [
+    "Some publisher pages returned403,429 or a challenge; existing primary snapshots and indexed publisher records were used.",
+    "The35 entries include three software/model resources; they are not all peer-reviewed papers."
+  ]
+}

@@ -1,0 +1,16 @@
+W1121 14:38:36.195000 3087 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 16717.49it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 3174.76it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (755 > 512). Running this sequence through the model will result in indexing errors
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/pilot_quality.py", line 178, in <module>
+    main()
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/pilot_quality.py", line 147, in main
+    va, detail_a = embedding(before, sem_tokenizer, sem_model, torch, settings['semantic'])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/pilot_quality.py", line 63, in embedding
+    encoded = tokenizer.prepare_for_model(ids[begin:end], add_special_tokens=True, truncation=False,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1317, in __getattr__
+    raise AttributeError(f"{self.__class__.__name__} has no attribute {key}")
+AttributeError: BertTokenizer has no attribute prepare_for_model

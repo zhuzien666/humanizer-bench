@@ -1,0 +1,84 @@
+{
+  "kind": "same_output_three_axis_quality_api_amendment",
+  "utc_timestamp": "2026-11-21T22:41:27.619371+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "source_registration": {
+    "path": "results/v3_expansion/registrations/pilot3_registration.json",
+    "sha256": "3d16c5c106d2815cd0a7fee1379ee138b9623de271028279a50c29e02008c299"
+  },
+  "technical_amendment": {
+    "path": "results/v3_expansion/registrations/pilot_quality_api_amendment.json",
+    "sha256": "1d14e9bc9f754a78f90b339b72a5c7a4264bc8afa9cb3d3896ba15ffc7ae80d2"
+  },
+  "previous_failed_audit": {
+    "path": "results/v3_expansion/pilot/quality_summary.json",
+    "sha256": "8b8011774b8c99a2a8d1de903095df51d018e59b4359bfb47752ab7061ab404f"
+  },
+  "rewrite_archive": {
+    "path": "results/v3_expansion/pilot/rewrites3.jsonl",
+    "sha256": "c1d04891af25a3cdae4a600943d30fa4610863a74aed9d49041a19d06d5b7628"
+  },
+  "task_id": "asap2:23337",
+  "actual_corpus_size": 3,
+  "models": {
+    "semantic": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "max_total_tokens": 256,
+      "content_tokens_per_chunk": 254,
+      "aggregation": "Attention-mask token mean pooling per chunk, L2 normalize chunks, content-token-weighted mean then L2 document normalization; cosine on whole-document vectors.",
+      "truncation": false,
+      "overlap_tokens": 0,
+      "dtype": "float32",
+      "device": "cpu"
+    },
+    "fluency": {
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "context_tokens": 2048,
+      "stride_tokens": 512,
+      "dtype": "float32",
+      "device": "cpu",
+      "score": "Mean causal negative log likelihood over every token after the first, once; exp(mean NLL). Delta=rewrite minus clean. Sliding context if needed, no silent truncation."
+    },
+    "edit": {
+      "tokens": "whitespace split",
+      "dissimilarity": "1-SequenceMatcher(...,autojunk=False).ratio()",
+      "format_only": "Remove literal ** from both strings then compare whitespace tokens; exact unchanged counted separately.",
+      "effective_edit": "Not unchanged/format_only, token_dissimilarity>=0.15, word_count_ratio in[0.8,1.2]. Engineering coverage only, not fidelity.",
+      "pilot_gate": "3/3 technically complete effective edits; no automatic rerun or prompt tuning on these outputs."
+    },
+    "semantic_scope": "Descriptive similarity/PPL and numeric/negation surface checks only, not proof of meaning or fluency. No filtering or regeneration based on audit scores."
+  },
+  "detectors": [],
+  "attacks": [
+    "instruct_paraphrase_v2"
+  ],
+  "additional_rewrite_generations": 0,
+  "scope": "Original audit failure remains failed. Only BERT input packaging API is adapted; same CLS/content/SEP, masks, chunk budgets, pooling, models, scores and edit thresholds. No new text generation or quality filtering.",
+  "native_special_token_fixture": "exact match",
+  "archive": {
+    "path": "results/v3_expansion/pilot/quality3_compat.jsonl",
+    "sha256": "49c53dc22963fd020b747ab6ce3e252f5f1cc2e58e6e061d6e6d56a88e8c85e2"
+  },
+  "effective_edits": 1,
+  "unchanged": 0,
+  "format_only": 0,
+  "engineering_gate_passed": false,
+  "network_guard": {
+    "python_socket_attempts": 0
+  },
+  "wall_clock_seconds": 6.155098416958936
+}

@@ -31,11 +31,13 @@ rather than a change to the framework.
 
 Two conventions that are easy to miss:
 
-- **`0.5` means "I don't know."** Detectors return `0.5` when there is too little signal
-  (e.g. a one-token input). Returning `0` or `1` would be claiming certainty from no
-  evidence — the wrong failure mode for a tool that can falsely accuse a human writer.
-  Ties go to "not AI": `predict()` uses a strict `>` comparison, so a score exactly at
-  the threshold never counts as AI.
+- **Input status is explicit in checked calls.** Use `ValidatedDetector` or
+  `score_checked` for new evaluations. Blank, too-short, or otherwise unscorable
+  inputs raise `UnscorableInputError` rather than returning a placeholder score.
+  A successful score of `0.5` is valid. A score equal to the decision threshold
+  receives the negative tie-break under the strict `>` rule. Legacy scoring and
+  frozen experiment replay retain their historical numeric conventions.
+  See [input validation](input_validation.md) for the interface and its scope.
 - **Attacks only touch AI-labeled texts.** This is the realistic threat model: an
   adversary launders machine text. Human texts pass through untouched, which keeps the
   false-positive rate meaningful before and after an attack.
@@ -106,6 +108,9 @@ and averages chunk scores by character count, retaining neutral chunks. Archives
 include spans,text,token counts,native details and neutral-character fraction.
 Cross-chunk context is not available to the native model; these adapted scores
 are not claimed to be its published native document-level method.
+Checked full-document calls require every chunk to be scorable and report the
+failing span explicitly. They do not substitute a score for an unscorable tail.
+The historical aggregation path remains available for archive compatibility.
 
 Paired condition differences use shared bootstrap indices. Corpus-specific
 strata can preserve their original group sizes; independent generator responses

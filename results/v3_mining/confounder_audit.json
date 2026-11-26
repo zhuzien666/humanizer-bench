@@ -1,0 +1,5199 @@
+{
+  "feature_definitions": {
+    "word_count": "len(text.split()), whitespace tokens, including punctuation-only tokens.",
+    "character_count": "len(text), Unicode code points including whitespace.",
+    "paragraph_count": "Nonempty spans separated by blank lines (newline, optional horizontal whitespace, newline).",
+    "chunk_count_fast": "len(saved clean Fast chunks), tokenizer-specific, no retokenization.",
+    "chunk_count_hc3": "len(saved clean HC3 chunks), tokenizer-specific, no retokenization.",
+    "mean_sentence_words": "Mean whitespace-word count over nonempty re.split(r\"[.!?]+(?:\\s+|$)\", text.strip()); heuristic, abbreviations/decimals may be missegmented.",
+    "sentence_words_std": "Population standard deviation of the same sentence word counts;0 if fewer than2.",
+    "sentence_words_cv": "Population standard deviation / mean sentence words;0 if no words.",
+    "markdown_emphasis_count": "Count nonoverlapping literal ** occurrences.",
+    "heading_list_marker_count": "Number of lines matching optional whitespace then #{1,6}+space, [-*+]+space, or digits+[.)]+space.",
+    "quote_frequency_per_1000_chars": "1000 * count ASCII double quotes and curly single/double quotation marks / Unicode characters. Curly apostrophes are included; ASCII apostrophes excluded.",
+    "dash_frequency_per_1000_chars": "1000 * count en/em dashes / Unicode characters; ordinary hyphens excluded.",
+    "type_token_ratio": "Distinct lowercased lexical tokens / lexical tokens, token regex [A-Za-z]+(?:[apostrophe][A-Za-z]+)*, straight/curly apostrophes. Length-sensitive.",
+    "orthographic_anomaly_proxy_rate": "Fraction of lowercase lexical tokens containing a letter repeated>=3 consecutively OR >=5 consecutive consonants [b-df-hj-np-tv-z]. A coarse character proxy, NOT a dictionary spelling error rate; may flag names and miss ordinary misspellings.",
+    "all_caps_token_rate": "Fraction of lexical tokens length>=2 with all letters uppercase; denominator all lexical tokens.",
+    "punctuation_anomaly_rate": "Fraction of whitespace tokens containing repeated [!?.,;:] of length>=2; ellipses count, not a grammar measure."
+  },
+  "records": [
+    {
+      "group": "Human",
+      "row_id": 0,
+      "source": "ASAP2:5032086",
+      "text_sha256": "f3c61038dcf2a14f44e7609769f9186bca96b75673438fbe88ed684dacd03386",
+      "features": {
+        "word_count": 912,
+        "character_count": 5198,
+        "paragraph_count": 5,
+        "chunk_count_fast": 3,
+        "chunk_count_hc3": 3,
+        "mean_sentence_words": 20.727272727272727,
+        "sentence_words_std": 8.21684421938373,
+        "sentence_words_cv": 0.3964266947948291,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.9238168526356292,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.42367256637168144,
+        "orthographic_anomaly_proxy_rate": 0.0022123893805309734,
+        "all_caps_token_rate": 0.0011061946902654867,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.10407646043012414,
+        "hc3_roberta_fulltext_charmean": 0.0012023138811759577
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 1,
+      "source": "ASAP2:5375997",
+      "text_sha256": "e08fd792a715ba598fb31100b662f4cba716684ff878e90d70a2bc37b9dba191",
+      "features": {
+        "word_count": 626,
+        "character_count": 3651,
+        "paragraph_count": 4,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 29.761904761904763,
+        "sentence_words_std": 22.2922253410824,
+        "sentence_words_cv": 0.7490187714603687,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.4650780608052587,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4886731391585761,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.003194888178913738
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.18725321612111903,
+        "hc3_roberta_fulltext_charmean": 0.00027819347790228387
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 2,
+      "source": "ASAP2:5178974",
+      "text_sha256": "ce0025cc995dc2d7a6df2743dca60a849b4dff1218ac16dee93b2e36694ad2ad",
+      "features": {
+        "word_count": 469,
+        "character_count": 2820,
+        "paragraph_count": 9,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 15.633333333333333,
+        "sentence_words_std": 9.375440730381099,
+        "sentence_words_cv": 0.5997083622845053,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 2,
+        "quote_frequency_per_1000_chars": 4.25531914893617,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5119825708061002,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.02573981888270239,
+        "hc3_roberta_fulltext_charmean": 0.0006134222740066364
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 3,
+      "source": "ASAP2:5026142",
+      "text_sha256": "c5da3fd893818933de02bbb970c3f88467ce5d4627a21880a1166cb857ca6d7c",
+      "features": {
+        "word_count": 551,
+        "character_count": 3125,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.04,
+        "sentence_words_std": 9.889307356938604,
+        "sentence_words_cv": 0.44869815594095297,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.64,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44101633393829404,
+        "orthographic_anomaly_proxy_rate": 0.003629764065335753,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.1434925232542214,
+        "hc3_roberta_fulltext_charmean": 0.005595207628794015
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 4,
+      "source": "ASAP2:5177135",
+      "text_sha256": "5996ab179faae619742025010a369845c6840b1ea84214b4e1be3a3109605850",
+      "features": {
+        "word_count": 525,
+        "character_count": 2861,
+        "paragraph_count": 9,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18.103448275862068,
+        "sentence_words_std": 5.856589731388683,
+        "sentence_words_cv": 0.32350686135289874,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44696969696969696,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.001893939393939394,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.20429158127790362,
+        "hc3_roberta_fulltext_charmean": 0.0002726719148737977
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 5,
+      "source": "ASAP2:5022721",
+      "text_sha256": "838be486a276ca7274be99b17a556ce0588df72cd4582e8d0259b2ada2b80e38",
+      "features": {
+        "word_count": 639,
+        "character_count": 3670,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.576923076923077,
+        "sentence_words_std": 10.496054485534724,
+        "sentence_words_cv": 0.42706950958357254,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.1798365122615806,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4507936507936508,
+        "orthographic_anomaly_proxy_rate": 0.0015873015873015873,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.001564945226917058
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.07753000076602998,
+        "hc3_roberta_fulltext_charmean": 0.0003241501584248135
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 6,
+      "source": "ASAP2:5147747",
+      "text_sha256": "7adf7b416f15cfdab270c49d5ba908c2fbabb37c9d33443f4340d0e371001bf9",
+      "features": {
+        "word_count": 532,
+        "character_count": 3067,
+        "paragraph_count": 4,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 26.6,
+        "sentence_words_std": 10.350845376103345,
+        "sentence_words_cv": 0.38912952541741896,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.3042060645582,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4338919925512104,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0018796992481203006
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.3001323015361904,
+        "hc3_roberta_fulltext_charmean": 0.0033642353458224667
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 7,
+      "source": "ASAP2:5075064",
+      "text_sha256": "7269b98fa11845d26788ea1b54116ce25b727a36b1769d201155e33f5ee80d5e",
+      "features": {
+        "word_count": 359,
+        "character_count": 2110,
+        "paragraph_count": 4,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 25.642857142857142,
+        "sentence_words_std": 10.258147583103623,
+        "sentence_words_cv": 0.4000391815137903,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 4.739336492890995,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.003655978989469316,
+        "hc3_roberta_fulltext_charmean": 0.00031367657356895506
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 8,
+      "source": "ASAP2:5352149",
+      "text_sha256": "f688ddafd385067b1b3d404445b82de03f9017a43f8d4c3ed0f8dd539a4e6dee",
+      "features": {
+        "word_count": 387,
+        "character_count": 2330,
+        "paragraph_count": 4,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 27.642857142857142,
+        "sentence_words_std": 14.459831765752932,
+        "sentence_words_cv": 0.5230946892003645,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 4.291845493562231,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5758354755784062,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.002583979328165375
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.018841986800300185,
+        "hc3_roberta_fulltext_charmean": 0.00039207993540912867
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 9,
+      "source": "ASAP2:5077360",
+      "text_sha256": "12f1cc34adc840dab7680e12c3ad6b7dbb78dda44c4eccaeca4035949ab34dc0",
+      "features": {
+        "word_count": 1048,
+        "character_count": 5973,
+        "paragraph_count": 5,
+        "chunk_count_fast": 3,
+        "chunk_count_hc3": 3,
+        "mean_sentence_words": 32.75,
+        "sentence_words_std": 13.45362404707371,
+        "sentence_words_cv": 0.41079768082667817,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.37387836490528414,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0019083969465648854
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.28582151367929437,
+        "hc3_roberta_fulltext_charmean": 0.00026471225458409974
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 10,
+      "source": "ASAP2:5177326",
+      "text_sha256": "5a8a8ccd00f7e881362d82c989c7387c06b92adc54ace923ffec26ed31533deb",
+      "features": {
+        "word_count": 482,
+        "character_count": 2792,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.083333333333332,
+        "sentence_words_std": 10.339715770862476,
+        "sentence_words_cv": 0.514840619296057,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 3.5816618911174785,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5550935550935551,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.002079002079002079,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.060379517076153195,
+        "hc3_roberta_fulltext_charmean": 0.0008165135655757627
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 11,
+      "source": "ASAP2:5420548",
+      "text_sha256": "84e7fda770be79086b639b9f77bf473784a7a13bd7daf6177f81374903e6c4e6",
+      "features": {
+        "word_count": 388,
+        "character_count": 2413,
+        "paragraph_count": 4,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 16.869565217391305,
+        "sentence_words_std": 5.825762482852889,
+        "sentence_words_cv": 0.3453415904783929,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 5.801906340654787,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.46965699208443273,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.007731958762886598
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.0803378751341152,
+        "hc3_roberta_fulltext_charmean": 0.0015753860012674454
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 12,
+      "source": "ASAP2:5341507",
+      "text_sha256": "fbc86ef395375e1e66a229175f90ec138c868daf4d1da9effa2fef71190e2160",
+      "features": {
+        "word_count": 1268,
+        "character_count": 6980,
+        "paragraph_count": 5,
+        "chunk_count_fast": 4,
+        "chunk_count_hc3": 4,
+        "mean_sentence_words": 22.642857142857142,
+        "sentence_words_std": 12.17495757022318,
+        "sentence_words_cv": 0.5376952870130111,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 3.151862464183381,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.34006462035541196,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.008077544426494346,
+        "punctuation_anomaly_rate": 0.00473186119873817
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.18565771077806978,
+        "hc3_roberta_fulltext_charmean": 0.000466614792746876
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 13,
+      "source": "ASAP2:5083475",
+      "text_sha256": "641b2199b6ac04bd0c1566b2142b34110df820e6e53f2c5029c87ec5044546c3",
+      "features": {
+        "word_count": 712,
+        "character_count": 4273,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 29.666666666666668,
+        "sentence_words_std": 15.736546282106785,
+        "sentence_words_cv": 0.5304453802957343,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 6.552773227240815,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4610027855153203,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0014044943820224719
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.31205420918853155,
+        "hc3_roberta_fulltext_charmean": 0.0063532266677615535
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 14,
+      "source": "ASAP2:5205788",
+      "text_sha256": "f4dd183a9b93f644064eca3d93b5d2124a4eeb13dcfc8062cb879f955f31c839",
+      "features": {
+        "word_count": 287,
+        "character_count": 1641,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 22.076923076923077,
+        "sentence_words_std": 10.615384615384615,
+        "sentence_words_cv": 0.4808362369337979,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.218769043266301,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.6118881118881119,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.015029732515353535,
+        "hc3_roberta_fulltext_charmean": 0.00034379519638605416
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 15,
+      "source": "ASAP2:5028502",
+      "text_sha256": "05b421cc30e791614d7cf71a6c8faf4efa6409de9005b1121d9f7803afb9bd9e",
+      "features": {
+        "word_count": 657,
+        "character_count": 3671,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18.771428571428572,
+        "sentence_words_std": 5.880163818348282,
+        "sentence_words_cv": 0.3132507361372753,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 3.2688640697357667,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4230171073094868,
+        "orthographic_anomaly_proxy_rate": 0.0015552099533437014,
+        "all_caps_token_rate": 0.0015552099533437014,
+        "punctuation_anomaly_rate": 0.0030441400304414
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.38595270587105956,
+        "hc3_roberta_fulltext_charmean": 0.003181180948185047
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 16,
+      "source": "ASAP2:5380146",
+      "text_sha256": "648f39fd140e3c9a3fc56b3cf6804a7f62371939ae6b93066a0cc96274f5f126",
+      "features": {
+        "word_count": 346,
+        "character_count": 2006,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 16.476190476190474,
+        "sentence_words_std": 7.122192329807335,
+        "sentence_words_cv": 0.43227178880333544,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.991026919242273,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.48672566371681414,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.594535679559712,
+        "hc3_roberta_fulltext_charmean": 0.0011072800261899829
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 17,
+      "source": "ASAP2:5030036",
+      "text_sha256": "f88b0ff5faf3735c5e5e52cbb6d86dcf1de82af850c894937f329c652e0b7950",
+      "features": {
+        "word_count": 366,
+        "character_count": 2006,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 19.263157894736842,
+        "sentence_words_std": 6.128811211793531,
+        "sentence_words_cv": 0.31816233066687727,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44598337950138506,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8871816609464181,
+        "hc3_roberta_fulltext_charmean": 0.0003274016489740461
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 18,
+      "source": "ASAP2:5348763",
+      "text_sha256": "93a47c593aa44d98bd7e0c1b28906497fc81ddb30f7878e765d2cda0975a6588",
+      "features": {
+        "word_count": 332,
+        "character_count": 1843,
+        "paragraph_count": 4,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 15.80952380952381,
+        "sentence_words_std": 4.972486659888234,
+        "sentence_words_cv": 0.31452475860738827,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 4.3407487791644055,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5317220543806647,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.7904582576891763,
+        "hc3_roberta_fulltext_charmean": 0.00030677494942210615
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 19,
+      "source": "ASAP2:5026224",
+      "text_sha256": "1893ce56d1392a7d5c8f16a8b547e4262c19b4f2f88d64a912360ee25e11c8c8",
+      "features": {
+        "word_count": 659,
+        "character_count": 3847,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 16.073170731707318,
+        "sentence_words_std": 8.463379489629709,
+        "sentence_words_cv": 0.5265532004170228,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.5596568754873927,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4322678843226788,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.31843054519679265,
+        "hc3_roberta_fulltext_charmean": 0.0002588982416082281
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 20,
+      "source": "ASAP2:5368053",
+      "text_sha256": "319386b94b71e58e12d7b2812f95b127c815efd38d5471de2a18877de6d36480",
+      "features": {
+        "word_count": 845,
+        "character_count": 4791,
+        "paragraph_count": 21,
+        "chunk_count_fast": 3,
+        "chunk_count_hc3": 3,
+        "mean_sentence_words": 24.142857142857142,
+        "sentence_words_std": 11.344332397766754,
+        "sentence_words_cv": 0.4698835904400431,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.6697975370486329,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.447242206235012,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.002398081534772182,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.1026844224691581,
+        "hc3_roberta_fulltext_charmean": 0.00035798912015746467
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 21,
+      "source": "ASAP2:5027997",
+      "text_sha256": "6aac95ecfb4138edb27b1cad37345099b77d08a815eed0937413ac9e07184a34",
+      "features": {
+        "word_count": 934,
+        "character_count": 5005,
+        "paragraph_count": 5,
+        "chunk_count_fast": 3,
+        "chunk_count_hc3": 3,
+        "mean_sentence_words": 25.243243243243242,
+        "sentence_words_std": 13.62113898758878,
+        "sentence_words_cv": 0.5395954416924892,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.797202797202797,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4040948275862069,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.005387931034482759,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.18811590979515289,
+        "hc3_roberta_fulltext_charmean": 0.00034883098676102934
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 22,
+      "source": "ASAP2:5054463",
+      "text_sha256": "500755a6d4331aa43f3f74f771482d7c9f8903799b5b47499a83b455c8eebf2f",
+      "features": {
+        "word_count": 285,
+        "character_count": 1580,
+        "paragraph_count": 3,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 21.923076923076923,
+        "sentence_words_std": 13.40184567347428,
+        "sentence_words_cv": 0.6113122587900549,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5266903914590747,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.3418227317407841,
+        "hc3_roberta_fulltext_charmean": 0.0007994967745617032
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 23,
+      "source": "ASAP2:5365801",
+      "text_sha256": "e2ddf58e7a612672e9423d13fdc67895de7a4da4444d1d8855df56da0495c606",
+      "features": {
+        "word_count": 1164,
+        "character_count": 6253,
+        "paragraph_count": 15,
+        "chunk_count_fast": 3,
+        "chunk_count_hc3": 3,
+        "mean_sentence_words": 21.962264150943398,
+        "sentence_words_std": 11.053834413947904,
+        "sentence_words_cv": 0.5033103298447069,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 4.477850631696786,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.3350877192982456,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0008771929824561404,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.2342104754532798,
+        "hc3_roberta_fulltext_charmean": 0.0017984201369707186
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 24,
+      "source": "ASAP2:5189173",
+      "text_sha256": "8f8cd227691ec27e862063eeb50fe11ee9fee69788329791cc8b6c90f148386f",
+      "features": {
+        "word_count": 465,
+        "character_count": 2759,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18.6,
+        "sentence_words_std": 9.10823802938856,
+        "sentence_words_cv": 0.4896902166337935,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.812250815512867,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.47751605995717344,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.004301075268817204
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.060316505952553834,
+        "hc3_roberta_fulltext_charmean": 0.0004418428169572527
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 25,
+      "source": "ASAP2:5028018",
+      "text_sha256": "104a45db94e93c0ee8c61a527b9c8d1b96cb88606b13d12a87bb7526cb02a58c",
+      "features": {
+        "word_count": 483,
+        "character_count": 2698,
+        "paragraph_count": 12,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 13.8,
+        "sentence_words_std": 9.64157663455516,
+        "sentence_words_cv": 0.6986649735184898,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.223869532987398,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4372384937238494,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.3335821867241939,
+        "hc3_roberta_fulltext_charmean": 0.0003766633497143414
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 26,
+      "source": "ASAP2:5358167",
+      "text_sha256": "fd033b9de0d1f2b1c5a667841be7d80647ae2076be95dd47e6dae05896c49529",
+      "features": {
+        "word_count": 515,
+        "character_count": 3088,
+        "paragraph_count": 4,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.40909090909091,
+        "sentence_words_std": 9.393707230757732,
+        "sentence_words_cv": 0.4012845807313982,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5176470588235295,
+        "orthographic_anomaly_proxy_rate": 0.0058823529411764705,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.011632269307833877,
+        "hc3_roberta_fulltext_charmean": 0.0003255833582226531
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 27,
+      "source": "ASAP2:5416152",
+      "text_sha256": "306a5a0607709ee5cd65c221588630b798222b17ff82c8e8bca73add1a99fba7",
+      "features": {
+        "word_count": 342,
+        "character_count": 1761,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 14.869565217391305,
+        "sentence_words_std": 5.49548706411303,
+        "sentence_words_cv": 0.3695795393994143,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4252199413489736,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.31822929872792416,
+        "hc3_roberta_fulltext_charmean": 0.0002922773128375411
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 28,
+      "source": "ASAP2:5148602",
+      "text_sha256": "3a19164e17604c3327dd74361bb9429f590dc086e92bd8b5206fa21264311795",
+      "features": {
+        "word_count": 376,
+        "character_count": 1875,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 62.666666666666664,
+        "sentence_words_std": 18.080068829760823,
+        "sentence_words_cv": 0.28851173664511953,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.0666666666666667,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5053475935828877,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0026595744680851063
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.05420411856225341,
+        "hc3_roberta_fulltext_charmean": 0.0002520811976864934
+      }
+    },
+    {
+      "group": "Human",
+      "row_id": 29,
+      "source": "ASAP2:5420707",
+      "text_sha256": "5e26e2c6784e8ac80f19d347837a2457c3b64a1fa4c940b7f15a1011da557e80",
+      "features": {
+        "word_count": 469,
+        "character_count": 2403,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 12.342105263157896,
+        "sentence_words_std": 6.379557466047616,
+        "sentence_words_cv": 0.5168937818972481,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.4161464835622139,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44325481798715205,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0021413276231263384,
+        "punctuation_anomaly_rate": 0.0021321961620469083
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.5575831961307702,
+        "hc3_roberta_fulltext_charmean": 0.0003052240586670056
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 30,
+      "source": "generated:qwen:4fdd8cda895b3f74da30b43e585cf2ca768d35ddc845a2bdfc95222aed69da99",
+      "text_sha256": "7c3ba81c658f8880e6cfea24c4c3ad6d87011dbdbe691eda1d6ccc6280b18d15",
+      "features": {
+        "word_count": 515,
+        "character_count": 3498,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.40909090909091,
+        "sentence_words_std": 7.802441872487979,
+        "sentence_words_cv": 0.3333081964946321,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.429388221841052,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5057471264367817,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9605322709513638,
+        "hc3_roberta_fulltext_charmean": 0.15258521209654635
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 31,
+      "source": "generated:qwen:fd1455f648530c82e247a8d07d10fa799805bf1760a3f8bb09938f2a45f6e159",
+      "text_sha256": "aff170d7c39ebd9cb99a37eb387e2a4610ffac68cafc5b8f0b4e87a7799f596b",
+      "features": {
+        "word_count": 591,
+        "character_count": 4030,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 21.107142857142858,
+        "sentence_words_std": 6.56472872747276,
+        "sentence_words_cv": 0.311019296733058,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.24813895781637718,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.49335548172757476,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8316474316389112,
+        "hc3_roberta_fulltext_charmean": 0.32483553954564204
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 32,
+      "source": "generated:qwen:bde6327c59c36f1d0d7e7e8d04a6c30debb9d6c32c052843448a27ee2e7d339f",
+      "text_sha256": "c46a256def91fe69055e076118d996a479353728adbb669b2a18d97820bdb18b",
+      "features": {
+        "word_count": 454,
+        "character_count": 3025,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 19.73913043478261,
+        "sentence_words_std": 5.5889439875552736,
+        "sentence_words_cv": 0.2831403341713024,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.322314049586777,
+        "dash_frequency_per_1000_chars": 0.3305785123966942,
+        "type_token_ratio": 0.5404814004376368,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9265336543925475,
+        "hc3_roberta_fulltext_charmean": 0.13083905587111377
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 33,
+      "source": "generated:qwen:919c8d00fb8de617eb2f7cb4d0f8d4f1bf61a32aaaef1a98ea6cad1d477f66d3",
+      "text_sha256": "4708cf0d8c421c3d1886ee877a56baafda16786e477b87b0618cbd604153736c",
+      "features": {
+        "word_count": 469,
+        "character_count": 3228,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.45,
+        "sentence_words_std": 6.312487623750243,
+        "sentence_words_cv": 0.26918923768657754,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.6195786864931846,
+        "dash_frequency_per_1000_chars": 0.3097893432465923,
+        "type_token_ratio": 0.4864864864864865,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9103575562840103,
+        "hc3_roberta_fulltext_charmean": 0.18290589883452676
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 34,
+      "source": "generated:qwen:d081278480a53da6a4d014bf1e7ba37d247709c7f9438bbb3a197ea19a668aec",
+      "text_sha256": "6fb429e43fe05077cad27d272bc4e53c7b67a92f2f3b4524f45906b9d09c5658",
+      "features": {
+        "word_count": 479,
+        "character_count": 3219,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 19.16,
+        "sentence_words_std": 4.687685996309907,
+        "sentence_words_cv": 0.24466002068423312,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.31065548306927615,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.47216494845360824,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9618845010356308,
+        "hc3_roberta_fulltext_charmean": 0.45867722926579785
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 35,
+      "source": "generated:qwen:4c47421e2dcec246fe0072d3b9f9ff347e1d8c1ceecf9908ff351f0c8cc6e366",
+      "text_sha256": "d15aefbfef4880beabc5deb6a992e33aeda535a755dd5b1622bc973670181854",
+      "features": {
+        "word_count": 511,
+        "character_count": 3387,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.333333333333332,
+        "sentence_words_std": 8.190199330868882,
+        "sentence_words_cv": 0.33658353414529657,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.0667257159728374,
+        "dash_frequency_per_1000_chars": 0.29524653085326247,
+        "type_token_ratio": 0.4838095238095238,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9695790788209577,
+        "hc3_roberta_fulltext_charmean": 0.044197579845786095
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 36,
+      "source": "generated:qwen:5b59c5c1766d8117e37d0f2dd1c5eda674843597dd075e61f75391d207433093",
+      "text_sha256": "0f819baf1d53086317f5c435af16757e6af028d8a4778f72dc671211bb186b61",
+      "features": {
+        "word_count": 561,
+        "character_count": 3693,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.391304347826086,
+        "sentence_words_std": 10.020583730435904,
+        "sentence_words_cv": 0.4108260709447875,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.353912808015164,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4647887323943662,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9658094876655431,
+        "hc3_roberta_fulltext_charmean": 0.29248134580771434
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 37,
+      "source": "generated:qwen:f4e460ec7873726b8b77f9b110023cf73c9e9a04eff786ab313ceebf69469e33",
+      "text_sha256": "1dcd9bcb6108cc9a7882345191a746cb0c0b62cf5346d8d80fe4a4cd751b9ab3",
+      "features": {
+        "word_count": 625,
+        "character_count": 4170,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.833333333333332,
+        "sentence_words_std": 5.138633627293889,
+        "sentence_words_cv": 0.2466544141101067,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.1990407673860912,
+        "dash_frequency_per_1000_chars": 0.23980815347721823,
+        "type_token_ratio": 0.4810725552050473,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9480077478309766,
+        "hc3_roberta_fulltext_charmean": 0.3578118065901422
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 38,
+      "source": "generated:qwen:885481f0b761c821a9651b2d69ba52682cfffc020d31222951dee46f43595b2c",
+      "text_sha256": "8301293065076c8250c2f7c1da145c96d5a73ec4148f88606d7e197c030d4be2",
+      "features": {
+        "word_count": 564,
+        "character_count": 3807,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.56,
+        "sentence_words_std": 6.151942782568772,
+        "sentence_words_cv": 0.2726924992273392,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.5760441292356187,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.486013986013986,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9111218017197699,
+        "hc3_roberta_fulltext_charmean": 0.30528690731864777
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 39,
+      "source": "generated:qwen:f339d93b7685a9dc616213f8ad01918a1f02e5d13e5c541f719846d0c337c339",
+      "text_sha256": "5eb12649d48f0dc9b28ef37dd10838afdf1e69575e24b9acc2b92ba274670dc3",
+      "features": {
+        "word_count": 601,
+        "character_count": 4006,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.25925925925926,
+        "sentence_words_std": 4.6713674149415,
+        "sentence_words_cv": 0.2098617640655915,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.747378931602596,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.48026315789473684,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9757090686370989,
+        "hc3_roberta_fulltext_charmean": 0.340156423791646
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 40,
+      "source": "generated:qwen:2e729503585af1baa8bcdb7d4478d13400e3dae7c96cdb5c02226fe61091609e",
+      "text_sha256": "62396efb16f82d073d365f1cc62239df083f6d33118f061e9159d2951bd83752",
+      "features": {
+        "word_count": 535,
+        "character_count": 3702,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 21.4,
+        "sentence_words_std": 6.499230723708768,
+        "sentence_words_cv": 0.3037023702667649,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.0804970286331712,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4908424908424908,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.001869158878504673
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9466027539836085,
+        "hc3_roberta_fulltext_charmean": 0.26131703366230125
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 41,
+      "source": "generated:qwen:c2402528526244e733a7d3dd2e72cfb958e28e38f040035d08235c7bb000d45e",
+      "text_sha256": "05e509e460c6da975d0c833ba9986a32cfe9529b13ebaa2b27f6408883ad35e2",
+      "features": {
+        "word_count": 553,
+        "character_count": 3679,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.041666666666668,
+        "sentence_words_std": 7.12670544891225,
+        "sentence_words_cv": 0.3092964390124665,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.0872519706441968,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4776386404293381,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8337250383634698,
+        "hc3_roberta_fulltext_charmean": 0.2757892483973445
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 42,
+      "source": "generated:qwen:6b4425142f43545534fd03012660168fc5c12517a99362aa1cac261aa1656f55",
+      "text_sha256": "ef7c4116978c15abfd5e7b6a941c9d2941b5274e301c905c6ed7194982b08c2d",
+      "features": {
+        "word_count": 524,
+        "character_count": 3495,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.782608695652176,
+        "sentence_words_std": 5.602456927945953,
+        "sentence_words_cv": 0.24590936897472693,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.575107296137339,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.499054820415879,
+        "orthographic_anomaly_proxy_rate": 0.001890359168241966,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9652111182176658,
+        "hc3_roberta_fulltext_charmean": 0.24093333632713224
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 43,
+      "source": "generated:qwen:dbe1d7fd8e28a160218d23069dafd6179f7d00bf510b29daa4475687716593be",
+      "text_sha256": "561286ba2bd7b5ca7c6a4ba410db528a57a3a46d5c0be208abcc7d47f33c3ebd",
+      "features": {
+        "word_count": 583,
+        "character_count": 3767,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18.806451612903224,
+        "sentence_words_std": 5.904723941752387,
+        "sentence_words_cv": 0.31397331422697083,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.389169100079639,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.47368421052631576,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9595750641365486,
+        "hc3_roberta_fulltext_charmean": 0.30928659839936357
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 44,
+      "source": "generated:qwen:3d4c3192b7e1f21a966762a254bfb5a3f36306a3ed6cbcc8a143252a73f16311",
+      "text_sha256": "757dd9eb2146ce723b33cb46324272af2ff8c7fe222910ef11238d32fa869a74",
+      "features": {
+        "word_count": 565,
+        "character_count": 3889,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 21.73076923076923,
+        "sentence_words_std": 5.4034012956775825,
+        "sentence_words_cv": 0.24865209502233124,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.7714065312419646,
+        "dash_frequency_per_1000_chars": 0.5142710208279764,
+        "type_token_ratio": 0.4965277777777778,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9529413113559605,
+        "hc3_roberta_fulltext_charmean": 0.29386087928966403
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 45,
+      "source": "generated:qwen:c2a1ec4d3d93892aea30b7c4a68774c4e215260f7a2714dd8255196858e18e8b",
+      "text_sha256": "56410a37efc3c1d90e52f9c1eb4eeae127724cc01d8e5596e05aaeb32f808970",
+      "features": {
+        "word_count": 607,
+        "character_count": 4015,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.93103448275862,
+        "sentence_words_std": 7.615460836839201,
+        "sentence_words_cv": 0.36383585546678227,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.7471980074719801,
+        "dash_frequency_per_1000_chars": 0.24906600249066002,
+        "type_token_ratio": 0.49348534201954397,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8638777068329445,
+        "hc3_roberta_fulltext_charmean": 0.3268034927611927
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 46,
+      "source": "generated:qwen:ede7f071fcb4bd73450c2b14b56ea1ccb59b92ba452ccc4cabd4c0f14b35cc81",
+      "text_sha256": "988e5c8364a3d991c2f054cccb03e28bd3aae9e4cf3932ed2994a0ab5b42506e",
+      "features": {
+        "word_count": 580,
+        "character_count": 3848,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.307692307692307,
+        "sentence_words_std": 7.193850101992731,
+        "sentence_words_cv": 0.3224829356065707,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.2993762993762994,
+        "dash_frequency_per_1000_chars": 0.5197505197505198,
+        "type_token_ratio": 0.4702886247877759,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0017241379310344827
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9604517625427694,
+        "hc3_roberta_fulltext_charmean": 0.31146656462376676
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 47,
+      "source": "generated:qwen:f869e9f029ed0afe0b588845baab3b934d772eef8dacae051acb0951f1b7824e",
+      "text_sha256": "cfb9edf1724d36fbfeff4551c90d7ffa297938570f7754c1c67a31181f152845",
+      "features": {
+        "word_count": 538,
+        "character_count": 3570,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.692307692307693,
+        "sentence_words_std": 7.887522916066824,
+        "sentence_words_cv": 0.3811814048656829,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.5602240896358543,
+        "dash_frequency_per_1000_chars": 0.5602240896358543,
+        "type_token_ratio": 0.45901639344262296,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9307666489316258,
+        "hc3_roberta_fulltext_charmean": 0.2547213867358884
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 48,
+      "source": "generated:qwen:71787cd2b147e64afe109918592ad83490b79db702c0790b760002c05be6152a",
+      "text_sha256": "e5a81e419a174a145d2bccfa8525074266206e24ad8fa8cdd8fd933781e4a4c7",
+      "features": {
+        "word_count": 477,
+        "character_count": 3236,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.85,
+        "sentence_words_std": 4.552746423863293,
+        "sentence_words_cv": 0.19089083538210871,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.927070457354759,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.488659793814433,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.942716309547745,
+        "hc3_roberta_fulltext_charmean": 0.1763862059250179
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 49,
+      "source": "generated:qwen:22340b67e15c5fb182523481e42b921e0a0d80d8deefa0b23b5b8ecaceb0c3a7",
+      "text_sha256": "e25065c5f3a03ca78752386f4dccf31c9883f7b25c23e4ba009916d53ddb7590",
+      "features": {
+        "word_count": 523,
+        "character_count": 3518,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.115384615384617,
+        "sentence_words_std": 6.153966344980116,
+        "sentence_words_cv": 0.3059333173412677,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.28425241614553726,
+        "dash_frequency_per_1000_chars": 0.28425241614553726,
+        "type_token_ratio": 0.4755639097744361,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9609200788640472,
+        "hc3_roberta_fulltext_charmean": 0.23910468458768505
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 50,
+      "source": "generated:qwen:35836f793bcc258ec81b0368dde2d7e1d6a6dc27fb7eb036d3ce7edc64168b78",
+      "text_sha256": "52524f87972a712656ec9019d76b584d6226899f17a4bc719a2df225f6e0216f",
+      "features": {
+        "word_count": 633,
+        "character_count": 4247,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.346153846153847,
+        "sentence_words_std": 10.67687042771324,
+        "sentence_words_cv": 0.4385444409487271,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.7063809748057452,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4758942457231726,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9290264820696774,
+        "hc3_roberta_fulltext_charmean": 0.3884952067872735
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 51,
+      "source": "generated:qwen:35c9f2c1fc5de9e523760e18669eccf8ed5400bfbc5e601c8d4bea9f3cfbfa47",
+      "text_sha256": "98ace2e464ae77e513ecfc0c8d3a276421aa9edc9cae53ff72433281ab006762",
+      "features": {
+        "word_count": 560,
+        "character_count": 3796,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.4,
+        "sentence_words_std": 7.3157364632687525,
+        "sentence_words_cv": 0.3265953778244979,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.897787144362487,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4532627865961199,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9551340047204002,
+        "hc3_roberta_fulltext_charmean": 0.2997544858186605
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 52,
+      "source": "generated:qwen:032829fab60c9dadb294ebcde60b6034186ccf9f54e894fc774119ff0f17c55e",
+      "text_sha256": "283c43572f80bb8076a4effdd5317b67c000accdc7b0386dfafa80a09c01dd05",
+      "features": {
+        "word_count": 557,
+        "character_count": 3749,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.217391304347824,
+        "sentence_words_std": 6.473736383258465,
+        "sentence_words_cv": 0.2673176603499905,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.3336889837289945,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.47153024911032027,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9192321226922745,
+        "hc3_roberta_fulltext_charmean": 0.2749185271945077
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 53,
+      "source": "generated:qwen:3fac5008bdc7fdd151e40b5f0c2cbb0e7cfc19465feb7617ec0da4b95b8214ce",
+      "text_sha256": "d818dd640c4ef5ab1ed618151e7e1f0c1c4e73e5b3448027544ea7ce9b3326ad",
+      "features": {
+        "word_count": 617,
+        "character_count": 4113,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.035714285714285,
+        "sentence_words_std": 6.270578367361697,
+        "sentence_words_cv": 0.28456433433732176,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.9725261366399222,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4662379421221865,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9613497664477259,
+        "hc3_roberta_fulltext_charmean": 0.9780102516942264
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 54,
+      "source": "generated:qwen:700b26ff31ec470736f5fd5e0f80678d6999904185699fe177c7a6def44775eb",
+      "text_sha256": "3f9c0c80b17078c687d6bce9800c04eaeadb4abe0b5c4ae21fd007134ac3910d",
+      "features": {
+        "word_count": 507,
+        "character_count": 3292,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.043478260869566,
+        "sentence_words_std": 6.99365091487219,
+        "sentence_words_cv": 0.3172662150730974,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.6075334143377886,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.474609375,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9163020972847076,
+        "hc3_roberta_fulltext_charmean": 0.21865646381418866
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 55,
+      "source": "generated:qwen:3e72624e67543ee6a1293bb002d728bc93703e95bf382db083e1316aab57b0b1",
+      "text_sha256": "6354d5c3dad3b7bbc147dc374de206f88e544d682b417bb389eb8661b915e0a2",
+      "features": {
+        "word_count": 511,
+        "character_count": 3375,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.227272727272727,
+        "sentence_words_std": 5.696345065692388,
+        "sentence_words_cv": 0.24524381887521046,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.8888888888888888,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5038314176245211,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9599901948605569,
+        "hc3_roberta_fulltext_charmean": 0.21919661811159716
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 56,
+      "source": "generated:qwen:0460522756949ca6e629564e20524ceed60632c9ca4ee77f39f1cf5b08155389",
+      "text_sha256": "4d1b79c5a7e55973a6d860fc2f7b921e0cf17ff53c525110e497a04b88c2b651",
+      "features": {
+        "word_count": 487,
+        "character_count": 3306,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.19047619047619,
+        "sentence_words_std": 5.95714095390324,
+        "sentence_words_cv": 0.2568787680327886,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.5124016938898972,
+        "dash_frequency_per_1000_chars": 0.3024803387779794,
+        "type_token_ratio": 0.5080645161290323,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9560298144276194,
+        "hc3_roberta_fulltext_charmean": 0.25006339379912496
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 57,
+      "source": "generated:qwen:d7f4765af4b92b1df17fba86f0928c40e5127f1d8a2765e4dad03e13b25a1eb8",
+      "text_sha256": "5933501d4ecbf7be4bcea06c920d5991ef105fe59bbe7d994346a799c12b9b67",
+      "features": {
+        "word_count": 494,
+        "character_count": 3363,
+        "paragraph_count": 8,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 21.47826086956522,
+        "sentence_words_std": 5.106428729232366,
+        "sentence_words_cv": 0.23774870601689152,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.5947071067499257,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5069860279441117,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9699497334494199,
+        "hc3_roberta_fulltext_charmean": 0.18245586081608187
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 58,
+      "source": "generated:qwen:37a4c6e670a60573e7ee7f5e11aae7aa268f435a594009987ca48d907848fc6c",
+      "text_sha256": "a7770792a6e186fa3b999ce63f1cfe0004b70b504b2ea03daaaadbb3995cb6aa",
+      "features": {
+        "word_count": 555,
+        "character_count": 3685,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.2,
+        "sentence_words_std": 6.222539674441618,
+        "sentence_words_cv": 0.2802945799298026,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.6282225237449117,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4787234042553192,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9260841915986762,
+        "hc3_roberta_fulltext_charmean": 0.02211039147075655
+      }
+    },
+    {
+      "group": "Qwen",
+      "row_id": 59,
+      "source": "generated:qwen:599260635ba52fa3c97a6a1199e59bad0627e0cf612f25a439bbb16523713811",
+      "text_sha256": "7d59d5c38256c01571ac0e2426ab54efdfcea7406ae3fa37b4e5be38baaf61d5",
+      "features": {
+        "word_count": 542,
+        "character_count": 3583,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 21.68,
+        "sentence_words_std": 6.540458699510303,
+        "sentence_words_cv": 0.30168167433165605,
+        "markdown_emphasis_count": 2,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.8372871895060006,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4844606946983547,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9653526378044598,
+        "hc3_roberta_fulltext_charmean": 0.26598019469836104
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 30,
+      "source": "generated:mistral:d3c68300c3907f9b6db1e969611d4d30bcd097a493d5200a753141bcb6e8857a",
+      "text_sha256": "deee5c6647e121848bc2991bc3940f98b9304a08ecc4b84945ca6cd35df6a215",
+      "features": {
+        "word_count": 433,
+        "character_count": 3199,
+        "paragraph_count": 9,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 17.32,
+        "sentence_words_std": 6.214306075500305,
+        "sentence_words_cv": 0.35879365331987906,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 4,
+        "quote_frequency_per_1000_chars": 2.500781494216943,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4605809128630705,
+        "orthographic_anomaly_proxy_rate": 0.01867219917012448,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.884754809859437,
+        "hc3_roberta_fulltext_charmean": 0.0018340175287216807
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 31,
+      "source": "generated:mistral:a33d494479f4a2e3d86cc6eeb78601800a88e962c2a6e8939bfe5a39d6eff1ee",
+      "text_sha256": "52e90206ffc39e48354af6447e4eaffec8209961e7ff4b20488984ba052594c7",
+      "features": {
+        "word_count": 438,
+        "character_count": 2742,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.857142857142858,
+        "sentence_words_std": 7.434063903575821,
+        "sentence_words_cv": 0.3564277214043202,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4589041095890411,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.00228310502283105,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9812773216283552,
+        "hc3_roberta_fulltext_charmean": 0.06938997557710104
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 32,
+      "source": "generated:mistral:887a21be0ea2d3f0b0caf2884b4d36ac72d29a6bcf1049f0f1c9381cfe65cc21",
+      "text_sha256": "fb70470d28f76597b4613c06cde52ed81b3167846d20f83240218c0e03f8b33d",
+      "features": {
+        "word_count": 410,
+        "character_count": 2644,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 25.625,
+        "sentence_words_std": 7.6638355279846655,
+        "sentence_words_cv": 0.29907650840915767,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 3.02571860816944,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.491566265060241,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8695855332221116,
+        "hc3_roberta_fulltext_charmean": 0.10130578748678927
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 33,
+      "source": "generated:mistral:d1ecef9fa1c26ef5b987e747b27ce5e038a28d601920325ff95c715417a132b5",
+      "text_sha256": "336c555a82a556cc7656fea0a97bd57b480c8fd3227c894ba981b199500f4a64",
+      "features": {
+        "word_count": 500,
+        "character_count": 3364,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 25,
+        "sentence_words_std": 6.1400325732035,
+        "sentence_words_cv": 0.24560130292814,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.5945303210463734,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.48330058939096265,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9175037949722695,
+        "hc3_roberta_fulltext_charmean": 0.9990180496937029
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 34,
+      "source": "generated:mistral:ce2fbb0e2115dc5ea8ee352c1928d4b05414c92202b8ef2eac1dfd1d0e8d1e6e",
+      "text_sha256": "babc1ea7fe2fa8b5414de31d3d39052ff13df4bf783d00b147fa2b81e0eb3614",
+      "features": {
+        "word_count": 352,
+        "character_count": 2309,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 20.705882352941178,
+        "sentence_words_std": 7.644796045310461,
+        "sentence_words_cv": 0.369208899915562,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5302593659942363,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9140424106027313,
+        "hc3_roberta_fulltext_charmean": 0.9964773058891296
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 35,
+      "source": "generated:mistral:7bbc3501ffc2825fe5d25c538cb6ffddfbf91cda2aece6c79fef97052cd6c130",
+      "text_sha256": "751de71f02ddacf9300cb0ecfb31a1ebb41fe182580105f548946ac0199ffb5b",
+      "features": {
+        "word_count": 564,
+        "character_count": 3717,
+        "paragraph_count": 12,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18.8,
+        "sentence_words_std": 11.2942463227964,
+        "sentence_words_cv": 0.6007577831274681,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 1,
+        "quote_frequency_per_1000_chars": 1.6142050040355125,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4165202108963093,
+        "orthographic_anomaly_proxy_rate": 0.007029876977152899,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9576262052146681,
+        "hc3_roberta_fulltext_charmean": 0.343994145936821
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 36,
+      "source": "generated:mistral:b693af21a491c17adb1b647611898efafa670770b4f144d708e70a0961effbf4",
+      "text_sha256": "18a21c3588217e10380a365466d8a108738edcae911460c27b524f6845f2d7b3",
+      "features": {
+        "word_count": 393,
+        "character_count": 2502,
+        "paragraph_count": 7,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 23.11764705882353,
+        "sentence_words_std": 6.210828806501417,
+        "sentence_words_cv": 0.26866180587919614,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.43765903307888043,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9854249794270469,
+        "hc3_roberta_fulltext_charmean": 0.9992311000823975
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 37,
+      "source": "generated:mistral:0d50c3926d90a5d30de1cfb8a346870b841058d990e799780e564da1ca2d179f",
+      "text_sha256": "43ccc2227b51012993fec759253c23d5cb4d355670e710756bf858db646f4f4b",
+      "features": {
+        "word_count": 524,
+        "character_count": 3351,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 21.833333333333332,
+        "sentence_words_std": 7.003967129816898,
+        "sentence_words_cv": 0.32079238762520146,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.5968367651447329,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.37213740458015265,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9787545890639848,
+        "hc3_roberta_fulltext_charmean": 0.21475969107281856
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 38,
+      "source": "generated:mistral:0eb6a6f6e49ffa715e3c47a8a1ac2f6fa3681c56ab17ebb514b30c8496ac0bd0",
+      "text_sha256": "aa4b736a1954e2fdaf312ec53dd94bf67b66afc2d62364d7fd8411001f9a4fe7",
+      "features": {
+        "word_count": 486,
+        "character_count": 3255,
+        "paragraph_count": 12,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18,
+        "sentence_words_std": 10.920588778049435,
+        "sentence_words_cv": 0.606699376558302,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.457757296466974,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4798387096774194,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9358150338639999,
+        "hc3_roberta_fulltext_charmean": 0.28400221469764886
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 39,
+      "source": "generated:mistral:bf04db0aad0c3e9db64c67d33bae450287c7c6bc632019f6a5720fbbe72f3ddb",
+      "text_sha256": "e39e27c45b92cee8fbcdcf18fb095be49c270f52d48649a3736f82cafa4eb4d6",
+      "features": {
+        "word_count": 529,
+        "character_count": 3892,
+        "paragraph_count": 13,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 15.558823529411764,
+        "sentence_words_std": 11.233330595285432,
+        "sentence_words_cv": 0.7219910023434871,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.5693730729701953,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4189655172413793,
+        "orthographic_anomaly_proxy_rate": 0.017241379310344827,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8968625672824988,
+        "hc3_roberta_fulltext_charmean": 0.13605694619971992
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 40,
+      "source": "generated:mistral:4461190bb3d2781b447dd36c944c59e817ac3f15896f548643a77cce090a63d2",
+      "text_sha256": "186c84ed8988f79d6c60b0b88b3859fe112d1c564b375704b6171a7af7c93d3b",
+      "features": {
+        "word_count": 558,
+        "character_count": 3529,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 26.571428571428573,
+        "sentence_words_std": 15.749743546125044,
+        "sentence_words_cv": 0.5927322839939533,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 1,
+        "quote_frequency_per_1000_chars": 3.4003967129498442,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.39285714285714285,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.940431750264457,
+        "hc3_roberta_fulltext_charmean": 0.9930199286727602
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 41,
+      "source": "generated:mistral:43d974a7e6ae8d58519a3864bf6ff0d667cd6e22a11722224416ee3f44fd71f2",
+      "text_sha256": "0a19a653c6998df4836c5f842accf59fbd6fae8bdc81f6f00489c4bf776528e8",
+      "features": {
+        "word_count": 548,
+        "character_count": 3966,
+        "paragraph_count": 12,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 13.7,
+        "sentence_words_std": 10.1,
+        "sentence_words_cv": 0.7372262773722628,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.43537414965986393,
+        "orthographic_anomaly_proxy_rate": 0.015306122448979591,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9228912482115794,
+        "hc3_roberta_fulltext_charmean": 0.6772644648903045
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 42,
+      "source": "generated:mistral:b916cfdc588ac64b4b850526a2cfb7a6f7e8f0ed243d5208030eb4788162ef47",
+      "text_sha256": "2ba56ea952fa68a4847f4e8ff5f917c6a61b414d43e7267d61e7850966168448",
+      "features": {
+        "word_count": 393,
+        "character_count": 2684,
+        "paragraph_count": 7,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 23.11764705882353,
+        "sentence_words_std": 7.9326751881151925,
+        "sentence_words_cv": 0.34314371042737474,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.7451564828614009,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.49612403100775193,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8150969034834374,
+        "hc3_roberta_fulltext_charmean": 0.993965208530426
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 43,
+      "source": "generated:mistral:e9272e063ee18c9f424cf4309c303e79d33975b436379f50743d2aba2c8040d7",
+      "text_sha256": "e44465a3d3182d3205d5cf9abc5c77430784e8bc427dd85cef1d6bfdb6a42467",
+      "features": {
+        "word_count": 539,
+        "character_count": 3781,
+        "paragraph_count": 14,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 16.333333333333332,
+        "sentence_words_std": 10.2504003370945,
+        "sentence_words_cv": 0.6275755308425205,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 3.173763554615181,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44596912521440824,
+        "orthographic_anomaly_proxy_rate": 0.008576329331046312,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9084545182512261,
+        "hc3_roberta_fulltext_charmean": 0.10814262070086891
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 44,
+      "source": "generated:mistral:a0ea60043b3b03101d84359bea464e28f734071a0078d35d0ffbecf5172133c0",
+      "text_sha256": "e0d20fc7cba8d8bd15872c6bb2277e7ec48072bae99aef2cf014a5686ed220be",
+      "features": {
+        "word_count": 494,
+        "character_count": 3282,
+        "paragraph_count": 8,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.7,
+        "sentence_words_std": 5.459853477887479,
+        "sentence_words_cv": 0.22104669950961453,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.48582995951417,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.7618595461462078,
+        "hc3_roberta_fulltext_charmean": 0.1912157327161749
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 45,
+      "source": "generated:mistral:970fd7108e5c8725326e7cc8acf8f427b20948bb17e14b5ea6d89111ced1695d",
+      "text_sha256": "9e798c8d08dacc5c73978909556c04aaf0499d2a381ee3f77bf10e4225da5cf5",
+      "features": {
+        "word_count": 400,
+        "character_count": 2599,
+        "paragraph_count": 6,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 22.22222222222222,
+        "sentence_words_std": 6.924638422614614,
+        "sentence_words_cv": 0.3116087290176576,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 1.1542901115813775,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.51,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9108351835986644,
+        "hc3_roberta_fulltext_charmean": 0.9988943934440613
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 46,
+      "source": "generated:mistral:0b7230a1ede43640ac8da589ad212a4497455076484d9d32895800883f08191b",
+      "text_sha256": "99d7675897561e70f2c18e86a7b1570089d243fcf81d041911624411fade505d",
+      "features": {
+        "word_count": 471,
+        "character_count": 2940,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 16.24137931034483,
+        "sentence_words_std": 11.455025015140865,
+        "sentence_words_cv": 0.705298780125446,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5064102564102564,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.931237424587839,
+        "hc3_roberta_fulltext_charmean": 0.24428847968375603
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 47,
+      "source": "generated:mistral:e09801cf64f59d5e9679cac0b9f65585c1f5dee9e7debf574310f7886ecc5fb9",
+      "text_sha256": "28c67bda673a1c0e01e272957bb16fe489b07c7923817c11ab71e2e7030d465d",
+      "features": {
+        "word_count": 349,
+        "character_count": 2313,
+        "paragraph_count": 6,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 19.38888888888889,
+        "sentence_words_std": 6.019771949250873,
+        "sentence_words_cv": 0.31047534408743754,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.8646779074794639,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.48424068767908307,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9474427520285642,
+        "hc3_roberta_fulltext_charmean": 0.9991686344146729
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 48,
+      "source": "generated:mistral:c3aea3f4c0f63171dce1a32398b7d4e0f9ec01c5f464087af39a607fc14b439a",
+      "text_sha256": "4f545c2a01e257ebe39a938a8800a6b4487c2560c3d9aa6516fbbd2391bd1847",
+      "features": {
+        "word_count": 535,
+        "character_count": 3669,
+        "paragraph_count": 9,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 13.048780487804878,
+        "sentence_words_std": 11.41020343443661,
+        "sentence_words_cv": 0.8744268052558898,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 4,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4866920152091255,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9288530090821804,
+        "hc3_roberta_fulltext_charmean": 0.3361923382656878
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 49,
+      "source": "generated:mistral:008643bda2684e689896b8bf10f162a6bd570b2d6dbeb23acb6e2989ca9d87be",
+      "text_sha256": "7481287735caa2f08fe3317273eadf27edb83a01e5f3c76490fb7c7449a4a814",
+      "features": {
+        "word_count": 412,
+        "character_count": 2810,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 22.88888888888889,
+        "sentence_words_std": 8.385761006272537,
+        "sentence_words_cv": 0.36636819930316905,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.47877358490566035,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9690135495245793,
+        "hc3_roberta_fulltext_charmean": 0.14535266772920127
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 50,
+      "source": "generated:mistral:e75d486271237850ed8246f03755d484c4f996559494f7d1860c9a03ed97a515",
+      "text_sha256": "3b2aef0e06ed521b20075f82b1bcf6ad08a21d97c867595344fa649d8339541a",
+      "features": {
+        "word_count": 584,
+        "character_count": 3766,
+        "paragraph_count": 11,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 15.368421052631579,
+        "sentence_words_std": 13.79248661339243,
+        "sentence_words_cv": 0.8974563207344389,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.1242697822623473,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4052173913043478,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.010273972602739725
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.936276855059781,
+        "hc3_roberta_fulltext_charmean": 0.34782556056149355
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 51,
+      "source": "generated:mistral:d23cd837ab11c14f1ae843467fdb1be489ddb9813a5919e51b0c7da5934319d6",
+      "text_sha256": "93616d608e1eb238f00b6ccc675dd41a897f696ff8f10a873200ec9987c9abec",
+      "features": {
+        "word_count": 378,
+        "character_count": 2360,
+        "paragraph_count": 7,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 19.894736842105264,
+        "sentence_words_std": 8.717162363268796,
+        "sentence_words_cv": 0.4381642457727702,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 1,
+        "quote_frequency_per_1000_chars": 1.694915254237288,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5661375661375662,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9804350109355191,
+        "hc3_roberta_fulltext_charmean": 0.9990284442901611
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 52,
+      "source": "generated:mistral:32c552a79a238665b6673368ba57821af9143b4d9f4e8d41a57bc37747b56437",
+      "text_sha256": "acadd2c3322a0a3abea59c9a1a22664b3b5231207f7ec6e6ff21da2c4486649f",
+      "features": {
+        "word_count": 559,
+        "character_count": 3414,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 25.40909090909091,
+        "sentence_words_std": 6.5827535749182635,
+        "sentence_words_cv": 0.25907080259070087,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.3432923257176332,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.43716814159292033,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8874350046331466,
+        "hc3_roberta_fulltext_charmean": 0.28991207474374553
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 53,
+      "source": "generated:mistral:fd68a8097f2961a06fd880197fb770b357ad94a3e3f728e3378f313cd1e83df5",
+      "text_sha256": "8437daef276bc4724bf69f4a5fb3955015424ac6507b15b4a27b5aacfca12edd",
+      "features": {
+        "word_count": 420,
+        "character_count": 2879,
+        "paragraph_count": 6,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 23.333333333333332,
+        "sentence_words_std": 6.887992773257275,
+        "sentence_words_cv": 0.29519969028245463,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4785714285714286,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8199489682450409,
+        "hc3_roberta_fulltext_charmean": 0.09179472389135065
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 54,
+      "source": "generated:mistral:4b59bb55b4e6a1048f26197e4acd3839df780504de037ae77bdea421b31c6e26",
+      "text_sha256": "38a9fd4d919acc43c317f748de8790beef668123358a58a114b5ba8441274355",
+      "features": {
+        "word_count": 460,
+        "character_count": 3004,
+        "paragraph_count": 8,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 20.90909090909091,
+        "sentence_words_std": 9.326936020858623,
+        "sentence_words_cv": 0.44607085317149936,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4557522123893805,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.947514909148242,
+        "hc3_roberta_fulltext_charmean": 0.9916814205332222
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 55,
+      "source": "generated:mistral:887aca6aa247df14a00378032c9d45dd1f35002d5e890e850d79201933be0774",
+      "text_sha256": "d5e4c77be6b642d289a9126b16ad50f8b3bba5a2b1c8decd1370be01a76943f2",
+      "features": {
+        "word_count": 357,
+        "character_count": 2337,
+        "paragraph_count": 9,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 15.521739130434783,
+        "sentence_words_std": 13.909238610166833,
+        "sentence_words_cv": 0.8961134118594878,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.8557980316645272,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5417867435158501,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8995476470931156,
+        "hc3_roberta_fulltext_charmean": 0.8636158108711243
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 56,
+      "source": "generated:mistral:054378de7187c2e0cf7769e2600d2c9b473e5ea2a25a48c42b288399c7676880",
+      "text_sha256": "184c168ef0b137737494e52e294ab3701deb5c0d48c0a29b2b6d3c192e1942e0",
+      "features": {
+        "word_count": 458,
+        "character_count": 2984,
+        "paragraph_count": 7,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 24.105263157894736,
+        "sentence_words_std": 7.649525178536489,
+        "sentence_words_cv": 0.317338380768981,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.3351206434316354,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4772234273318872,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9794651310443266,
+        "hc3_roberta_fulltext_charmean": 0.11174033104564406
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 57,
+      "source": "generated:mistral:7d873fad674359068ac48a543c8b8608fac56e6da98026ee347677fa3ab5aaeb",
+      "text_sha256": "9eeb9d0d937140deea9c35f1c74f4e482badc6f5552d32d9015abc3c4b468adf",
+      "features": {
+        "word_count": 513,
+        "character_count": 3323,
+        "paragraph_count": 9,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 18.321428571428573,
+        "sentence_words_std": 5.4317424948732835,
+        "sentence_words_cv": 0.29646937593850275,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 5,
+        "quote_frequency_per_1000_chars": 2.407463135720734,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4051383399209486,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.968879902032992,
+        "hc3_roberta_fulltext_charmean": 0.9892720546738196
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 58,
+      "source": "generated:mistral:4b5a72cc0ef36b8703e297cbde29be1e1f453dbf1c8ce243ce3cada5f524a3ab",
+      "text_sha256": "34795cd313f20cf41f2c8e9f75a7ea3e1cf295d01225a2e5e66dbdf656b2d93a",
+      "features": {
+        "word_count": 398,
+        "character_count": 2512,
+        "paragraph_count": 6,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 26.533333333333335,
+        "sentence_words_std": 7.5882950800705045,
+        "sentence_words_cv": 0.2859910206056723,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5127551020408163,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.002551020408163265,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9218952151855749,
+        "hc3_roberta_fulltext_charmean": 0.9878832697868347
+      }
+    },
+    {
+      "group": "Mistral",
+      "row_id": 59,
+      "source": "generated:mistral:63c135b528b8809053401b852d3908e91b002a232e180f79760ae564a07dac71",
+      "text_sha256": "8234b800f83c72b9faf6b88dfa16881cebb5684e5ab28f2ce1740e1a50223e84",
+      "features": {
+        "word_count": 427,
+        "character_count": 2683,
+        "paragraph_count": 7,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 25.11764705882353,
+        "sentence_words_std": 10.20312727688789,
+        "sentence_words_cv": 0.4062134981430776,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.4261904761904762,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.9876346642470599,
+        "hc3_roberta_fulltext_charmean": 0.9992008805274963
+      }
+    }
+  ],
+  "distributions": {
+    "word_count": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 285,
+          "q1": 378.75,
+          "median": 499.0,
+          "q3": 658.5,
+          "iqr": 279.75,
+          "max": 1268
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 454,
+          "q1": 511.0,
+          "median": 547.5,
+          "q3": 576.25,
+          "iqr": 65.25,
+          "max": 633
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 349,
+          "q1": 402.5,
+          "median": 459.0,
+          "q3": 527.75,
+          "iqr": 125.25,
+          "max": 584
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.4666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            285.0,
+            383.3,
+            481.6,
+            579.9,
+            678.2,
+            776.5,
+            874.8,
+            973.1,
+            1071.4,
+            1169.6999999999998,
+            1268.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.5333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            285.0,
+            383.3,
+            481.6,
+            579.9,
+            678.2,
+            776.5,
+            874.8,
+            973.1,
+            1071.4,
+            1169.6999999999998,
+            1268.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.5,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            349.0,
+            377.4,
+            405.8,
+            434.2,
+            462.6,
+            491.0,
+            519.4,
+            547.8,
+            576.2,
+            604.6,
+            633.0
+          ]
+        }
+      }
+    },
+    "character_count": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 1580,
+          "q1": 2165.0,
+          "median": 2840.5,
+          "q3": 3803.0,
+          "iqr": 1638.0,
+          "max": 6980
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 3025,
+          "q1": 3378.0,
+          "median": 3682.0,
+          "q3": 3837.75,
+          "iqr": 459.75,
+          "max": 4247
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 2309,
+          "q1": 2653.75,
+          "median": 2994.0,
+          "q3": 3401.5,
+          "iqr": 747.75,
+          "max": 3966
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.2,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1580.0,
+            2120.0,
+            2660.0,
+            3200.0,
+            3740.0,
+            4280.0,
+            4820.0,
+            5360.0,
+            5900.0,
+            6440.0,
+            6980.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.5333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1580.0,
+            2120.0,
+            2660.0,
+            3200.0,
+            3740.0,
+            4280.0,
+            4820.0,
+            5360.0,
+            5900.0,
+            6440.0,
+            6980.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.5,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            2309.0,
+            2502.8,
+            2696.6,
+            2890.4,
+            3084.2,
+            3278.0,
+            3471.8,
+            3665.6000000000004,
+            3859.4,
+            4053.2,
+            4247.0
+          ]
+        }
+      }
+    },
+    "paragraph_count": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 3,
+          "q1": 4.25,
+          "median": 5.0,
+          "q3": 5.0,
+          "iqr": 0.75,
+          "max": 21
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 6,
+          "q1": 7.0,
+          "median": 7.0,
+          "q3": 7.0,
+          "iqr": 0.0,
+          "max": 8
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 5,
+          "q1": 7.0,
+          "median": 7.0,
+          "q3": 9.0,
+          "iqr": 2.0,
+          "max": 14
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.26666666666666666,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            3.0,
+            4.8,
+            6.6,
+            8.4,
+            10.2,
+            12.0,
+            13.8,
+            15.6,
+            17.4,
+            19.2,
+            21.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.3666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            3.0,
+            4.8,
+            6.6,
+            8.4,
+            10.2,
+            12.0,
+            13.8,
+            15.6,
+            17.4,
+            19.2,
+            21.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.6,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            5.0,
+            5.9,
+            6.8,
+            7.7,
+            8.6,
+            9.5,
+            10.4,
+            11.3,
+            12.2,
+            13.1,
+            14.0
+          ]
+        }
+      }
+    },
+    "chunk_count_fast": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 1,
+          "q1": 1.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 1.0,
+          "max": 4
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 2,
+          "q1": 2.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 0.0,
+          "max": 2
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 1,
+          "q1": 1.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 1.0,
+          "max": 2
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.5,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1.0,
+            1.3,
+            1.6,
+            1.9,
+            2.2,
+            2.5,
+            2.8,
+            3.1,
+            3.4,
+            3.6999999999999997,
+            4.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.8,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1.0,
+            1.3,
+            1.6,
+            1.9,
+            2.2,
+            2.5,
+            2.8,
+            3.1,
+            3.4,
+            3.6999999999999997,
+            4.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.7,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7000000000000002,
+            1.8,
+            1.9,
+            2.0
+          ]
+        }
+      }
+    },
+    "chunk_count_hc3": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 1,
+          "q1": 1.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 1.0,
+          "max": 4
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 2,
+          "q1": 2.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 0.0,
+          "max": 2
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 1,
+          "q1": 1.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 1.0,
+          "max": 2
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.5,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1.0,
+            1.3,
+            1.6,
+            1.9,
+            2.2,
+            2.5,
+            2.8,
+            3.1,
+            3.4,
+            3.6999999999999997,
+            4.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.8,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1.0,
+            1.3,
+            1.6,
+            1.9,
+            2.2,
+            2.5,
+            2.8,
+            3.1,
+            3.4,
+            3.6999999999999997,
+            4.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.7,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            1.0,
+            1.1,
+            1.2,
+            1.3,
+            1.4,
+            1.5,
+            1.6,
+            1.7000000000000002,
+            1.8,
+            1.9,
+            2.0
+          ]
+        }
+      }
+    },
+    "mean_sentence_words": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 12.342105263157896,
+          "q1": 17.178035982008996,
+          "median": 21.94267053701016,
+          "q3": 25.0766632016632,
+          "iqr": 7.898627219654205,
+          "max": 62.666666666666664
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 18.806451612903224,
+          "q1": 21.180357142857144,
+          "median": 22.229629629629628,
+          "q3": 23.21807359307359,
+          "iqr": 2.037716450216447,
+          "max": 24.391304347826086
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 13.048780487804878,
+          "q1": 17.490000000000002,
+          "median": 20.883116883116884,
+          "q3": 23.912280701754383,
+          "iqr": 6.4222807017543815,
+          "max": 26.571428571428573
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.5666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            12.342105263157896,
+            17.37456140350877,
+            22.40701754385965,
+            27.439473684210526,
+            32.4719298245614,
+            37.50438596491228,
+            42.536842105263155,
+            47.569298245614036,
+            52.60175438596491,
+            57.63421052631578,
+            62.666666666666664
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.8333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            12.342105263157896,
+            17.37456140350877,
+            22.40701754385965,
+            27.439473684210526,
+            32.4719298245614,
+            37.50438596491228,
+            42.536842105263155,
+            47.569298245614036,
+            52.60175438596491,
+            57.63421052631578,
+            62.666666666666664
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.5333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            13.048780487804878,
+            14.401045296167247,
+            15.753310104529618,
+            17.10557491289199,
+            18.457839721254356,
+            19.810104529616723,
+            21.162369337979094,
+            22.514634146341464,
+            23.866898954703835,
+            25.219163763066202,
+            26.57142857142857
+          ]
+        }
+      }
+    },
+    "sentence_words_std": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 4.972486659888234,
+          "q1": 7.395855302201435,
+          "median": 10.073727470021113,
+          "q3": 11.967301277109073,
+          "iqr": 4.571445974907638,
+          "max": 22.2922253410824
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 4.552746423863293,
+          "q1": 5.625928962382562,
+          "median": 6.29153299555597,
+          "q3": 7.177063938722611,
+          "iqr": 1.551134976340049,
+          "max": 10.67687042771324
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 5.4317424948732835,
+          "q1": 6.89715418559661,
+          "median": 7.7982553580499285,
+          "q3": 10.753041667810702,
+          "iqr": 3.8558874822140927,
+          "max": 15.749743546125044
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.3666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            4.552746423863293,
+            6.326694315585204,
+            8.100642207307114,
+            9.874590099029025,
+            11.648537990750935,
+            13.422485882472845,
+            15.196433774194759,
+            16.97038166591667,
+            18.74432955763858,
+            20.51827744936049,
+            22.2922253410824
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.7,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            4.972486659888234,
+            6.704460528007651,
+            8.436434396127067,
+            10.168408264246484,
+            11.900382132365902,
+            13.632356000485316,
+            15.364329868604734,
+            17.096303736724153,
+            18.828277604843567,
+            20.560251472962985,
+            22.2922253410824
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.5666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            4.552746423863293,
+            5.672446136089468,
+            6.792145848315643,
+            7.911845560541819,
+            9.031545272767993,
+            10.151244984994168,
+            11.270944697220344,
+            12.39064440944652,
+            13.510344121672695,
+            14.63004383389887,
+            15.749743546125046
+          ]
+        }
+      }
+    },
+    "sentence_words_cv": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.28851173664511953,
+          "q1": 0.3909538177617715,
+          "median": 0.459290873190498,
+          "q3": 0.5256885726128582,
+          "iqr": 0.13473475485108666,
+          "max": 0.7490187714603687
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.19089083538210871,
+          "q1": 0.25070876327494557,
+          "median": 0.2931230043344889,
+          "q3": 0.3211787554732024,
+          "iqr": 0.07046999219825684,
+          "max": 0.4385444409487271
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.22104669950961453,
+          "q1": 0.30192621732872765,
+          "median": 0.36258092631152405,
+          "q3": 0.6052139782005935,
+          "iqr": 0.3032877608718659,
+          "max": 0.8974563207344389
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.3333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.19089083538210871,
+            0.2467036289899347,
+            0.3025164225977607,
+            0.3583292162055867,
+            0.4141420098134127,
+            0.4699548034212387,
+            0.5257675970290647,
+            0.5815803906368907,
+            0.6373931842447167,
+            0.6932059778525427,
+            0.7490187714603687
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.5666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.22104669950961453,
+            0.28868766163209697,
+            0.3563286237545794,
+            0.42396958587706185,
+            0.4916105479995443,
+            0.5592515101220268,
+            0.6268924722445092,
+            0.6945334343669916,
+            0.762174396489474,
+            0.8298153586119565,
+            0.8974563207344389
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.6,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.19089083538210871,
+            0.2615473839173417,
+            0.33220393245257474,
+            0.4028604809878078,
+            0.4735170295230408,
+            0.5441735780582738,
+            0.6148301265935069,
+            0.6854866751287398,
+            0.7561432236639729,
+            0.826799772199206,
+            0.8974563207344389
+          ]
+        }
+      }
+    },
+    "markdown_emphasis_count": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 2,
+          "q1": 2.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "iqr": 0.0,
+          "max": 2
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.0,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.2,
+            0.4,
+            0.6000000000000001,
+            0.8,
+            1.0,
+            1.2000000000000002,
+            1.4000000000000001,
+            1.6,
+            1.8,
+            2.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 1.0,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0,
+            0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.0,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.2,
+            0.4,
+            0.6000000000000001,
+            0.8,
+            1.0,
+            1.2000000000000002,
+            1.4000000000000001,
+            1.6,
+            1.8,
+            2.0
+          ]
+        }
+      }
+    },
+    "heading_list_marker_count": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 2
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 5
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.9666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.2,
+            0.4,
+            0.6000000000000001,
+            0.8,
+            1.0,
+            1.2000000000000002,
+            1.4000000000000001,
+            1.6,
+            1.8,
+            2.0
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.8,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.8,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ]
+        }
+      }
+    },
+    "quote_frequency_per_1000_chars": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.7466666666666667,
+          "median": 2.051826682448605,
+          "q3": 3.5034624357720503,
+          "iqr": 2.7567957691053837,
+          "max": 6.552773227240815
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.24813895781637718,
+          "q1": 0.7165852329723039,
+          "median": 1.083874499638684,
+          "q3": 1.4916483258776858,
+          "iqr": 0.7750630929053819,
+          "max": 2.897787144362487
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.6709966240030669,
+          "q3": 2.288536689853812,
+          "iqr": 2.288536689853812,
+          "max": 3.4003967129498442
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.6,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.6552773227240815,
+            1.310554645448163,
+            1.9658319681722443,
+            2.621109290896326,
+            3.2763866136204074,
+            3.9316639363444885,
+            4.5869412590685705,
+            5.242218581792652,
+            5.897495904516733,
+            6.552773227240815
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.6333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.6552773227240815,
+            1.310554645448163,
+            1.9658319681722443,
+            2.621109290896326,
+            3.2763866136204074,
+            3.9316639363444885,
+            4.5869412590685705,
+            5.242218581792652,
+            5.897495904516733,
+            6.552773227240815
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.5,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.3400396712949844,
+            0.6800793425899688,
+            1.0201190138849532,
+            1.3601586851799377,
+            1.7001983564749221,
+            2.0402380277699064,
+            2.380277699064891,
+            2.7203173703598753,
+            3.0603570416548598,
+            3.4003967129498442
+          ]
+        }
+      }
+    },
+    "dash_frequency_per_1000_chars": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.0
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.27545581273181796,
+          "iqr": 0.27545581273181796,
+          "max": 0.5602240896358543
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.0
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.6666666666666666,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.056022408963585436,
+            0.11204481792717087,
+            0.16806722689075632,
+            0.22408963585434175,
+            0.2801120448179272,
+            0.33613445378151263,
+            0.39215686274509803,
+            0.4481792717086835,
+            0.5042016806722689,
+            0.5602240896358543
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 1.0,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.6666666666666666,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.056022408963585436,
+            0.11204481792717087,
+            0.16806722689075632,
+            0.22408963585434175,
+            0.2801120448179272,
+            0.33613445378151263,
+            0.39215686274509803,
+            0.4481792717086835,
+            0.5042016806722689,
+            0.5602240896358543
+          ]
+        }
+      }
+    },
+    "type_token_ratio": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.3350877192982456,
+          "q1": 0.4326739113798117,
+          "median": 0.4490179285143314,
+          "q3": 0.5040106951871658,
+          "iqr": 0.07133678380735409,
+          "max": 0.6118881118881119
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.4532627865961199,
+          "q1": 0.47391550164473684,
+          "median": 0.48244103950728556,
+          "q3": 0.49345287694655166,
+          "iqr": 0.01953737530181482,
+          "max": 0.5404814004376368
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.37213740458015265,
+          "q1": 0.43582264764312806,
+          "median": 0.4778974279516579,
+          "q3": 0.4903477025974621,
+          "iqr": 0.05452505495433402,
+          "max": 0.5661375661375662
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.5,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.3350877192982456,
+            0.3627677585572322,
+            0.39044779781621886,
+            0.4181278370752055,
+            0.4458078763341921,
+            0.4734879155931787,
+            0.5011679548521654,
+            0.528847994111152,
+            0.5565280333701386,
+            0.5842080726291252,
+            0.6118881118881119
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.7,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.3350877192982456,
+            0.3627677585572322,
+            0.39044779781621886,
+            0.4181278370752055,
+            0.4458078763341921,
+            0.4734879155931787,
+            0.5011679548521654,
+            0.528847994111152,
+            0.5565280333701386,
+            0.5842080726291252,
+            0.6118881118881119
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.5333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.37213740458015265,
+            0.391537420735894,
+            0.41093743689163537,
+            0.4303374530473767,
+            0.4497374692031181,
+            0.4691374853588594,
+            0.48853750151460074,
+            0.5079375176703421,
+            0.5273375338260835,
+            0.5467375499818248,
+            0.5661375661375662
+          ]
+        }
+      }
+    },
+    "orthographic_anomaly_proxy_rate": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.0058823529411764705
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.001890359168241966
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.01867219917012448
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.8666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.000588235294117647,
+            0.001176470588235294,
+            0.001764705882352941,
+            0.002352941176470588,
+            0.0029411764705882353,
+            0.003529411764705882,
+            0.004117647058823529,
+            0.004705882352941176,
+            0.005294117647058823,
+            0.0058823529411764705
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.8666666666666667,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.001867219917012448,
+            0.003734439834024896,
+            0.005601659751037344,
+            0.007468879668049792,
+            0.00933609958506224,
+            0.011203319502074687,
+            0.013070539419087136,
+            0.014937759336099584,
+            0.016804979253112032,
+            0.01867219917012448
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.8333333333333334,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.001867219917012448,
+            0.003734439834024896,
+            0.005601659751037344,
+            0.007468879668049792,
+            0.00933609958506224,
+            0.011203319502074687,
+            0.013070539419087136,
+            0.014937759336099584,
+            0.016804979253112032,
+            0.01867219917012448
+          ]
+        }
+      }
+    },
+    "all_caps_token_rate": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0010489442633131502,
+          "iqr": 0.0010489442633131502,
+          "max": 0.008077544426494346
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.0
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.002551020408163265
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.7,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0008077544426494346,
+            0.0016155088852988692,
+            0.002423263327948304,
+            0.0032310177705977385,
+            0.004038772213247173,
+            0.004846526655896608,
+            0.005654281098546043,
+            0.006462035541195477,
+            0.007269789983844911,
+            0.008077544426494346
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.7333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0008077544426494346,
+            0.0016155088852988692,
+            0.002423263327948304,
+            0.0032310177705977385,
+            0.004038772213247173,
+            0.004846526655896608,
+            0.005654281098546043,
+            0.006462035541195477,
+            0.007269789983844911,
+            0.008077544426494346
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.9333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0002551020408163265,
+            0.000510204081632653,
+            0.0007653061224489794,
+            0.001020408163265306,
+            0.0012755102040816326,
+            0.0015306122448979589,
+            0.0017857142857142854,
+            0.002040816326530612,
+            0.0022959183673469385,
+            0.002551020408163265
+          ]
+        }
+      }
+    },
+    "punctuation_anomaly_rate": {
+      "groups": {
+        "Human": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0020762463581764025,
+          "iqr": 0.0020762463581764025,
+          "max": 0.007731958762886598
+        },
+        "Qwen": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.001869158878504673
+        },
+        "Mistral": {
+          "n": 30,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "max": 0.010273972602739725
+        }
+      },
+      "pairwise_histogram_overlap": {
+        "Human_vs_Qwen": {
+          "estimate": 0.6666666666666666,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0007731958762886599,
+            0.0015463917525773197,
+            0.00231958762886598,
+            0.0030927835051546395,
+            0.003865979381443299,
+            0.00463917525773196,
+            0.005412371134020619,
+            0.006185567010309279,
+            0.006958762886597939,
+            0.007731958762886598
+          ]
+        },
+        "Human_vs_Mistral": {
+          "estimate": 0.6,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0010273972602739725,
+            0.002054794520547945,
+            0.0030821917808219173,
+            0.00410958904109589,
+            0.005136986301369863,
+            0.006164383561643835,
+            0.007191780821917807,
+            0.00821917808219178,
+            0.009246575342465752,
+            0.010273972602739725
+          ]
+        },
+        "Qwen_vs_Mistral": {
+          "estimate": 0.9333333333333333,
+          "n_a": 30,
+          "n_b": 30,
+          "bin_edges": [
+            0.0,
+            0.0010273972602739725,
+            0.002054794520547945,
+            0.0030821917808219173,
+            0.00410958904109589,
+            0.005136986301369863,
+            0.006164383561643835,
+            0.007191780821917807,
+            0.00821917808219178,
+            0.009246575342465752,
+            0.010273972602739725
+          ]
+        }
+      }
+    }
+  },
+  "correlations": [
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": 0.0011124708045254829,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": -0.05317610445631808,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": 0.088380736382215,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": -0.06609854640703149,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": -0.06609854640703149,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": -0.42691879866518356,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": -0.34949944382647385,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": -0.054060066740823136,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": -0.2252688164414372,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": -0.16393201703964821,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.41757508342602895,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": -0.18947664059443864,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": 0.0650286525834664,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": -0.10750725349162947,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": 0.17310045718416514,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": 0.2135943944688927,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": 0.012694252109098633,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": 0.21524398445366663,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": 0.21524398445366663,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": -0.025583982202447165,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": 0.011345939933259178,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": 0.13014460511679643,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": 0.09654377847490166,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": 0.4422144328862445,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.1003337041156841,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": 0.2326485333881082,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": 0.10892985263981503,
+      "undefined_reason": null
+    },
+    {
+      "group": "Human",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.03265407232222391,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": -0.08543775778755708,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": -0.12658509454949946,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": 0.10222226540482615,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": 0.027808676307007785,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": -0.2017797552836485,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": -0.185761957730812,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": 0.23692992213570635,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": -0.09889108152649127,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.053170189098998885,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": 0.2038146434470146,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.027259194828542728,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": 0.7582601003645691,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": 0.7308120133481646,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": 0.45191481739704215,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": -0.23737486095661847,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": 0.021134593993325918,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": 0.08832035595105674,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": -0.10344827586206896,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": -0.13706887171366217,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.42602892102335926,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": -0.09654377847490166,
+      "undefined_reason": null
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Qwen",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.08794947765435483,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": -0.00044498832181019313,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": -0.11724137931034483,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": -0.06625838199021708,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": -0.08824074663080646,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": -0.08824074663080646,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": -0.014684614619736374,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": 0.09232480533926585,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": 0.12124582869855395,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": 0.1564928812802561,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": -0.22806432775315463,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.3419354838709677,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": -0.23538960594643643,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": 0.14658246275725806,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.05363543248605648,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": -0.3159417084852371,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": -0.3686318131256952,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": -0.3299067172962376,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": -0.7017240327306989,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": -0.7017240327306989,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": 0.1437312279446924,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": -0.054060066740823136,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": -0.08164627363737487,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": 0.03760928715085585,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": -0.14575885463256052,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": null,
+      "undefined_reason": "constant feature or score"
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": 0.14126807563959956,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": -0.351885189675386,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": -0.14555381389580363,
+      "undefined_reason": null
+    },
+    {
+      "group": "Mistral",
+      "n": 30,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.010727086497211295,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": 0.008836524331146373,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": -0.047346485134759655,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": -0.05073345213055681,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": 0.00673803659886801,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": 0.00673803659886801,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": 0.00864140930076866,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": -0.13031397610447346,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": -0.075743262017227,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": 0.14050808186957708,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": 0.07665865739659809,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": -0.03403380219731867,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": 0.026495890382724423,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.19094192831342038,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": -0.16187055289378072,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": 0.0877341257541427,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "fast_detect_gpt_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.04884827409734891,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "word_count",
+      "spearman_rho": 0.008169616834456082,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "character_count",
+      "spearman_rho": -0.049069185884968045,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "paragraph_count",
+      "spearman_rho": 0.006669766074376306,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_fast",
+      "spearman_rho": -0.5862091841015169,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "chunk_count_hc3",
+      "spearman_rho": -0.5862091841015169,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "mean_sentence_words",
+      "spearman_rho": -0.07199322025174147,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_std",
+      "spearman_rho": 0.11180883578771882,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "sentence_words_cv",
+      "spearman_rho": 0.13475965545984997,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "markdown_emphasis_count",
+      "spearman_rho": -0.23097218937464728,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "heading_list_marker_count",
+      "spearman_rho": 0.17616543830694548,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "quote_frequency_per_1000_chars",
+      "spearman_rho": -0.15861983548684752,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "dash_frequency_per_1000_chars",
+      "spearman_rho": -0.16415466820314728,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "type_token_ratio",
+      "spearman_rho": -0.037788274520700195,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "orthographic_anomaly_proxy_rate",
+      "spearman_rho": -0.19074360568492327,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "all_caps_token_rate",
+      "spearman_rho": -0.03886389480962533,
+      "undefined_reason": null
+    },
+    {
+      "group": "AI_pooled",
+      "n": 60,
+      "detector": "hc3_roberta_fulltext_charmean",
+      "feature": "punctuation_anomaly_rate",
+      "spearman_rho": 0.05164380785593213,
+      "undefined_reason": null
+    }
+  ],
+  "group_sizes": {
+    "Human": 30,
+    "Qwen": 30,
+    "Mistral": 30
+  },
+  "overlap_definition": "Sum of min bin proportions in10 equal-width bins spanning each pair pooled min/max. Constant pooled feature gives overlap1. Bin-dependent descriptive coefficient, not evidence of equivalence; no CI claimed for a histogram coefficient.",
+  "scope": "Posthoc observational surface audit only. No causal claims, hypothesis selection, label changes, sample filtering, threshold calibration or inference. AI_pooled correlation can reflect generator differences. All correlations exploratory, no significance tests. Character proxy cannot establish spelling accuracy.",
+  "provenance": {
+    "kind": "offline_surface_confounder_audit",
+    "status": "completed",
+    "utc_timestamp": "2026-11-21T21:52:56.341490+00:00",
+    "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+    "dataset": "ASAP2 task23349",
+    "split": "frozen held-out test",
+    "actual_corpus_size": 90,
+    "group_sizes": {
+      "Human": 30,
+      "Qwen": 30,
+      "Mistral": 30
+    },
+    "score_rows": 720,
+    "rewrite_rows": 120,
+    "threshold": 0.5,
+    "threshold_rule": "strict >",
+    "seed": 0,
+    "n_bootstrap": 4000,
+    "bootstrap_strata": "label; shared indices within each paired comparison",
+    "uncertainty_scope": "Pointwise descriptive 95% intervals, fixed single task; not simultaneous tests. Degenerate bootstrap boundaries are not population certainty. Shared humans are not independent replications.",
+    "bundle": {
+      "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1"
+    },
+    "archive_members": [
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/summary.json",
+        "role": "qwen:summary",
+        "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/scores.jsonl",
+        "role": "qwen:scores",
+        "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/rewrites.jsonl",
+        "role": "qwen:rewrites",
+        "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/input.jsonl",
+        "role": "qwen:input",
+        "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/summary.json",
+        "role": "mistral:summary",
+        "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/scores.jsonl",
+        "role": "mistral:scores",
+        "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/rewrites.jsonl",
+        "role": "mistral:rewrites",
+        "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/input.jsonl",
+        "role": "mistral:input",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    ],
+    "models": [
+      {
+        "component": "fast_detect_gpt_fulltext_charmean",
+        "underlying": {
+          "name": "fast_detect_gpt",
+          "model_id": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_input_tokens": 512
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "hc3_roberta_fulltext_charmean",
+        "underlying": {
+          "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "trust_remote_code": false,
+          "max_tokens": 512,
+          "truncation": false,
+          "score_class": "ChatGPT",
+          "ai_class_index": 1,
+          "training": "Published HC3 checkpoint; no additional training",
+          "device": "cpu",
+          "threshold": 0.5,
+          "threshold_rule": "strict >; fixed before test",
+          "empty_input_policy": "neutral 0.5 without inference"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "instruct_paraphrase",
+        "attack_index": 1,
+        "role": "single-candidate local instruction-model paraphraser",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "trust_remote_code": false,
+        "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+        "user_prefix": "Paraphrase this passage:\n\n",
+        "max_input_tokens": 4096,
+        "tokenization": {
+          "add_special_tokens": false,
+          "truncation": false
+        },
+        "chat_template_options": {
+          "tokenize": false,
+          "add_generation_prompt": true,
+          "enable_thinking": false
+        },
+        "chat_template_sha256": null,
+        "generation_settings": {
+          "temperature": 0.0,
+          "sampler": "argmax",
+          "seed": 0,
+          "max_tokens": 2048,
+          "num_return_sequences": 1,
+          "draft_model": null,
+          "logits_processors": null,
+          "prompt_cache": null,
+          "max_kv_size": null,
+          "kv_bits": null,
+          "prefill_step_size": 2048
+        },
+        "model_config": null,
+        "quantization": null,
+        "device": null,
+        "device_info": null,
+        "runtime_versions": null,
+        "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+        "loaded_in_current_run": false
+      }
+    ],
+    "generators": {
+      "qwen": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      },
+      "mistral": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "source_library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "optional_library_versions_note": "Metadata only; optional model libraries never imported. Null if isolated runtime cannot see site packages.",
+    "producer_sources": [
+      {
+        "path": "results/v3_mining/scripts/analyze_chunk_aggregation.py",
+        "sha256": "7b61902f6e7f57c4d7f29a58a74a829c13164c2fd03fe633ddc7709a65aaff8c"
+      },
+      {
+        "path": "results/v3_mining/scripts/audit_surface_confounders.py",
+        "sha256": "93291a83ededad3cc33e491143aa24dc3884c46d1f1207e2585ba4864d4adaf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_public_candidate.py",
+        "sha256": "e5cb7c8744bf340961bdd02ed466878df1e0feaff92d9c2ad587d6680f9da52f"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_review_summary.py",
+        "sha256": "b151e6a169755805ca3ff8687277c549c4752eb3f7259678d32b4c86ca36e571"
+      },
+      {
+        "path": "results/v3_mining/scripts/check_public_sanitization.py",
+        "sha256": "9e6ec2a0632a8f8528f5777c99fbefe2cb3f2b2f82d41a6929d3148cf10a15b2"
+      },
+      {
+        "path": "results/v3_mining/scripts/extract_transition_cases.py",
+        "sha256": "3a96f7153cdcbee27e8f951d95b81227a1da3139a36c4be2b3fce267dbd4ee62"
+      },
+      {
+        "path": "results/v3_mining/scripts/mining_common.py",
+        "sha256": "b46efa2b590fc2ca3f56a72532ef2d5206b7fe5311178562bafcff1be19b5261"
+      },
+      {
+        "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+        "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_replay_check.py",
+        "sha256": "83ab227829ad3aabd1c51f9ce53f19cef6519980c1429b61c2949ec57470097a"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_verification_tests.py",
+        "sha256": "56c134848c889c590e45e3cb3256965f95d9266f04fd66da5bae6f234da65cf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/test_mining.py",
+        "sha256": "c4f0f3e3ed1e73d4eebccfebb4cef6bd3537ac2788c2f95b521b5582b0251a2c"
+      },
+      {
+        "path": "results/v3_mining/scripts/verify_deliverables.py",
+        "sha256": "a8a1e8df5777b7acfa8a9478fd1adf008348808ae91c1ca715a0bc9b6195216c"
+      },
+      {
+        "path": "humanizer_bench/metrics/core.py",
+        "sha256": "249ad85ee8c5d72bb995c462eada90c862df34bcc417737cd8bbe598f9643dc4"
+      }
+    ],
+    "zero_inference_guard": {
+      "model_import_attempts": 0,
+      "network_attempts": 0
+    },
+    "guard_scope": "Current archive-analysis process only. Child processes, including the separately disclosed existing project regression suite, are not instrumented by this guard.",
+    "wall_clock_seconds": 0.10766095801955089
+  }
+}

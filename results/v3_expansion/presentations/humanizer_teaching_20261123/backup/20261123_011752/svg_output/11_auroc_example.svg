@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P11 modules: core, native-data, table. Fixed ranking → changing policy → three exact operating points. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · AUROC（排序能力）· 情景数据 Scenario</text><text x="56" y="138" font-size="42" font-weight="bold">AUROC 看排序，不看某一条线</text></g>
+<g id="human-scores" data-pptx-bounds="56 196 548 88" fill="#1E293B"><text x="56" y="226" font-size="24" fill="#087F8C">4 篇 Human 的 Score</text><text x="56" y="272" font-size="32">0.10 · 0.20 · 0.30 · 0.40</text></g>
+<g id="ai-scores" data-pptx-bounds="640 196 584 88" fill="#1E293B"><text x="640" y="226" font-size="24" fill="#C65D32">4 篇 AI 的 Score</text><text x="640" y="272" font-size="32">0.60 · 0.70 · 0.80 · 0.90</text></g>
+<g id="toy-operating-points" data-pptx-bounds="56 328 1168 252" data-pptx-replace-with="table" data-pptx-fallback-sha256="9a8d5ac2703e7ecade719479993ef46dd4f8f1d273c3501ca32a9d4ac121e717">
+<metadata type="application/json">{"schema":"ppt-master.semantic-table.v2","name":"toy-operating-points","x":56,"y":328,"width":1168,"height":252,"column_widths":[270,330,330,238],"defaults":{"cell":{"font_size":26,"fill":"#FFFFFF","color":"#17324D","padding":18,"valign":"middle"}},"columns":["Threshold τ","FPR（真人）","Recall（AI）","AUROC"],"rows":[["0.30","1/4 = 25%","4/4 = 100%","1.00"],["0.50","0/4 = 0%","4/4 = 100%","1.00"],["0.80","0/4 = 0%","1/4 = 25%","1.00"]]}</metadata>
+<rect x="56" y="328" width="1168" height="252" fill="#FFFFFF"/><rect x="56" y="328" width="1168" height="63" fill="#EAF0F0"/>
+<g fill="#17324D"><text x="80" y="370" font-weight="bold">Threshold τ</text><text x="350" y="370" font-weight="bold">FPR（真人）</text><text x="680" y="370" font-weight="bold">Recall（AI）</text><text x="1010" y="370" font-weight="bold">AUROC</text>
+<text x="80" y="433">0.30</text><text x="350" y="433">1/4 = 25%</text><text x="680" y="433">4/4 = 100%</text><text x="1010" y="433">1.00</text>
+<text x="80" y="496">0.50</text><text x="350" y="496">0/4 = 0%</text><text x="680" y="496">4/4 = 100%</text><text x="1010" y="496">1.00</text>
+<text x="80" y="559">0.80</text><text x="350" y="559">0/4 = 0%</text><text x="680" y="559">1/4 = 25%</text><text x="1010" y="559">1.00</text></g>
+</g>
+<g id="ranking-takeaway" data-pptx-bounds="56 598 1168 48" fill="#17324D"><text x="56" y="632" font-size="24">全部 4 × 4 = 16 对中，AI 分数都更高 → AUROC = 16/16 = 1。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">教学构造 · 固定分数只改Threshold，AUROC不变；有同分时每对计半个胜出</text><text x="1224" y="682" text-anchor="end">11 / 40</text></g>
+</svg>

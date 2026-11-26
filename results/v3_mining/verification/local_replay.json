@@ -1,0 +1,312 @@
+{
+  "status": "passed",
+  "workflow": {
+    "path": "results/v3_mining/.github/workflows/replay-ci.yml",
+    "sha256": "d288c7616a6dce90045a6ae4f055f65af0ce200828bed9ca0ec85e7b300e3d02"
+  },
+  "local_runtime": {
+    "os": "Darwin",
+    "python": "3.12.15"
+  },
+  "remote_status": "not run; workflow staged only; no network publication authorized",
+  "matrix": {
+    "os": [
+      "ubuntu-latest",
+      "macos-latest"
+    ],
+    "python": [
+      "3.10",
+      "3.12"
+    ]
+  },
+  "matrix_validation": "Configuration inspected; local execution does not certify other OS/Python combinations.",
+  "steps": [
+    {
+      "name": "install_bundled_wheel",
+      "exit_code": 0,
+      "log": {
+        "path": "results/v3_mining/verification/install_bundled_wheel.log",
+        "sha256": "d1668ff1b1a2f861337be7d2617e9f0eaeb8e9115848b88e13416f34782648dd"
+      }
+    },
+    {
+      "name": "isolated_archive_replay",
+      "exit_code": 0,
+      "log": {
+        "path": "results/v3_mining/verification/isolated_archive_replay.log",
+        "sha256": "873a2caad3bb7e863df20200e847c381596a4d8d0b17be1e61876be481da2e8d"
+      }
+    }
+  ],
+  "receipt_fields": {
+    "status": "passed",
+    "actual_corpus_size": 90,
+    "score_rows": 720,
+    "rewrite_rows": 120,
+    "cells": 12,
+    "paired_differences": 8,
+    "generator_contrasts": 2,
+    "comparison": {
+      "numeric_values_checked": 630,
+      "max_absolute_difference": 0.0,
+      "float_absolute_tolerance": 1e-12,
+      "discrete_fields": "exact"
+    },
+    "seed": 0,
+    "threshold": 0.5,
+    "n_bootstrap": 4000,
+    "manifest_sha256": "b0753c92fb999059daea7ed08965e433f73a8464ab7c0b78a1cc18ac92f1b3a0",
+    "reference_analysis_sha256": "30deedfdc16689fae5eed23f38c4bc7a03269f82d2c4a435cf2bca425d14f6e2",
+    "analysis_source_sha256": "0468ebc9e36feb778cc69f31c75c92aff9645b8682cdac30f80c1735d3bf6aea"
+  },
+  "raw_receipt_sha256": "ed1716e003e564d4977aad43311455803a13acbb7b71fea266a32b4a854ff314",
+  "raw_receipt_policy": "Temporary raw receipt omitted after extracting the listed fields. Its runtime paths are not copied into public evidence; digest preserves byte identity only, not availability.",
+  "provenance": {
+    "kind": "local_offline_ci_payload_replay",
+    "status": "completed",
+    "utc_timestamp": "2026-11-21T21:53:10.936875+00:00",
+    "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+    "dataset": "ASAP2 task23349",
+    "split": "frozen held-out test",
+    "actual_corpus_size": 90,
+    "group_sizes": {
+      "Human": 30,
+      "Qwen": 30,
+      "Mistral": 30
+    },
+    "score_rows": 720,
+    "rewrite_rows": 120,
+    "threshold": 0.5,
+    "threshold_rule": "strict >",
+    "seed": 0,
+    "n_bootstrap": 4000,
+    "bootstrap_strata": "label; shared indices within each paired comparison",
+    "uncertainty_scope": "Pointwise descriptive 95% intervals, fixed single task; not simultaneous tests. Degenerate bootstrap boundaries are not population certainty. Shared humans are not independent replications.",
+    "bundle": {
+      "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1"
+    },
+    "archive_members": [
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/summary.json",
+        "role": "qwen:summary",
+        "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/scores.jsonl",
+        "role": "qwen:scores",
+        "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/rewrites.jsonl",
+        "role": "qwen:rewrites",
+        "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/input.jsonl",
+        "role": "qwen:input",
+        "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/summary.json",
+        "role": "mistral:summary",
+        "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/scores.jsonl",
+        "role": "mistral:scores",
+        "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/rewrites.jsonl",
+        "role": "mistral:rewrites",
+        "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/input.jsonl",
+        "role": "mistral:input",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    ],
+    "models": [
+      {
+        "component": "fast_detect_gpt_fulltext_charmean",
+        "underlying": {
+          "name": "fast_detect_gpt",
+          "model_id": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_input_tokens": 512
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "hc3_roberta_fulltext_charmean",
+        "underlying": {
+          "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "trust_remote_code": false,
+          "max_tokens": 512,
+          "truncation": false,
+          "score_class": "ChatGPT",
+          "ai_class_index": 1,
+          "training": "Published HC3 checkpoint; no additional training",
+          "device": "cpu",
+          "threshold": 0.5,
+          "threshold_rule": "strict >; fixed before test",
+          "empty_input_policy": "neutral 0.5 without inference"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "instruct_paraphrase",
+        "attack_index": 1,
+        "role": "single-candidate local instruction-model paraphraser",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "trust_remote_code": false,
+        "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+        "user_prefix": "Paraphrase this passage:\n\n",
+        "max_input_tokens": 4096,
+        "tokenization": {
+          "add_special_tokens": false,
+          "truncation": false
+        },
+        "chat_template_options": {
+          "tokenize": false,
+          "add_generation_prompt": true,
+          "enable_thinking": false
+        },
+        "chat_template_sha256": null,
+        "generation_settings": {
+          "temperature": 0.0,
+          "sampler": "argmax",
+          "seed": 0,
+          "max_tokens": 2048,
+          "num_return_sequences": 1,
+          "draft_model": null,
+          "logits_processors": null,
+          "prompt_cache": null,
+          "max_kv_size": null,
+          "kv_bits": null,
+          "prefill_step_size": 2048
+        },
+        "model_config": null,
+        "quantization": null,
+        "device": null,
+        "device_info": null,
+        "runtime_versions": null,
+        "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+        "loaded_in_current_run": false
+      }
+    ],
+    "generators": {
+      "qwen": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      },
+      "mistral": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "source_library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "library_versions": {
+      "torch": "2.14.1",
+      "transformers": "5.20.2",
+      "datasets": "5.1.0"
+    },
+    "optional_library_versions_note": "Metadata only; optional model libraries never imported. Null if isolated runtime cannot see site packages.",
+    "producer_sources": [
+      {
+        "path": "results/v3_mining/scripts/analyze_chunk_aggregation.py",
+        "sha256": "7b61902f6e7f57c4d7f29a58a74a829c13164c2fd03fe633ddc7709a65aaff8c"
+      },
+      {
+        "path": "results/v3_mining/scripts/audit_surface_confounders.py",
+        "sha256": "93291a83ededad3cc33e491143aa24dc3884c46d1f1207e2585ba4864d4adaf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_public_candidate.py",
+        "sha256": "e5cb7c8744bf340961bdd02ed466878df1e0feaff92d9c2ad587d6680f9da52f"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_review_summary.py",
+        "sha256": "b151e6a169755805ca3ff8687277c549c4752eb3f7259678d32b4c86ca36e571"
+      },
+      {
+        "path": "results/v3_mining/scripts/check_public_sanitization.py",
+        "sha256": "9e6ec2a0632a8f8528f5777c99fbefe2cb3f2b2f82d41a6929d3148cf10a15b2"
+      },
+      {
+        "path": "results/v3_mining/scripts/extract_transition_cases.py",
+        "sha256": "3a96f7153cdcbee27e8f951d95b81227a1da3139a36c4be2b3fce267dbd4ee62"
+      },
+      {
+        "path": "results/v3_mining/scripts/mining_common.py",
+        "sha256": "b46efa2b590fc2ca3f56a72532ef2d5206b7fe5311178562bafcff1be19b5261"
+      },
+      {
+        "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+        "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_replay_check.py",
+        "sha256": "83ab227829ad3aabd1c51f9ce53f19cef6519980c1429b61c2949ec57470097a"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_verification_tests.py",
+        "sha256": "56c134848c889c590e45e3cb3256965f95d9266f04fd66da5bae6f234da65cf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/test_mining.py",
+        "sha256": "c4f0f3e3ed1e73d4eebccfebb4cef6bd3537ac2788c2f95b521b5582b0251a2c"
+      },
+      {
+        "path": "results/v3_mining/scripts/verify_deliverables.py",
+        "sha256": "a8a1e8df5777b7acfa8a9478fd1adf008348808ae91c1ca715a0bc9b6195216c"
+      },
+      {
+        "path": "humanizer_bench/metrics/core.py",
+        "sha256": "249ad85ee8c5d72bb995c462eada90c862df34bcc417737cd8bbe598f9643dc4"
+      }
+    ],
+    "zero_inference_guard": {
+      "model_import_attempts": 0,
+      "network_attempts": 0
+    },
+    "guard_scope": "Current archive-analysis process only. Child processes, including the separately disclosed existing project regression suite, are not instrumented by this guard.",
+    "wall_clock_seconds": 2.729627625027206
+  }
+}

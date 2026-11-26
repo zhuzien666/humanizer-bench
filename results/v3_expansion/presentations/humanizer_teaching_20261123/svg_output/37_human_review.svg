@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P37 modules: core, native-data, chart. Frozen20 review composition; stacked length 40px / case, not population prevalence. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">结果⑦ · 最新人工盲审回填，不沿用旧“未提交”状态</text><text x="56" y="138" font-size="42" font-weight="bold">20 篇 Human Review，补上关键一轴</text></g>
+<g id="review-scope" data-pptx-bounds="56 194 1168 58" fill="#17324D"><text x="56" y="232" font-size="26">预先固定20组原文—改写对照，隐藏模型与后续检测分数。</text></g>
+<g id="human-fidelity" data-pptx-bounds="56 266 800 170" data-pptx-replace-with="chart" data-pptx-fallback-sha256="a0c7ac7745e8ee9a8d5b25b242a664868abb24b6af20c1d484c2f530dea3d924">
+<metadata type="application/json">{"name":"human-fidelity","x":56,"y":266,"width":800,"height":170,"type":"bar","grouping":"stacked","categories":["固定20例"],"series":[{"name":"preserved","values":[7]},{"name":"minor_drift","values":[8]},{"name":"major_drift","values":[5]}],"plot_area":{"x":56,"y":272,"width":800,"height":88},"axes":{"value":{"minimum":0,"maximum":20,"major_unit":5}},"show_legend":false,"style":{"colors":["#087F8C","#A66317","#B3483D"]}}</metadata>
+<g id="human-fidelity-chartArea">
+<!-- chart-plot-area: object=human-fidelity | 56,272,856,360 -->
+<rect x="56" y="272" width="280" height="88" fill="#087F8C"/><rect x="336" y="272" width="320" height="88" fill="#A66317"/><rect x="656" y="272" width="200" height="88" fill="#B3483D"/>
+<g font-size="44" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><text x="196" y="332">7</text><text x="496" y="332">8</text><text x="756" y="332">5</text></g>
+<g font-size="24" fill="#17324D" text-anchor="middle"><text x="196" y="404">preserved</text><text x="496" y="404">minor_drift</text><text x="756" y="404">major_drift</text></g>
+</g></g>
+<g id="human-fluency" data-pptx-bounds="928 266 296 170" fill="#17324D"><text x="928" y="302" font-size="24">Fluency 中位</text><text x="928" y="398" font-size="76" font-weight="bold">4/5</text></g>
+<g id="review-meaning" data-pptx-bounds="56 476 1168 90" fill="#17324D"><text x="56" y="514" font-size="30" font-weight="bold">“读得顺”和“意思没变”是两个问题。</text><text x="56" y="558" font-size="24" fill="#526475">major_drift 组的 Cosine 中位仍约0.9521，说明高相似度不能替代逐例核对。</text></g>
+<g id="review-generalization" data-pptx-bounds="56 590 1168 54" fill="#C65D32"><text x="56" y="624" font-size="24">7/20 是这20例的结果，不是360篇的已知保义率；也不据此删样本重报主结果。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · review_20261122T214723Z / blind_review_analysis；不假定多评审者一致性已验证</text><text x="1224" y="682" text-anchor="end">37 / 40</text></g>
+</svg>

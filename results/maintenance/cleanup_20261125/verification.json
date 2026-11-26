@@ -1,0 +1,42 @@
+{
+  "kind": "post_cleanup_integrity_verification",
+  "utc_timestamp": "2026-11-25T23:31:30.721564+00:00",
+  "preserved_files_verified_byte_identical": 32866,
+  "paper_evidence_files_verified": 52,
+  "paper_evidence_entries": 18,
+  "automatically_regenerated_os_metadata_removed_again": [
+    "paper/.DS_Store"
+  ],
+  "repository_allocated_bytes_before": 25111064576,
+  "repository_allocated_bytes_after": 16639709184,
+  "observed_allocated_bytes_reduction": 8471355392,
+  "production_code_and_tests_changed_by_cleanup": false,
+  "final_pdf_zip_and_overleaf_source_changed": false,
+  "experiments_rerun": false,
+  "external_publication_performed": false,
+  "excluded_untouched_trees": [
+    ".cache",
+    ".git",
+    ".venv"
+  ],
+  "full_test_suite": {
+    "passed": 444,
+    "seconds": 37.03,
+    "log": "project-tests.log"
+  },
+  "final_pdf_pages": 21,
+  "final_overleaf_zip_integrity": "passed",
+  "git_diff_whitespace_check": "passed",
+  "preserved_file_inventory": "preserved-files.json.gz",
+  "confirmed_manuscript_outputs": {
+    "paper/zenodo/release_format/humanizer_bench_overleaf_source.zip": {
+      "bytes": 722001,
+      "sha256": "c6ead9c8ca6db2f8ef48b78a03bf75310cfe3b839a6b242d109362e056d10847"
+    },
+    "paper/zenodo/release_format/humanizer_bench_preprint.pdf": {
+      "bytes": 833852,
+      "sha256": "f87f091823397d80ec4a9f6cd12e4e2d8c2a05b6aa8c86b5450425606e2c0561"
+    }
+  },
+  "observed_reduction_percent": 33.74
+}

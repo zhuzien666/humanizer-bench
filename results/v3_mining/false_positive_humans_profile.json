@@ -1,0 +1,733 @@
+{
+  "profiles": [
+    {
+      "group": "Human",
+      "row_id": 16,
+      "source": "ASAP2:5380146",
+      "text_sha256": "648f39fd140e3c9a3fc56b3cf6804a7f62371939ae6b93066a0cc96274f5f126",
+      "features": {
+        "word_count": 346,
+        "character_count": 2006,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 16.476190476190474,
+        "sentence_words_std": 7.122192329807335,
+        "sentence_words_cv": 0.43227178880333544,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 2.991026919242273,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.48672566371681414,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.594535679559712,
+        "hc3_roberta_fulltext_charmean": 0.0011072800261899829
+      },
+      "empirical_percentiles": {
+        "word_count": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "character_count": {
+          "Human": 20.0,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "paragraph_count": {
+          "Human": 51.666666666666664,
+          "Qwen": 0.0,
+          "Mistral": 1.6666666666666667
+        },
+        "chunk_count_fast": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 15.0
+        },
+        "chunk_count_hc3": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 15.0
+        },
+        "mean_sentence_words": {
+          "Human": 21.666666666666668,
+          "Qwen": 0.0,
+          "Mistral": 23.333333333333332
+        },
+        "sentence_words_std": {
+          "Human": 25.0,
+          "Qwen": 70.0,
+          "Mistral": 33.333333333333336
+        },
+        "sentence_words_cv": {
+          "Human": 45.0,
+          "Qwen": 96.66666666666667,
+          "Mistral": 60.0
+        },
+        "markdown_emphasis_count": {
+          "Human": 50.0,
+          "Qwen": 0.0,
+          "Mistral": 50.0
+        },
+        "heading_list_marker_count": {
+          "Human": 48.333333333333336,
+          "Qwen": 50.0,
+          "Mistral": 40.0
+        },
+        "quote_frequency_per_1000_chars": {
+          "Human": 65.0,
+          "Qwen": 100.0,
+          "Mistral": 90.0
+        },
+        "dash_frequency_per_1000_chars": {
+          "Human": 50.0,
+          "Qwen": 33.333333333333336,
+          "Mistral": 50.0
+        },
+        "type_token_ratio": {
+          "Human": 65.0,
+          "Qwen": 63.333333333333336,
+          "Mistral": 73.33333333333333
+        },
+        "orthographic_anomaly_proxy_rate": {
+          "Human": 41.666666666666664,
+          "Qwen": 48.333333333333336,
+          "Mistral": 41.666666666666664
+        },
+        "all_caps_token_rate": {
+          "Human": 35.0,
+          "Qwen": 50.0,
+          "Mistral": 46.666666666666664
+        },
+        "punctuation_anomaly_rate": {
+          "Human": 30.0,
+          "Qwen": 46.666666666666664,
+          "Mistral": 48.333333333333336
+        }
+      },
+      "percentile_definition": "100*(count(group value<x)+0.5*count(group value=x))/n, midrank empirical CDF"
+    },
+    {
+      "group": "Human",
+      "row_id": 17,
+      "source": "ASAP2:5030036",
+      "text_sha256": "f88b0ff5faf3735c5e5e52cbb6d86dcf1de82af850c894937f329c652e0b7950",
+      "features": {
+        "word_count": 366,
+        "character_count": 2006,
+        "paragraph_count": 5,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 19.263157894736842,
+        "sentence_words_std": 6.128811211793531,
+        "sentence_words_cv": 0.31816233066687727,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.0,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44598337950138506,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.8871816609464181,
+        "hc3_roberta_fulltext_charmean": 0.0003274016489740461
+      },
+      "empirical_percentiles": {
+        "word_count": {
+          "Human": 21.666666666666668,
+          "Qwen": 0.0,
+          "Mistral": 10.0
+        },
+        "character_count": {
+          "Human": 20.0,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "paragraph_count": {
+          "Human": 51.666666666666664,
+          "Qwen": 0.0,
+          "Mistral": 1.6666666666666667
+        },
+        "chunk_count_fast": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 15.0
+        },
+        "chunk_count_hc3": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 15.0
+        },
+        "mean_sentence_words": {
+          "Human": 38.333333333333336,
+          "Qwen": 6.666666666666667,
+          "Mistral": 36.666666666666664
+        },
+        "sentence_words_std": {
+          "Human": 18.333333333333332,
+          "Qwen": 36.666666666666664,
+          "Mistral": 10.0
+        },
+        "sentence_words_cv": {
+          "Human": 11.666666666666666,
+          "Qwen": 73.33333333333333,
+          "Mistral": 36.666666666666664
+        },
+        "markdown_emphasis_count": {
+          "Human": 50.0,
+          "Qwen": 0.0,
+          "Mistral": 50.0
+        },
+        "heading_list_marker_count": {
+          "Human": 48.333333333333336,
+          "Qwen": 50.0,
+          "Mistral": 40.0
+        },
+        "quote_frequency_per_1000_chars": {
+          "Human": 10.0,
+          "Qwen": 0.0,
+          "Mistral": 20.0
+        },
+        "dash_frequency_per_1000_chars": {
+          "Human": 50.0,
+          "Qwen": 33.333333333333336,
+          "Mistral": 50.0
+        },
+        "type_token_ratio": {
+          "Human": 41.666666666666664,
+          "Qwen": 0.0,
+          "Mistral": 36.666666666666664
+        },
+        "orthographic_anomaly_proxy_rate": {
+          "Human": 41.666666666666664,
+          "Qwen": 48.333333333333336,
+          "Mistral": 41.666666666666664
+        },
+        "all_caps_token_rate": {
+          "Human": 35.0,
+          "Qwen": 50.0,
+          "Mistral": 46.666666666666664
+        },
+        "punctuation_anomaly_rate": {
+          "Human": 30.0,
+          "Qwen": 46.666666666666664,
+          "Mistral": 48.333333333333336
+        }
+      },
+      "percentile_definition": "100*(count(group value<x)+0.5*count(group value=x))/n, midrank empirical CDF"
+    },
+    {
+      "group": "Human",
+      "row_id": 18,
+      "source": "ASAP2:5348763",
+      "text_sha256": "93a47c593aa44d98bd7e0c1b28906497fc81ddb30f7878e765d2cda0975a6588",
+      "features": {
+        "word_count": 332,
+        "character_count": 1843,
+        "paragraph_count": 4,
+        "chunk_count_fast": 1,
+        "chunk_count_hc3": 1,
+        "mean_sentence_words": 15.80952380952381,
+        "sentence_words_std": 4.972486659888234,
+        "sentence_words_cv": 0.31452475860738827,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 4.3407487791644055,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.5317220543806647,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0,
+        "punctuation_anomaly_rate": 0.0
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.7904582576891763,
+        "hc3_roberta_fulltext_charmean": 0.00030677494942210615
+      },
+      "empirical_percentiles": {
+        "word_count": {
+          "Human": 8.333333333333334,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "character_count": {
+          "Human": 11.666666666666666,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "paragraph_count": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "chunk_count_fast": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 15.0
+        },
+        "chunk_count_hc3": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 15.0
+        },
+        "mean_sentence_words": {
+          "Human": 15.0,
+          "Qwen": 0.0,
+          "Mistral": 16.666666666666668
+        },
+        "sentence_words_std": {
+          "Human": 1.6666666666666667,
+          "Qwen": 10.0,
+          "Mistral": 0.0
+        },
+        "sentence_words_cv": {
+          "Human": 8.333333333333334,
+          "Qwen": 70.0,
+          "Mistral": 33.333333333333336
+        },
+        "markdown_emphasis_count": {
+          "Human": 50.0,
+          "Qwen": 0.0,
+          "Mistral": 50.0
+        },
+        "heading_list_marker_count": {
+          "Human": 48.333333333333336,
+          "Qwen": 50.0,
+          "Mistral": 40.0
+        },
+        "quote_frequency_per_1000_chars": {
+          "Human": 85.0,
+          "Qwen": 100.0,
+          "Mistral": 100.0
+        },
+        "dash_frequency_per_1000_chars": {
+          "Human": 50.0,
+          "Qwen": 33.333333333333336,
+          "Mistral": 50.0
+        },
+        "type_token_ratio": {
+          "Human": 88.33333333333333,
+          "Qwen": 96.66666666666667,
+          "Mistral": 93.33333333333333
+        },
+        "orthographic_anomaly_proxy_rate": {
+          "Human": 41.666666666666664,
+          "Qwen": 48.333333333333336,
+          "Mistral": 41.666666666666664
+        },
+        "all_caps_token_rate": {
+          "Human": 35.0,
+          "Qwen": 50.0,
+          "Mistral": 46.666666666666664
+        },
+        "punctuation_anomaly_rate": {
+          "Human": 30.0,
+          "Qwen": 46.666666666666664,
+          "Mistral": 48.333333333333336
+        }
+      },
+      "percentile_definition": "100*(count(group value<x)+0.5*count(group value=x))/n, midrank empirical CDF"
+    },
+    {
+      "group": "Human",
+      "row_id": 29,
+      "source": "ASAP2:5420707",
+      "text_sha256": "5e26e2c6784e8ac80f19d347837a2457c3b64a1fa4c940b7f15a1011da557e80",
+      "features": {
+        "word_count": 469,
+        "character_count": 2403,
+        "paragraph_count": 5,
+        "chunk_count_fast": 2,
+        "chunk_count_hc3": 2,
+        "mean_sentence_words": 12.342105263157896,
+        "sentence_words_std": 6.379557466047616,
+        "sentence_words_cv": 0.5168937818972481,
+        "markdown_emphasis_count": 0,
+        "heading_list_marker_count": 0,
+        "quote_frequency_per_1000_chars": 0.4161464835622139,
+        "dash_frequency_per_1000_chars": 0.0,
+        "type_token_ratio": 0.44325481798715205,
+        "orthographic_anomaly_proxy_rate": 0.0,
+        "all_caps_token_rate": 0.0021413276231263384,
+        "punctuation_anomaly_rate": 0.0021321961620469083
+      },
+      "scores": {
+        "fast_detect_gpt_fulltext_charmean": 0.5575831961307702,
+        "hc3_roberta_fulltext_charmean": 0.0003052240586670056
+      },
+      "empirical_percentiles": {
+        "word_count": {
+          "Human": 40.0,
+          "Qwen": 5.0,
+          "Mistral": 53.333333333333336
+        },
+        "character_count": {
+          "Human": 31.666666666666668,
+          "Qwen": 0.0,
+          "Mistral": 13.333333333333334
+        },
+        "paragraph_count": {
+          "Human": 51.666666666666664,
+          "Qwen": 0.0,
+          "Mistral": 1.6666666666666667
+        },
+        "chunk_count_fast": {
+          "Human": 55.0,
+          "Qwen": 50.0,
+          "Mistral": 65.0
+        },
+        "chunk_count_hc3": {
+          "Human": 55.0,
+          "Qwen": 50.0,
+          "Mistral": 65.0
+        },
+        "mean_sentence_words": {
+          "Human": 1.6666666666666667,
+          "Qwen": 0.0,
+          "Mistral": 0.0
+        },
+        "sentence_words_std": {
+          "Human": 21.666666666666668,
+          "Qwen": 53.333333333333336,
+          "Mistral": 20.0
+        },
+        "sentence_words_cv": {
+          "Human": 68.33333333333333,
+          "Qwen": 100.0,
+          "Mistral": 66.66666666666667
+        },
+        "markdown_emphasis_count": {
+          "Human": 50.0,
+          "Qwen": 0.0,
+          "Mistral": 50.0
+        },
+        "heading_list_marker_count": {
+          "Human": 48.333333333333336,
+          "Qwen": 50.0,
+          "Mistral": 40.0
+        },
+        "quote_frequency_per_1000_chars": {
+          "Human": 21.666666666666668,
+          "Qwen": 10.0,
+          "Mistral": 43.333333333333336
+        },
+        "dash_frequency_per_1000_chars": {
+          "Human": 50.0,
+          "Qwen": 33.333333333333336,
+          "Mistral": 50.0
+        },
+        "type_token_ratio": {
+          "Human": 38.333333333333336,
+          "Qwen": 0.0,
+          "Mistral": 33.333333333333336
+        },
+        "orthographic_anomaly_proxy_rate": {
+          "Human": 41.666666666666664,
+          "Qwen": 48.333333333333336,
+          "Mistral": 41.666666666666664
+        },
+        "all_caps_token_rate": {
+          "Human": 88.33333333333333,
+          "Qwen": 100.0,
+          "Mistral": 93.33333333333333
+        },
+        "punctuation_anomaly_rate": {
+          "Human": 75.0,
+          "Qwen": 100.0,
+          "Mistral": 96.66666666666667
+        }
+      },
+      "percentile_definition": "100*(count(group value<x)+0.5*count(group value=x))/n, midrank empirical CDF"
+    }
+  ],
+  "fast_human_fpr": {
+    "numerator": 4,
+    "denominator": 30,
+    "estimate": 0.13333333333333333,
+    "wilson_95": [
+      0.053096554840547455,
+      0.2968132668203629
+    ]
+  },
+  "abstention_rate": {
+    "numerator": 0,
+    "denominator": 30,
+    "estimate": 0.0,
+    "wilson_95": [
+      0.0,
+      0.11351339317396869
+    ]
+  },
+  "scope": "Posthoc descriptive4-of30 case profiles, not causal or a powered significance test. Character anomaly proxy is not a spelling assessment.",
+  "feature_definitions": {
+    "word_count": "len(text.split()), whitespace tokens, including punctuation-only tokens.",
+    "character_count": "len(text), Unicode code points including whitespace.",
+    "paragraph_count": "Nonempty spans separated by blank lines (newline, optional horizontal whitespace, newline).",
+    "chunk_count_fast": "len(saved clean Fast chunks), tokenizer-specific, no retokenization.",
+    "chunk_count_hc3": "len(saved clean HC3 chunks), tokenizer-specific, no retokenization.",
+    "mean_sentence_words": "Mean whitespace-word count over nonempty re.split(r\"[.!?]+(?:\\s+|$)\", text.strip()); heuristic, abbreviations/decimals may be missegmented.",
+    "sentence_words_std": "Population standard deviation of the same sentence word counts;0 if fewer than2.",
+    "sentence_words_cv": "Population standard deviation / mean sentence words;0 if no words.",
+    "markdown_emphasis_count": "Count nonoverlapping literal ** occurrences.",
+    "heading_list_marker_count": "Number of lines matching optional whitespace then #{1,6}+space, [-*+]+space, or digits+[.)]+space.",
+    "quote_frequency_per_1000_chars": "1000 * count ASCII double quotes and curly single/double quotation marks / Unicode characters. Curly apostrophes are included; ASCII apostrophes excluded.",
+    "dash_frequency_per_1000_chars": "1000 * count en/em dashes / Unicode characters; ordinary hyphens excluded.",
+    "type_token_ratio": "Distinct lowercased lexical tokens / lexical tokens, token regex [A-Za-z]+(?:[apostrophe][A-Za-z]+)*, straight/curly apostrophes. Length-sensitive.",
+    "orthographic_anomaly_proxy_rate": "Fraction of lowercase lexical tokens containing a letter repeated>=3 consecutively OR >=5 consecutive consonants [b-df-hj-np-tv-z]. A coarse character proxy, NOT a dictionary spelling error rate; may flag names and miss ordinary misspellings.",
+    "all_caps_token_rate": "Fraction of lexical tokens length>=2 with all letters uppercase; denominator all lexical tokens.",
+    "punctuation_anomaly_rate": "Fraction of whitespace tokens containing repeated [!?.,;:] of length>=2; ellipses count, not a grammar measure."
+  },
+  "provenance": {
+    "kind": "false_positive_human_surface_profiles",
+    "status": "completed",
+    "utc_timestamp": "2026-11-21T21:52:56.381833+00:00",
+    "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+    "dataset": "ASAP2 task23349",
+    "split": "frozen held-out test",
+    "actual_corpus_size": 90,
+    "group_sizes": {
+      "Human": 30,
+      "Qwen": 30,
+      "Mistral": 30
+    },
+    "score_rows": 720,
+    "rewrite_rows": 120,
+    "threshold": 0.5,
+    "threshold_rule": "strict >",
+    "seed": 0,
+    "n_bootstrap": 4000,
+    "bootstrap_strata": "label; shared indices within each paired comparison",
+    "uncertainty_scope": "Pointwise descriptive 95% intervals, fixed single task; not simultaneous tests. Degenerate bootstrap boundaries are not population certainty. Shared humans are not independent replications.",
+    "bundle": {
+      "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1"
+    },
+    "archive_members": [
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/summary.json",
+        "role": "qwen:summary",
+        "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/scores.jsonl",
+        "role": "qwen:scores",
+        "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/rewrites.jsonl",
+        "role": "qwen:rewrites",
+        "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/input.jsonl",
+        "role": "qwen:input",
+        "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/summary.json",
+        "role": "mistral:summary",
+        "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/scores.jsonl",
+        "role": "mistral:scores",
+        "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/rewrites.jsonl",
+        "role": "mistral:rewrites",
+        "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/input.jsonl",
+        "role": "mistral:input",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    ],
+    "models": [
+      {
+        "component": "fast_detect_gpt_fulltext_charmean",
+        "underlying": {
+          "name": "fast_detect_gpt",
+          "model_id": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_input_tokens": 512
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "hc3_roberta_fulltext_charmean",
+        "underlying": {
+          "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "trust_remote_code": false,
+          "max_tokens": 512,
+          "truncation": false,
+          "score_class": "ChatGPT",
+          "ai_class_index": 1,
+          "training": "Published HC3 checkpoint; no additional training",
+          "device": "cpu",
+          "threshold": 0.5,
+          "threshold_rule": "strict >; fixed before test",
+          "empty_input_policy": "neutral 0.5 without inference"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "instruct_paraphrase",
+        "attack_index": 1,
+        "role": "single-candidate local instruction-model paraphraser",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "trust_remote_code": false,
+        "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+        "user_prefix": "Paraphrase this passage:\n\n",
+        "max_input_tokens": 4096,
+        "tokenization": {
+          "add_special_tokens": false,
+          "truncation": false
+        },
+        "chat_template_options": {
+          "tokenize": false,
+          "add_generation_prompt": true,
+          "enable_thinking": false
+        },
+        "chat_template_sha256": null,
+        "generation_settings": {
+          "temperature": 0.0,
+          "sampler": "argmax",
+          "seed": 0,
+          "max_tokens": 2048,
+          "num_return_sequences": 1,
+          "draft_model": null,
+          "logits_processors": null,
+          "prompt_cache": null,
+          "max_kv_size": null,
+          "kv_bits": null,
+          "prefill_step_size": 2048
+        },
+        "model_config": null,
+        "quantization": null,
+        "device": null,
+        "device_info": null,
+        "runtime_versions": null,
+        "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+        "loaded_in_current_run": false
+      }
+    ],
+    "generators": {
+      "qwen": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      },
+      "mistral": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "source_library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "library_versions": {
+      "torch": null,
+      "transformers": null,
+      "datasets": null
+    },
+    "optional_library_versions_note": "Metadata only; optional model libraries never imported. Null if isolated runtime cannot see site packages.",
+    "producer_sources": [
+      {
+        "path": "results/v3_mining/scripts/analyze_chunk_aggregation.py",
+        "sha256": "7b61902f6e7f57c4d7f29a58a74a829c13164c2fd03fe633ddc7709a65aaff8c"
+      },
+      {
+        "path": "results/v3_mining/scripts/audit_surface_confounders.py",
+        "sha256": "93291a83ededad3cc33e491143aa24dc3884c46d1f1207e2585ba4864d4adaf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_public_candidate.py",
+        "sha256": "e5cb7c8744bf340961bdd02ed466878df1e0feaff92d9c2ad587d6680f9da52f"
+      },
+      {
+        "path": "results/v3_mining/scripts/build_review_summary.py",
+        "sha256": "b151e6a169755805ca3ff8687277c549c4752eb3f7259678d32b4c86ca36e571"
+      },
+      {
+        "path": "results/v3_mining/scripts/check_public_sanitization.py",
+        "sha256": "9e6ec2a0632a8f8528f5777c99fbefe2cb3f2b2f82d41a6929d3148cf10a15b2"
+      },
+      {
+        "path": "results/v3_mining/scripts/extract_transition_cases.py",
+        "sha256": "3a96f7153cdcbee27e8f951d95b81227a1da3139a36c4be2b3fce267dbd4ee62"
+      },
+      {
+        "path": "results/v3_mining/scripts/mining_common.py",
+        "sha256": "b46efa2b590fc2ca3f56a72532ef2d5206b7fe5311178562bafcff1be19b5261"
+      },
+      {
+        "path": "results/v3_mining/scripts/plot_diagnostic_figures.py",
+        "sha256": "fc4705d3b0354bcd9b922e0fc524c7467a589c6cf3d8bfe37d1f01f81630e52e"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_replay_check.py",
+        "sha256": "83ab227829ad3aabd1c51f9ce53f19cef6519980c1429b61c2949ec57470097a"
+      },
+      {
+        "path": "results/v3_mining/scripts/run_verification_tests.py",
+        "sha256": "56c134848c889c590e45e3cb3256965f95d9266f04fd66da5bae6f234da65cf7"
+      },
+      {
+        "path": "results/v3_mining/scripts/test_mining.py",
+        "sha256": "c4f0f3e3ed1e73d4eebccfebb4cef6bd3537ac2788c2f95b521b5582b0251a2c"
+      },
+      {
+        "path": "results/v3_mining/scripts/verify_deliverables.py",
+        "sha256": "a8a1e8df5777b7acfa8a9478fd1adf008348808ae91c1ca715a0bc9b6195216c"
+      },
+      {
+        "path": "humanizer_bench/metrics/core.py",
+        "sha256": "249ad85ee8c5d72bb995c462eada90c862df34bcc417737cd8bbe598f9643dc4"
+      }
+    ],
+    "zero_inference_guard": {
+      "model_import_attempts": 0,
+      "network_attempts": 0
+    },
+    "guard_scope": "Current archive-analysis process only. Child processes, including the separately disclosed existing project regression suite, are not instrumented by this guard.",
+    "wall_clock_seconds": 0.052373291982803494
+  }
+}

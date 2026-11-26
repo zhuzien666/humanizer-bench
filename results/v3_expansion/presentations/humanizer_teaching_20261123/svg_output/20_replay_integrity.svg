@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P20 modules: core, structure. Replay fidelity versus external validity → one numerical evidence field / one boundary field. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">软件架构 · Archive Replay 与 Inference</text><text x="56" y="138" font-size="42" font-weight="bold">复算一致，保证的是证据链</text></g>
+<g id="replay-result" data-pptx-bounds="56 210 548 340"><text x="56" y="256" font-size="30" font-weight="bold" fill="#17324D">历史重合门禁已通过</text><text x="56" y="318" fill="#1E293B">150 个历史输入 · 300 条唯一评分</text><text x="56" y="400" font-size="76" font-weight="bold" fill="#087F8C">Δ = 0</text><text x="56" y="466" fill="#526475">最大文档分数绝对差</text><text x="56" y="514" font-size="24" fill="#526475">同时核对分块与 neutral fraction</text></g>
+<g id="integrity-boundary" data-pptx-bounds="680 210 544 340"><rect x="680" y="210" width="544" height="340" fill="#FFFFFF"/><text x="710" y="264" font-size="30" font-weight="bold" fill="#17324D">这能证明什么？</text><text x="710" y="334" fill="#1E293B">归档与当前执行契约一致<tspan x="710" dy="44">可重建同一比较</tspan></text><text x="710" y="460" font-size="24" fill="#C65D32">不能证明未知题目上永远有效<tspan x="710" dy="38">不能证明一次AI指控是真的</tspan></text></g>
+<g id="replay-count" data-pptx-bounds="56 586 1168 54" fill="#526475"><text x="56" y="620" font-size="24">480 条旧归档视图行共享这些唯一评分，不能再当480次独立实验。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 4 历史重合复算门禁；数值容差 rel_tol=abs_tol=1e-12</text><text x="1224" y="682" text-anchor="end">20 / 40</text></g>
+</svg>

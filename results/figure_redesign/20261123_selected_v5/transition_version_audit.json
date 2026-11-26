@@ -1,0 +1,75 @@
+{
+  "historical_source": "results/v3_mining/transition_anatomy.json",
+  "expanded_source": "results/v3_expansion/batch4/batch4_statistics.json",
+  "reason": "Cohort changed 30 to 60 per source and instruction rewrite changed to v2b; not a formatting or sign change. Expanded counts retained unchanged from v4.",
+  "comparisons": [
+    {
+      "generator": "qwen",
+      "historical_condition": "sentence_merge",
+      "historical_n": 30,
+      "historical_lost": 1,
+      "historical_recovered": 0,
+      "expanded": {
+        "detector": "hc3",
+        "generator": "qwen",
+        "condition": "sentence_merge",
+        "lost": 1,
+        "recovered": 0,
+        "n": 60,
+        "clean_positive": 1,
+        "after_positive": 0
+      }
+    },
+    {
+      "generator": "qwen",
+      "historical_condition": "instruct_paraphrase",
+      "historical_n": 30,
+      "historical_lost": 0,
+      "historical_recovered": 1,
+      "expanded": {
+        "detector": "hc3",
+        "generator": "qwen",
+        "condition": "instruct_paraphrase_v2b",
+        "lost": 1,
+        "recovered": 0,
+        "n": 60,
+        "clean_positive": 1,
+        "after_positive": 0
+      }
+    },
+    {
+      "generator": "mistral",
+      "historical_condition": "sentence_merge",
+      "historical_n": 30,
+      "historical_lost": 7,
+      "historical_recovered": 0,
+      "expanded": {
+        "detector": "hc3",
+        "generator": "mistral",
+        "condition": "sentence_merge",
+        "lost": 14,
+        "recovered": 0,
+        "n": 60,
+        "clean_positive": 25,
+        "after_positive": 11
+      }
+    },
+    {
+      "generator": "mistral",
+      "historical_condition": "instruct_paraphrase",
+      "historical_n": 30,
+      "historical_lost": 4,
+      "historical_recovered": 2,
+      "expanded": {
+        "detector": "hc3",
+        "generator": "mistral",
+        "condition": "instruct_paraphrase_v2b",
+        "lost": 21,
+        "recovered": 1,
+        "n": 60,
+        "clean_positive": 25,
+        "after_positive": 5
+      }
+    }
+  ]
+}

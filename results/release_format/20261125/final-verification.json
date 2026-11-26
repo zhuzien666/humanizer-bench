@@ -1,0 +1,56 @@
+{
+  "kind": "publication_format_cleanup_verification_no_new_study",
+  "utc_timestamp": "2026-11-25T23:05:53.424381+00:00",
+  "outputs": [
+    {
+      "path": "paper/zenodo/release_format/humanizer_bench_overleaf_source.zip",
+      "bytes": 722001,
+      "sha256": "c6ead9c8ca6db2f8ef48b78a03bf75310cfe3b839a6b242d109362e056d10847"
+    },
+    {
+      "path": "paper/zenodo/release_format/humanizer_bench_preprint.pdf",
+      "bytes": 833852,
+      "sha256": "f87f091823397d80ec4a9f6cd12e4e2d8c2a05b6aa8c86b5450425606e2c0561"
+    }
+  ],
+  "pdf_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "clean_zip_extraction_compilation": true,
+  "optional_metadata_fixture_compilation": true,
+  "metadata_fields_left_blank_at_user_request": true,
+  "placeholder_sentence_not_printed": true,
+  "remote_ci_status_not_reclassified_as_passed": true,
+  "no_remote_push_doi_reservation_or_publication_performed": true,
+  "all_8_figure_assets_unchanged": true,
+  "references_unchanged_in_original_order": 35,
+  "table_data_values_preserved_with_fluency_display_normalized": true,
+  "table_filenames_and_labels_match_pdf_numbering": true,
+  "evidence_index_and_model_configurations_unchanged": true,
+  "reference_3_hyperlink_target_unchanged": true,
+  "isolated_url_scheme_lines": 0,
+  "final_latex_warnings": 0,
+  "full_local_test_suite_passed": 444,
+  "full_local_test_suite_seconds": 39.56,
+  "png_to_pseudo_vector_conversion_performed": false
+}

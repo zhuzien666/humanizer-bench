@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P18 modules: core, structure. Evidence ownership → two broad fields of provenance and execution, not ornamental icons. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">软件架构 · 可追溯的证据</text><text x="56" y="138" font-size="42" font-weight="bold">可复现，先把“到底跑了什么”锁住</text></g>
+<g id="identity-evidence" data-pptx-bounds="56 206 558 344"><text x="56" y="250" font-size="30" font-weight="bold" fill="#17324D">锁定输入与方法</text><text x="56" y="318" fill="#087F8C">source_id + SHA-256</text><text x="56" y="362" font-size="24" fill="#526475">哪篇文本，内容有没有变化</text><text x="56" y="432" fill="#087F8C">Model Revision + 参数 + Seed</text><text x="56" y="476" font-size="24" fill="#526475">确切权重版本与采样条件</text></g>
+<g id="execution-evidence" data-pptx-bounds="682 206 542 344"><text x="682" y="250" font-size="30" font-weight="bold" fill="#17324D">锁定执行与产物</text><text x="682" y="318" fill="#087F8C">Checkpoint + 版本 + UTC</text><text x="682" y="362" font-size="24" fill="#526475">逐条落盘，中断后继续</text><text x="682" y="432" fill="#C65D32">原样输出 + 失败记录</text><text x="682" y="476" font-size="24" fill="#526475">不只保存“好看”的结果</text></g>
+<g id="seed-caveat" data-pptx-bounds="56 572 1168 66" fill="#17324D"><text x="56" y="614" font-size="30" font-weight="bold">Hash 说明“同一份内容”；Seed 不保证跨环境逐字相同。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · architecture.md；Batch 3 / 4 registrations 与增量归档契约</text><text x="1224" y="682" text-anchor="end">18 / 40</text></g>
+</svg>

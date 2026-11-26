@@ -1,0 +1,123 @@
+{
+  "status": "completed_candidates_pending_user_selection",
+  "utc_timestamp": "2026-11-23T20:53:46.434983+00:00",
+  "remaining_figures": 6,
+  "versions_per_remaining_figure": 2,
+  "selected_fig2_compact_revision": 1,
+  "earlier_selected_fig1": "unchanged",
+  "source_statistical_values": "all retained estimates, intervals and exact score/edit coordinates verified against frozen archives",
+  "protected_files_checked": 1043,
+  "protected_file_changes": [],
+  "layout_checks": "all 13 pass: no clipped/overlapping text, no missing glyphs, font >=8pt, full 1.1pt frames, inward ticks, no grids",
+  "exports": "13 vector PDFs with embedded fonts, 13 portable text-editable SVGs, 13 300dpi PNGs",
+  "visual_review": "all six A/B boards, compact Fig2, grayscale redundancy, seven-page PDF rendering and representative browser SVG rendering inspected; no outstanding defects",
+  "browser": {
+    "status": "passed",
+    "loaded_figures": 13,
+    "candidate_pairs": 6,
+    "zoom_dialogs_checked": 13,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "external_network_requests": [],
+    "standalone_svg_checks": [
+      {
+        "name": "old_fig1_A",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig1_B",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig2_compact",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig3_A",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig3_B",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig4_A",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig4_B",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig5_A",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig5_B",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig6_A",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_fig6_B",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_figA1_A",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      },
+      {
+        "name": "old_figA1_B",
+        "computed_text_families": [
+          "Arimo"
+        ],
+        "arimo_loaded": true
+      }
+    ],
+    "font_regression": "Broken embedded CSS failed the browser font check before normalization; all 13 fixed SVGs pass."
+  },
+  "pytest": {
+    "passed": 423,
+    "seconds": 34.3,
+    "log": "results/figure_redesign/20261123_round2/pytest.log"
+  },
+  "user_selection": "pending; no manuscript replacement or appendix migration performed"
+}

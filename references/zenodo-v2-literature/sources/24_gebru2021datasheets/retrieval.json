@@ -1,0 +1,51 @@
+[
+  {
+    "requested_url": "https://arxiv.org/abs/1803.09010",
+    "fetched_at_utc": "2026-11-23T06:13:30.198895+00:00",
+    "status": 200,
+    "resolved_url": "https://arxiv.org/abs/1803.09010",
+    "content_type": "text/html; charset=utf-8",
+    "path": "references/zenodo-v2-literature/sources/24_gebru2021datasheets/record.html",
+    "bytes": 42771,
+    "sha256": "a797ae3b75d7bd60adb85a2175ed4bcac98b8fec91082a37edf5d4f43da2584e",
+    "citation_meta": {
+      "citation_title": [
+        "Datasheets for Datasets"
+      ],
+      "citation_author": [
+        "Gebru, Timnit",
+        "Morgenstern, Jamie",
+        "Vecchione, Briana",
+        "Vaughan, Jennifer Wortman",
+        "Wallach, Hanna",
+        "Daumé III, Hal",
+        "Crawford, Kate"
+      ],
+      "citation_date": [
+        "2018/03/23"
+      ],
+      "citation_online_date": [
+        "2021/12/01"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/1803.09010"
+      ],
+      "citation_arxiv_id": [
+        "1803.09010"
+      ],
+      "citation_abstract": [
+        "The machine learning community currently has no standardized process for documenting datasets, which can lead to severe consequences in high-stakes domains. To address this gap, we propose datasheets for datasets. In the electronics industry, every component, no matter how simple or complex, is accompanied with a datasheet that describes its operating characteristics, test results, recommended uses, and other information. By analogy, we propose that every dataset be accompanied with a datasheet that documents its motivation, composition, collection process, recommended uses, and so on. Datasheets for datasets will facilitate better communication between dataset creators and dataset consumers, and encourage the machine learning community to prioritize transparency and accountability."
+      ]
+    }
+  },
+  {
+    "requested_url": "https://arxiv.org/pdf/1803.09010",
+    "fetched_at_utc": "2026-11-23T06:13:30.323546+00:00",
+    "status": 200,
+    "resolved_url": "https://arxiv.org/pdf/1803.09010",
+    "content_type": "application/pdf",
+    "path": "references/zenodo-v2-literature/sources/24_gebru2021datasheets/paper.pdf",
+    "bytes": 554802,
+    "sha256": "c7f595988ee2c109631d5173fdae37ff1774c68ec17add51bd012f2a6e8792d0"
+  }
+]

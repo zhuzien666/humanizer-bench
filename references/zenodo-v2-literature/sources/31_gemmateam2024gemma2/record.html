@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script>document.documentElement.classList.add('js');</script>  <title>[2408.00118] Gemma 2: Improving Open Language Models at a Practical Size</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/browse/0.3.4/images/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/browse/0.3.4/images/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/browse/0.3.4/images/icons/favicon-16x16.png">
+  <link rel="manifest" href="/static/browse/0.3.4/images/icons/site.webmanifest">
+  <link rel="mask-icon" href="/static/browse/0.3.4/images/icons/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/0.3.4/css/arXiv.css?v=20260318" />
+  <link rel="stylesheet" type="text/css" media="print" href="/static/browse/0.3.4/css/arXiv-print.css?v=20260924" />
+  <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/0.3.4/css/browse_search.css" />
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">  <script language="javascript" src="/static/browse/0.3.4/js/accordion.js" ></script>
+  <script language="javascript" src="/static/browse/0.3.4/js/optin-modal.js?v=20250819"></script><link rel="canonical" href="https://arxiv.org/abs/2408.00118"/>
+  <meta name="description" content="Abstract page for arXiv paper 2408.00118: Gemma 2: Improving Open Language Models at a Practical Size"><meta property="og:type" content="website" />
+<meta property="og:site_name" content="arXiv.org" />
+<meta property="og:title" content="Gemma 2: Improving Open Language Models at a Practical Size" />
+<meta property="og:url" content="https://arxiv.org/abs/2408.00118v3" />
+<meta property="og:image" content="/static/browse/0.3.4/images/arxiv-logo-fb.png" />
+<meta property="og:image:secure_url" content="/static/browse/0.3.4/images/arxiv-logo-fb.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="700" />
+<meta property="og:image:alt" content="arXiv logo"/>
+<meta property="og:description" content="In this work, we introduce Gemma 2, a new addition to the Gemma family of lightweight, state-of-the-art open models, ranging in scale from 2 billion to 27 billion parameters. In this new version, we apply several known technical modifications to the Transformer architecture, such as interleaving local-global attentions (Beltagy et al., 2020a) and group-query attention (Ainslie et al., 2023). We also train the 2B and 9B models with knowledge distillation (Hinton et al., 2015) instead of next token prediction. The resulting models deliver the best performance for their size, and even offer competitive alternatives to models that are 2-3 times bigger. We release all our models to the community."/>
+<meta name="twitter:site" content="@arxiv"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Gemma 2: Improving Open Language Models at a Practical Size"/>
+<meta name="twitter:description" content="In this work, we introduce Gemma 2, a new addition to the Gemma family of lightweight, state-of-the-art open models, ranging in scale from 2 billion to 27 billion parameters. In this new version,..."/>
+<meta name="twitter:image" content="https://static.arxiv.org/icons/twitter/arxiv-logo-twitter-square.png"/>
+<meta name="twitter:image:alt" content="arXiv logo"/>
+  <link rel="stylesheet" media="screen" type="text/css" href="/static/browse/0.3.4/css/tooltip.css"/><link rel="stylesheet" media="screen" type="text/css" href="https://static.arxiv.org/js/bibex-dev/bibex.css?20200709"/>  <script src="/static/browse/0.3.4/js/mathjaxToggle.min.js" type="text/javascript"></script>  <script src="//code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
+  <script src="//cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js" type="text/javascript"></script>
+  <script src="//cdn.jsdelivr.net/npm/dompurify@2.3.5/dist/purify.min.js"></script>
+  <script src="/static/browse/0.3.4/js/toggle-labs.js?20241022" type="text/javascript"></script>
+  <script src="/static/browse/0.3.4/js/cite.js" type="text/javascript"></script><meta name="citation_title" content="Gemma 2: Improving Open Language Models at a Practical Size" /><meta name="citation_author" content="Gemma Team" /><meta name="citation_author" content="Riviere, Morgane" /><meta name="citation_author" content="Pathak, Shreya" /><meta name="citation_author" content="Sessa, Pier Giuseppe" /><meta name="citation_author" content="Hardin, Cassidy" /><meta name="citation_author" content="Bhupatiraju, Surya" /><meta name="citation_author" content="Hussenot, Léonard" /><meta name="citation_author" content="Mesnard, Thomas" /><meta name="citation_author" content="Shahriari, Bobak" /><meta name="citation_author" content="Ramé, Alexandre" /><meta name="citation_author" content="Ferret, Johan" /><meta name="citation_author" content="Liu, Peter" /><meta name="citation_author" content="Tafti, Pouya" /><meta name="citation_author" content="Friesen, Abe" /><meta name="citation_author" content="Casbon, Michelle" /><meta name="citation_author" content="Ramos, Sabela" /><meta name="citation_author" content="Kumar, Ravin" /><meta name="citation_author" content="Lan, Charline Le" /><meta name="citation_author" content="Jerome, Sammy" /><meta name="citation_author" content="Tsitsulin, Anton" /><meta name="citation_author" content="Vieillard, Nino" /><meta name="citation_author" content="Stanczyk, Piotr" /><meta name="citation_author" content="Girgin, Sertan" /><meta name="citation_author" content="Momchev, Nikola" /><meta name="citation_author" content="Hoffman, Matt" /><meta name="citation_author" content="Thakoor, Shantanu" /><meta name="citation_author" content="Grill, Jean-Bastien" /><meta name="citation_author" content="Neyshabur, Behnam" /><meta name="citation_author" content="Bachem, Olivier" /><meta name="citation_author" content="Walton, Alanna" /><meta name="citation_author" content="Severyn, Aliaksei" /><meta name="citation_author" content="Parrish, Alicia" /><meta name="citation_author" content="Ahmad, Aliya" /><meta name="citation_author" content="Hutchison, Allen" /><meta name="citation_author" content="Abdagic, Alvin" /><meta name="citation_author" content="Carl, Amanda" /><meta name="citation_author" content="Shen, Amy" /><meta name="citation_author" content="Brock, Andy" /><meta name="citation_author" content="Coenen, Andy" /><meta name="citation_author" content="Laforge, Anthony" /><meta name="citation_author" content="Paterson, Antonia" /><meta name="citation_author" content="Bastian, Ben" /><meta name="citation_author" content="Piot, Bilal" /><meta name="citation_author" content="Wu, Bo" /><meta name="citation_author" content="Royal, Brandon" /><meta name="citation_author" content="Chen, Charlie" /><meta name="citation_author" content="Kumar, Chintu" /><meta name="citation_author" content="Perry, Chris" /><meta name="citation_author" content="Welty, Chris" /><meta name="citation_author" content="Choquette-Choo, Christopher A." /><meta name="citation_author" content="Sinopalnikov, Danila" /><meta name="citation_author" content="Weinberger, David" /><meta name="citation_author" content="Vijaykumar, Dimple" /><meta name="citation_author" content="Rogozińska, Dominika" /><meta name="citation_author" content="Herbison, Dustin" /><meta name="citation_author" content="Bandy, Elisa" /><meta name="citation_author" content="Wang, Emma" /><meta name="citation_author" content="Noland, Eric" /><meta name="citation_author" content="Moreira, Erica" /><meta name="citation_author" content="Senter, Evan" /><meta name="citation_author" content="Eltyshev, Evgenii" /><meta name="citation_author" content="Visin, Francesco" /><meta name="citation_author" content="Rasskin, Gabriel" /><meta name="citation_author" content="Wei, Gary" /><meta name="citation_author" content="Cameron, Glenn" /><meta name="citation_author" content="Martins, Gus" /><meta name="citation_author" content="Hashemi, Hadi" /><meta name="citation_author" content="Klimczak-Plucińska, Hanna" /><meta name="citation_author" content="Batra, Harleen" /><meta name="citation_author" content="Dhand, Harsh" /><meta name="citation_author" content="Nardini, Ivan" /><meta name="citation_author" content="Mein, Jacinda" /><meta name="citation_author" content="Zhou, Jack" /><meta name="citation_author" content="Svensson, James" /><meta name="citation_author" content="Stanway, Jeff" /><meta name="citation_author" content="Chan, Jetha" /><meta name="citation_author" content="Zhou, Jin Peng" /><meta name="citation_author" content="Carrasqueira, Joana" /><meta name="citation_author" content="Iljazi, Joana" /><meta name="citation_author" content="Becker, Jocelyn" /><meta name="citation_author" content="Fernandez, Joe" /><meta name="citation_author" content="van Amersfoort, Joost" /><meta name="citation_author" content="Gordon, Josh" /><meta name="citation_author" content="Lipschultz, Josh" /><meta name="citation_author" content="Newlan, Josh" /><meta name="citation_author" content="Ji, Ju-yeong" /><meta name="citation_author" content="Mohamed, Kareem" /><meta name="citation_author" content="Badola, Kartikeya" /><meta name="citation_author" content="Black, Kat" /><meta name="citation_author" content="Millican, Katie" /><meta name="citation_author" content="McDonell, Keelin" /><meta name="citation_author" content="Nguyen, Kelvin" /><meta name="citation_author" content="Sodhia, Kiranbir" /><meta name="citation_author" content="Greene, Kish" /><meta name="citation_author" content="Sjoesund, Lars Lowe" /><meta name="citation_author" content="Usui, Lauren" /><meta name="citation_author" content="Sifre, Laurent" /><meta name="citation_author" content="Heuermann, Lena" /><meta name="citation_author" content="Lago, Leticia" /><meta name="citation_author" content="McNealus, Lilly" /><meta name="citation_author" content="Soares, Livio Baldini" /><meta name="citation_author" content="Kilpatrick, Logan" /><meta name="citation_author" content="Dixon, Lucas" /><meta name="citation_author" content="Martins, Luciano" /><meta name="citation_author" content="Reid, Machel" /><meta name="citation_author" content="Singh, Manvinder" /><meta name="citation_author" content="Iverson, Mark" /><meta name="citation_author" content="Görner, Martin" /><meta name="citation_author" content="Velloso, Mat" /><meta name="citation_author" content="Wirth, Mateo" /><meta name="citation_author" content="Davidow, Matt" /><meta name="citation_author" content="Miller, Matt" /><meta name="citation_author" content="Rahtz, Matthew" /><meta name="citation_author" content="Watson, Matthew" /><meta name="citation_author" content="Risdal, Meg" /><meta name="citation_author" content="Kazemi, Mehran" /><meta name="citation_author" content="Moynihan, Michael" /><meta name="citation_author" content="Zhang, Ming" /><meta name="citation_author" content="Kahng, Minsuk" /><meta name="citation_author" content="Park, Minwoo" /><meta name="citation_author" content="Rahman, Mofi" /><meta name="citation_author" content="Khatwani, Mohit" /><meta name="citation_author" content="Dao, Natalie" /><meta name="citation_author" content="Bardoliwalla, Nenshad" /><meta name="citation_author" content="Devanathan, Nesh" /><meta name="citation_author" content="Dumai, Neta" /><meta name="citation_author" content="Chauhan, Nilay" /><meta name="citation_author" content="Wahltinez, Oscar" /><meta name="citation_author" content="Botarda, Pankil" /><meta name="citation_author" content="Barnes, Parker" /><meta name="citation_author" content="Barham, Paul" /><meta name="citation_author" content="Michel, Paul" /><meta name="citation_author" content="Jin, Pengchong" /><meta name="citation_author" content="Georgiev, Petko" /><meta name="citation_author" content="Culliton, Phil" /><meta name="citation_author" content="Kuppala, Pradeep" /><meta name="citation_author" content="Comanescu, Ramona" /><meta name="citation_author" content="Merhej, Ramona" /><meta name="citation_author" content="Jana, Reena" /><meta name="citation_author" content="Rokni, Reza Ardeshir" /><meta name="citation_author" content="Agarwal, Rishabh" /><meta name="citation_author" content="Mullins, Ryan" /><meta name="citation_author" content="Saadat, Samaneh" /><meta name="citation_author" content="Carthy, Sara Mc" /><meta name="citation_author" content="Cogan, Sarah" /><meta name="citation_author" content="Perrin, Sarah" /><meta name="citation_author" content="Arnold, Sébastien M. R." /><meta name="citation_author" content="Krause, Sebastian" /><meta name="citation_author" content="Dai, Shengyang" /><meta name="citation_author" content="Garg, Shruti" /><meta name="citation_author" content="Sheth, Shruti" /><meta name="citation_author" content="Ronstrom, Sue" /><meta name="citation_author" content="Chan, Susan" /><meta name="citation_author" content="Jordan, Timothy" /><meta name="citation_author" content="Yu, Ting" /><meta name="citation_author" content="Eccles, Tom" /><meta name="citation_author" content="Hennigan, Tom" /><meta name="citation_author" content="Kocisky, Tomas" /><meta name="citation_author" content="Doshi, Tulsee" /><meta name="citation_author" content="Jain, Vihan" /><meta name="citation_author" content="Yadav, Vikas" /><meta name="citation_author" content="Meshram, Vilobh" /><meta name="citation_author" content="Dharmadhikari, Vishal" /><meta name="citation_author" content="Barkley, Warren" /><meta name="citation_author" content="Wei, Wei" /><meta name="citation_author" content="Ye, Wenming" /><meta name="citation_author" content="Han, Woohyun" /><meta name="citation_author" content="Kwon, Woosuk" /><meta name="citation_author" content="Xu, Xiang" /><meta name="citation_author" content="Shen, Zhe" /><meta name="citation_author" content="Gong, Zhitao" /><meta name="citation_author" content="Wei, Zichuan" /><meta name="citation_author" content="Cotruta, Victor" /><meta name="citation_author" content="Kirk, Phoebe" /><meta name="citation_author" content="Rao, Anand" /><meta name="citation_author" content="Giang, Minh" /><meta name="citation_author" content="Peran, Ludovic" /><meta name="citation_author" content="Warkentin, Tris" /><meta name="citation_author" content="Collins, Eli" /><meta name="citation_author" content="Barral, Joelle" /><meta name="citation_author" content="Ghahramani, Zoubin" /><meta name="citation_author" content="Hadsell, Raia" /><meta name="citation_author" content="Sculley, D." /><meta name="citation_author" content="Banks, Jeanine" /><meta name="citation_author" content="Dragan, Anca" /><meta name="citation_author" content="Petrov, Slav" /><meta name="citation_author" content="Vinyals, Oriol" /><meta name="citation_author" content="Dean, Jeff" /><meta name="citation_author" content="Hassabis, Demis" /><meta name="citation_author" content="Kavukcuoglu, Koray" /><meta name="citation_author" content="Farabet, Clement" /><meta name="citation_author" content="Buchatskaya, Elena" /><meta name="citation_author" content="Borgeaud, Sebastian" /><meta name="citation_author" content="Fiedel, Noah" /><meta name="citation_author" content="Joulin, Armand" /><meta name="citation_author" content="Kenealy, Kathleen" /><meta name="citation_author" content="Dadashi, Robert" /><meta name="citation_author" content="Andreev, Alek" /><meta name="citation_date" content="2024/07/31" /><meta name="citation_online_date" content="2024/10/02" /><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2408.00118" /><meta name="citation_arxiv_id" content="2408.00118" /><meta name="citation_abstract" content="In this work, we introduce Gemma 2, a new addition to the Gemma family of lightweight, state-of-the-art open models, ranging in scale from 2 billion to 27 billion parameters. In this new version, we apply several known technical modifications to the Transformer architecture, such as interleaving local-global attentions (Beltagy et al., 2020a) and group-query attention (Ainslie et al., 2023). We also train the 2B and 9B models with knowledge distillation (Hinton et al., 2015) instead of next token prediction. The resulting models deliver the best performance for their size, and even offer competitive alternatives to models that are 2-3 times bigger. We release all our models to the community." />
+</head>
+
+<body ><div class="flex-wrap-footer">
+    <a href="#content" class="ds-skip-link">Skip to main content</a>
+<div id="ds-announcement"></div>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+<a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>  </nav>
+</header>
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+    <main>
+      <div id="content">
+<!--
+rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+    <rdf:Description
+        rdf:about="/abs/2408.00118"
+        dc:identifier="/abs/2408.00118"
+        dc:title="Gemma 2: Improving Open Language Models at a Practical Size"
+        trackback:ping="/trackback/2408.00118" />
+    </rdf:RDF>
+--><div id="abs-outer">
+
+  <div class="leftcolumn">
+    <div class="subheader">
+      <h1>Computer Science > Computation and Language</h1>
+    </div>
+
+    <div class="header-breadcrumbs-mobile">
+      <strong>arXiv:2408.00118</strong> (cs)
+    </div>
+<link rel="stylesheet" type="text/css" href="/static/base/1.0.1/css/abs.css">
+<div id="content-inner">
+  <div id="abs">
+    <div class="dateline">
+  [Submitted on 31 Jul 2024 (<a href="https://arxiv.org/abs/2408.00118v1">v1</a>), last revised 2 Oct 2024 (this version, v3)]</div>
+    <h1 class="title mathjax"><span class="descriptor">Title:</span>Gemma 2: Improving Open Language Models at a Practical Size</h1>
+    <div class="authors"><span class="descriptor">Authors:</span><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Gemma+Team" rel="nofollow">Gemma Team</a>: <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Riviere,+M" rel="nofollow">Morgane Riviere</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Pathak,+S" rel="nofollow">Shreya Pathak</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sessa,+P+G" rel="nofollow">Pier Giuseppe Sessa</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hardin,+C" rel="nofollow">Cassidy Hardin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bhupatiraju,+S" rel="nofollow">Surya Bhupatiraju</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hussenot,+L" rel="nofollow">Léonard Hussenot</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mesnard,+T" rel="nofollow">Thomas Mesnard</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Shahriari,+B" rel="nofollow">Bobak Shahriari</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ram%C3%A9,+A" rel="nofollow">Alexandre Ramé</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ferret,+J" rel="nofollow">Johan Ferret</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+P" rel="nofollow">Peter Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tafti,+P" rel="nofollow">Pouya Tafti</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Friesen,+A" rel="nofollow">Abe Friesen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Casbon,+M" rel="nofollow">Michelle Casbon</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ramos,+S" rel="nofollow">Sabela Ramos</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kumar,+R" rel="nofollow">Ravin Kumar</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lan,+C+L" rel="nofollow">Charline Le Lan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jerome,+S" rel="nofollow">Sammy Jerome</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tsitsulin,+A" rel="nofollow">Anton Tsitsulin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Vieillard,+N" rel="nofollow">Nino Vieillard</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Stanczyk,+P" rel="nofollow">Piotr Stanczyk</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Girgin,+S" rel="nofollow">Sertan Girgin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Momchev,+N" rel="nofollow">Nikola Momchev</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hoffman,+M" rel="nofollow">Matt Hoffman</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Thakoor,+S" rel="nofollow">Shantanu Thakoor</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Grill,+J" rel="nofollow">Jean-Bastien Grill</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Neyshabur,+B" rel="nofollow">Behnam Neyshabur</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bachem,+O" rel="nofollow">Olivier Bachem</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Walton,+A" rel="nofollow">Alanna Walton</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Severyn,+A" rel="nofollow">Aliaksei Severyn</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Parrish,+A" rel="nofollow">Alicia Parrish</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ahmad,+A" rel="nofollow">Aliya Ahmad</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hutchison,+A" rel="nofollow">Allen Hutchison</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Abdagic,+A" rel="nofollow">Alvin Abdagic</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Carl,+A" rel="nofollow">Amanda Carl</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Shen,+A" rel="nofollow">Amy Shen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Brock,+A" rel="nofollow">Andy Brock</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Coenen,+A" rel="nofollow">Andy Coenen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Laforge,+A" rel="nofollow">Anthony Laforge</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Paterson,+A" rel="nofollow">Antonia Paterson</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bastian,+B" rel="nofollow">Ben Bastian</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Piot,+B" rel="nofollow">Bilal Piot</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wu,+B" rel="nofollow">Bo Wu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Royal,+B" rel="nofollow">Brandon Royal</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+C" rel="nofollow">Charlie Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kumar,+C" rel="nofollow">Chintu Kumar</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Perry,+C" rel="nofollow">Chris Perry</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Welty,+C" rel="nofollow">Chris Welty</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Choquette-Choo,+C+A" rel="nofollow">Christopher A. Choquette-Choo</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sinopalnikov,+D" rel="nofollow">Danila Sinopalnikov</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Weinberger,+D" rel="nofollow">David Weinberger</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Vijaykumar,+D" rel="nofollow">Dimple Vijaykumar</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rogozi%C5%84ska,+D" rel="nofollow">Dominika Rogozińska</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Herbison,+D" rel="nofollow">Dustin Herbison</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bandy,+E" rel="nofollow">Elisa Bandy</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+E" rel="nofollow">Emma Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Noland,+E" rel="nofollow">Eric Noland</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Moreira,+E" rel="nofollow">Erica Moreira</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Senter,+E" rel="nofollow">Evan Senter</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Eltyshev,+E" rel="nofollow">Evgenii Eltyshev</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Visin,+F" rel="nofollow">Francesco Visin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rasskin,+G" rel="nofollow">Gabriel Rasskin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wei,+G" rel="nofollow">Gary Wei</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cameron,+G" rel="nofollow">Glenn Cameron</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Martins,+G" rel="nofollow">Gus Martins</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hashemi,+H" rel="nofollow">Hadi Hashemi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Klimczak-Pluci%C5%84ska,+H" rel="nofollow">Hanna Klimczak-Plucińska</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Batra,+H" rel="nofollow">Harleen Batra</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dhand,+H" rel="nofollow">Harsh Dhand</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Nardini,+I" rel="nofollow">Ivan Nardini</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mein,+J" rel="nofollow">Jacinda Mein</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+J" rel="nofollow">Jack Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Svensson,+J" rel="nofollow">James Svensson</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Stanway,+J" rel="nofollow">Jeff Stanway</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chan,+J" rel="nofollow">Jetha Chan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+J+P" rel="nofollow">Jin Peng Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Carrasqueira,+J" rel="nofollow">Joana Carrasqueira</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Iljazi,+J" rel="nofollow">Joana Iljazi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Becker,+J" rel="nofollow">Jocelyn Becker</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Fernandez,+J" rel="nofollow">Joe Fernandez</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=van+Amersfoort,+J" rel="nofollow">Joost van Amersfoort</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Gordon,+J" rel="nofollow">Josh Gordon</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lipschultz,+J" rel="nofollow">Josh Lipschultz</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Newlan,+J" rel="nofollow">Josh Newlan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ji,+J" rel="nofollow">Ju-yeong Ji</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mohamed,+K" rel="nofollow">Kareem Mohamed</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Badola,+K" rel="nofollow">Kartikeya Badola</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Black,+K" rel="nofollow">Kat Black</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Millican,+K" rel="nofollow">Katie Millican</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=McDonell,+K" rel="nofollow">Keelin McDonell</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Nguyen,+K" rel="nofollow">Kelvin Nguyen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sodhia,+K" rel="nofollow">Kiranbir Sodhia</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Greene,+K" rel="nofollow">Kish Greene</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sjoesund,+L+L" rel="nofollow">Lars Lowe Sjoesund</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Usui,+L" rel="nofollow">Lauren Usui</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sifre,+L" rel="nofollow">Laurent Sifre</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Heuermann,+L" rel="nofollow">Lena Heuermann</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lago,+L" rel="nofollow">Leticia Lago</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=McNealus,+L" rel="nofollow">Lilly McNealus</a>
+<script type="text/javascript">
+<!--
+function toggleAuthorList(whichLayer,toggleThis)
+{
+  var elem, vis, tempToggle;
+  tempToggle=toggleThis;
+  if( document.getElementById ) // standard
+      elem = document.getElementById( whichLayer );
+  else if( document.all ) // old msie versions
+      elem = document.all[whichLayer];
+  else if( document.layers ) // nn4
+      elem = document.layers[whichLayer];
+  vis = elem.style;
+  // if the style.display value is blank we try to figure it out here
+  if(vis.display==''&&elem.offsetWidth!=undefined&&elem.offsetHeight!=undefined)
+    vis.display = (elem.offsetWidth!=0&&elem.offsetHeight!=0)?'inline':'none';
+  vis.display = (vis.display==''||vis.display=='inline')?'none':'inline';
+
+  // toggle link inner text
+  status = vis.display;
+  if(status=='none'){
+      document.getElementById('toggle').innerHTML = tempToggle ;
+      document.getElementById('toggle').title = "Show Entire Author List";
+  }
+  else if(status=='inline'){
+      document.getElementById('toggle').innerHTML = "(collapse list)";
+      document.getElementById('toggle').title = "Collapse Author List";
+  }
+}
+//-->
+</script>
+
+  <div id="long-author-list" style="display: none;">
+        , <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Soares,+L+B" rel="nofollow">Livio Baldini Soares</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kilpatrick,+L" rel="nofollow">Logan Kilpatrick</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dixon,+L" rel="nofollow">Lucas Dixon</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Martins,+L" rel="nofollow">Luciano Martins</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Reid,+M" rel="nofollow">Machel Reid</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Singh,+M" rel="nofollow">Manvinder Singh</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Iverson,+M" rel="nofollow">Mark Iverson</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=G%C3%B6rner,+M" rel="nofollow">Martin Görner</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Velloso,+M" rel="nofollow">Mat Velloso</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wirth,+M" rel="nofollow">Mateo Wirth</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Davidow,+M" rel="nofollow">Matt Davidow</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Miller,+M" rel="nofollow">Matt Miller</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rahtz,+M" rel="nofollow">Matthew Rahtz</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Watson,+M" rel="nofollow">Matthew Watson</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Risdal,+M" rel="nofollow">Meg Risdal</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kazemi,+M" rel="nofollow">Mehran Kazemi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Moynihan,+M" rel="nofollow">Michael Moynihan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+M" rel="nofollow">Ming Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kahng,+M" rel="nofollow">Minsuk Kahng</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Park,+M" rel="nofollow">Minwoo Park</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rahman,+M" rel="nofollow">Mofi Rahman</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Khatwani,+M" rel="nofollow">Mohit Khatwani</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dao,+N" rel="nofollow">Natalie Dao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bardoliwalla,+N" rel="nofollow">Nenshad Bardoliwalla</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Devanathan,+N" rel="nofollow">Nesh Devanathan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dumai,+N" rel="nofollow">Neta Dumai</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chauhan,+N" rel="nofollow">Nilay Chauhan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wahltinez,+O" rel="nofollow">Oscar Wahltinez</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Botarda,+P" rel="nofollow">Pankil Botarda</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Barnes,+P" rel="nofollow">Parker Barnes</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Barham,+P" rel="nofollow">Paul Barham</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Michel,+P" rel="nofollow">Paul Michel</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jin,+P" rel="nofollow">Pengchong Jin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Georgiev,+P" rel="nofollow">Petko Georgiev</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Culliton,+P" rel="nofollow">Phil Culliton</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kuppala,+P" rel="nofollow">Pradeep Kuppala</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Comanescu,+R" rel="nofollow">Ramona Comanescu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Merhej,+R" rel="nofollow">Ramona Merhej</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jana,+R" rel="nofollow">Reena Jana</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rokni,+R+A" rel="nofollow">Reza Ardeshir Rokni</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Agarwal,+R" rel="nofollow">Rishabh Agarwal</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mullins,+R" rel="nofollow">Ryan Mullins</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Saadat,+S" rel="nofollow">Samaneh Saadat</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Carthy,+S+M" rel="nofollow">Sara Mc Carthy</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cogan,+S" rel="nofollow">Sarah Cogan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Perrin,+S" rel="nofollow">Sarah Perrin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Arnold,+S+M+R" rel="nofollow">Sébastien M. R. Arnold</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Krause,+S" rel="nofollow">Sebastian Krause</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dai,+S" rel="nofollow">Shengyang Dai</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Garg,+S" rel="nofollow">Shruti Garg</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sheth,+S" rel="nofollow">Shruti Sheth</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ronstrom,+S" rel="nofollow">Sue Ronstrom</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chan,+S" rel="nofollow">Susan Chan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jordan,+T" rel="nofollow">Timothy Jordan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yu,+T" rel="nofollow">Ting Yu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Eccles,+T" rel="nofollow">Tom Eccles</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hennigan,+T" rel="nofollow">Tom Hennigan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kocisky,+T" rel="nofollow">Tomas Kocisky</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Doshi,+T" rel="nofollow">Tulsee Doshi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jain,+V" rel="nofollow">Vihan Jain</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yadav,+V" rel="nofollow">Vikas Yadav</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Meshram,+V" rel="nofollow">Vilobh Meshram</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dharmadhikari,+V" rel="nofollow">Vishal Dharmadhikari</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Barkley,+W" rel="nofollow">Warren Barkley</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wei,+W" rel="nofollow">Wei Wei</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ye,+W" rel="nofollow">Wenming Ye</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Han,+W" rel="nofollow">Woohyun Han</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kwon,+W" rel="nofollow">Woosuk Kwon</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Xu,+X" rel="nofollow">Xiang Xu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Shen,+Z" rel="nofollow">Zhe Shen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Gong,+Z" rel="nofollow">Zhitao Gong</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wei,+Z" rel="nofollow">Zichuan Wei</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cotruta,+V" rel="nofollow">Victor Cotruta</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kirk,+P" rel="nofollow">Phoebe Kirk</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rao,+A" rel="nofollow">Anand Rao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Giang,+M" rel="nofollow">Minh Giang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Peran,+L" rel="nofollow">Ludovic Peran</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Warkentin,+T" rel="nofollow">Tris Warkentin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Collins,+E" rel="nofollow">Eli Collins</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Barral,+J" rel="nofollow">Joelle Barral</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ghahramani,+Z" rel="nofollow">Zoubin Ghahramani</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hadsell,+R" rel="nofollow">Raia Hadsell</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sculley,+D" rel="nofollow">D. Sculley</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Banks,+J" rel="nofollow">Jeanine Banks</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dragan,+A" rel="nofollow">Anca Dragan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Petrov,+S" rel="nofollow">Slav Petrov</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Vinyals,+O" rel="nofollow">Oriol Vinyals</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dean,+J" rel="nofollow">Jeff Dean</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hassabis,+D" rel="nofollow">Demis Hassabis</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kavukcuoglu,+K" rel="nofollow">Koray Kavukcuoglu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Farabet,+C" rel="nofollow">Clement Farabet</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Buchatskaya,+E" rel="nofollow">Elena Buchatskaya</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Borgeaud,+S" rel="nofollow">Sebastian Borgeaud</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Fiedel,+N" rel="nofollow">Noah Fiedel</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Joulin,+A" rel="nofollow">Armand Joulin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kenealy,+K" rel="nofollow">Kathleen Kenealy</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dadashi,+R" rel="nofollow">Robert Dadashi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Andreev,+A" rel="nofollow">Alek Andreev</a>
+  </div>
+  <a href="javascript:toggleAuthorList('long-author-list','et al. (98 additional authors not shown)');"
+     title="Show Entire Author List" id="toggle">
+    et al. (98 additional authors not shown)</a>
+  <noscript>&nbsp;You must enable JavaScript to view entire author list.</noscript></div>            <div id="download-button-info" hidden>View a PDF of the paper titled Gemma 2: Improving Open Language Models at a Practical Size, by Gemma Team: Morgane Riviere and 196 other authors</div>
+    <a class="mobile-submission-download" href="/pdf/2408.00118">View PDF</a>
+    <a class="mobile-submission-download" href="https://arxiv.org/html/2408.00118v3">HTML (experimental)</a>
+
+
+
+    <blockquote class="abstract mathjax">
+            <span class="descriptor">Abstract:</span>In this work, we introduce Gemma 2, a new addition to the Gemma family of lightweight, state-of-the-art open models, ranging in scale from 2 billion to 27 billion parameters. In this new version, we apply several known technical modifications to the Transformer architecture, such as interleaving local-global attentions (Beltagy et al., 2020a) and group-query attention (Ainslie et al., 2023). We also train the 2B and 9B models with knowledge distillation (Hinton et al., 2015) instead of next token prediction. The resulting models deliver the best performance for their size, and even offer competitive alternatives to models that are 2-3 times bigger. We release all our models to the community.
+    </blockquote>
+
+    <!--CONTEXT-->
+    <div class="metatable">
+      <table summary="Additional metadata"><tr>
+          <td class="tablecell label">Subjects:</td>
+          <td class="tablecell subjects">
+            <span class="primary-subject">Computation and Language (cs.CL)</span>; Artificial Intelligence (cs.AI)</td>
+        </tr><tr>
+          <td class="tablecell label">Cite as:</td>
+          <td class="tablecell arxivid"><span class="arxivid"><a href="https://arxiv.org/abs/2408.00118">arXiv:2408.00118</a> [cs.CL]</span></td>
+        </tr>
+        <tr>
+          <td class="tablecell label">&nbsp;</td>
+          <td class="tablecell arxividv">(or <span class="arxivid">
+              <a href="https://arxiv.org/abs/2408.00118v3">arXiv:2408.00118v3</a> [cs.CL]</span> for this version)
+          </td>
+        </tr>
+        <tr>
+          <td class="tablecell label">&nbsp;</td>
+          <td class="tablecell arxivdoi">              <a href="https://doi.org/10.48550/arXiv.2408.00118"  id="arxiv-doi-link">https://doi.org/10.48550/arXiv.2408.00118</a><div class="button-and-tooltip">
+              <button class="more-info" aria-describedby="more-info-desc-1">
+                <svg height="15" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm0 110c23.196 0 42 18.804 42 42s-18.804 42-42 42-42-18.804-42-42 18.804-42 42-42zm56 254c0 6.627-5.373 12-12 12h-88c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h12v-64h-12c-6.627 0-12-5.373-12-12v-24c0-6.627 5.373-12 12-12h64c6.627 0 12 5.373 12 12v100h12c6.627 0 12 5.373 12 12v24z" class=""></path></svg>
+                <span class="visually-hidden">Focus to learn more</span>
+              </button>
+              <!-- tooltip description -->
+              <div role="tooltip" id="more-info-desc-1">
+                <span class="left-corner"></span>                  arXiv-issued DOI via DataCite</div>
+            </div>
+          </td>
+        </tr></table>
+    </div>
+  </div>
+</div>
+    <div class="submission-history">
+      <h2>Submission history</h2> From: Thomas Mesnard [<a href="/show-email/3c1cebfb/2408.00118" rel="nofollow">view email</a>]      <br/>            <strong><a href="/abs/2408.00118v1" rel="nofollow">[v1]</a></strong>
+        Wed, 31 Jul 2024 19:13:07 UTC (108 KB)<br/>
+            <strong><a href="/abs/2408.00118v2" rel="nofollow">[v2]</a></strong>
+        Fri, 2 Aug 2024 17:52:12 UTC (108 KB)<br/>
+    <strong>[v3]</strong>
+        Wed, 2 Oct 2024 15:22:49 UTC (108 KB)<br/>
+</div>
+  </div>
+  <!--end leftcolumn-->
+<div class="extra-services">    <div class="full-text">
+      <a name="other"></a>
+      <span class="descriptor">Full-text links:</span>
+      <h2>Access Paper:</h2>
+      <ul>
+  <div id="download-button-info" hidden>
+View a PDF of the paper titled Gemma 2: Improving Open Language Models at a Practical Size, by Gemma Team: Morgane Riviere and 196 other authors</div><li><a href="/pdf/2408.00118" aria-describedby="download-button-info" accesskey="f" class="abs-button download-pdf">View PDF</a></li><li><a href="https://arxiv.org/html/2408.00118v3" class="abs-button" id="latexml-download-link">HTML (experimental)</a></li><li><a href="/src/2408.00118" class="abs-button download-eprint">TeX Source
+ </a></li></ul>
+      <div class="abs-license"><a href="http://creativecommons.org/licenses/by/4.0/" title="Rights to this article" class="has_license">
+          <img alt="license icon" role="presentation" src="https://arxiv.org/icons/licenses/by-4.0.png"/>
+          <span>view license</span>
+        </a></div>
+    </div>
+    <!--end full-text-->    <div class="extra-third-party">
+      <h3>Additional Features</h3>
+      <ul>
+        <li><a href="/audio/2408.00118" class="abs-button download-audio">Audio Summary</a></li>
+      </ul>
+    </div>
+    <div class="browse">
+    <h3 class="browse-context-heading">Current browse context:</h3>
+  <div class="current">cs.CL</div>
+
+  <div class="prevnext">
+<span class="arrow">
+      <a class="abs-button prev-url" href="/prevnext?id=2408.00118&amp;function=prev&amp;context=cs.CL"
+         accesskey="p" title="previous in cs.CL (accesskey p)" rel="nofollow">&lt;&nbsp;prev</a>
+    </span>
+    <span class="is-hidden-mobile">&nbsp; | &nbsp;</span>    <span class="arrow">
+      <a class="abs-button next-url" href="/prevnext?id=2408.00118&amp;function=next&amp;context=cs.CL" accesskey="n"
+         title="next in cs.CL (accesskey n)"  rel="nofollow">next&nbsp;&gt;</a>
+    </span><br/>
+  </div><div class="list">
+    <a class="abs-button abs-button-grey abs-button-small context-new" href="/list/cs.CL/new"  rel="nofollow">new</a>
+    <span class="is-hidden-mobile"> | </span>
+    <a class="abs-button abs-button-grey abs-button-small context-recent" href="/list/cs.CL/recent" rel="nofollow">recent</a>
+    <span class="is-hidden-mobile"> | </span><a class="abs-button abs-button-grey abs-button-small context-id" href="/list/cs.CL/2024-08" rel="nofollow">2024-08</a>
+  </div><div class="abs-switch-cat">
+    Change to browse by:
+    <div class="switch context-change">
+        <a href="/abs/2408.00118?context=cs" rel="nofollow">cs</a><br class="is-hidden-mobile">
+        <a class="subclass" href="/abs/2408.00118?context=cs.AI" rel="nofollow">cs.AI</a><br class="is-hidden-mobile">
+    </div>
+  </div>
+
+    </div>
+      <div class="extra-ref-cite">
+        <h3>References &amp; Citations</h3>
+        <ul>
+          <li><a  class="abs-button abs-button-small cite-ads" href="https://scixplorer.org/abs/arXiv:2408.00118">SciX</a></li><li><a  class="abs-button abs-button-small cite-google-scholar" href="https://scholar.google.com/scholar_lookup?arxiv_id=2408.00118" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a  class="abs-button abs-button-small cite-semantic-scholar" href="https://api.semanticscholar.org/arXiv:2408.00118" target="_blank" rel="noopener">Semantic Scholar</a></li>
+        </ul>
+        <div style="clear:both;"></div>
+      </div>
+
+<div class='extra-ref-cite'>
+    <button type="button" id='bib-cite-trigger' class="bib-cite-button abs-button">export BibTeX citation</button>
+    <span id='bib-cite-loading' hidden='true'>Loading...</span>
+</div>
+
+<div id='bib-cite-modal' class='bib-modal' hidden='true'>
+    <div class='bib-modal-content'>
+        <div class='bib-modal-title'>
+            <h2>BibTeX formatted citation</h2>
+            <button type="button" class='bib-modal-close' aria-label="Close">&times;</button>
+        </div>
+        <div>
+            <textarea id='bib-cite-target' class="bib-citation-content" aria-label="loading the citation">loading...</textarea>
+        </div>
+        <div>
+            <span>Data provided by: </span>
+            <a id='bib-cite-source-api'></a>
+        </div>
+    </div>
+</div><div class="bookmarks">
+  <div><h3>Bookmark</h3></div><a class="abs-button abs-button-grey abs-button-small" href="http://www.bibsonomy.org/BibtexHandler?requTask=upload&amp;url=https://arxiv.org/abs/2408.00118&amp;description=Gemma 2: Improving Open Language Models at a Practical Size"
+     title="Bookmark on BibSonomy">
+    <img src="/static/browse/0.3.4/images/icons/social/bibsonomy.png"
+         alt="BibSonomy"/>
+  </a>
+  <a class="abs-button abs-button-grey abs-button-small" href="https://reddit.com/submit?url=https://arxiv.org/abs/2408.00118&amp;title=Gemma 2: Improving Open Language Models at a Practical Size"
+     title="Bookmark on Reddit">
+    <img src="/static/browse/0.3.4/images/icons/social/reddit.png"
+         alt="Reddit"/>
+  </a>
+</div>  </div>
+  <!--end extra-services-->
+<!-- LABS AREA -->
+<div id="labstabs">
+  <div class="labstabs" role="tablist" aria-label="arXivLabs tools"><input type="radio" name="tabs" id="tabone"checked="checked"class="labs-tab-input">
+    <label for="tabone" role="tab" aria-selected="true" aria-controls="tabpanel-one" id="tab-label-one">Bibliographic Tools</label>
+    <div class="tab labs-display-bib" role="tabpanel" id="tabpanel-one" aria-labelledby="tab-label-one">
+      <h1>Bibliographic and Citation Tools</h1>
+      <div class="toggle">
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input id="bibex-toggle" type="checkbox" class="lab-toggle"
+                     data-script-url="/static/browse/0.3.4/bibex/bibex.js?20261013">
+              <span class="slider"></span>
+              <span class="is-sr-only">Bibliographic Explorer Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-bibex">Bibliographic Explorer</span> <em>(<a href="https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer">What is the Explorer?</a>)</em>
+          </div>
+        </div>
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="connectedpapers-toggle"
+                type="checkbox"
+                class="lab-toggle"
+                data-script-url="/static/browse/0.3.4/js/connectedpapers.js"
+                aria-labelledby="label-for-connected-papers">
+              <span class="slider"></span>
+              <span class="is-sr-only">Connected Papers Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-connected-papers">Connected Papers</span> <em>(<a href="https://www.connectedpapers.com/about" target="_blank">What is Connected Papers?</a>)</em>
+          </div>
+        </div><div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="litmaps-toggle"
+                type="checkbox"
+                class="lab-toggle"
+                data-script-url="/static/browse/0.3.4/js/litmaps.js?20210617"
+                aria-labelledby="label-for-litmaps">
+              <span class="slider"></span>
+              <span class="is-sr-only">Litmaps Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-litmaps">Litmaps</span> <em>(<a href="https://www.litmaps.co/" target="_blank">What is Litmaps?</a>)</em>
+          </div>
+        </div>
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="scite-toggle"
+                type="checkbox"
+                class="lab-toggle"
+                data-script-url="/static/browse/0.3.4/js/scite.js?20210617"
+                aria-labelledby="label-for-scite">
+              <span class="slider"></span>
+              <span class="is-sr-only">scite.ai Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-scite">scite Smart Citations</span> <em>(<a href="https://www.scite.ai/" target="_blank">What are Smart Citations?</a>)</em>
+          </div>
+        </div>
+      </div>
+        <div class="labs-content-placeholder labs-display" style="display: none;"></div>
+        <div style="min-height: 15px" id="connectedpapers-output"></div>
+        <div style="min-height: 15px" id="litmaps-open-in"></div>
+        <div style="min-height: 15px" id="scite-open-in"></div>
+    </div>
+
+
+    <input type="radio" name="tabs" id="tabtwo" class="labs-tab-input">
+    <label for="tabtwo" role="tab" aria-selected="false" aria-controls="tabpanel-two" id="tab-label-two">Code, Data, Media</label>
+    <div class="tab" role="tabpanel" id="tabpanel-two" aria-labelledby="tab-label-two">
+      <h1>Code, Data and Media Associated with this Article</h1>
+      <div class="toggle">
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="alphaxiv-toggle"
+                data-script-url="/static/browse/0.3.4/js/alphaxiv.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-alphaxiv">
+              <span class="slider"></span>
+              <span class="is-sr-only">alphaXiv Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-alphaxiv">alphaXiv</span> <em>(<a href="https://alphaxiv.org/" target="_blank">What is alphaXiv?</a>)</em>
+          </div>
+        </div>
+
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input        
+                id="catalyzex-toggle"
+                data-script-url="/static/browse/0.3.4/js/catalyzex.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-cx">
+              <span class="slider"></span>
+              <span class="is-sr-only">Links to Code Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-cx">CatalyzeX Code Finder for Papers</span> <em>(<a href="https://www.catalyzex.com" target="_blank">What is CatalyzeX?</a>)</em>
+          </div>
+        </div>
+
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="dagshub-toggle"
+                data-script-url="/static/browse/0.3.4/js/dagshub.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-dagshub">
+              <span class="slider"></span>
+              <span class="is-sr-only">DagsHub Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-dagshub">DagsHub</span> <em>(<a href="https://dagshub.com/" target="_blank">What is DagsHub?</a>)</em>
+          </div>
+        </div>
+  
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="gotitpub-toggle"
+                data-script-url="/static/browse/0.3.4/js/gotitpub.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-gotitpub">
+              <span class="slider"></span>
+              <span class="is-sr-only">GotitPub Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-gotitpub">Gotit.pub</span> <em>(<a href="http://gotit.pub/faq" target="_blank">What is GotitPub?</a>)</em>
+          </div>
+        </div>
+
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="huggingface-toggle"
+                data-script-url="/static/browse/0.3.4/js/huggingface.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-huggingface">
+              <span class="slider"></span>
+              <span class="is-sr-only">Huggingface Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-huggingface">Hugging Face</span> <em>(<a href="https://huggingface.co/huggingface" target="_blank">What is Huggingface?</a>)</em>
+          </div>
+        </div>
+
+        <div class="columns is-mobile lab-row">
+          <div class="column lab-switch">
+            <label class="switch">
+              <input
+                id="sciencecast-toggle"
+                data-script-url="/static/browse/0.3.4/js/sciencecast.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-sciencecast">
+              <span class="slider"></span>
+              <span class="is-sr-only">ScienceCast Toggle</span>
+            </label>
+          </div>
+          <div class="column lab-name">
+            <span id="label-for-sciencecast">ScienceCast</span> <em>(<a href="https://sciencecast.org/welcome" target="_blank">What is ScienceCast?</a>)</em>
+          </div>
+        </div>
+      </div>
+
+      <div id="alphaxiv-output" style="display:none"></div>
+      <div id="catalyzex-output" style="display:none"></div>
+      <div id="dagshub-output" style="display:none"></div>
+      <div id="gotitpub-output" style="display:none"></div>
+      <div id="sciencecast-output" style="display:none"></div>
+      <div id="huggingface-output" style="display:none"></div>
+    </div>
+
+
+      <input type="radio" name="tabs" id="labstabs-demos-input" class="labs-tab-input">
+      <label for="labstabs-demos-input" id="labstabs-demos-label" role="tab" aria-selected="false" aria-controls="tabpanel-demos">Demos</label>
+      <div class="tab" role="tabpanel" id="tabpanel-demos" aria-labelledby="labstabs-demos-label">
+        <h1>Demos</h1>
+        <div class="toggle">
+          <div class="columns is-mobile lab-row">
+            <div class="column lab-switch">
+              <label class="switch">
+                <input
+                  id="replicate-toggle"
+                  data-script-url="/static/browse/0.3.4/js/replicate.js"
+                  type="checkbox" class="lab-toggle" aria-labelledby="label-for-replicate">
+                <span class="slider"></span>
+                <span class="is-sr-only">Replicate Toggle</span>
+              </label>
+            </div>
+            <div class="column lab-name">
+              <span id="label-for-replicate">Replicate</span> <em>(<a href="https://replicate.com/docs/arxiv/about" target="_blank">What is Replicate?</a>)</em>
+            </div>
+          </div>
+          <div class="columns is-mobile lab-row">
+            <div class="column lab-switch">
+              <label class="switch">
+                <input
+                  id="spaces-toggle"
+                  data-script-url="/static/browse/0.3.4/js/spaces.js"
+                  type="checkbox" class="lab-toggle" aria-labelledby="label-for-spaces">
+                <span class="slider"></span>
+                <span class="is-sr-only">Spaces Toggle</span>
+              </label>
+            </div>
+            <div class="column lab-name">
+              <span id="label-for-spaces">Hugging Face Spaces</span> <em>(<a href="https://huggingface.co/docs/hub/spaces" target="_blank">What is Spaces?</a>)</em>
+            </div>
+          </div>
+          <div class="columns is-mobile lab-row">
+            <div class="column lab-switch">
+              <label class="switch">
+                <input
+                  id="txyz-toggle"
+                  data-script-url="/static/browse/0.3.4/js/txyz.js"
+                  type="checkbox" class="lab-toggle" aria-labelledby="label-for-txyz">
+                <span class="slider"></span>
+                <span class="is-sr-only">Spaces Toggle</span>
+              </label>
+            </div>
+            <div class="column lab-name">
+              <span id="label-for-txyz">TXYZ.AI</span> <em>(<a href="https://txyz.ai" target="_blank">What is TXYZ.AI?</a>)</em>
+            </div>
+          </div>
+        </div>
+        <div id="replicate-output"></div>
+        <div id="spaces-output"></div>
+        <div id="txyz-output"></div>
+      </div>
+      <input type="radio" name="tabs" id="tabfour" class="labs-tab-input">
+      <label for="tabfour" role="tab" aria-selected="false" aria-controls="tabpanel-four" id="tab-label-four">Related Papers</label>
+      <div class="tab" role="tabpanel" id="tabpanel-four" aria-labelledby="tab-label-four">
+        <h1>Recommenders and Search Tools</h1>
+        <div class="toggle">
+          <div class="columns is-mobile lab-row">
+            <div class="column lab-switch">
+              <label class="switch">
+                <input id="influenceflower-toggle"
+                data-script-url="/static/browse/0.3.4/js/influenceflower.js"
+                type="checkbox" class="lab-toggle" aria-labelledby="label-for-influenceflower">
+                <span class="slider"></span>
+                <span class="is-sr-only">Link to Influence Flower</span>
+              </label>
+            </div>
+            <div class="column lab-name">
+              <span id="label-for-influenceflower">Influence Flower</span> <em>(<a href="https://influencemap.cmlab.dev/" target="_blank">What are Influence Flowers?</a>)</em>
+            </div>
+          </div>
+          <div class="columns is-mobile lab-row">
+            <div class="column lab-switch">
+              <label class="switch">
+                <input id="core-recommender-toggle" type="checkbox" class="lab-toggle" aria-labelledby="label-for-core">
+                <span class="slider"></span>
+                <span class="is-sr-only">Core recommender toggle</span>
+              </label>
+            </div>
+            <div class="column lab-name">
+              <span id="label-for-core">CORE Recommender</span> <em>(<a href="https://core.ac.uk/services/recommender">What is CORE?</a>)</em>
+            </div>
+          </div></div>
+        <div id="influenceflower-output"></div>
+        <div id="influenceflower-output-graph" style="display:none">
+          <ul class="flower-tabs">
+            <li class="active"><a class="btn tab-btn" onclick="openTab(event, 'tab-author')">Author</a></li>
+            <li><a class="btn tab-btn" onclick="openTab(event, 'tab-venue')">Venue</a></li>
+            <li><a class="btn tab-btn" onclick="openTab(event, 'tab-inst')">Institution</a></li>
+            <li><a class="btn tab-btn" onclick="openTab(event, 'tab-topic')">Topic</a></li>
+          </ul>
+          <div class="flower-tab-content">
+            <div class="tab-flower active" id="tab-author"><svg id="flower-graph-author"></svg></div>
+            <div class="tab-flower" id="tab-venue"><svg id="flower-graph-venue"></svg></div>
+            <div class="tab-flower" id="tab-inst"><svg id="flower-graph-inst"></svg></div>
+            <div class="tab-flower" id="tab-topic"><svg id="flower-graph-topic"></svg></div>
+          </div>
+        </div>
+        <div id="coreRecommenderOutput"></div>
+        <div id="iarxivOutput"></div>
+      </div>
+
+      <input type="radio" name="tabs" id="tabfive" class="labs-tab-input">
+      <label for="tabfive" role="tab" aria-selected="false" aria-controls="tabpanel-five" id="tab-label-five">
+        About arXivLabs
+      </label>
+      <div class="tab" role="tabpanel" id="tabpanel-five" aria-labelledby="tab-label-five">
+        <div class="columns">
+          <div class="column">
+            <h1>arXivLabs: experimental projects with community collaborators</h1>
+            <p>arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.</p>
+            <p>Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.</p>
+            <p>Have an idea for a project that will add value for arXiv's community? <a href="https://info.arxiv.org/labs/index.html"><strong>Learn more about arXivLabs</strong></a>.</p>
+          </div>
+          <div class="column is-narrow is-full-mobile">
+            <p class="icon-labs"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 635.572 811"><path d="M175.6 676v27h-27v-27zm-54 27v27h27v-27zm-27 27v27h27v-27zm396-54v27h-27v-27zm0 27v27h27v-27zm27 27v27h27v-27zm-27-414h27v27h-27zm27 0h27v-27h-27zm27-27h27v-27h-27zm-396 45h-27v-27h27zm-27-54h-27v27h27zm-27-27h-27v27h27z"/><path d="M94.6 730v27h-27v-27zm477 0v27h-27v-27zm-27-495h27v27h-27zm-450 18h-27v-27h27zm477 9h27v27h-27zm-54 495h27v27h-27zm-423 0h27v27h-27zm-54-504h27v27h-27z" fill="#666"/><path d="M67.6 730v27h-27v-27zm54 54v27h-27v-27zm0-108v27h27v-27zm-27 27v27h27v-27zm-81 0v27h27v-27zm585 27v27h-27v-27zm-108-54v27h27v-27zm27 27v27h27v-27zm81 0v27h27v-27zm-54-495h27v27h-27zm-54 108h27v-27h-27zm27-27h27v-27h-27zm0-81h27v-27h-27zm-423 18h-27v-27h27zm54 54h-27v27h27zm-27-27h-27v27h27zm0-81h-27v27h27zm423 612v27h-27v-27zm81-522v27h-27v-27zm-585-9v27h-27v-27z" fill="#999"/><path d="M94.6 784v27h-27v-27zm-27-27v27h27v-27zm-27-54v27h27v-27zm27 0v27h27v-27zm0-27v27h27v-27zm27 0v27h27v-27zm0-27v27h27v-27zm27 0v27h27v-27zm-108 81v27h27v-27zm558 54v27h-27v-27zm-27-27v27h27v-27zm27-54v27h27v-27zm-27 0v27h27v-27zm0-27v27h27v-27zm-27 0v27h27v-27zm0-27v27h27v-27zm-27 0v27h27v-27zm108 81v27h27v-27zm0-495h27v27h-27zm-27 27h27v-27h-27zm-54-27h27v-27h-27zm0 27h27v-27h-27zm-27 0h27v-27h-27zm0 27h27v-27h-27zm-27 0h27v-27h-27zm0 27h27v-27h-27zm81-108h27v-27h-27zm-504 45h-27v-27h27zm27-27h-27v27h27zm54-27h-27v27h27zm0 27h-27v27h27zm27 0h-27v27h27zm0 27h-27v27h27zm27 0h-27v27h27zm0 27h-27v27h27zm-81-108h-27v27h27z" fill="#ccc"/><path d="M598.6 665.1H41.5C-76.5 667 176 280.2 176 280.2h53a46.5 46.5 0 0162.8-56.3 29.2 29.2 0 1128.5 35.9h-1a46.5 46.5 0 01-1.5 20.3l142.5-.1s255.3 387 138.3 385.1zM291 181a29.3 29.3 0 10-29.2-29.3A29.3 29.3 0 00291 181zm65.4-66.8a22.4 22.4 0 10-22.5-22.4 22.4 22.4 0 0022.5 22.4z" fill="#fc0"/><path d="M245.5 172V10h153v162s324 495 198 495h-558c-126 0 207-495 207-495zm126 54h56m-13 72h56m-9 72h56m-20 72h56m-22 72h56m-29 72h56m-457-45c20.8 41.7 87.3 81 160.7 81 72.1 0 142.1-38.2 163.4-81" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="20"/><path d="M273.3 421.7c0 31-9.8 56.3-21.9 56.3s-21.8-25.2-21.8-56.3 9.8-56.3 21.8-56.3 21.9 25.2 21.9 56.3zm114.4-56.3c-12 0-21.8 25.2-21.8 56.3s9.7 56.3 21.8 56.3 21.9-25.2 21.9-56.3-9.8-56.3-21.9-56.3zM150.1 526.6c-18.2 6.7-27.5 22.9-23.2 30.2s14.8-5.5 33-12.2 37.4-4.9 33-12.2-24.5-12.6-42.8-5.8zm296 5.8c-4.2 7.3 14.9 5.5 33.1 12.2s28.7 19.5 33 12.2-5-23.5-23.2-30.2-38.5-1.5-42.8 5.8z"/></svg></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</div>
+<!-- END LABS AREA -->
+  <div class="endorsers">
+    <a href="/auth/show-endorsers/2408.00118" class="endorser-who" rel="nofollow">Which authors of this paper are endorsers?</a> |
+    <a id="mathjax_toggle" href="javascript:setMathjaxCookie()">Disable MathJax</a> (<a href="https://info.arxiv.org/help/mathjax.html">What is MathJax?</a>)
+    <span class="help" style="font-style: normal; float: right; margin-top: 0; margin-right: 1em;"></span>
+  </div>
+  <script type="text/javascript" language="javascript">mathjaxToggle();</script>
+</div>
+      </div>
+    </main>
+
+<footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>  </div>
+
+</body>
+
+</html>

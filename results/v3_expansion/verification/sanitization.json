@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "warning_count": 0,
+  "scanned_file_count": 37,
+  "files": [
+    {
+      "path": "results/v3_expansion/corpora/blind_review_selection20.json",
+      "sha256": "68d7221fcf8d08349557819155e3e049fe031fdaba9b968dad44924864284437"
+    },
+    {
+      "path": "results/v3_expansion/corpora/dev23337_humans60.jsonl",
+      "sha256": "ac938e360ac1796ee5efd6ae71adb623f302c861fb020e8fbd887a96e40631d5"
+    },
+    {
+      "path": "results/v3_expansion/corpora/historical_ai_reuse60.jsonl",
+      "sha256": "23351343800b806613fa80f5d3b116304acdd2acd49e34f68a4797edb9e2d07a"
+    },
+    {
+      "path": "results/v3_expansion/corpora/prospective_generation_requests.jsonl",
+      "sha256": "9515bbcd3fb30765f4a88fff26b63f091d801ea3460dabc103976c7fa1fc3dc8"
+    },
+    {
+      "path": "results/v3_expansion/corpora/tasks_v3.jsonl",
+      "sha256": "8ae0954893811eef1ac5be268eb764bf333fb2036b6080674446634582f163bd"
+    },
+    {
+      "path": "results/v3_expansion/corpora/test23349_humans60.jsonl",
+      "sha256": "12989d8d09b7c65cb5c61224bb735a5b8097a1d5eb14b316460c3949a628bc97"
+    },
+    {
+      "path": "results/v3_expansion/corpora/test_venus_humans60.jsonl",
+      "sha256": "fe12392116ddbf62d0a4c89482f3b2152d9926389aa9728529366bb9b3f622d1"
+    },
+    {
+      "path": "results/v3_expansion/figure_revision/figure_manifest.json",
+      "sha256": "8bb834df5bf7e4ce88fb6c4c9481164ed3cb14bd6219acde61c5d730ff470504"
+    },
+    {
+      "path": "results/v3_expansion/pilot/inputs3.jsonl",
+      "sha256": "356e60fd0916823dea3e9de7efaeda331e5ae974adfaf7f58cd0787bef379fdf"
+    },
+    {
+      "path": "results/v3_expansion/pilot/pilot_cases.md",
+      "sha256": "820f35834ac7c3b08e6be6336504a5b43e2ddd1188d50d460ee84fce6b4432f1"
+    },
+    {
+      "path": "results/v3_expansion/pilot/qualitative_review.json",
+      "sha256": "6576214b04c9964ab293e374e015c7813454dea45e44e6c1771e50c3c61f0d98"
+    },
+    {
+      "path": "results/v3_expansion/pilot/quality3.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/v3_expansion/pilot/quality3_compat.jsonl",
+      "sha256": "49c53dc22963fd020b747ab6ce3e252f5f1cc2e58e6e061d6e6d56a88e8c85e2"
+    },
+    {
+      "path": "results/v3_expansion/pilot/quality_summary.json",
+      "sha256": "8b8011774b8c99a2a8d1de903095df51d018e59b4359bfb47752ab7061ab404f"
+    },
+    {
+      "path": "results/v3_expansion/pilot/quality_summary_compat.json",
+      "sha256": "a9cb98ff0049335d56549e700cf14fe2d24ac9352a2eec3f904c22763de97c54"
+    },
+    {
+      "path": "results/v3_expansion/pilot/rewrite_run.json",
+      "sha256": "78606a13746e3de60dbaa5ad6a3d35624c9666d2c9a0405905f83945a519667d"
+    },
+    {
+      "path": "results/v3_expansion/pilot/rewrite_run_started.json",
+      "sha256": "b34824a861bae31eadf603ef5862bd59d9d37e6f7a5c670811a571139d8fc0d8"
+    },
+    {
+      "path": "results/v3_expansion/pilot/rewrites3.jsonl",
+      "sha256": "c1d04891af25a3cdae4a600943d30fa4610863a74aed9d49041a19d06d5b7628"
+    },
+    {
+      "path": "results/v3_expansion/preflight/cached_generation_assets.json",
+      "sha256": "3082a4e5c9fb6fc7f719a6bfd120b309a348c8b62e32aa41c2081c844ff8fc75"
+    },
+    {
+      "path": "results/v3_expansion/preflight/corpus_manifest.json",
+      "sha256": "f65a3d33cb48395134b093ad95f6104c386b2644144fb2201b07534ff63beb06"
+    },
+    {
+      "path": "results/v3_expansion/preflight/device.json",
+      "sha256": "30a1df855ad684d74312c7bd8dd0229669f5a86cf188dfa3eeacfb8f4d0ed942"
+    },
+    {
+      "path": "results/v3_expansion/preflight/download_manifest.json",
+      "sha256": "78623271d509b7d0286195102315ba25d81af19ff7bd814a059ee4c2199e2f16"
+    },
+    {
+      "path": "results/v3_expansion/preflight/model_catalog.json",
+      "sha256": "582edb63c22b75850863173c6532a89dd52ad7d8439ab64a16c4cb48bd6ddc1a"
+    },
+    {
+      "path": "results/v3_expansion/preflight/readiness.json",
+      "sha256": "ad702935baa6d5f280ac3507140bcdd5562c120dd8952d2c66772c25fc0baae9"
+    },
+    {
+      "path": "results/v3_expansion/preflight/settings.json",
+      "sha256": "55bf161773570a3abf28a0767dcefdbaa86000836b96f6a3a21c6f4be80e212c"
+    },
+    {
+      "path": "results/v3_expansion/preflight/task_candidates.json",
+      "sha256": "5fec854cc71b2b9c7fb48920b30f49f5e5b7b7b2850ff8a62a34146b1ce13393"
+    },
+    {
+      "path": "results/v3_expansion/preflight/time_estimates.json",
+      "sha256": "1236a6415a16a6ee85f801cef915d20337f6a33e1b5da5f5823c56813d731ac0"
+    },
+    {
+      "path": "results/v3_expansion/preflight/tokenizer_preflight.json",
+      "sha256": "df453d6ae3248d853426a7fb8faa7011cc475ae9dc2738d8e80f9bdcf9768fca"
+    },
+    {
+      "path": "results/v3_expansion/preflight_summary.md",
+      "sha256": "e337baf63744a55ed9659e58ed7066c84800d07c0ae9f9e62f695df8a1bcaed8"
+    },
+    {
+      "path": "results/v3_expansion/registrations/pilot3_registration.json",
+      "sha256": "3d16c5c106d2815cd0a7fee1379ee138b9623de271028279a50c29e02008c299"
+    },
+    {
+      "path": "results/v3_expansion/registrations/pilot_quality_api_amendment.json",
+      "sha256": "1d14e9bc9f754a78f90b339b72a5c7a4264bc8afa9cb3d3896ba15ffc7ae80d2"
+    },
+    {
+      "path": "results/v3_expansion/registrations/registration_hashes.json",
+      "sha256": "e9303a8cfee730a052a15c54ae1337bf216a1f49e8976a8b9506c38b47072459"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch3_registration.json",
+      "sha256": "d6bbf0dcf8c252f9b022132adc8b24e6ba499c72ef0734077d2e07f415a51c9f"
+    },
+    {
+      "path": "results/v3_expansion/verification/development_issues.json",
+      "sha256": "552353373ae744cf84a49d361a21d0c96c20e7bbe09b6bc10309ec3424836c5b"
+    },
+    {
+      "path": "results/v3_expansion/verification/preexisting_files.json",
+      "sha256": "0f7b02e108c26c20aaf1a7c2af973af4ee04dac9bdb077b02e26a22edc3a20ae"
+    },
+    {
+      "path": "results/v3_expansion/verification/preflight_checks.json",
+      "sha256": "a6b0f7f23badee8f9a145518a3fcf11bbc2afd3d13eb9a6a23eb4abc4cfb6fba"
+    },
+    {
+      "path": "results/v3_expansion/verification/test_and_figure_checks.json",
+      "sha256": "0eefa43548b5736637d3293c9b60907b7451b52a54d2cc6d51679c79857c41c8"
+    }
+  ],
+  "issues": [],
+  "scope": "Candidate JSON, JSONL and Markdown only; paths and host identifiers, not a general privacy/license/PII certification.",
+  "utc_timestamp": "2026-11-21T22:49:58.760954+00:00"
+}

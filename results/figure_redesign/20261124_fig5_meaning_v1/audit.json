@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "utc_timestamp": "2026-11-25T04:30:16.987932+00:00",
+  "source": {
+    "path": "results/v3_expansion/batch4/review_packages/review_20261122T214723Z/blind_review_analysis/blind_review_joined20.json",
+    "sha256": "dab068bc654ab93562f305d2c8e709c580a41da0c1cd8042eadf66564c2a79ca"
+  },
+  "cases": 20,
+  "detector_case_rows": 40,
+  "views_per_detector": 2,
+  "meaning_counts": {
+    "minor_drift": 8,
+    "major_drift": 5,
+    "preserved": 7
+  },
+  "fluency_counts": {
+    "4": 17,
+    "5": 1,
+    "3": 2
+  },
+  "major_drift_cosine_above_095": 4,
+  "original_left_coordinates_and_all_y_values_unchanged": true,
+  "jitter": false,
+  "regression": false,
+  "manuscript_or_old_figures_replaced": false,
+  "colors": {
+    "preserved": "#0072B2",
+    "minor_drift": "#E69F00",
+    "major_drift": "#CC79A7"
+  },
+  "markers": {
+    "preserved": "o",
+    "minor_drift": "^",
+    "major_drift": "D"
+  },
+  "layout_check": "passed",
+  "visual_review": "passed: after, side-by-side and grayscale inspected",
+  "svg_xml": "valid",
+  "original_manuscript_and_review_zip_hashes": "unchanged",
+  "outputs": [
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/after.embedded.svg",
+      "sha256": "d6812e54378dbedb03e11564e8fed6b6adab442e9f12219432b87d1014236749"
+    },
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/after.png",
+      "sha256": "d4d1eea0cefca6eae6c6cc7b554f72aa645bf744beed176f3ed378159b3c40aa"
+    },
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/after.svg",
+      "sha256": "781099259fe9435dc9de1dab44392fea81b70ee839c87f84dd5d44f513ceb436"
+    },
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/before.png",
+      "sha256": "8653cf181e1a4d2a5ae701ef5d29e55f755f0d9728334a6d52a3438342a1086e"
+    },
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/before_after.png",
+      "sha256": "1ea6495e67acd6e26aa34cf9ef4ec0d2c04fc472ae36b1a8dbc5490333a75562"
+    },
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/caption.md",
+      "sha256": "64a8fec847b443927d8e2075bed0fc62f8503e9f60073a87ae71a892081ddf08"
+    },
+    {
+      "path": "paper/figure_refinement/20261124_fig5_meaning_v1/make_comparison.py",
+      "sha256": "81dbeec1a83ad3e01127fe7af1a0f8851613d3f2c8e9e0038877e2eed695e486"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+Stage: b4x_scoring.py gate fast
+W1122 12:14:01.325000 59557 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 8841.38it/s]
+gate:fast 1 / 150
+gate:fast 25 / 150
+gate:fast 50 / 150
+gate:fast 75 / 150
+gate:fast 100 / 150
+gate:fast 125 / 150
+gate:fast 150 / 150
+Stage: b4x_scoring.py gate hc3
+W1122 12:15:22.436000 60119 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 56554.31it/s]
+gate:hc3 1 / 150
+gate:hc3 25 / 150
+gate:hc3 50 / 150
+gate:hc3 75 / 150
+gate:hc3 100 / 150
+gate:hc3 125 / 150
+gate:hc3 150 / 150
+Stage: b4x_scoring.py gate-finalize
+Historical replay gate passed: 480 comparisons; max score difference 0.0
+Stage: b4x_scoring.py full fast
+full:fast 1 / 1200
+full:fast 25 / 1200
+W1122 12:15:56.946000 60476 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 54836.94it/s]
+full:fast 50 / 1200
+full:fast 75 / 1200
+full:fast 100 / 1200
+full:fast 125 / 1200
+full:fast 150 / 1200
+full:fast 175 / 1200
+full:fast 200 / 1200
+full:fast 225 / 1200
+full:fast 250 / 1200
+full:fast 275 / 1200
+full:fast 300 / 1200
+full:fast 325 / 1200
+full:fast 350 / 1200
+full:fast 375 / 1200
+full:fast 400 / 1200
+full:fast 425 / 1200
+full:fast 450 / 1200
+full:fast 475 / 1200
+full:fast 500 / 1200
+full:fast 525 / 1200
+full:fast 550 / 1200
+full:fast 575 / 1200
+full:fast 600 / 1200
+full:fast 625 / 1200
+full:fast 650 / 1200
+full:fast 675 / 1200
+full:fast 700 / 1200
+full:fast 725 / 1200
+full:fast 750 / 1200
+full:fast 775 / 1200
+full:fast 800 / 1200
+full:fast 825 / 1200
+full:fast 850 / 1200
+full:fast 875 / 1200
+full:fast 900 / 1200
+full:fast 925 / 1200
+full:fast 950 / 1200
+full:fast 975 / 1200
+full:fast 1000 / 1200
+full:fast 1025 / 1200
+full:fast 1050 / 1200
+full:fast 1075 / 1200
+full:fast 1100 / 1200
+full:fast 1125 / 1200
+full:fast 1150 / 1200
+full:fast 1175 / 1200
+full:fast 1200 / 1200
+Stage: b4x_scoring.py full hc3
+full:hc3 1 / 1200
+full:hc3 25 / 1200
+W1122 12:22:41.141000 63748 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 44996.54it/s]
+full:hc3 50 / 1200
+full:hc3 75 / 1200
+full:hc3 100 / 1200
+full:hc3 125 / 1200
+full:hc3 150 / 1200
+full:hc3 175 / 1200
+full:hc3 200 / 1200
+full:hc3 225 / 1200
+full:hc3 250 / 1200
+full:hc3 275 / 1200
+full:hc3 300 / 1200
+full:hc3 325 / 1200
+full:hc3 350 / 1200
+full:hc3 375 / 1200
+full:hc3 400 / 1200
+full:hc3 425 / 1200
+full:hc3 450 / 1200
+full:hc3 475 / 1200
+full:hc3 500 / 1200
+full:hc3 525 / 1200
+full:hc3 550 / 1200
+full:hc3 575 / 1200
+full:hc3 600 / 1200
+full:hc3 625 / 1200
+full:hc3 650 / 1200
+full:hc3 675 / 1200
+full:hc3 700 / 1200
+full:hc3 725 / 1200
+full:hc3 750 / 1200
+full:hc3 775 / 1200
+full:hc3 800 / 1200
+full:hc3 825 / 1200
+full:hc3 850 / 1200
+full:hc3 875 / 1200
+full:hc3 900 / 1200
+full:hc3 925 / 1200
+full:hc3 950 / 1200
+full:hc3 975 / 1200
+full:hc3 1000 / 1200
+full:hc3 1025 / 1200
+full:hc3 1050 / 1200
+full:hc3 1075 / 1200
+full:hc3 1100 / 1200
+full:hc3 1125 / 1200
+full:hc3 1150 / 1200
+full:hc3 1175 / 1200
+full:hc3 1200 / 1200
+Stage: b4x_scoring.py full radar
+W1122 12:25:16.500000 65738 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 79734.99it/s]
+full:radar 1 / 1200
+full:radar 25 / 1200
+full:radar 50 / 1200
+full:radar 75 / 1200
+full:radar 100 / 1200
+full:radar 125 / 1200
+full:radar 150 / 1200
+full:radar 175 / 1200
+full:radar 200 / 1200
+full:radar 225 / 1200
+full:radar 250 / 1200
+full:radar 275 / 1200
+full:radar 300 / 1200
+full:radar 325 / 1200
+full:radar 350 / 1200
+full:radar 375 / 1200
+full:radar 400 / 1200
+full:radar 425 / 1200
+full:radar 450 / 1200
+full:radar 475 / 1200
+full:radar 500 / 1200
+full:radar 525 / 1200
+full:radar 550 / 1200
+full:radar 575 / 1200
+full:radar 600 / 1200
+full:radar 625 / 1200
+full:radar 650 / 1200
+full:radar 675 / 1200
+full:radar 700 / 1200
+full:radar 725 / 1200
+full:radar 750 / 1200
+full:radar 775 / 1200
+full:radar 800 / 1200
+full:radar 825 / 1200
+full:radar 850 / 1200
+full:radar 875 / 1200
+full:radar 900 / 1200
+full:radar 925 / 1200
+full:radar 950 / 1200
+full:radar 975 / 1200
+full:radar 1000 / 1200
+full:radar 1025 / 1200
+full:radar 1050 / 1200
+full:radar 1075 / 1200
+full:radar 1100 / 1200
+full:radar 1125 / 1200
+full:radar 1150 / 1200
+full:radar 1175 / 1200
+full:radar 1200 / 1200
+Stage: b4x_scoring.py full desklib
+W1122 12:34:43.025000 69913 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 10574.85it/s]
+full:desklib 1 / 1200
+full:desklib 25 / 1200
+full:desklib 50 / 1200
+full:desklib 75 / 1200
+full:desklib 100 / 1200
+full:desklib 125 / 1200
+full:desklib 150 / 1200
+full:desklib 175 / 1200
+full:desklib 200 / 1200
+full:desklib 225 / 1200
+full:desklib 250 / 1200
+full:desklib 275 / 1200
+full:desklib 300 / 1200
+full:desklib 325 / 1200
+full:desklib 350 / 1200
+full:desklib 375 / 1200
+full:desklib 400 / 1200
+full:desklib 425 / 1200
+full:desklib 450 / 1200
+full:desklib 475 / 1200
+full:desklib 500 / 1200
+full:desklib 525 / 1200
+full:desklib 550 / 1200
+full:desklib 575 / 1200
+full:desklib 600 / 1200
+full:desklib 625 / 1200
+full:desklib 650 / 1200
+full:desklib 675 / 1200
+full:desklib 700 / 1200
+full:desklib 725 / 1200
+full:desklib 750 / 1200
+full:desklib 775 / 1200
+full:desklib 800 / 1200
+full:desklib 825 / 1200
+full:desklib 850 / 1200
+full:desklib 875 / 1200
+full:desklib 900 / 1200
+full:desklib 925 / 1200
+full:desklib 950 / 1200
+full:desklib 975 / 1200
+full:desklib 1000 / 1200
+full:desklib 1025 / 1200
+full:desklib 1050 / 1200
+full:desklib 1075 / 1200
+full:desklib 1100 / 1200
+full:desklib 1125 / 1200
+full:desklib 1150 / 1200
+full:desklib 1175 / 1200
+full:desklib 1200 / 1200
+Stage: b4x_scoring.py export
+Stage: b4x_analysis.py
+Offline analysis: 504 cells, 336 rewrite contrasts, 336 threshold contrasts
+Stage: b4x_figures.py
+Stage: b4x_report.py
+4800 scores, offline analysis, figures and report complete. Final acceptance checks next.

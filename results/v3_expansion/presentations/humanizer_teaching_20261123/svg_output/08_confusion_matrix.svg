@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P08 modules: core, native-data, table. Truth × accusation → semantic cell grid. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · Confusion Matrix</text><text x="56" y="138" font-size="42" font-weight="bold">四格表，装下全部判对与判错</text></g>
+<g id="confusion-grid" data-pptx-bounds="56 210 1168 348" data-pptx-replace-with="table" data-pptx-fallback-sha256="15631db242196b2939027ebcfc3c60b0bc660a90d60ce9979851c8fc7151880e">
+<metadata type="application/json">{"schema":"ppt-master.semantic-table.v2","name":"confusion-grid","x":56,"y":210,"width":1168,"height":348,"column_widths":[280,444,444],"row_heights":[76,136,136],"defaults":{"cell":{"font_size":26,"color":"#17324D","fill":"#FFFFFF","padding":24,"valign":"middle"}},"columns":[{"text":"真实标签","fill":"#17324D","color":"#FFFFFF","bold":true},{"text":"发出 AI 指控","fill":"#17324D","color":"#FFFFFF","bold":true},{"text":"未发出 AI 指控","fill":"#17324D","color":"#FFFFFF","bold":true}],"rows":[["AI","TP · True Positive\n正确检出","FN · False Negative\n漏检"],["Human","FP · False Positive\n误报","TN · True Negative\n未误报"]]}</metadata>
+<rect x="56" y="210" width="1168" height="76" fill="#17324D"/><rect x="56" y="286" width="1168" height="272" fill="#FFFFFF"/>
+<g fill="#FFFFFF" font-weight="bold"><text x="80" y="258">真实标签</text><text x="360" y="258">发出 AI 指控</text><text x="804" y="258">未发出 AI 指控</text></g>
+<line x1="56" y1="422" x2="1224" y2="422" stroke="#D7DFE3" stroke-width="1"/>
+<g fill="#17324D"><text x="80" y="356" font-size="30" font-weight="bold">AI</text><text x="80" y="492" font-size="30" font-weight="bold">Human</text><text x="360" y="338">TP · True Positive<tspan x="360" dy="44">正确检出</tspan></text><text x="804" y="338" fill="#C65D32">FN · False Negative<tspan x="804" dy="44">漏检</tspan></text><text x="360" y="474" fill="#C65D32">FP · False Positive<tspan x="360" dy="44">误报</tspan></text><text x="804" y="474">TN · True Negative<tspan x="804" dy="44">未误报</tspan></text></g>
+</g>
+<g id="matrix-note" data-pptx-bounds="56 590 1168 52" fill="#526475"><text x="56" y="624" font-size="24">“Positive”指 Detector 发出指控，不表示“积极”或“好”。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">概念定义 · 本项目 Abstention 归入“未指控”，并另外报告弃权率</text><text x="1224" y="682" text-anchor="end">08 / 40</text></g>
+</svg>

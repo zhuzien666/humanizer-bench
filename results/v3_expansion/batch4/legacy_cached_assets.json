@@ -1,0 +1,102 @@
+{
+  "fast": {
+    "model_id": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "parameters": {
+      "model_name": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "max_length": 512,
+      "criterion_threshold": -0.3237347833091946,
+      "precision_audit": true
+    },
+    "location": "Existing HuggingFace snapshot, read only",
+    "files": [
+      {
+        "filename": "config.json",
+        "bytes": 762,
+        "sha256": "4ec5947c1d59fee6212cdf3b0ec1a53eac02092554c5ff0a733488cbd2c64f3a"
+      },
+      {
+        "filename": "generation_config.json",
+        "bytes": 124,
+        "sha256": "b90eadacf585a743a30ea51e8b5c88b8d282a2a34dc0c7e556d0987cdbd68805"
+      },
+      {
+        "filename": "merges.txt",
+        "bytes": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      {
+        "filename": "model.safetensors",
+        "bytes": 352824413,
+        "sha256": "e1ff18884359fe8beb795a5f414feb85a6ce3d929ad019c0d958c039d2b94a1b"
+      },
+      {
+        "filename": "tokenizer.json",
+        "bytes": 1355256,
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "bytes": 26,
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+      },
+      {
+        "filename": "vocab.json",
+        "bytes": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      }
+    ]
+  },
+  "hc3": {
+    "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+    "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+    "parameters": {
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "max_tokens": 512
+    },
+    "location": "Existing HuggingFace snapshot, read only",
+    "files": [
+      {
+        "filename": "README.md",
+        "bytes": 1325,
+        "sha256": "cfe39d6909fc28e5b052f246aee702dfaf5537130ad8a939d5b88f76319aafa9"
+      },
+      {
+        "filename": "config.json",
+        "bytes": 858,
+        "sha256": "b741814a2ba813ebc8a2c0bcc884fd75ef1090b3f9579d00f6a626aa2db8d200"
+      },
+      {
+        "filename": "merges.txt",
+        "bytes": 456356,
+        "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862"
+      },
+      {
+        "filename": "pytorch_model.bin",
+        "bytes": 498657517,
+        "sha256": "de2c7f8f590b0acd7866b18d5561b9d27e82d31a3dc24a8909658d2a8149ed94"
+      },
+      {
+        "filename": "special_tokens_map.json",
+        "bytes": 280,
+        "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+      },
+      {
+        "filename": "tokenizer.json",
+        "bytes": 2108689,
+        "sha256": "c0357d1e8e452c9889186ea0fb8556b467b27831f4fece84de608e17a42b0c2a"
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "bytes": 391,
+        "sha256": "3fa134526146aaf592251cf5efeef0d10f01e1dde948108ea576b37410d477db"
+      },
+      {
+        "filename": "vocab.json",
+        "bytes": 798293,
+        "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+      }
+    ]
+  }
+}

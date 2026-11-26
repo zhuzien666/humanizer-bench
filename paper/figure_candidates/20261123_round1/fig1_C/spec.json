@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "id": "humanizer-fig1-c",
+    "title": "Auditable evaluation and evidence replay",
+    "figure_kind": "whole-system",
+    "kind": "architecture",
+    "column": "double",
+    "template": "custom",
+    "palette": "custom",
+    "font": "helvetica",
+    "caption_draft": "Frozen preparation, four replaceable evaluation interfaces, and companion evidence handling. Shared AI variants and unchanged reference inputs feed the evaluation. Hash-checked replay uses saved text/chunk/score evidence, development-frozen thresholds and separate quality records without new model inference.",
+    "notes": "JOSS-oriented software figure. Not an AI-model anatomy diagram. User approved the three layout briefs in the preceding plan."
+  },
+  "nodes": [
+    {
+      "id": "prepared",
+      "label": "Task + actual outputs requests, model settings and raw responses frozen",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty."
+    },
+    {
+      "id": "settings",
+      "label": "Study settings development-frozen thresholds + quality records",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty."
+    },
+    {
+      "id": "dataset",
+      "label": "Dataset text · label · source frozen identities",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty.",
+      "parent": "core"
+    },
+    {
+      "id": "attack",
+      "label": "Attack AI only; rewrite once share the exact variants",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty.",
+      "parent": "core"
+    },
+    {
+      "id": "detector",
+      "label": "Detector optional full-text adapter retains chunk evidence",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty.",
+      "parent": "core"
+    },
+    {
+      "id": "metrics",
+      "label": "Metrics strict core decisions rates · ranking · paired CIs",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty.",
+      "parent": "core"
+    },
+    {
+      "id": "archive",
+      "label": "Evidence archive texts + variants + hashes · chunk spans + scores incremental checkpoints; failures remain incomplete",
+      "kind": "store",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty."
+    },
+    {
+      "id": "analysis",
+      "label": "Offline study analysis hash checks · frozen cutoffs · quality joins · paired results",
+      "kind": "module",
+      "role": "existing",
+      "notes": "Implemented project component, not a claim of first-of-kind novelty.",
+      "parent": "replay-lane"
+    }
+  ],
+  "edges": [
+    {
+      "id": "variants",
+      "from": "dataset",
+      "to": "attack",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": ""
+    },
+    {
+      "id": "scoring",
+      "from": "attack",
+      "to": "detector",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": ""
+    },
+    {
+      "id": "summary",
+      "from": "detector",
+      "to": "metrics",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": ""
+    },
+    {
+      "id": "humans-bypass",
+      "from": "dataset",
+      "to": "detector",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": "Human references bypass transformation; original AI text is also retained as the clean condition."
+    },
+    {
+      "id": "prepared-dataset",
+      "from": "prepared",
+      "to": "dataset",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": ""
+    },
+    {
+      "id": "recording",
+      "from": "core",
+      "to": "archive",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": "The companion records core evidence during execution."
+    },
+    {
+      "id": "replay",
+      "from": "archive",
+      "to": "analysis",
+      "kind": "data",
+      "route": "orthogonal",
+      "notes": ""
+    },
+    {
+      "id": "frozen-settings",
+      "from": "settings",
+      "to": "analysis",
+      "kind": "control",
+      "route": "orthogonal",
+      "notes": ""
+    }
+  ],
+  "containers": [
+    {
+      "id": "core",
+      "label": "EXECUTE · CORE INTERFACES + COMPANION RECORDING",
+      "kind": "band",
+      "role": "boundary"
+    },
+    {
+      "id": "replay-lane",
+      "label": "REPLAY",
+      "kind": "band",
+      "role": "boundary"
+    }
+  ],
+  "style_overrides": {
+    "palette_roles": {
+      "module": "#FFFFFF",
+      "stroke": "#A8B8C5",
+      "text": "#213547",
+      "text-muted": "#647586",
+      "accent": "#EAF5F3",
+      "arrow": "#356C9A",
+      "container": "#F6F8FA"
+    }
+  },
+  "notes": "Core and companion workflow are distinct. Dashed arrows carry only frozen study settings. Offline analysis uses saved evidence, not model inference. Neutral-sentinel exclusion at nondefault thresholds belongs to the study analysis."
+}

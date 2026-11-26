@@ -1,0 +1,639 @@
+{
+  "kind": "selected_figure_refinement",
+  "status": "completed",
+  "utc_timestamp": "2026-11-23T20:26:39.781424+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "git_branch": "sprint",
+  "selected_candidates": {
+    "fig1": "A",
+    "old_fig2": "C"
+  },
+  "source_statistics": {
+    "path": "results/v3_expansion/batch4/batch4_statistics.json",
+    "sha256": "7e761089f9b93dfca64ef235a43dc502e699310dccabc637ffc069bfd7c6ede9"
+  },
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "Batch4 authorized held-out test execution and offline analysis",
+  "actual_corpus_size_per_task": {
+    "human": 60,
+    "rewritten_ai": 180
+  },
+  "detectors": [
+    "fast",
+    "hc3",
+    "radar",
+    "desklib"
+  ],
+  "attack": "archived instruct_paraphrase_v2b",
+  "thresholds": "all original detector-specific thresholds preserved in plotted_cells.json",
+  "seed": 0,
+  "source_model_configurations": {
+    "inference_library_versions": {
+      "datasets": "5.1.0",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "torch": "2.14.1",
+      "transformers": "5.20.2"
+    },
+    "models": [
+      {
+        "role": "Generator qwen",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "parameters": {
+          "model_id": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Generator mistral",
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "parameters": {
+          "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+          "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Generator gemma",
+        "model_id": "mlx-community/gemma-2-9b-it-4bit",
+        "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+        "parameters": {
+          "model_id": "mlx-community/gemma-2-9b-it-4bit",
+          "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Rewriter v2b",
+        "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+        "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+        "parameters": {
+          "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+          "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      },
+      {
+        "role": "Detector Fast",
+        "model_id": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "parameters": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      },
+      {
+        "role": "Detector HC3",
+        "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "parameters": {
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "max_tokens": 512
+        }
+      },
+      {
+        "role": "Detector RADAR",
+        "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+        "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+      },
+      {
+        "role": "Detector Desklib",
+        "model_id": "desklib/ai-text-detector-v1.01",
+        "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+      },
+      {
+        "role": "Quality semantic",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "parameters": {
+          "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "max_total_tokens": 256,
+          "content_tokens_per_chunk": 254,
+          "aggregation": "Attention-mask token mean pooling per chunk, L2 normalize chunks, content-token-weighted mean then L2 document normalization; cosine on whole-document vectors.",
+          "truncation": false,
+          "overlap_tokens": 0,
+          "dtype": "float32",
+          "device": "cpu"
+        }
+      },
+      {
+        "role": "Quality fluency",
+        "model_id": "EleutherAI/pythia-160m-deduped",
+        "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+        "parameters": {
+          "model_id": "EleutherAI/pythia-160m-deduped",
+          "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+          "context_tokens": 2048,
+          "stride_tokens": 512,
+          "dtype": "float32",
+          "device": "cpu",
+          "score": "Mean causal negative log likelihood over every token after the first, once; exp(mean NLL). Delta=rewrite minus clean. Sliding context if needed, no silent truncation."
+        }
+      }
+    ],
+    "generation_seed_ranges": {
+      "asap2:23349": {
+        "qwen": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "mistral": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "gemma": [
+          1100,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1108,
+          1109,
+          1110,
+          1111,
+          1112,
+          1113,
+          1114,
+          1115,
+          1116,
+          1117,
+          1118,
+          1119,
+          1120,
+          1121,
+          1122,
+          1123,
+          1124,
+          1125,
+          1126,
+          1127,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1133,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142,
+          1143,
+          1144,
+          1145,
+          1146,
+          1147,
+          1148,
+          1149,
+          1150,
+          1151,
+          1152,
+          1153,
+          1154,
+          1155,
+          1156,
+          1157,
+          1158,
+          1159
+        ]
+      },
+      "asap2:IN3_exploring_venus": {
+        "qwen": [
+          5000,
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5009,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5018,
+          5019,
+          5020,
+          5021,
+          5022,
+          5023,
+          5024,
+          5025,
+          5026,
+          5027,
+          5028,
+          5029,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5035,
+          5036,
+          5037,
+          5038,
+          5039,
+          5040,
+          5041,
+          5042,
+          5043,
+          5044,
+          5045,
+          5046,
+          5047,
+          5048,
+          5049,
+          5050,
+          5051,
+          5052,
+          5053,
+          5054,
+          5055,
+          5056,
+          5057,
+          5058,
+          5059
+        ],
+        "mistral": [
+          6000,
+          6001,
+          6002,
+          6003,
+          6004,
+          6005,
+          6006,
+          6007,
+          6008,
+          6009,
+          6010,
+          6011,
+          6012,
+          6013,
+          6014,
+          6015,
+          6016,
+          6017,
+          6018,
+          6019,
+          6020,
+          6021,
+          6022,
+          6023,
+          6024,
+          6025,
+          6026,
+          6027,
+          6028,
+          6029,
+          6030,
+          6031,
+          6032,
+          6033,
+          6034,
+          6035,
+          6036,
+          6037,
+          6038,
+          6039,
+          6040,
+          6041,
+          6042,
+          6043,
+          6044,
+          6045,
+          6046,
+          6047,
+          6048,
+          6049,
+          6050,
+          6051,
+          6052,
+          6053,
+          6054,
+          6055,
+          6056,
+          6057,
+          6058,
+          6059
+        ],
+        "gemma": [
+          7000,
+          7001,
+          7002,
+          7003,
+          7004,
+          7005,
+          7006,
+          7007,
+          7008,
+          7009,
+          7010,
+          7011,
+          7012,
+          7013,
+          7014,
+          7015,
+          7016,
+          7017,
+          7018,
+          7019,
+          7020,
+          7021,
+          7022,
+          7023,
+          7024,
+          7025,
+          7026,
+          7027,
+          7028,
+          7029,
+          7030,
+          7031,
+          7032,
+          7033,
+          7034,
+          7035,
+          7036,
+          7037,
+          7038,
+          7039,
+          7040,
+          7041,
+          7042,
+          7043,
+          7044,
+          7045,
+          7046,
+          7047,
+          7048,
+          7049,
+          7050,
+          7051,
+          7052,
+          7053,
+          7054,
+          7055,
+          7056,
+          7057,
+          7058,
+          7059
+        ]
+      }
+    },
+    "fast_criterion_cutoff": -0.3237347833091946,
+    "fulltext_budget": 512,
+    "native_gemma_stop_ids": [
+      1,
+      107
+    ]
+  },
+  "library_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "playwright": "1.65.2",
+    "fonttools": "4.68.0",
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "wall_clock_seconds": 488.913,
+  "timing_scope": "protected-file snapshot to verified vector/PNG/caption exports, including layout inspection",
+  "no_new_inference": true,
+  "no_data_jitter": true,
+  "no_threshold_refit": true,
+  "protected_files_checked": 211,
+  "protected_file_changes": [],
+  "statistical_points": 24,
+  "original_marginal_intervals": 48,
+  "data_and_interval_artist_audit": "passed",
+  "shared_color_mapping_audit": "passed",
+  "axes_style_audit": {
+    "grid": false,
+    "ticks": "in",
+    "top_right_ticks": true,
+    "four_spines": true,
+    "spine_width_pt": 1.1
+  },
+  "figure1_text_sizes_pt": [
+    8.0,
+    9.0,
+    10.0
+  ],
+  "notes_inside_plots": "Removed; qualifications, denominators and uncertainty definitions supplied in captions.md",
+  "svg_fonts": "Arimo regular and bold embedded/subsetted; all SVG glyphs covered",
+  "pdf_check": "single-page vectors; zero raster images; no Type3 fonts",
+  "project_test_suite": {
+    "passed": 423,
+    "seconds": 35.32
+  },
+  "figure1_linter": {
+    "errors": 0,
+    "warnings": 6,
+    "warning_review": "Five centering recommendations are intentional icon-and-text card layouts; the remaining recommendation concerns multiple stroke weights used to distinguish icon details, box borders and main arrows. No overlap, clipping or missing glyph errors were found."
+  },
+  "original_manuscript_replaced": false,
+  "outputs": [
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig2_caption_preview.png",
+      "sha256": "8321330aa511b6ce22a4a46d12e22dd31705d36d3bdea655460dd50909a8dd5e"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/captions.md",
+      "sha256": "d41b41defcbec975ad8d2524df6b8e14fca55654f9d09c0200a3faddf2478bd5"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1_caption_preview.png",
+      "sha256": "24ed79d68515dd5fabeb34110d3c0c4f04ebf223f1a5b8c2facfeae8f32b4859"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/refine_selected.py",
+      "sha256": "89b9df76e3742b27eda58f90470c54d1eef2a7c34dd3c5fe6031b7c959dfcd87"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/selected_figures_with_captions.pdf",
+      "sha256": "5c8c1cf26f0176aad32692da630b8bd2286f55644f098451bef41bb6938078f0"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/STYLE_GUIDE.md",
+      "sha256": "125e1ebeac9406e3771b8a9bef6a27cd18737c6ef74aff402aba35b58a71dbfa"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/README.md",
+      "sha256": "77486117e651d4bc3bad3a91ecd361401ff2ac7fad723ce653cf8e33ca58dd93"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/palette.json",
+      "sha256": "552d14a5373c3c0461d94d04dd5ae8b65fa40c8d70e016639b7d1d301ee5655c"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/publication_style.py",
+      "sha256": "d267b496828989a377996f9501b1afcda61b16f7dbb83dcc3f8a6aba3b95a722"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/spec.json",
+      "sha256": "432822801925cd9c59343ce54343bb6e8262105a5cd8327d27f1c52b71023307"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.svg",
+      "sha256": "e647e773a042db0e406639162dd9185aa4ebe733633280653e0770c950d9ebff"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.png",
+      "sha256": "17d6016eb6427e8eabc0dd1703ed2e7229fbb77d8beff1e0e0d66bdd5fb81d21"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.pdf",
+      "sha256": "48463db8bf38d234ff2866840ca1c90f37294538f1c949ef3bb9f02f01c1dbc7"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.lint.png",
+      "sha256": "e42bb9490a9628721db457329df2083dc9e83fe239de81f90fc2528339a1306c"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/plan.md",
+      "sha256": "794cc417d449af3a31964820715c590a02cfee6f1b901bf3bdf5cba2262c8172"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/brief.md",
+      "sha256": "c1bec0d549360283db457d600cb4c96e42ba68f3a4e93a2a59259e4ded5d2587"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.lint.json",
+      "sha256": "4deb7fd4a74769a44dcd7c14845301bc426bd1e02386af0d2ac79abff250d191"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.embedded.svg",
+      "sha256": "d6800e3a1c403ad296d7ad90bbf28066fed5ade5b571cd3c83ca4dee25c7c8bd"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/fig1/fig.lint.svg",
+      "sha256": "30738d2ea44d5847054e108099979e895b6a45f60d72223562d7557791daf0c9"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/old_fig2/fig.svg",
+      "sha256": "4989d85fc9f52b842808166866dd5821377e319e93d8180ba3bac3dcb409e852"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/old_fig2/fig.png",
+      "sha256": "f493634fe95dfded2d4c30dd4048c2d135c78418e1e74ac2268ab2f4c00dec0a"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/old_fig2/fig.pdf",
+      "sha256": "1e2fec0ed321aa0d0c61912ffd41a86ed01e8e334762f28a7449aae88407b589"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/old_fig2/fig.embedded.svg",
+      "sha256": "4a1dc16e0bec952aab0d034036ff817f7b9e8d1186925e08c0a72e6bae254c3e"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v1/old_fig2/layout-audit.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "frame_clearance_regression": {
+    "unfixed_version": "failed as expected",
+    "padded_viewport": "passed",
+    "data_coordinates_changed": false,
+    "safe_margin_pt": 1
+  },
+  "viewports": {
+    "human_fpr": [
+      -0.025,
+      0.45
+    ],
+    "ai_recall": [
+      -0.04,
+      1.06
+    ]
+  },
+  "visual_review": "Both figure pages and captions inspected. Only essential labels remain in the figures. Contrast-adjusted detector hues match between the example tiles and data plots. Endpoint markers and interval caps have explicit clearance from the thicker frame."
+}

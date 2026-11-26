@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_quality_compat (unittest.loader._FailedTest.test_quality_compat)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_quality_compat
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/scripts/test_quality_compat.py", line 7, in <module>
+    from pilot_quality_compat import bert_input_ids
+ModuleNotFoundError: No module named 'pilot_quality_compat'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

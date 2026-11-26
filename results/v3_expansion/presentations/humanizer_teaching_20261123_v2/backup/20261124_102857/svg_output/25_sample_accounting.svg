@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P25 modules: core, structure. Parent originals / derived versions → explicit accounting, numeric labels not area encoding. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">实验设计 · 样本量的正确数法</text><text x="56" y="138" font-size="42" font-weight="bold">1,200 个实例，不是1,200篇独立作文</text></g>
+<g id="one-task-count" data-pptx-bounds="56 208 1168 174"><text x="56" y="242" font-size="24" fill="#526475">每一道测试题</text><text x="56" y="312" font-size="44" font-weight="bold" fill="#17324D">60 Human + 180 clean + 180 merge + 180 v2b</text><text x="56" y="366" font-size="26" fill="#087F8C">= 600 个待评分文本实例；真人只评分一次，供三条件共享。</text></g>
+<g id="scoring-count" data-pptx-bounds="56 412 1168 98"><rect x="56" y="412" width="1168" height="98" fill="#17324D"/><text x="84" y="476" font-size="44" font-weight="bold" fill="#FFFFFF">2 题 × 600 实例 × 4 Detector = 4,800 条评分</text></g>
+<g id="original-count" data-pptx-bounds="56 548 1168 100" fill="#1E293B"><text x="56" y="582" font-size="30" font-weight="bold">真正的测试原始文本是 120 篇真人 + 360 篇 AI。</text><text x="56" y="630" font-size="24" fill="#526475">360 AI = 300 篇新生成 + 60 篇复用；另有720个派生版本，不能当成独立原文。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 3 completion / Batch 4 actual_corpus_size；两个测试题均为3家Generator各60篇</text><text x="1224" y="682" text-anchor="end">25 / 40</text></g>
+</svg>

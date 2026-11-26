@@ -1,0 +1,7 @@
+## Fig1 · 代码流程与软件框架
+
+humanizer-bench separates frozen preparation, four interchangeable evaluation interfaces, and companion evidence handling. AI variants are computed once and shared across detectors; human references and clean AI inputs bypass transformation. Incremental text/chunk/score records and completion status support hash-checked replay without new model inference. Development-frozen thresholds and separate rewrite-quality records enter the companion study analysis, not the core decision rule. Quality joins do not certify fidelity or filter examples.
+
+## 旧 Fig2 · 实际误报率与改写后召回率
+
+Recall after v2b rewriting versus actual held-out human false-positive rate at three frozen operating points. Every candidate displays the same 24 task × detector × operating-point observations, including all 48 archived marginal Wilson 95% intervals. Each task has 60 shared human references and 180 rewritten AI texts pooled across three generators. Default uses 0.5; Strict and FPR05 are fitted on 60 development humans with zero and three empirical exceedances, respectively. These development targets do not imply equal test FPR. Operational abstention is 0/240 at every displayed point. The discrete points are not a fitted ROC curve, and the intervals are marginal, not joint confidence regions. Source: results/v3_expansion/batch4/batch4_statistics.json, original Figure 2 source manifest E8/E13. All retained rewrites remain included and are not claimed to be fidelity-qualified evasion.

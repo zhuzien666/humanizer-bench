@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="shape-4" data-pptx-object="group" data-pptx-frame="54.32 59.33 678.06 103.35" data-pptx-source-ref="slide:4">
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="55.2 59.33 237.98 30.8" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 55.2 59.33 L 293.18 59.33 L 293.18 90.13 L 55.2 90.13 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.2" y="78" text-anchor="start" xml:space="preserve" font-size="20" fill="#087F8C" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">软件架构 · 可追溯的证据</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="54.32 98 678.06 64.68" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 54.32 98 L 732.38 98 L 732.38 162.68 L 54.32 162.68 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.32" y="138" text-anchor="start" xml:space="preserve" font-size="42" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">可复现，先把“到底跑了什么”锁住</tspan></text>
+</g>
+</g>
+<g id="shape-10" data-pptx-object="group" data-pptx-frame="54.8 220.67 374.78 269.63" data-pptx-source-ref="slide:10">
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="54.8 220.67 225 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 54.8 220.67 L 279.8 220.67 L 279.8 266.87 L 54.8 266.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.8" y="250" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">锁定输入与方法</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="54.96 292.67 273.54 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 54.96 292.67 L 328.5 292.67 L 328.5 332.71 L 54.96 332.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.96" y="318" text-anchor="start" xml:space="preserve" font-size="26" fill="#087F8C" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">source_id + SHA-256</tspan></text>
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="55.04 339.33 307.2 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 55.04 339.33 L 362.24 339.33 L 362.24 376.29 L 55.04 376.29 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.04" y="362" text-anchor="start" xml:space="preserve" font-size="24" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">哪篇文本，内容有没有变化</tspan></text>
+</g>
+<g id="shape-8" data-pptx-object="shape" data-pptx-frame="54.96 406.67 374.62 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:8" data-pptx-semantic-object="shape">
+<path d="M 54.96 406.67 L 429.58 406.67 L 429.58 446.71 L 54.96 446.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.96" y="432" text-anchor="start" xml:space="preserve" font-size="26" fill="#087F8C" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Model Revision + 参数 + Seed</tspan></text>
+</g>
+<g id="shape-9" data-pptx-object="shape" data-pptx-frame="55.04 453.33 281.76 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:9" data-pptx-semantic-object="shape">
+<path d="M 55.04 453.33 L 336.8 453.33 L 336.8 490.29 L 55.04 490.29 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.04" y="476" text-anchor="start" xml:space="preserve" font-size="24" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">确切权重版本与采样条件</tspan></text>
+</g>
+</g>
+<g id="shape-16" data-pptx-object="group" data-pptx-frame="680.8 220.67 316.28 269.63" data-pptx-source-ref="slide:16">
+<g id="shape-11" data-pptx-object="shape" data-pptx-frame="680.8 220.67 225 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:11" data-pptx-semantic-object="shape">
+<path d="M 680.8 220.67 L 905.8 220.67 L 905.8 266.87 L 680.8 266.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="680.8" y="250" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">锁定执行与产物</tspan></text>
+</g>
+<g id="shape-12" data-pptx-object="shape" data-pptx-frame="680.96 292.67 316.12 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:12" data-pptx-semantic-object="shape">
+<path d="M 680.96 292.67 L 997.08 292.67 L 997.08 332.71 L 680.96 332.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="680.96" y="318" text-anchor="start" xml:space="preserve" font-size="26" fill="#087F8C" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Checkpoint + 版本 + UTC</tspan></text>
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="681.04 339.33 256.32 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:13" data-pptx-semantic-object="shape">
+<path d="M 681.04 339.33 L 937.36 339.33 L 937.36 376.29 L 681.04 376.29 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="681.04" y="362" text-anchor="start" xml:space="preserve" font-size="24" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">逐条落盘，中断后继续</tspan></text>
+</g>
+<g id="shape-14" data-pptx-object="shape" data-pptx-frame="680.96 406.67 254.25 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:14" data-pptx-semantic-object="shape">
+<path d="M 680.96 406.67 L 935.21 406.67 L 935.21 446.71 L 680.96 446.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="680.96" y="432" text-anchor="start" xml:space="preserve" font-size="26" fill="#C65D32" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">原样输出 + 失败记录</tspan></text>
+</g>
+<g id="shape-15" data-pptx-object="shape" data-pptx-frame="681.04 453.33 258.86 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:15" data-pptx-semantic-object="shape">
+<path d="M 681.04 453.33 L 939.9 453.33 L 939.9 490.29 L 681.04 490.29 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="681.04" y="476" text-anchor="start" xml:space="preserve" font-size="24" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">不只保存“好看”的结果</tspan></text>
+</g>
+</g>
+<g id="shape-18" data-pptx-object="group" data-pptx-frame="54.8 584.67 812.64 46.2" data-pptx-source-ref="slide:18">
+<g id="shape-17" data-pptx-object="shape" data-pptx-frame="54.8 584.67 812.64 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:17" data-pptx-semantic-object="shape">
+<path d="M 54.8 584.67 L 867.44 584.67 L 867.44 630.87 L 54.8 630.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.8" y="614" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">Hash 说明“同一份内容”；Seed 不保证跨环境逐字相同。</tspan></text>
+</g>
+</g>
+<g id="shape-21" data-pptx-object="group" data-pptx-frame="55.36 666 1169.28 24.64" data-pptx-source-ref="slide:21">
+
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="1166.54 666 58.1 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 1166.54 666 L 1224.64 666 L 1224.64 690.64 L 1166.54 690.64 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="1224.64" y="682" text-anchor="end" xml:space="preserve" font-size="16" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">18 / 40</tspan></text>
+</g>
+</g></svg>

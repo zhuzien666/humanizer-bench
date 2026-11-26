@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P16 modules: core, structure. Software contracts → ordered workflow with embedded signature → continuous vertical spine. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">软件架构 · 四个小接口</text><text x="56" y="138" font-size="42" font-weight="bold">四个接口，让一次比较可替换</text></g>
+<g id="interface-flow" data-pptx-bounds="56 204 1168 348">
+<line x1="85" y1="235" x2="85" y2="501" stroke="#087F8C" stroke-width="3"/>
+<g id="dataset-stage"><circle cx="85" cy="235" r="28" fill="#17324D"/><text x="85" y="244" font-size="24" text-anchor="middle" fill="#FFFFFF">1</text><text x="140" y="245" font-size="32" font-weight="bold" fill="#17324D">Dataset</text><text x="432" y="244" fill="#1E293B">可重复产出 Example(text, label, source)</text></g>
+<g id="attack-stage"><circle cx="85" cy="323" r="28" fill="#17324D"/><text x="85" y="332" font-size="24" text-anchor="middle" fill="#FFFFFF">2</text><text x="140" y="333" font-size="32" font-weight="bold" fill="#17324D">Attack</text><text x="432" y="332" fill="#1E293B">transform(text) → 改写文本；只作用于 AI</text></g>
+<g id="detector-stage"><circle cx="85" cy="411" r="28" fill="#087F8C"/><text x="85" y="420" font-size="24" text-anchor="middle" fill="#FFFFFF">3</text><text x="140" y="421" font-size="32" font-weight="bold" fill="#17324D">Detector</text><text x="432" y="420" fill="#1E293B">score(text) → [0, 1] 内的机器倾向分数</text></g>
+<g id="metrics-stage"><circle cx="85" cy="499" r="28" fill="#087F8C"/><text x="85" y="508" font-size="24" text-anchor="middle" fill="#FFFFFF">4</text><text x="140" y="509" font-size="32" font-weight="bold" fill="#17324D">Metrics</text><text x="432" y="508" fill="#1E293B">从真值、分数与决策汇总指标和区间</text></g>
+</g>
+<g id="architecture-benefit" data-pptx-bounds="56 574 1168 66" fill="#17324D"><text x="56" y="614" font-size="30" font-weight="bold">换一个组件，不必重写整个实验；研究脚本再负责冻结、审计和归档。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · architecture.md；核心接口与研究执行层分开</text><text x="1224" y="682" text-anchor="end">16 / 40</text></g>
+</svg>

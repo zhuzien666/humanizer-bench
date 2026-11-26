@@ -1,0 +1,88 @@
+{
+  "timestamp_utc": "2026-11-24T18:31:11.599866+00:00",
+  "pptx": "results/v3_expansion/presentations/humanizer_teaching_20261123_v2/exports/humanizer_bench_教学课件_40页_同步稿_v2.pptx",
+  "pptx_sha256": "8a94675cfb4de8ab6ef81098529ac8aa964237262bcf232576611d31b74a89fe",
+  "pdf": "results/v3_expansion/presentations/humanizer_teaching_20261123_v2/exports/humanizer_bench_教学课件_40页_同步稿_v2_静态预览.pdf",
+  "pdf_sha256": "65937a3ebfbbbc2a0babc4beee7fadec6df55ae80502e4f6bed808184fd9c601",
+  "slide_count": 40,
+  "notes_count": 40,
+  "pdf_page_count": 40,
+  "native_shape_count": 810,
+  "picture_pages": [
+    20,
+    38
+  ],
+  "research_figure_pngs_embedded_without_modification": true,
+  "animation_pages": [
+    4,
+    10,
+    27
+  ],
+  "self_advancing_pages": [],
+  "empty_notes": [],
+  "missing_ppt_visible_text": [],
+  "missing_pdf_visible_text": [],
+  "external_relationships": [],
+  "private_absolute_paths_in_package": [],
+  "source_imports": [
+    {
+      "source": "paper/zenodo/v3_integrated/manuscript.md",
+      "copy": "sources/manuscript_integrated_v3.md",
+      "sha256": "0b8836649eb6b4939bbbe8cb58036e9f4f968b0773d2117113013b39204ffcf9",
+      "source_still_matches": true,
+      "copy_matches": true
+    },
+    {
+      "source": "paper/zenodo/v3_integrated/figure-sources.json",
+      "copy": "sources/figure_sources_integrated_v3.json",
+      "sha256": "d35e9854b72ebe20a756ffb1e95820aca415e066f4c8e7406a215b31579a7dc7",
+      "source_still_matches": true,
+      "copy_matches": true
+    },
+    {
+      "source": "results/figure_redesign/20261123_selected_v3/case_analysis.json",
+      "copy": "sources/coverage_selected_case.json",
+      "sha256": "046930bd3f7b6751edb0044ed71c1ae50995deae4148c578054c6ba349aa65c2",
+      "source_still_matches": true,
+      "copy_matches": true
+    },
+    {
+      "source": "paper/zenodo/v3_integrated/figures/figure_A2.png",
+      "copy": "images/paper_figure_A2.png",
+      "sha256": "60fda378bf1eef132b3914cb8cae124635661c130635a2a9c3005d262e98f000",
+      "source_still_matches": true,
+      "copy_matches": true
+    },
+    {
+      "source": "paper/zenodo/v3_integrated/figures/figure_4.png",
+      "copy": "images/paper_figure_4.png",
+      "sha256": "092cee3f1dfd1c6ad22ca6f2d8075a0fc566ceb8e5d5ee33ce9b6a8451b7bb05",
+      "source_still_matches": true,
+      "copy_matches": true
+    }
+  ],
+  "protected_research": {
+    "files_checked": 32133,
+    "changed": [],
+    "missing": []
+  },
+  "original_delivered_pptx_unchanged": true,
+  "project_tests": "423 passed in 39.24s",
+  "static_visual_review": {
+    "pages": [
+      12,
+      19,
+      20,
+      21,
+      28,
+      29,
+      37,
+      38,
+      40
+    ],
+    "result": "Reviewed. No overlaps, clipping, missing glyphs or distorted figure aspect ratios observed."
+  },
+  "powerpoint_playback": "Not performed; cancelled by latest user instruction.",
+  "failed_checks": [],
+  "status": "passed"
+}

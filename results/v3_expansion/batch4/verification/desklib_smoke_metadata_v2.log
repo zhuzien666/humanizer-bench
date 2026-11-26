@@ -1,0 +1,23 @@
+W1122 10:52:58.507000 54786 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/392 [00:00<?, ?it/s]Loading weights: 100%|██████████| 392/392 [00:00<00:00, 17845.97it/s]
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/scripts/score_development_metadata.py", line 136, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/scripts/score_development_metadata.py", line 73, in main
+    detector.detector._load()
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/scripts/b4_detectors.py", line 59, in _load
+    model, info = DesklibAIDetectionModel.from_pretrained(directory, use_safetensors=True, **options)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4356, in from_pretrained
+    loading_info = cls._finalize_model_loading(model, load_config, loading_info)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4524, in _finalize_model_loading
+    model._move_missing_keys_from_meta_to_device(
+  File "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4781, in _move_missing_keys_from_meta_to_device
+    for key in missing_keys - self.all_tied_weights_keys.keys():
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1972, in __getattr__
+    raise AttributeError(
+AttributeError: 'DesklibAIDetectionModel' object has no attribute 'all_tied_weights_keys'. Did you mean: '_tied_weights_keys'?

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">结果① · Threshold Transfer</text><text x="56" y="138" font-size="42" font-weight="bold">开发集5%，迁移后可能变成18.3%</text></g>
+<g id="fpr-transport" data-pptx-bounds="56 188 760 404" data-pptx-replace-with="chart" data-pptx-fallback-sha256="a795a6174812c3d00e795b19cf838a905ebcdb53ebe9ebdef8265ca5159f6884">
+<metadata type="application/json">{"name":"fpr-transport","x":56,"y":194,"width":760,"height":398,"type":"column","categories":["Dev（拟合）","Cars","Venus"],"series":[{"name":"真人误报篇数 / 60","values":[3,2,11],"point_colors":["#17324D","#087F8C","#C65D32"]}],"plot_area":{"x":130,"y":220,"width":640,"height":300},"axes":{"value":{"minimum":0,"maximum":15,"major_unit":5}},"show_legend":false,"style":{"colors":["#17324D"],"axis_color":"#526475","grid_color":"#E3E8E8"}}</metadata>
+<g id="fpr-transport-chartArea">
+<g stroke="#E3E8E8" stroke-width="1"><line x1="130" y1="220" x2="770" y2="220" /><line x1="130" y1="320" x2="770" y2="320" /><line x1="130" y1="420" x2="770" y2="420" /></g><line id="fpr-axis" x1="130" y1="520" x2="770" y2="520" stroke="#526475" stroke-width="2" />
+
+<rect x="170" y="460" width="100" height="60" fill="#17324D" /><rect x="390" y="480" width="100" height="40" fill="#087F8C" /><rect x="610" y="300" width="100" height="220" fill="#C65D32" />
+<g font-size="20" fill="#526475" text-anchor="end"><text x="110" y="527">0</text><text x="110" y="427">5</text><text x="110" y="327">10</text><text x="110" y="227">15</text></g>
+<g font-size="30" font-weight="bold" fill="#17324D" text-anchor="middle"><text x="220" y="444">3/60</text><text x="440" y="464">2/60</text><text x="660" y="284">11/60</text></g>
+<g font-size="24" fill="#17324D" text-anchor="middle"><text x="220" y="558">Dev（拟合）</text><text x="440" y="558">Cars</text><text x="660" y="558">Venus</text></g>
+<text x="130" y="208" font-size="20" fill="#526475">真人误报篇数（各60篇）</text>
+</g></g>
+<g id="transfer-takeaway" data-pptx-bounds="864 210 360 366" fill="#17324D"><text x="864" y="252" font-size="30" font-weight="bold">门槛完全没改</text><text x="864" y="314">HC3 · cal_fpr05</text><text x="864" y="360">τ ≈ 0.02604145</text><text fill="#C65D32" font-size="24" x="864" y="432">换题后分布会漂移。</text><text fill="#C65D32" font-size="24" x="864" y="470">Dev 的5%是拟合结果，</text><text fill="#C65D32" font-size="24" x="864" y="508">不是未来误报率的承诺。</text></g>
+<g id="test-intervals" data-pptx-bounds="56 602 1168 46" fill="#526475"><text x="56" y="632" font-size="20">测试 Wilson 95% CI：Cars 3.3% [0.9,11.4]% · Venus 18.3% [10.6,29.9]% · 弃权 0/240</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · frozen_thresholds.json / batch4_statistics.json，pooled full60；Dev值用于选阈值</text><text x="1224" y="682" text-anchor="end">31 / 40</text></g>
+</svg>

@@ -1,0 +1,1285 @@
+{
+  "status": "completed",
+  "kind": "saved_score_posthoc_maximum_recall_case",
+  "utc_timestamp": "2026-11-23T22:10:11.627297+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "selection": {
+    "criterion": "largest full-text minus first-chunk AI recall at frozen score >0.5",
+    "post_hoc": true,
+    "candidate_cells": 72,
+    "pool": "2 tasks × 4 detectors × 3 source generators × 3 conditions",
+    "ai_per_cell": 60,
+    "no_threshold_search": true,
+    "metric_fixed_to_previous_fig5": "recall, not AUROC",
+    "ties": "none; deterministic lexical tie break specified in code",
+    "interpretation": "An observed maximum illustrating a possible effect, not an average effect or generator comparison"
+  },
+  "chosen": {
+    "task": "asap2:23349",
+    "detector": "radar",
+    "generator": "mistral",
+    "condition": "instruct_paraphrase_v2b",
+    "human_n": 60,
+    "ai_n": 60,
+    "first_fpr": {
+      "numerator": 6,
+      "denominator": 60
+    },
+    "full_fpr": {
+      "numerator": 10,
+      "denominator": 60
+    },
+    "first_recall": {
+      "numerator": 32,
+      "denominator": 60
+    },
+    "full_recall": {
+      "numerator": 49,
+      "denominator": 60
+    },
+    "first_auc": 0.89,
+    "full_auc": 0.9061111111111111,
+    "ai_multichunk": 55,
+    "ai_score_changes": 55,
+    "ai_decision_flips": 17,
+    "ai_first_positive_full_negative": 0,
+    "ai_first_negative_full_positive": 17,
+    "max_abs_ai_score_change": 0.27677562677007195,
+    "first_abstentions": 0,
+    "full_abstentions": 0
+  },
+  "ranked_cells": [
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 32,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 49,
+        "denominator": 60
+      },
+      "full_minus_first": 0.2833333333333333
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 40,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 56,
+        "denominator": 60
+      },
+      "full_minus_first": 0.2666666666666667
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 42,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 55,
+        "denominator": 60
+      },
+      "full_minus_first": 0.21666666666666667
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 51,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 56,
+        "denominator": 60
+      },
+      "full_minus_first": 0.08333333333333337
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 50,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 55,
+        "denominator": 60
+      },
+      "full_minus_first": 0.08333333333333326
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 48,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 52,
+        "denominator": 60
+      },
+      "full_minus_first": 0.06666666666666665
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 57,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.050000000000000044
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 38,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 40,
+        "denominator": 60
+      },
+      "full_minus_first": 0.033333333333333326
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 45,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 47,
+        "denominator": 60
+      },
+      "full_minus_first": 0.033333333333333326
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 59,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.01666666666666672
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 4,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 5,
+        "denominator": 60
+      },
+      "full_minus_first": 0.016666666666666663
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 52,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 53,
+        "denominator": 60
+      },
+      "full_minus_first": 0.016666666666666607
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 48,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 49,
+        "denominator": 60
+      },
+      "full_minus_first": 0.016666666666666607
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "desklib",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 55,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 55,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 2,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 2,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 25,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 25,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 11,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 11,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 1,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 1,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "desklib",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 59,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 59,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 58,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 58,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 39,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 39,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 57,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 57,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 50,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 50,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "fast",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 52,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 52,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 3,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 3,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 48,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 48,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 6,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 6,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 29,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 29,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 9,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 9,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 0,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "gemma",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "gemma",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "gemma",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "clean",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:IN3_exploring_venus",
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 60,
+        "denominator": 60
+      },
+      "full_minus_first": 0.0
+    },
+    {
+      "task": "asap2:23349",
+      "detector": "fast",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "first_recall": {
+        "numerator": 49,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 48,
+        "denominator": 60
+      },
+      "full_minus_first": -0.016666666666666607
+    }
+  ],
+  "largest_gemma_recall_case": {
+    "task": "asap2:23349",
+    "detector": "radar",
+    "generator": "gemma",
+    "condition": "instruct_paraphrase_v2b",
+    "human_n": 60,
+    "ai_n": 60,
+    "first_fpr": {
+      "numerator": 6,
+      "denominator": 60
+    },
+    "full_fpr": {
+      "numerator": 10,
+      "denominator": 60
+    },
+    "first_recall": {
+      "numerator": 48,
+      "denominator": 60
+    },
+    "full_recall": {
+      "numerator": 52,
+      "denominator": 60
+    },
+    "first_auc": 0.9575,
+    "full_auc": 0.9363888888888889,
+    "ai_multichunk": 51,
+    "ai_score_changes": 51,
+    "ai_decision_flips": 4,
+    "ai_first_positive_full_negative": 0,
+    "ai_first_negative_full_positive": 4,
+    "max_abs_ai_score_change": 0.11342200087718168,
+    "first_abstentions": 0,
+    "full_abstentions": 0
+  },
+  "actual_corpus_size": {
+    "human": 60,
+    "ai": 60
+  },
+  "split": "Frozen expanded held-out Cars task; v2b outputs retained in full",
+  "threshold": 0.5,
+  "seed": 0,
+  "models": {
+    "fast": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "parameters": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    },
+    "hc3": {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "parameters": {
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "max_tokens": 512
+      }
+    },
+    "radar": {
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+    },
+    "desklib": {
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+    }
+  },
+  "estimates": {
+    "first_recall": {
+      "numerator": 32,
+      "denominator": 60,
+      "estimate": 0.5333333333333333,
+      "wilson95": [
+        0.40893427027157897,
+        0.653720939585615
+      ]
+    },
+    "full_recall": {
+      "numerator": 49,
+      "denominator": 60,
+      "estimate": 0.8166666666666667,
+      "wilson95": [
+        0.7008024625353195,
+        0.8944220311080235
+      ]
+    },
+    "first_fpr": {
+      "numerator": 6,
+      "denominator": 60,
+      "estimate": 0.1,
+      "wilson95": [
+        0.04664283447388419,
+        0.20149464723978766
+      ]
+    },
+    "full_fpr": {
+      "numerator": 10,
+      "denominator": 60,
+      "estimate": 0.16666666666666666,
+      "wilson95": [
+        0.09313176979191455,
+        0.28031613163614527
+      ]
+    }
+  },
+  "difference": {
+    "direction": "full text minus first chunk",
+    "estimate": 0.2833333333333333,
+    "paired_bootstrap95": [
+      0.16666666666666674,
+      0.4
+    ],
+    "n_bootstrap": 4000,
+    "seed": 0,
+    "scope": "Pointwise conditional illustration; not multiplicity- or post-selection-adjusted"
+  },
+  "transitions": {
+    "full_positive_first_negative": 17,
+    "first_positive_full_negative": 0
+  },
+  "abstention_counts": {
+    "first": 0,
+    "full": 0
+  },
+  "new_inference": false,
+  "new_threshold_fit": false,
+  "new_derived_statistics": "Wilson intervals for first-chunk rates and a paired recall-difference interval, computed from unchanged saved scores",
+  "inputs": [
+    {
+      "path": "results/figure_redesign/20261123_selected_v2/first_fulltext_audit.json",
+      "sha256": "e4c64a1027d73de7974f4c551b13416dfb8e708cbd31dfaafc3a6e6f89cc5827"
+    },
+    {
+      "path": "results/v3_expansion/batch4/test1200_manifest.jsonl",
+      "sha256": "294d6f4530b45f20a71ae6d82e483417d4bb7c9a8cca5f9eb6c08ee8cb20e1cf"
+    },
+    {
+      "path": "results/v3_expansion/batch4/execution/test_scores4800.jsonl",
+      "sha256": "2fe9c59758d7d34722338eccba9dce6cfe2e5379b8ff1e2a71c4b7808ec1ad0b"
+    }
+  ],
+  "library_versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "wall_clock_seconds": 0.2186977499513887
+}

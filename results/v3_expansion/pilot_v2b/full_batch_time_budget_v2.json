@@ -1,0 +1,182 @@
+{
+  "kind": "streamlined_batch3_measured_time_budget_v2",
+  "utc_timestamp": "2026-11-22T05:42:01.073838+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "estimated_not_executed",
+  "actual_corpus_size": 3,
+  "detectors": [],
+  "attacks": [
+    "sentence_merge",
+    "instruct_paraphrase_v2b"
+  ],
+  "device": {
+    "path": "results/v3_expansion/preflight/device.json",
+    "sha256": "30a1df855ad684d74312c7bd8dd0229669f5a86cf188dfa3eeacfb8f4d0ed942"
+  },
+  "models": {
+    "qwen": {
+      "family": "qwen",
+      "parameters": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "mistral": {
+      "family": "mistral",
+      "parameters": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "gemma": {
+      "family": "gemma",
+      "parameters": {
+        "model_id": "mlx-community/gemma-2-9b-it-4bit",
+        "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    }
+  },
+  "rewrite_model": {
+    "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+    "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 4096,
+    "max_new_tokens": 1024
+  },
+  "quality_models": {
+    "semantic": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "max_total_tokens": 256,
+      "content_tokens_per_chunk": 254,
+      "aggregation": "Attention-mask token mean pooling per chunk, L2 normalize chunks, content-token-weighted mean then L2 document normalization; cosine on whole-document vectors.",
+      "truncation": false,
+      "overlap_tokens": 0,
+      "dtype": "float32",
+      "device": "cpu"
+    },
+    "fluency": {
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "context_tokens": 2048,
+      "stride_tokens": 512,
+      "dtype": "float32",
+      "device": "cpu",
+      "score": "Mean causal negative log likelihood over every token after the first, once; exp(mean NLL). Delta=rewrite minus clean. Sliding context if needed, no silent truncation."
+    },
+    "edit": {
+      "tokens": "whitespace split",
+      "dissimilarity": "1-SequenceMatcher(...,autojunk=False).ratio()",
+      "format_only": "Remove literal ** from both strings then compare whitespace tokens; exact unchanged counted separately.",
+      "effective_edit": "Not unchanged/format_only, token_dissimilarity>=0.15, word_count_ratio in[0.8,1.2]. Engineering coverage only, not fidelity.",
+      "pilot_gate": "3/3 technically complete effective edits; no automatic rerun or prompt tuning on these outputs."
+    },
+    "semantic_scope": "Descriptive similarity/PPL and numeric/negation surface checks only, not proof of meaning or fluency. No filtering or regeneration based on audit scores."
+  },
+  "current_measurement_counts": {
+    "development_rewrite_essays": 3,
+    "gemma_development_smoke": 1
+  },
+  "measured": {
+    "historical_generation_seconds_per_essay": {
+      "qwen": 46.081369520832475,
+      "mistral": 50.28638887916847
+    },
+    "gemma_smoke_seconds": 49.159205959003884,
+    "gemma_generation_tps": 15.487896841054722,
+    "gemma_peak_mlx_memory_gb": 7.043677958,
+    "gemma_smoke_generated_tokens": 469,
+    "paragraph_rewrite_essay_seconds": [
+      41.70543229096802,
+      28.790483166987542,
+      31.573474165983498
+    ],
+    "paragraph_rewrite_mean_seconds": 34.02312987464635,
+    "quality_mean_pair_compute_seconds": 0.49949879135238007
+  },
+  "planned_new_generation_counts": {
+    "qwen": 90,
+    "mistral": 90,
+    "gemma": 120
+  },
+  "generation_seconds_by_generator": {
+    "qwen": 4147.323256874923,
+    "mistral": 4525.774999125162,
+    "gemma": 5899.104715080466
+  },
+  "point_seconds": {
+    "generation300": 14572.202971080551,
+    "paragraph_rewrite360": 12248.326754872687,
+    "quality720_pairs": 369.63912977371365,
+    "merge360_and_archival_allowance": 300,
+    "total": 27490.16885572695
+  },
+  "planning_range_seconds": [
+    21941.243345649447,
+    52091.32000544923
+  ],
+  "gemma_length_sensitivity": {
+    "estimated_nondecode_seconds": 18.87749600101961,
+    "near_cap_generated_tokens": 1535,
+    "near_cap_estimated_seconds_per_essay": 117.9871437313093,
+    "method": "Planning extrapolation only: max(0,observed_wall-observed_tokens/observed_generation_tps)+target_tokens/observed_generation_tps. Not independently timed prefill; retains cold-load overhead. Natural EOS still required before cap."
+  },
+  "formula": "Qwen90/Mistral90 at saved30-case means; Gemma120 at single cold-start development smoke wall time. Rewrite360 at mean of3 complete paragraph-pilot essay times (includes first-load overhead). Audit720 pairs (merge and v2b versus clean), clean computations may be cached, plus10s load. No old-Qwen rewrite or dev AI generation.",
+  "range_rule": "Generation lower0.8x point; upper=max(1.6x all-generation point,1.6x Qwen/Mistral plus Gemma extrapolated1535-token latency). Paragraph rewrite0.8-1.8x; CPU audit0.5-3x; merge/archival5-15min. Planning ranges, NOT confidence intervals.",
+  "excluded": [
+    "Already completed downloads and pilots",
+    "Later detector inference/calibration",
+    "Human review time"
+  ],
+  "limitations": "One Gemma development essay and3 rewrite essays only. Test tasks, paragraph counts, output length, thermal/memory pressure and competing apps can change runtime. Single-model-at-a-time GPU execution. Peak MLX memory is allocated unified memory, not independent VRAM.",
+  "sources": [
+    {
+      "path": "results/asap2-text_qwen_generation-main_20261120-002730-484448.json",
+      "sha256": "53ec252374a0dd034d06e9cde059f6a4a9de58df1a86befd4e45f88184f35e84"
+    },
+    {
+      "path": "results/asap2-text_mistral_generation-main_20261120-005132-250726.json",
+      "sha256": "3ae3972e3f1c0e1d908f2426e2e2f03b9a3a152198f9aa0b8bdbf4a7cc94afd9"
+    },
+    {
+      "path": "results/v3_expansion/preflight/time_estimates.json",
+      "sha256": "1236a6415a16a6ee85f801cef915d20337f6a33e1b5da5f5823c56813d731ac0"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/rewrite_summary.json",
+      "sha256": "7480b100d770a5c379b813e7cf82d76972aa2ddd987fd02bd9aef05b7d887834"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/quality_summary.json",
+      "sha256": "f9a7c07ba72a25e7baeee68089221f44729c06d17d772fab2f4edd04a349c6ea"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/smoke_summary.json",
+      "sha256": "45fdcf206915e0b5d984a8fa9c3405ea81101afc8538fc7d4f9be4cfd5a53a9a"
+    }
+  ]
+}

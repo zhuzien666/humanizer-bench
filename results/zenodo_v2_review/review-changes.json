@@ -1,0 +1,270 @@
+{
+  "kind": "reviewer_led_manuscript_corrections",
+  "utc_timestamp": "2026-11-23T08:54:36.831543+00:00",
+  "original_manuscript_sha256": "45d4497e24cf93d854fee901b23d7fc262303dc7ed04462fdc83e33762d34ffa",
+  "original_word_sha256": "a930ee2d6a8586d595fbcf18a2430b1f7b20b52a27b985c454e65a0f6aabbd8f",
+  "revision_manuscript_sha256": "6cf067019d3fa0b3b2718dd025247ff2331628044747a54b83458895cfb7b5bd",
+  "changes": [
+    {
+      "id": "R01",
+      "section": "Abstract",
+      "reason": "Balance failure examples with Desklib results, avoid a causal or universal framing, and qualify the provenance of the returned ratings.",
+      "before": "AI-text detector evaluations can obscure false accusations, threshold transport, incomplete document coverage, and changes in the quality of rewritten text. These ambiguities make aggregate performance difficult to interpret even when individual scores are correct. We present humanizer-bench, a standard-library Python evaluation core and companion workflow that freezes actual inputs, shares byte-identical transformations, records document chunks and operational abstentions, and supports hash-checked analysis without new model inference. The archives link model revisions, operating points, item-level transitions, and quality-assessment joins so alternative summaries remain directly checkable. Our controlled application uses source-based English essays from a development task and two held-out tasks, three generator families, and four adapted detectors, producing 4,800 document scores over 1,200 original or transformed text instances. A cross-family paragraph rewriter produces a median whitespace-token dissimilarity of 59.0%. Thresholds fitted to an empirical development false-positive rate of 5% yield held-out Venus false-positive rates of 18.3% for HC3 and 16.7% for RADAR. At that operating point, RADAR recall on Car-Free Cities falls from 64.4% to 25.0% after strong rewriting, while HC3 recall on Gemma outputs increases from 3.3% to 70.0%. Document-level abstention is zero throughout the scored test archive. Returned human ratings classify 7, 8, and 5 of 20 rewrites as preserved, minor drift, and major drift. The major-drift group still has median embedding cosine 0.9521 and median fluency 4/5. Nested diagnostic archives expose ranking–threshold mismatches, aggregation sensitivity, and weak-edit robustness illusions. The contribution is an implemented, replayable evaluation workflow and bounded empirical evidence, rather than a new detector or universal ranking.",
+      "after": "AI-text detector evaluation depends on operating points, document coverage, and the quality of transformed inputs. We present humanizer-bench, a standard-library Python evaluation core and companion workflow that freezes actual inputs, shares byte-identical transformations, retains chunk-level evidence and operational abstentions, and supports hash-checked analysis without new model inference. A task-aligned application uses source-based English essays from one development task and two held-out tasks, three generator families, and four adapted detectors, yielding 4,800 document scores over 1,200 original or transformed text instances. Thresholds fitted to a 5% empirical development false-positive rate yield Exploring Venus false-positive rates of 18.3% for HC3 and 16.7% for RADAR. At that operating point, extensive paragraph rewriting reduces RADAR recall on Car-Free Cities from 64.4% to 25.0%, while increasing HC3 recall on Gemma outputs in that task from 3.3% to 70.0%. Desklib detects all 180 AI texts per task under each condition at this point, with Car-Free Cities and Venus human false-positive rates of 1.7% and 10.0%, respectively. Document-level abstention is zero throughout the scored test archive. A returned twenty-case rating form labels seven rewrites preserved, eight minor drift, and five major drift, so reduced detection is not treated as fidelity-qualified evasion. Rater-process metadata remain unverified. Nested diagnostics expose ranking–threshold mismatches, aggregation sensitivity, and weak-edit robustness illusions. The contribution is an implemented audit workflow with replayable, task-conditional evidence, not a new detection algorithm or a demonstrated advantage over existing benchmark platforms."
+    },
+    {
+      "id": "R02",
+      "section": "1.3",
+      "reason": "A shared assignment controls task content but does not create matched author populations or a pure style experiment.",
+      "before": "**A controlled cross-prompt application.**",
+      "after": "**A task-aligned cross-prompt application.**"
+    },
+    {
+      "id": "R03",
+      "section": "1.3",
+      "reason": "Do not promote a returned form to verified human ground truth.",
+      "before": "The study separates editing intensity and automatic quality proxies from the human judgments needed to assess meaning preservation.",
+      "after": "The study separates editing intensity and automatic quality proxies from reported meaning and fluency ratings, whose collection process requires separate documentation."
+    },
+    {
+      "id": "R04",
+      "section": "1.3",
+      "reason": "State the affirmative implementation contribution and distinguish it from an unsupported priority claim.",
+      "before": "The paper presents the software contracts and controlled application before using nested diagnostic archives to examine the consequences of relaxing particular evaluation choices.",
+      "after": "The paper presents the software contracts and task-aligned application before using nested diagnostic archives to examine particular evaluation choices. The reusable contribution is the connection among frozen text identities, chunk evidence, decisions, quality records, and replay checks. The experiments demonstrate why these records matter; they do not establish that this connection is absent from every existing toolkit."
+    },
+    {
+      "id": "R05",
+      "section": "2 and Table 1",
+      "reason": "Remove the asymmetric V/P/NR comparison, which could imply superiority despite unequal source inspection.",
+      "before": "The distinction examined in Table 1 is the evidence for an exact audit contract, not whether another toolkit can be extended to provide it. Our inspected MGTBench and RAID materials were their papers and fixed README snapshots, whereas the MGTEval inspection also covered selected source modules. Unequal inspection depth cannot justify negative feature claims. Accordingly, unresolved entries remain unresolved rather than being presented as missing capabilities.\n\n**Table 1. Evidence for six auditability contracts in inspected software materials.** V means exercised and checked in this workflow. P means a related capability is present but the exact end-to-end contract was not verified. NR means not resolved by the inspected materials, not unsupported by the software. MGTBench and RAID snapshot revisions and the inspected MGTEval source are recorded in the local source index. Sources [10,11,23] and E7.\n\n| Exact audit contract | MGTBench | RAID | MGTEval | This workflow |\n| --- | --- | --- | --- | --- |\n| Byte-identical shared transformations | NR | P | P | V |\n| Complete chunk spans and reconstructed aggregate | NR | NR | NR | V |\n| Explicit 0.5 abstention retained in denominators | NR | NR | NR | V |\n| Partial failures retained as incomplete evidence | NR | NR | NR | V |\n| Hash-checked analysis replay without model imports | NR | NR | NR | V |\n| Editing, automatic quality and human ratings joined | NR | NR | P | V |\n\nhumanizer-bench combines a small embeddable core with companion procedures that connect frozen text, transformations, bounded-input adaptations, decisions, failures, quality evidence, and replay. We evaluate that combination through executable checks and archived applications. The comparison does not establish first-of-kind modularity or prove that a competing platform cannot meet the same contracts.",
+      "after": "Our MGTBench and RAID inspection covered papers and fixed README snapshots, whereas the MGTEval inspection also covered selected source modules. This unequal inspection depth cannot establish comparative feature completeness. We therefore do not rank the platforms or interpret undocumented features as absent. Table 1 instead states the contracts implemented and checked in our own core and companion workflow. The related projects establish the methodological overlap [10,11,23], while our archived checks establish only the behavior of this implementation.\n\n**Table 1. Audit contracts and implementation boundaries in humanizer-bench.** The table is an implementation and evidence map, not a feature ranking against other platforms. Core and companion responsibilities are deliberately separate. Sources E3,E6–E10,E12–E15.\n\n| Audit contract | Implemented by | Checkable evidence | Scope boundary |\n| --- | --- | --- | --- |\n| Identical transformed inputs across detectors | Core matrix plus frozen companion inputs | Shared outputs and text hashes, E3,E13 | A prompt alone does not fix a stochastic output |\n| Complete chunk spans and aggregation | Full-document adapters | Spans, token counts, scores and recount, E9,E13 | Coverage does not restore context across chunks |\n| Explicit operational abstention | Adapter convention and decision analysis | Sentinel counts and denominators, E9,E13 | Core default and calibrated companion rules differ |\n| Interrupted work remains incomplete | Companion execution and recovery | Retained interrupted and accepted archives, E3 | This is not a transaction guarantee for every plugin |\n| Hash-checked analysis without model inference | Portable replay and archive analyzers | Relocation, tamper check and returned replay, E6,E9,E10 | External replay covers the historical cohort |\n| Editing, quality and rating records joined | Companion quality and rating analysis | Text-hash joins, E12,E15 | A valid join does not validate rater provenance or fidelity |\n\nhumanizer-bench combines a small embeddable core with companion procedures that connect frozen text, transformations, bounded-input adaptations, decisions, failures, quality evidence, and replay. Executable checks and archived applications evaluate this combination. Neither first-of-kind modularity nor superior detector accuracy, execution speed, or auditability over competing software is established."
+    },
+    {
+      "id": "R06",
+      "section": "3.2",
+      "reason": "A sentinel is an engineering convention, not evidence of selective-classification calibration.",
+      "before": "We use 0.5 as an operational no-evidence sentinel, not a calibrated 50% probability.",
+      "after": "We use 0.5 as an operational no-evidence sentinel, not a calibrated 50% probability or a validated uncertainty estimate. This is an adapter convention, not a universal interpretation of a native detector score."
+    },
+    {
+      "id": "R07",
+      "section": "3.2",
+      "reason": "Correct the cohort terminology.",
+      "before": "The developer human cohort fixes two empirical operating points.",
+      "after": "The development human cohort fixes two empirical operating points."
+    },
+    {
+      "id": "R08",
+      "section": "3.3",
+      "reason": "Specify the actual resampling implementation and the uncertainty sources it omits.",
+      "before": "The companion analysis uses 4,000 class-stratified percentile bootstrap draws with seed 0. The resampling unit is the source essay. A clean text and its transformed counterpart share the same sampled indices. Shared human references are reused within a comparison rather than counted as independent replications across generator views. The choice of a paired procedure follows the dependence structure of the experiment [25]. It does not pair independently generated essays merely because their seeds coincide.",
+      "after": "The companion analysis uses 4,000 class-stratified percentile bootstrap draws with seed 0. Documents are resampled independently within the human and AI label classes. A clean AI original and its transformed counterpart retain the same sampled document identity. Human references are shared within a comparison, not counted as independent replications across generator views. This pairing follows the dependence structure of the experiment [25]; equal seeds across generators do not pair independently generated essays. In pooled summaries, AI rows are resampled together rather than stratified by generator, so the bootstrap mixture can vary across draws. The fitted thresholds remain fixed during resampling. These intervals therefore exclude threshold-fitting, task-selection, model-training, and between-task uncertainty [E13]."
+    },
+    {
+      "id": "R09",
+      "section": "3.3",
+      "reason": "Avoid treating conditional row-level intervals or boundary bootstrap intervals as population guarantees.",
+      "before": "Reported intervals are pointwise, conditional on the frozen tasks and exchangeable rows, and not adjusted for multiple comparisons.",
+      "after": "Reported intervals are pointwise, conditional on the frozen tasks and exchangeable document rows, and not adjusted for multiple comparisons. Wilson intervals are row-level binomial approximations under that assumption. Student identifiers are unavailable, so possible within-student dependence cannot be modeled. A degenerate empirical bootstrap interval at zero change is not proof that the population effect is exactly zero."
+    },
+    {
+      "id": "R10",
+      "section": "4",
+      "reason": "Use a design label that does not imply comprehensive control of writing-population confounds.",
+      "before": "## 4. Flagship controlled study",
+      "after": "## 4. Task-aligned essay study"
+    },
+    {
+      "id": "R11",
+      "section": "4.1",
+      "reason": "Distinguish stage-specific prospective freezes from a wholly fresh confirmatory study.",
+      "before": "We call these prespecified local protocols, rather than implying registration with an external public registry [E12–E14].",
+      "after": "We call these prespecified local protocols, rather than implying registration with an external public registry. The expansion was motivated by already observed historical results. Held out means excluded from fitting the present development thresholds, not that the whole research program was designed without prior outcome knowledge [E12–E14]."
+    },
+    {
+      "id": "R12",
+      "section": "4.1",
+      "reason": "Make cohort selection, exclusions, and source-transcription provenance visible in the main methods.",
+      "before": "Human references are shared across generator-specific comparisons [E13].",
+      "after": "Human references are shared across generator-specific comparisons [E13]. Human selection retains frozen historical samples and extends them by deterministic hash order from eligible essays. Eligibility requires an available assignment, nonblank text, no publisher PROPER_NAME marker, and exact-text deduplication, without filtering on length, writing quality, or detector score. These exclusions and deterministic sampling define the evaluated population; they do not provide a population-representative sample. Source materials and writing assignments are frozen with the generation requests. The Venus prose transcript was visually corrected from scanned source material before freezing [E12,E17]."
+    },
+    {
+      "id": "R13",
+      "section": "4.1",
+      "reason": "Separate an evaluated adaptation from the cited detector configuration and family-level model reports.",
+      "before": "Fast uses a small scoring model and its own frozen criterion cutoff, rather than the original paper's model configuration.",
+      "after": "Hereafter Fast denotes this one-model distilgpt2 analytic surrogate, not the original Fast-DetectGPT configuration. Its sigmoid wrapper and frozen criterion cutoff define the reported score. The generator reports identify model families; the actual instruction checkpoints, four-bit conversions, and revisions are specified in Appendix A, rather than inferred from the family papers."
+    },
+    {
+      "id": "R14",
+      "section": "4.1",
+      "reason": "Describe the intervention rather than using a software name as a reproducible method.",
+      "before": "The structural control, `sentence_merge`, has median whitespace-token dissimilarity 0.0408.",
+      "after": "The structural control, `sentence_merge`, greedily joins adjacent sentence pairs at merge rate 1.0, removes terminal sentence punctuation, inserts a comma, and lowercases the next initial character. It can damage grammar and is not a fidelity-certified humanizer. Its median whitespace-token dissimilarity is 0.0408."
+    },
+    {
+      "id": "R15",
+      "section": "4.1",
+      "reason": "Define the editing metric, normalization, and engineering acceptance rule next to their reported values.",
+      "before": "The engineering effective-edit rule is met by 284/360 (78.9%); the remainder exceed the allowed word-count ratio, rather than failing to edit [E12].",
+      "after": "Dissimilarity is one minus the Python SequenceMatcher ratio on whitespace-token sequences, with autojunk disabled. Format-only means that removing literal Markdown ** from both strings leaves identical whitespace-token sequences; exact unchanged strings are counted separately. The engineering effective-edit rule requires a non-unchanged, non-format-only output, dissimilarity at least 0.15, and rewritten/original whitespace-word ratio in [0.8,1.2]. It is met by 284/360 (78.9%); the remainder exceed the allowed word-count ratio, rather than failing to edit. This rule measures editing coverage, not factual fidelity [E12]."
+    },
+    {
+      "id": "R16",
+      "section": "4.1",
+      "reason": "Do not transfer the cited models' validation claims to the study-specific document-pooling procedure.",
+      "before": "These are descriptive proxies, not acceptance filters.",
+      "after": "These are descriptive proxies, not acceptance filters. The full-document embedding aggregation is our coverage adaptation, not a fidelity criterion validated by the cited architecture or sentence-embedding papers."
+    },
+    {
+      "id": "R17",
+      "section": "4.2",
+      "reason": "Correct a factual contradiction with Table 2: fitting raises rather than reduces HC3 development FPR at FPR05.",
+      "before": "Both fitted thresholds reduce the empirical development counts by construction. The strict point yields 0/60, and the 5% point yields 3/60 for each detector.",
+      "after": "The strict point yields 0/60, and the 5% point yields 3/60 for each detector. Fitting does not necessarily reduce FPR relative to the default: HC3 moves from 0/60 at the default to 3/60 at the 5% point. The fitted thresholds enforce development exceedance counts, not an improvement over every native operating point."
+    },
+    {
+      "id": "R18",
+      "section": "4.2",
+      "reason": "Prevent a shared development label from being mistaken for a matched held-out operating point.",
+      "before": "A frozen threshold makes transport measurable, but is not itself a guarantee of population error control.",
+      "after": "A frozen threshold makes transport measurable, but is not itself a guarantee of population error control. FPR05 denotes a common empirical development target, not a common held-out FPR. Recall differences between detectors at that label must therefore be read beside the task-specific FPRs, not as an equal-test-error ranking."
+    },
+    {
+      "id": "R19",
+      "section": "4.3",
+      "reason": "Tie the recall reduction to the tested intervention, not a fidelity-qualified practical evasion claim.",
+      "before": "Robustness at a permissive working point and robustness after development error control are consequently different empirical statements [E13].",
+      "after": "These are detector responses to the retained rewriting intervention at specified operating points. Because semantic drift is documented and most outputs have no returned meaning label, lower recall is not an estimate of successful meaning-preserving evasion [E13,E15]."
+    },
+    {
+      "id": "R20",
+      "section": "4.3",
+      "reason": "Acknowledge the strongest detector result and explain boundary uncertainty instead of selectively emphasizing failures.",
+      "before": "Test human FPR remains as reported in Table 2 [E13].",
+      "after": "Test human FPR remains as reported in Table 2 [E13]. Desklib is therefore a strong positive detection result on this archive, not evidence that every detector fails under rewriting. Its empirical zero misses do not establish population-perfect detection, and its degenerate paired bootstrap interval reflects the absence of observed transitions, not certainty about unseen texts."
+    },
+    {
+      "id": "R21",
+      "section": "4.4",
+      "reason": "Use a provenance-neutral heading until the rater process is documented.",
+      "before": "### 4.4 Anonymous human audit of meaning preservation",
+      "after": "### 4.4 Returned ratings of rewrite meaning and fluency"
+    },
+    {
+      "id": "R22",
+      "section": "4.4",
+      "reason": "An anonymous form and a valid hash join do not by themselves verify human provenance or blinding.",
+      "before": "The archive documents that anonymization but does not establish rater identity, independent participation, multiple raters, or a double-blind study. We therefore report an anonymous human-rating audit [E15].",
+      "after": "The archive establishes how the package was masked, but not who completed the form, how many raters participated, their expertise or independence, whether AI assistance was used, or whether masking was maintained during rating. We therefore analyze the entries as returned assessments, not an independently validated human-annotation study. Twenty rows mean twenty cases, not twenty raters [E15]."
+    },
+    {
+      "id": "R23",
+      "section": "4.4",
+      "reason": "Keep the conclusion conditional on unverified ratings and avoid an unsupported general metric-validity claim.",
+      "before": "Thus, in these observed cases, a high similarity score and fluent prose are insufficient to certify meaning preservation. The minor-drift median exceeding the preserved median also illustrates why ranking these small groups by cosine would be misleading [E15].",
+      "after": "Conditional on these returned assessments, high cosine and high reported fluency can coexist with marked content changes. The small group medians do not establish a calibrated relationship between cosine and fidelity, nor validate the rating labels themselves [E15]."
+    },
+    {
+      "id": "R24",
+      "section": "Table 4",
+      "reason": "Align the table label with the documented rating provenance.",
+      "before": "Fl is human fluency on a five-point scale.",
+      "after": "Fl is returned fluency on a five-point scale."
+    },
+    {
+      "id": "R25",
+      "section": "7",
+      "reason": "State the unresolved evidentiary issue directly rather than only disclaiming double blinding.",
+      "before": "The human audit is descriptive. Hash-based score-blind selection avoids selection by a detector outcome, but twenty returned ratings do not estimate a population fidelity rate or support inter-rater agreement. Missing rater-process information precludes an independent or double-blind study claim.",
+      "after": "The returned-rating audit is descriptive. Hash-based score-blind selection avoids selection by a detector outcome, but unverified rater-process information prevents treating these labels as independently established human ground truth. These twenty cases support neither a validated population fidelity estimate nor inter-rater agreement. Rater provenance, expertise, masking, and any assistance require author confirmation before stronger annotation claims."
+    },
+    {
+      "id": "R26",
+      "section": "7",
+      "reason": "Do not interpret cross-task transport differences as a pure prompt intervention.",
+      "before": "Same-task generation improves assignment alignment but does not match human and AI writing on correctness, ability, length, or content.",
+      "after": "Same-task generation improves assignment alignment but does not match human and AI writing on correctness, ability, length, or content. Task identity changes the writing population and source material together; observed cross-task differences do not isolate the wording of the prompt as a causal factor."
+    },
+    {
+      "id": "R27",
+      "section": "Table 6",
+      "reason": "Keep the summary evidence table consistent with the rating provenance boundary.",
+      "before": "| Strong lexical edits with all outputs retained and twenty returned human ratings |",
+      "after": "| Extensive lexical edits with all outputs retained and twenty returned rating entries |"
+    },
+    {
+      "id": "R28",
+      "section": "8",
+      "reason": "Remove a causal ambiguity, acknowledge the positive result, and carry the rating qualification into the conclusion.",
+      "before": "In the controlled essay application, transported thresholds change human error rates, strong rewriting has detector- and generator-specific effects, and high embedding similarity coexists with human-rated semantic drift.",
+      "after": "In the task-aligned essay application, development-derived thresholds yield different observed human FPRs across tasks, and rewriting changes detector responses in different directions across the selected generators. Desklib retains high recall on these inputs. High embedding similarity coexists with semantic drift in the returned ratings, subject to the provenance limits of that form."
+    },
+    {
+      "id": "R29",
+      "section": "8",
+      "reason": "Specify the release dependency without implying that the current local paths or historical demo reproduce the flagship inference.",
+      "before": "No public DOI or published record is asserted here. Creator metadata, manuscript licensing, third-party redistribution choices, and final submission remain maintainer decisions.",
+      "after": "The portable replay covers the historical example; the flagship archive recount is a separate analysis. A public deposit must identify the released software version and provide stable links to the permission-cleared evidence and analysis entry points. Model weights and source materials remain subject to their own terms."
+    },
+    {
+      "id": "R30",
+      "section": "AI assistance",
+      "reason": "Absence of label generation in the join script is not sufficient evidence that the ratings are unaided human judgments.",
+      "before": "The twenty meaning and fluency ratings in Section 4.4 came from a returned completed human-rating form rather than being generated by the analysis script. Their provenance does not establish an independently observed rater process.",
+      "after": "The twenty meaning and fluency entries in Section 4.4 were supplied in a completed review form and joined by the analysis script. The script did not generate those labels, but that fact alone does not establish how they were produced. The present archive does not independently verify a human rater process or the absence of AI assistance."
+    },
+    {
+      "id": "R35",
+      "section": "4.1",
+      "reason": "Distinguish the intended review protocol from an established human rater process.",
+      "before": "identifies the 20 cases for anonymous human review [E12,E15].",
+      "after": "identifies the 20 cases in the masked review package [E12,E15]."
+    },
+    {
+      "id": "R36",
+      "section": "4.4",
+      "reason": "Keep the qualitative case discussion consistent with the provenance-neutral rating terminology.",
+      "before": "The latter separates a human meaning label from an output-format defect rather than reclassifying the returned rating after seeing it. No case was removed and no human rating altered to improve a detection or fidelity result [E15].",
+      "after": "The latter separates a reported meaning label from an output-format defect rather than reclassifying the returned rating after seeing it. No case was removed and no returned rating altered to improve a detection or fidelity result [E15]."
+    },
+    {
+      "id": "R37",
+      "section": "Table A1",
+      "reason": "Carry the provenance-neutral terminology into the evidence index.",
+      "before": "| E15 | Returned human form, join and descriptive summaries |",
+      "after": "| E15 | Returned rating form, join and descriptive summaries |"
+    },
+    {
+      "id": "R31",
+      "section": "Reference 3",
+      "reason": "Use the verified ICLR proceedings landing page for the published paper.",
+      "before": "[Source](https://arxiv.org/abs/2310.05130v3)",
+      "after": "[Source](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6b8c6f846c3575e1d1ad496abea28826-Abstract-Conference.html)"
+    },
+    {
+      "id": "R32",
+      "section": "Reference 11",
+      "reason": "Match the author spelling in the official ACL record.",
+      "before": "Filip Trhlik,",
+      "after": "Filip Trhlík,"
+    },
+    {
+      "id": "R33",
+      "section": "Reference 15",
+      "reason": "Use the complete published TMLR title and official record instead of mixing the journal venue with the shorter arXiv title.",
+      "before": "Can AI-Generated Text be Reliably Detected? Transactions on Machine Learning Research. [Source](https://arxiv.org/abs/2303.11156v4)",
+      "after": "Can AI-Generated Text be Reliably Detected? Stress Testing AI Text Detectors Under Various Attacks. Transactions on Machine Learning Research. [Source](https://openreview.net/forum?id=00gsAZdF0t)"
+    },
+    {
+      "id": "R34",
+      "section": "Reference 26",
+      "reason": "Replace the preprint citation with the verified 2025 journal publication; preserve the four-author list.",
+      "before": "Zenodo preprint. [Source](https://doi.org/10.5281/zenodo.14781349)",
+      "after": "Assessing Writing 65, 100954. [Source](https://doi.org/10.1016/j.asw.2025.100954)"
+    }
+  ],
+  "experimental_values_changed": false,
+  "new_model_inference": false
+}

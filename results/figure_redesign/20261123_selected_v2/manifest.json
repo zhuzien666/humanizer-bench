@@ -1,0 +1,814 @@
+{
+  "kind": "selected_focused_figure_refinement",
+  "status": "ready_for_review_fig5_scope_pending",
+  "utc_timestamp": "2026-11-23T21:52:50.198957+00:00",
+  "figures": {
+    "old_fig1": {
+      "source_layout": "old_fig1_A",
+      "artwork": "byte-identical selected candidate",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.7,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 36
+      }
+    },
+    "old_fig2": {
+      "description": "Default versus Strict only; FPR05 removed from display by user request",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.65,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 8,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 16
+      }
+    },
+    "old_fig3": {
+      "description": "Selected A; y-axis starts at chance AUROC 0.5, no interval omitted",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 2.65,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 2,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 24
+      }
+    },
+    "old_fig4": {
+      "description": "Exact-score dots, no boxes; three unchanged registered threshold references",
+      "placement": "Appendix",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.85,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 0
+      }
+    },
+    "old_fig5": {
+      "description": "Historical Qwen-only worked example; not a generator-wide claim",
+      "placement": "Appendix",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 2.9,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 2,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 16
+      }
+    },
+    "old_fig6": {
+      "source_layout": "old_fig6_A",
+      "artwork": "byte-identical selected candidate",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 4.25,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 4
+      }
+    },
+    "figA1": {
+      "description": "Rows are 30/60-source cohorts; each detector panel compares Clean/v2b and Recall/AUROC",
+      "placement": "Appendix",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.65,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 8,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 32
+      }
+    }
+  },
+  "fig5_mode": "qwen",
+  "fig5_scope_confirmation": "pending; Qwen-only artwork is a clearly identified provisional historical case study",
+  "source_verification": "results/figure_redesign/20261123_selected_v2/first_fulltext_audit.json",
+  "data_policy": "Original data, old manuscripts and earlier figure rounds remain unchanged",
+  "library_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "wall_clock_seconds": 1.077642083982937,
+  "protected_files_checked": 1191,
+  "protected_file_changes": [],
+  "outputs": [
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/audit_evidence.py",
+      "sha256": "8a34fafac6f935aaab457b89ed312929340048b34e29f5ea417ee700820b59da"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/captions.md",
+      "sha256": "d966c787ab6822f34bf171967271b8b1ffa5b126b0a642e974a03266f0841c55"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figA1/audit.json",
+      "sha256": "fb8e2e45a8eb74a9c7e2ac13e3770957b2db639f532228504d615de40e8be501"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figA1/fig.embedded.svg",
+      "sha256": "49a232ea97878be6029e0d043d731b1bc44946d427ac238fac3205c0cdb06781"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figA1/fig.pdf",
+      "sha256": "27d37e1bf43f05cadcf48875d9603375abd7e997bd506f3f1a8d99a481e6aa99"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figA1/fig.png",
+      "sha256": "2bfbfc6fb05b913167106bc3e4bf863cd460ed16ee2f7c69ca0b2aecec2bc3cc"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figA1/fig.svg",
+      "sha256": "674d96359574bbef40a99c0b6440e420c7605c7f1865f04ee8470e1382bf1d4e"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figA1/grayscale.png",
+      "sha256": "19e65af6fe3737cc0f24e6b8d79b996ded75e1aea954cac8150fc683c332c433"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/figure_intents.md",
+      "sha256": "aab4038595ae910c867549ddfb4fb7ca0edce9f0954adc7ce51d9d29dce433c2"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/audit.json",
+      "sha256": "fffd3f614f2c43fdcebc84f765d3b64363040f40732aa9aa6481c9eb4763c794"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.embedded.svg",
+      "sha256": "dd6e083bc12f0039db267a95b795358705d2dddebf083e85fc91c285314c5daf"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.pdf",
+      "sha256": "22bcb0e3c0312bedb685307563c256f017cb32311640dc439359829eb214e03b"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.png",
+      "sha256": "63e458fc0d2d56ff213c6359d1a215ef610f9d48829093f52c31e1dfef49bc03"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.svg",
+      "sha256": "d279026e5b07a5deea9d688fdf8b8ebe5d67dd85387d72b1d93529be77876a43"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/grayscale.png",
+      "sha256": "0c7cd0bc08ffa42f06ac6f827997b6f7414f003c581e92fcf8e39b7812422963"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/audit.json",
+      "sha256": "8c3827887dbd2dcbe7c06c97a225b334a45d9e2370ecc5e11687eb78f0b0528c"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.embedded.svg",
+      "sha256": "0132422913e1cb89fa593c3c54daedd37a0a8aded0b54154818290636405d697"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.pdf",
+      "sha256": "9af3e5b38eed24ddbbbe29ff050ee0ca65e53b2fff508c0ca0d26976bcf8ae6f"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.png",
+      "sha256": "c8c5b4e17cd1958dd8244de2558000625806986fbe8e5cab342a1a9461a9877b"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.svg",
+      "sha256": "f5b9a8cd3abe400810a7be3c24c5f1e72e464b5f39e5bd70bea8104d92cd72ad"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/grayscale.png",
+      "sha256": "93c9280ad8d65750d1c11464a48f334fb3a648bc4116c9480519ce4e29525883"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/audit.json",
+      "sha256": "ded2fe4883af15a8f64b16c5c04036b2476a06bba8c1e0c719e256a805957f05"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.embedded.svg",
+      "sha256": "caa829402c31dea9e8dacec250c673bfb7ff703d010fea34762cc944f52b81df"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.pdf",
+      "sha256": "3bf5e7c24c541d379225638f95c1601b70ee37e4ad54eb087fb728e9bd43ff5a"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.png",
+      "sha256": "092cee3f1dfd1c6ad22ca6f2d8075a0fc566ceb8e5d5ee33ce9b6a8451b7bb05"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.svg",
+      "sha256": "37233ef7d5f7b2e951d8bb4e1dc580dd94c5094c751257aeb7ac880331776d2f"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/grayscale.png",
+      "sha256": "8afabe78cfc71566a04ab16bfe96b3557daad38fec473f189b02b3d2eaa08231"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/audit.json",
+      "sha256": "de456a984917b89b110f5f26979012b693db7734ecaebaebaad08247defe15c5"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/fig.embedded.svg",
+      "sha256": "a5dfb5e02503d310404a20717c12fa20f59a04f1def02ab4512338f0dc220a69"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/fig.pdf",
+      "sha256": "e8ca4957bd37d446f810a34b7aea7711b444caf066b285c20f5301a15fba9dd6"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/fig.png",
+      "sha256": "bc19adb72e0f94ef24c42e55e8ff7e616428ddbb8f0662f2bde1a4059a967aa3"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/fig.svg",
+      "sha256": "677f63f5e13aafb45c251a317fa91adc59be2a25e168cc8f3f070242cc20a6d5"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/grayscale.png",
+      "sha256": "71584aa16889411ea50297b254723ec18277455be38560d649a5ec347f654459"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/audit.json",
+      "sha256": "6bae2a1678242a0b90eb2aacf5684f6921e6e7994776655b4724ac9d989cc17a"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/fig.embedded.svg",
+      "sha256": "0c815cc30d8322490fad247b9233e7cf527c9d31044cdce3628af8488b8b4b40"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/fig.pdf",
+      "sha256": "1a06fd5a2aacd37608f425e15aeb604bc3c14e4d048d3aca093eef544568a979"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/fig.png",
+      "sha256": "ca5ed25ba1f34a089ec842a0456645c5f01f2af3a77fea1f3091b8dc14944803"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/fig.svg",
+      "sha256": "8f27f2fc3b62aeba65b8b3dc918ef98e3620c05eef398517fccd794bc68e7b34"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/grayscale.png",
+      "sha256": "fa059ce395e2d7350db0e9e29d7d19d0e2d619881432255c999beac4c2957298"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/audit.json",
+      "sha256": "7e3044e8100ca33b6f071b19b37a9081ad1334ccf30348c796ce0f0a5ead93a4"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/fig.embedded.svg",
+      "sha256": "c5eeea2a2a80d853bb096d186802cc91c73b8727fdc9cc94f7c7dd6adcbae432"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/fig.pdf",
+      "sha256": "025be61ee1cce28f2e056d6e717701444d44843ffced6c397f901e747cbc2f5e"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/fig.png",
+      "sha256": "1aef3c46f8b18a82a3bc32f9687a5eb28556a1012b9a5b21222d2390d0746443"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/fig.svg",
+      "sha256": "901d2ac2a08ecf0ddf81b1f42acc88d2c599b09f076647d3d920193fef06d6f8"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/grayscale.png",
+      "sha256": "fef1ec0021499113f4603e4b7bcc0ba29cd884a598cb4aa077b46d6fb2bf1ab9"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/package_selected.py",
+      "sha256": "6cbd99d1a65e864fdb5768acd037474cf639070284923eb87f2ce830f40be0b8"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/palette.json",
+      "sha256": "46a937b3e00a5f95c8bd3c9bdc6a61489da5f4566fc29062524e7c455eeffd35"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/refine_figures.py",
+      "sha256": "ab4dab79f0308727cb6e1f713ee30bf19b6e19361568de2a376ba8c53b67c748"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/review.html",
+      "sha256": "43592530d73528102cd9eb8694fcc6d28a0d0982a410ec3db53c5051ec90f811"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v2/selected_figures_review.pdf",
+      "sha256": "b154d1790c7b31ae46bd3d5e6df724c75c2d33103af696e0a19bdd02aecfa028"
+    }
+  ],
+  "finished_utc_timestamp": "2026-11-23T21:59:14.472526+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "Frozen ASAP2 historical and expanded studies; saved scores only",
+  "split": "Original historical held-out tests and fixed expanded held-out tasks; no cross-cohort pooling",
+  "actual_corpus_sizes": {
+    "expanded_each_task": {
+      "human": 60,
+      "ai": 180
+    },
+    "historical_each_generator": {
+      "human": 30,
+      "ai": 30
+    },
+    "nested_small": {
+      "human": 30,
+      "ai": 60
+    },
+    "nested_large": {
+      "human": 60,
+      "ai": 120
+    }
+  },
+  "models": {
+    "fast": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "parameters": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    },
+    "hc3": {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "parameters": {
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "max_tokens": 512
+      }
+    },
+    "radar": {
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+    },
+    "desklib": {
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+    }
+  },
+  "thresholds": {
+    "fast": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 4,
+          "denominator": 60,
+          "estimate": 0.06666666666666667,
+          "wilson95": [
+            0.026228698724506214,
+            0.1592535731319717
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.7177799670808953,
+        "threshold_hex": "0x1.6f80db18ac3cep-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.5532738062374477,
+        "threshold_hex": "0x1.1b46b44f0beb3p-1",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    },
+    "hc3": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.0834447844158183,
+        "threshold_hex": "0x1.55ca32c16742bp-4",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.026041447088835837,
+        "threshold_hex": "0x1.aaa9bee592764p-6",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    },
+    "radar": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 17,
+          "denominator": 60,
+          "estimate": 0.2833333333333333,
+          "wilson95": [
+            0.18506828428432714,
+            0.4076728516439118
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.9319074749946594,
+        "threshold_hex": "0x1.dd22fa0000000p-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.7964963912963867,
+        "threshold_hex": "0x1.97ce600000000p-1",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    },
+    "desklib": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "threshold_hex": "0x1.0000000000000p-1",
+        "fpr": {
+          "numerator": 6,
+          "denominator": 60,
+          "estimate": 0.1,
+          "wilson95": [
+            0.04664283447388416,
+            0.20149464723978772
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr_strict": {
+        "threshold": 0.9560732841491699,
+        "threshold_hex": "0x1.e982700000000p-1",
+        "fpr": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      },
+      "cal_fpr05": {
+        "threshold": 0.603147566318512,
+        "threshold_hex": "0x1.34cfc20000000p-1",
+        "fpr": {
+          "numerator": 3,
+          "denominator": 60,
+          "estimate": 0.05,
+          "wilson95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "abstention_rate": {
+          "numerator": 0,
+          "denominator": 60,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "decision_rule": "score !=0.5 AND score>threshold; neutral remains in denominator"
+      }
+    }
+  },
+  "seed": 0,
+  "bootstrap_draws_source": 4000,
+  "new_resampling": false,
+  "scope_of_fig2_filter": "FPR05 omitted from the new Fig2 display only; every stored score/statistic retained",
+  "user_choices": {
+    "old_fig1": "A",
+    "old_fig2": "C without FPR05",
+    "old_fig3": "A, y_min 0.5",
+    "old_fig4": "B, no boxes, three frozen threshold references",
+    "old_fig5": "A; generator scope pending clarification",
+    "old_fig6": "A",
+    "figA1": "rows30/60, within-panel Clean/v2b, Recall/AUROC"
+  },
+  "verification": {
+    "protected_files_checked": 1191,
+    "protected_file_changes": [],
+    "export_audit": {
+      "status": "passed",
+      "figures": [
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/figA1/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        },
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/old_fig1/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        },
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/old_fig2/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        },
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/old_fig3/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        },
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/old_fig4/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        },
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/old_fig5/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        },
+        {
+          "path": "paper/figure_refinement/20261123_selected_v2/old_fig6/fig.pdf",
+          "raster_images": 0,
+          "fonts_embedded": true
+        }
+      ],
+      "pdf_pages": 7
+    },
+    "browser_audit": {
+      "status": "passed",
+      "figure_images_loaded": 7,
+      "zoom_dialogs_checked": 7,
+      "horizontal_overflow": false,
+      "page_errors": [],
+      "external_network_requests": [],
+      "portable_svg_checks": [
+        {
+          "figure": "figA1",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        },
+        {
+          "figure": "old_fig1",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        },
+        {
+          "figure": "old_fig2",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        },
+        {
+          "figure": "old_fig3",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        },
+        {
+          "figure": "old_fig4",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        },
+        {
+          "figure": "old_fig5",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        },
+        {
+          "figure": "old_fig6",
+          "computed_font_families": [
+            "Arimo"
+          ],
+          "embedded_font_loaded": true
+        }
+      ]
+    },
+    "project_tests": {
+      "passed": 423,
+      "seconds": 35.29
+    },
+    "source_checks": "4800 expanded checkpoints and historical first/full metrics verified; exact score/interval coordinates retained",
+    "visual_review": "Modified Fig2, Fig3, Fig4, provisional Fig5 and A1 inspected; unchanged selected A figures copied byte-for-byte; PDF pages and representative portable SVGs reviewed",
+    "font_warning_resolution": "Generic PDF scanner Type0-parent warnings resolved by direct DescendantFonts embedded-stream checks",
+    "old_manuscripts_modified": false,
+    "old_figures_modified": false,
+    "prior_rounds_modified": false
+  },
+  "overall_wall_clock_seconds": 627.182
+}

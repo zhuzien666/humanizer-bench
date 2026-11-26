@@ -1,0 +1,97 @@
+{
+  "kind": "user_approved_final_manuscript_replacement",
+  "utc_timestamp": "2026-11-25T23:48:58.369737+00:00",
+  "incoming_package": "/Users/zienzhu/Downloads/humanizer_bench_overleaf_source.zip",
+  "incoming_sha256": "8d9df99fb56ca9123bc74d1acfb470a3147e60ba9481e8d23b72ef929ef16ce3",
+  "zip_copied_without_repacking": true,
+  "editable_source_matches_all_incoming_files": true,
+  "source_files": 43,
+  "changed_source_files": [
+    "sections/60_verification.tex",
+    "sections/80_conclusion.tex"
+  ],
+  "previous_output_sha256": {
+    "zip": "c6ead9c8ca6db2f8ef48b78a03bf75310cfe3b839a6b242d109362e056d10847",
+    "pdf": "f87f091823397d80ec4a9f6cd12e4e2d8c2a05b6aa8c86b5450425606e2c0561"
+  },
+  "outputs": [
+    {
+      "path": "paper/zenodo/release_format/humanizer_bench_overleaf_source.zip",
+      "bytes": 730813,
+      "sha256": "8d9df99fb56ca9123bc74d1acfb470a3147e60ba9481e8d23b72ef929ef16ce3"
+    },
+    {
+      "path": "paper/zenodo/release_format/humanizer_bench_preprint.pdf",
+      "bytes": 833635,
+      "sha256": "4f60bd45739225442439e7a82f176ae2ed5f095951237016a8b028f9cbbf3821"
+    }
+  ],
+  "source_file_sha256": {
+    "README.md": "a746cdf6ca33389b4899dcffdd80ca74ef11c7a6a9d7af8756e962746965dd17",
+    "THIRD_PARTY_NOTICES.md": "a5734ead88f7fe59b8bbe04e326bc88aad9cbc967151e1a12b2bb39dd686b5c9",
+    "figures/figure_1.png": "17d6016eb6427e8eabc0dd1703ed2e7229fbb77d8beff1e0e0d66bdd5fb81d21",
+    "figures/figure_2.png": "63e458fc0d2d56ff213c6359d1a215ef610f9d48829093f52c31e1dfef49bc03",
+    "figures/figure_3.png": "c8c5b4e17cd1958dd8244de2558000625806986fbe8e5cab342a1a9461a9877b",
+    "figures/figure_4.png": "092cee3f1dfd1c6ad22ca6f2d8075a0fc566ceb8e5d5ee33ce9b6a8451b7bb05",
+    "figures/figure_5.png": "d4d1eea0cefca6eae6c6cc7b554f72aa645bf744beed176f3ed378159b3c40aa",
+    "figures/figure_A1.pdf": "2a720670a2c0d49bc31c4c42a595628925a78c6f05f2b869504a609e331f1a31",
+    "figures/figure_A2.png": "60fda378bf1eef132b3914cb8cae124635661c130635a2a9c3005d262e98f000",
+    "figures/figure_A3.png": "ed55f5fc4dc6ddbb0efcd50d62caf844c7ca108b53c524d3327e14b02645cf74",
+    "main.tex": "e105164033fb18f253585df154831a02e6fb3a1729269b356fa6779bdcb2b4d1",
+    "metadata.tex": "af515090818e335523ffe36d521116b5a96eed3a227dd0ef9fd23e8c5c62fc73",
+    "preamble.tex": "05f2f6846e8fd3874f2a4bc4a09de582e7f3b18c12c98319fffecf38494ddfc6",
+    "provenance/asset-provenance.json": "f470acf02c7db24b317826098c59a33b8b483c8b1f59771571a51326432aca11",
+    "provenance/clarification-audit.json": "0fbd7a127a14531eb7ac532916a639e59df4769acf1a74738c98af1bcfe81f20",
+    "provenance/evidence-index.json": "8c4c545535b39298771771930ef391b6195361a38ed380f4e32d54884860696a",
+    "provenance/historical-input-handling.md": "b137fbe21c7fe429c6fbfdc58648285284b1dff746cc3b8f085a53feacc14e24",
+    "provenance/input-validation-guide.md": "affe9ed3fbdb921e64990350efee82f3693c37347cd1a3404564d2914e1b0606",
+    "provenance/model-configurations.json": "a3f12be168401426f01b85e3d49003cf15c3efd7f28a1bad798252c2583a2cec",
+    "provenance/software-validation-update.json": "26503fcaef87030ea392e1b9b0fbd3e7ba95ae784b5c4ada1ffc1b11038c0802",
+    "references.bib": "a041133efba3399ee16539c4cbf11f62886d16b75d15e5ba78ace5ab6131e11e",
+    "sections/00_frontmatter.tex": "ee1afafa298869b78445f6ff995ceabd71bd1cd93968d55372b8d336835daccd",
+    "sections/10_introduction.tex": "fcb8a9711dd42e9a7481598927e10a6fa9e1512ac4647720d81d1579c5cd9298",
+    "sections/20_related_software.tex": "280fa329d77131cea2ff331ed1f56519a9f6a3674793a6ebd22b7e5caf1f3382",
+    "sections/30_architecture.tex": "cac618427efb50c86ea2c5ae2711944dd396b53e98a8837f4cfcce3c0729b83e",
+    "sections/40_empirical_study.tex": "927a7a9cbea33d51f811becffe0af4323061c16bc5fef152cd30e711f824a3a7",
+    "sections/50_diagnostics.tex": "c3ab95bae0b8cd36db5184cc654cd1c624cc59454162bbb6b90c4aeab109cd62",
+    "sections/60_verification.tex": "9585c47e6f383167e086dcfb77c96758866fd25b45493e0a8fcdb96e50ed132b",
+    "sections/70_limitations.tex": "6ef775ee351a3bb6a1dc29d34d2f0223b68d839ec436e3bca2069268c059351a",
+    "sections/80_conclusion.tex": "aa4f9ae51da382bfdecce37fa74aab3877d0cb697103c8bd00b1ba54e3318625",
+    "sections/90_appendix.tex": "c77eb697fec782084cb789a11cb6fed507d2a665c44cb8d08da2cea669a8b162",
+    "tables/table_1.tex": "ee0560976af4779667c6ab870451db7ea6b6500b713e03077de085ba3d2e4a0c",
+    "tables/table_2.tex": "0d08e98258ae02b3fa0ebc1652ce3c2cd7d2f84c7b568e56ecd747bbc1d4d760",
+    "tables/table_A1.tex": "b767cebc428e988d66c5915bde42826279545985fa20432e6b7ad47fa23d722f",
+    "tables/table_A2.tex": "d5cd80f9792880913cf37d9b488b5064db4d4c9b60a4c68414923a3ee941dc40",
+    "tables/table_A3.tex": "cfeb873d0740ac25cf9e8a046e63bb20faf5b3182e185814b82d779f3c21e7e0",
+    "tables/table_A4.tex": "6a7c513bcadba033fe0e6420ffaabbd9f317379b186b5942ef590fec047b91a4",
+    "tables/table_A5.tex": "11c50c1346e99ec81cbd66f6eee77178404d227ecb878b3cfc859c7c3d76d320",
+    "tables/table_A6.tex": "34941497e1e3af19c0e8ca0553a80afcd7091e5c18d27d8e2df7bd7b2ccdc077",
+    "tables/table_A7.tex": "5b8a51a66959a4dbbd30ce750aa6030f5375d72068493497d849587310f9cd28",
+    "third_party/xurl/README.md": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
+    "third_party/xurl/upstream.zip": "f92997ea6fd49a04530e54b8064d61f5dbbd389a74a3db25c032783529a5b09a",
+    "xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
+  },
+  "pdf_pages": 21,
+  "bibliography_entries": 35,
+  "all_pages_rendered": 21,
+  "visually_changed_pages_inspected": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "other_17_page_renders_identical_to_previous": true,
+  "unresolved_citations_or_references": false,
+  "overfull_or_underfull_boxes": false,
+  "expected_safe_build_warning": "epstopdf reports shell escape disabled; no shell escape was used or needed",
+  "protected_code_tests_scripts_docs_and_evidence_files_unchanged": 233,
+  "paper_evidence_entries_verified": 18,
+  "paper_evidence_file_references_verified": 52,
+  "full_test_suite": {
+    "passed": 444,
+    "seconds": 37.26
+  },
+  "experiments_rerun": false,
+  "publication_performed": false,
+  "prior_cleanup_reports_are_historical_snapshots_not_current_manuscript_locks": true
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "project_regressions_and_publication_figure_checks",
+  "utc_timestamp": "2026-11-21T22:49:13.590511+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "passed",
+  "project_suite": {
+    "passed": 423,
+    "seconds_reported_by_pytest": 24.39,
+    "log": {
+      "path": "results/v3_expansion/verification/project_suite.log",
+      "sha256": "a1de4754eede84aa837573dfc41b820889d588afadb552fccdd7de77a8e1b1cd"
+    }
+  },
+  "new_preflight_properties": {
+    "passed": 9,
+    "log": {
+      "path": "results/v3_expansion/verification/properties_final.log",
+      "sha256": "42f237d7abc9eb371abada54db94861f647b2fd2e4008b692ec18dfdcc2e00d5"
+    }
+  },
+  "figures": [
+    {
+      "figure": "fig2_score_distributions",
+      "png": {
+        "path": "results/v3_mining/figures/fig2_score_distributions.png",
+        "sha256": "c07c66a1f515ca4aa1b9fedacf03344b300a0d3501caa40d0b39402cb9faaf6b"
+      },
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "figure": "fig3_transitions_and_edit_intensity",
+      "png": {
+        "path": "results/v3_mining/figures/fig3_transitions_and_edit_intensity.png",
+        "sha256": "ae275d3f0fd71c7380eeeefb91e3b24bf2be29a58a50684c5070d7ae6bc8cfef"
+      },
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "figure": "fig4_truncation_vs_fulltext",
+      "png": {
+        "path": "results/v3_mining/figures/fig4_truncation_vs_fulltext.png",
+        "sha256": "e28893e644bc10f87c1e16883a95dda68112d83e7399006df7be153ecefcdc64"
+      },
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  ],
+  "pdf_vector_check": "Independent preflight verifier reports zero embedded raster images for all3 PDFs.",
+  "visual_review": "Finalfig2 andfig3 inspected; finalfig4 inspected after increasing AUROC view and reducing crowded FPR ticks.",
+  "regression_scope": "Complete project suite includes existing model technical fixtures, not inference on study corpora. No new test generation or detector scores."
+}

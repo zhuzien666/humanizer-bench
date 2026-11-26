@@ -1,0 +1,45 @@
+[
+  {
+    "requested_url": "https://arxiv.org/abs/2310.05130v3",
+    "fetched_at_utc": "2026-11-23T06:13:27.977952+00:00",
+    "reused_snapshot": true,
+    "path": "references/zenodo-v2-literature/sources/05_bao2024fastdetectgpt/record.html",
+    "bytes": 41679,
+    "sha256": "9320a817eaec738563c746bae3343db3628ca75fb65d0f73f8bacded83cc29f9",
+    "citation_meta": {
+      "citation_title": [
+        "Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature"
+      ],
+      "citation_author": [
+        "Bao, Guangsheng",
+        "Zhao, Yanbin",
+        "Teng, Zhiyang",
+        "Yang, Linyi",
+        "Zhang, Yue"
+      ],
+      "citation_date": [
+        "2023/10/08"
+      ],
+      "citation_online_date": [
+        "2024/12/16"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2310.05130"
+      ],
+      "citation_arxiv_id": [
+        "2310.05130"
+      ],
+      "citation_abstract": [
+        "Large language models (LLMs) have shown the ability to produce fluent and cogent content, presenting both productivity opportunities and societal risks. To build trustworthy AI systems, it is imperative to distinguish between machine-generated and human-authored content. The leading zero-shot detector, DetectGPT, showcases commendable performance but is marred by its intensive computational costs. In this paper, we introduce the concept of conditional probability curvature to elucidate discrepancies in word choices between LLMs and humans within a given context. Utilizing this curvature as a foundational metric, we present **Fast-DetectGPT**, an optimized zero-shot detector, which substitutes DetectGPT's perturbation step with a more efficient sampling step. Our evaluations on various datasets, source models, and test conditions indicate that Fast-DetectGPT not only surpasses DetectGPT by a relative around 75% in both the white-box and black-box settings but also accelerates the detection process by a factor of 340, as detailed in Table 1. See \\url{https://github.com/baoguangsheng/fast-detect-gpt} for code, data, and results."
+      ]
+    }
+  },
+  {
+    "requested_url": "https://arxiv.org/pdf/2310.05130v3",
+    "fetched_at_utc": "2026-11-23T06:13:27.995183+00:00",
+    "reused_snapshot": true,
+    "path": "references/zenodo-v2-literature/sources/05_bao2024fastdetectgpt/paper.pdf",
+    "bytes": 910135,
+    "sha256": "4cb2f768f8b815cdce2bf2ceba61722d015cd6b7644ca147177270f5e6a42415"
+  }
+]

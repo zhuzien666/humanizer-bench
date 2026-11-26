@@ -1,0 +1,25 @@
+{
+  "kind": "pinned_download_range_throughput_diagnostic",
+  "utc_timestamp": "2026-11-22T05:32:11.358217+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "model_id": "mlx-community/gemma-2-9b-it-4bit",
+  "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+  "requested_range": "bytes=1073741824-1074790399",
+  "status": "completed",
+  "actual_corpus_size": 0,
+  "http_status": 206,
+  "content_range": "bytes 1073741824-1074790399/5199450666",
+  "bytes_read": 1048576,
+  "wall_clock_seconds": 1.214195332955569
+}

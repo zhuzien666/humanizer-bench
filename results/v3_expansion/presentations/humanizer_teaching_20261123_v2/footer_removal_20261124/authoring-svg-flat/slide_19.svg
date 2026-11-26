@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="shape-4" data-pptx-object="group" data-pptx-frame="54.32 59.33 715.68 103.35" data-pptx-source-ref="slide:4">
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="55.2 59.33 323.52 30.8" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 55.2 59.33 L 378.72 59.33 L 378.72 90.13 L 55.2 90.13 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.2" y="78" text-anchor="start" xml:space="preserve" font-size="20" fill="#087F8C" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">软件架构 · Full-text adaptation</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="54.32 98 715.68 64.68" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 54.32 98 L 770 98 L 770 162.68 L 54.32 162.68 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.32" y="138" text-anchor="start" xml:space="preserve" font-size="42" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">全文分块，是覆盖全文而非读懂全局</tspan></text>
+</g>
+</g>
+<g id="shape-7" data-pptx-object="group" data-pptx-frame="54.96 214.67 1116.86 79.47" data-pptx-source-ref="slide:7">
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="54.96 214.67 1116.86 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 54.96 214.67 L 1171.82 214.67 L 1171.82 254.71 L 54.96 254.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.96" y="240" text-anchor="start" xml:space="preserve" font-size="26" fill="#1E293B" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">各 Detector 按自身 Tokenizer 分块，最多512 Tokens（含特殊Token），覆盖每个字符。</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="55.2 263.33 796.21 30.8" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 55.2 263.33 L 851.41 263.33 L 851.41 294.13 L 55.2 294.13 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.2" y="282" text-anchor="start" xml:space="preserve" font-size="20" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">下方为情景示意 Scenario，框宽不表示字符长度；完整记录保留字符跨度与块分数。</tspan></text>
+</g>
+</g>
+<g id="shape-11" data-pptx-object="group" data-pptx-frame="56 320 360 146" data-pptx-source-ref="slide:11">
+<g id="shape-8" data-pptx-object="shape" data-pptx-frame="56 320 360 146" data-pptx-prst="rect" data-pptx-source-ref="slide:8" data-pptx-semantic-object="shape">
+<path d="M 56 320 L 416 320 L 416 466 L 56 466 Z" fill="#FFFFFF" stroke="none" data-pptx-part="geometry" />
+
+</g>
+<g id="shape-9" data-pptx-object="shape" data-pptx-frame="80.8 336.67 123.96 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:9" data-pptx-semantic-object="shape">
+<path d="M 80.8 336.67 L 204.76 336.67 L 204.76 382.87 L 80.8 382.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="80.8" y="366" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">Chunk 1</tspan></text>
+</g>
+<g id="shape-10" data-pptx-object="shape" data-pptx-frame="80.96 396.67 273.99 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:10" data-pptx-semantic-object="shape">
+<path d="M 80.96 396.67 L 354.95 396.67 L 354.95 436.71 L 80.96 436.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="80.96" y="422" text-anchor="start" xml:space="preserve" font-size="26" fill="#1E293B" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">200 字符 · Score 0.2</tspan></text>
+</g>
+</g>
+<g id="shape-15" data-pptx-object="group" data-pptx-frame="452 320 360 146" data-pptx-source-ref="slide:15">
+<g id="shape-12" data-pptx-object="shape" data-pptx-frame="452 320 360 146" data-pptx-prst="rect" data-pptx-source-ref="slide:12" data-pptx-semantic-object="shape">
+<path d="M 452 320 L 812 320 L 812 466 L 452 466 Z" fill="#FFFFFF" stroke="none" data-pptx-part="geometry" />
+
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="476.8 336.67 123.96 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:13" data-pptx-semantic-object="shape">
+<path d="M 476.8 336.67 L 600.76 336.67 L 600.76 382.87 L 476.8 382.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="476.8" y="366" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">Chunk 2</tspan></text>
+</g>
+<g id="shape-14" data-pptx-object="shape" data-pptx-frame="476.96 396.67 273.99 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:14" data-pptx-semantic-object="shape">
+<path d="M 476.96 396.67 L 750.95 396.67 L 750.95 436.71 L 476.96 436.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="476.96" y="422" text-anchor="start" xml:space="preserve" font-size="26" fill="#1E293B" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">500 字符 · Score 0.8</tspan></text>
+</g>
+</g>
+<g id="shape-19" data-pptx-object="group" data-pptx-frame="848 320 376 146" data-pptx-source-ref="slide:19">
+<g id="shape-16" data-pptx-object="shape" data-pptx-frame="848 320 376 146" data-pptx-prst="rect" data-pptx-source-ref="slide:16" data-pptx-semantic-object="shape">
+<path d="M 848 320 L 1224 320 L 1224 466 L 848 466 Z" fill="#EAF0F0" stroke="none" data-pptx-part="geometry" />
+
+</g>
+<g id="shape-17" data-pptx-object="shape" data-pptx-frame="872.8 336.67 123.96 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:17" data-pptx-semantic-object="shape">
+<path d="M 872.8 336.67 L 996.76 336.67 L 996.76 382.87 L 872.8 382.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="872.8" y="366" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">Chunk 3</tspan></text>
+</g>
+<g id="shape-18" data-pptx-object="shape" data-pptx-frame="872.96 396.67 273.99 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:18" data-pptx-semantic-object="shape">
+<path d="M 872.96 396.67 L 1146.95 396.67 L 1146.95 436.71 L 872.96 436.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="872.96" y="422" text-anchor="start" xml:space="preserve" font-size="26" fill="#1E293B" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">300 字符 · Score 0.5</tspan></text>
+</g>
+</g>
+<g id="shape-21" data-pptx-object="group" data-pptx-frame="54.8 514.67 725.29 46.2" data-pptx-source-ref="slide:21">
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="54.8 514.67 725.29 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 54.8 514.67 L 780.09 514.67 L 780.09 560.87 L 54.8 560.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.8" y="544" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">(200×0.2 + 500×0.8 + 300×0.5) / 1000 = 0.59</tspan></text>
+</g>
+</g>
+<g id="shape-24" data-pptx-object="group" data-pptx-frame="55.2 589.33 866.56 62.8" data-pptx-source-ref="slide:24">
+<g id="shape-22" data-pptx-object="shape" data-pptx-frame="55.2 589.33 510.4 30.8" data-pptx-prst="rect" data-pptx-source-ref="slide:22" data-pptx-semantic-object="shape">
+<path d="M 55.2 589.33 L 565.6 589.33 L 565.6 620.13 L 55.2 620.13 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.2" y="608" text-anchor="start" xml:space="preserve" font-size="20" fill="#C65D32" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">中立块仍计入加权；局部模型看不到其他块的上下文。</tspan></text>
+</g>
+<g id="shape-23" data-pptx-object="shape" data-pptx-frame="55.2 621.33 866.56 30.8" data-pptx-prst="rect" data-pptx-source-ref="slide:23" data-pptx-semantic-object="shape">
+<path d="M 55.2 621.33 L 921.76 621.33 L 921.76 652.13 L 55.2 652.13 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.2" y="640" text-anchor="start" xml:space="preserve" font-size="20" fill="#C65D32" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">相反证据恰好抵消为0.5时会保留 raw mean 并单独处理，不冒充全中立文档（详见备注）。</tspan></text>
+</g>
+</g>
+<g id="shape-27" data-pptx-object="group" data-pptx-frame="55.36 666 1169.28 24.64" data-pptx-source-ref="slide:27">
+
+<g id="shape-26" data-pptx-object="shape" data-pptx-frame="1166.54 666 58.1 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:26" data-pptx-semantic-object="shape">
+<path d="M 1166.54 666 L 1224.64 666 L 1224.64 690.64 L 1166.54 690.64 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="1224.64" y="682" text-anchor="end" xml:space="preserve" font-size="16" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">19 / 40</tspan></text>
+</g>
+</g></svg>

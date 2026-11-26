@@ -1,0 +1,44 @@
+% Entry point. Compiler: pdfLaTeX. Bibliography: BibTeX.
+\documentclass[11pt,a4paper]{article}
+\input{preamble.tex}
+\input{metadata.tex}
+\hypersetup{
+  pdftitle={humanizer-bench: Auditable Evaluation of Human-AI Text Detection},
+  pdfauthor={\AuthorNames},pdfsubject={Preprint manuscript},
+  pdfkeywords={AI-text detection, auditability, false-positive rate, reproducibility}}
+\begin{document}
+\begin{center}
+{\LARGE humanizer-bench: Auditable Evaluation of Human-AI Text Detection\par}
+\vspace{7pt}
+{\large A Contract-Driven Evaluation Framework and Cross-Prompt Empirical Study\par}
+\ifx\AuthorNames\empty\else\vspace{9pt}{\normalsize\AuthorNames}\par\fi
+\ifx\AuthorAffiliations\empty\else {\small\AuthorAffiliations}\par\fi
+\ifx\CorrespondingEmail\empty\else {\small\CorrespondingEmail}\par\fi
+\ifx\AuthorORCIDs\empty\else {\small ORCID: \AuthorORCIDs}\par\fi
+\vspace{9pt}
+{\normalsize\ManuscriptDate\par}
+\vspace{5pt}
+{\small\emph{Preprint}}
+\ifx\PreprintDOI\empty\else\par{\small DOI: \href{https://doi.org/\PreprintDOI}{\expandafter\nolinkurl\expandafter{\PreprintDOI}}}\fi
+\end{center}
+\input{sections/00_frontmatter.tex}
+\input{sections/10_introduction.tex}
+\input{sections/20_related_software.tex}
+\input{sections/30_architecture.tex}
+\input{sections/40_empirical_study.tex}
+\input{sections/50_diagnostics.tex}
+\input{sections/60_verification.tex}
+\input{sections/70_limitations.tex}
+\input{sections/80_conclusion.tex}
+\par\bigskip
+{\fontsize{9}{10.4}\selectfont\raggedright
+\setlength{\bibsep}{1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+\clearpage
+\appendix
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}
+\input{sections/90_appendix.tex}
+\end{document}

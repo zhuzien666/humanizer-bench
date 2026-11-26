@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Generator-specific Exploring Venus AI recall at FPR05 (n = 60 per generator). Source: E13.}
+\label{tab:A4}
+\fontsize{9.3}{11.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l l Y Y Y@{}}
+\toprule
+Detector & Generator & Clean & v2b & Δpp \\
+\midrule
+Fast & Qwen & 60/60 & 60/60 & +0.0 \\
+Fast & Mistral & 60/60 & 57/60 & −5.0 \\
+Fast & Gemma & 57/60 & 58/60 & +1.7 \\
+\addlinespace[3pt]
+HC3 & Qwen & 43/60 & 26/60 & −28.3 \\
+HC3 & Mistral & 57/60 & 42/60 & −25.0 \\
+HC3 & Gemma & 0/60 & 27/60 & +45.0 \\
+\addlinespace[3pt]
+RADAR & Qwen & 60/60 & 55/60 & −8.3 \\
+RADAR & Mistral & 60/60 & 54/60 & −10.0 \\
+RADAR & Gemma & 60/60 & 60/60 & +0.0 \\
+\addlinespace[3pt]
+Desklib & Qwen & 60/60 & 60/60 & +0.0 \\
+Desklib & Mistral & 60/60 & 60/60 & +0.0 \\
+Desklib & Gemma & 60/60 & 60/60 & +0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}

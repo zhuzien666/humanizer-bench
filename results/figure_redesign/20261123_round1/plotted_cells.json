@@ -1,0 +1,1898 @@
+[
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9291666666666667,
+      "numerator": 223,
+      "wilson95": [
+        0.8895031557540065,
+        0.9553080629628223
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.9333333333333333,
+      "numerator": 168,
+      "wilson95": [
+        0.8871013100703047,
+        0.9614559250642973
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9371296296296296,
+        0.9962037037037037
+      ],
+      "denominator": 10800,
+      "estimate": 0.9713888888888889,
+      "losses": 309,
+      "n_bootstrap": 4000,
+      "numerator": 10491.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10491
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "fast",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.08333333333333333,
+      "numerator": 5,
+      "wilson95": [
+        0.03612045660173077,
+        0.18068942018334405
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.5,
+    "view": "cars_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.7875,
+      "numerator": 189,
+      "wilson95": [
+        0.731426260787346,
+        0.8345152352462576
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.7277777777777777,
+      "numerator": 131,
+      "wilson95": [
+        0.658501486914975,
+        0.78753500847629
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9371296296296296,
+        0.9962037037037037
+      ],
+      "denominator": 10800,
+      "estimate": 0.9713888888888889,
+      "losses": 309,
+      "n_bootstrap": 4000,
+      "numerator": 10491.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10491
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "fast",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.03333333333333333,
+      "numerator": 2,
+      "wilson95": [
+        0.009189319256197884,
+        0.11363774274308595
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.7177799670808953,
+    "view": "cars_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9166666666666666,
+      "numerator": 220,
+      "wilson95": [
+        0.8747965524751437,
+        0.9454085142402239
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.9166666666666666,
+      "numerator": 165,
+      "wilson95": [
+        0.867070280480355,
+        0.9488501379183008
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9371296296296296,
+        0.9962037037037037
+      ],
+      "denominator": 10800,
+      "estimate": 0.9713888888888889,
+      "losses": 309,
+      "n_bootstrap": 4000,
+      "numerator": 10491.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10491
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "fast",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.08333333333333333,
+      "numerator": 5,
+      "wilson95": [
+        0.03612045660173077,
+        0.18068942018334405
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.5532738062374477,
+    "view": "cars_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.2791666666666667,
+      "numerator": 67,
+      "wilson95": [
+        0.22623372366580868,
+        0.33905759097504645
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.03888888888888889,
+      "numerator": 7,
+      "wilson95": [
+        0.018963292190413962,
+        0.07808477811507361
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9181481481481482,
+        0.9841666666666666
+      ],
+      "denominator": 10800,
+      "estimate": 0.957037037037037,
+      "losses": 464,
+      "n_bootstrap": 4000,
+      "numerator": 10336.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10336
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "hc3",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.5,
+    "view": "cars_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.7833333333333333,
+      "numerator": 188,
+      "wilson95": [
+        0.7269687195982354,
+        0.8307707257682145
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.7222222222222222,
+      "numerator": 130,
+      "wilson95": [
+        0.652666840879483,
+        0.7824907155998001
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9181481481481482,
+        0.9841666666666666
+      ],
+      "denominator": 10800,
+      "estimate": 0.957037037037037,
+      "losses": 464,
+      "n_bootstrap": 4000,
+      "numerator": 10336.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10336
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "hc3",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.03333333333333333,
+      "numerator": 2,
+      "wilson95": [
+        0.009189319256197884,
+        0.11363774274308595
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.0834447844158183,
+    "view": "cars_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.8791666666666667,
+      "numerator": 211,
+      "wilson95": [
+        0.8318500890607975,
+        0.9145365216501872
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.85,
+      "numerator": 153,
+      "wilson95": [
+        0.7905553743256242,
+        0.8948177771292465
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9181481481481482,
+        0.9841666666666666
+      ],
+      "denominator": 10800,
+      "estimate": 0.957037037037037,
+      "losses": 464,
+      "n_bootstrap": 4000,
+      "numerator": 10336.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10336
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "hc3",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.03333333333333333,
+      "numerator": 2,
+      "wilson95": [
+        0.009189319256197884,
+        0.11363774274308595
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.026041447088835837,
+    "view": "cars_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.8625,
+      "numerator": 207,
+      "wilson95": [
+        0.8131895522590333,
+        0.9003888557833366
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.8722222222222222,
+      "numerator": 157,
+      "wilson95": [
+        0.8155638865813233,
+        0.9133250205214758
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.8812037037037037,
+        0.9650925925925926
+      ],
+      "denominator": 10800,
+      "estimate": 0.9262962962962963,
+      "losses": 796,
+      "n_bootstrap": 4000,
+      "numerator": 10004.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10004
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "radar",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.16666666666666666,
+      "numerator": 10,
+      "wilson95": [
+        0.09313176979191455,
+        0.28031613163614527
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.5,
+    "view": "cars_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.2833333333333333,
+      "numerator": 68,
+      "wilson95": [
+        0.23008477376014613,
+        0.34340859154786263
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.044444444444444446,
+      "numerator": 8,
+      "wilson95": [
+        0.022690093453176893,
+        0.08523691576429276
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.8812037037037037,
+        0.9650925925925926
+      ],
+      "denominator": 10800,
+      "estimate": 0.9262962962962963,
+      "losses": 796,
+      "n_bootstrap": 4000,
+      "numerator": 10004.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10004
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "radar",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.9319074749946594,
+    "view": "cars_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.43333333333333335,
+      "numerator": 104,
+      "wilson95": [
+        0.3721777620400387,
+        0.4965894272855025
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.25,
+      "numerator": 45,
+      "wilson95": [
+        0.19241308938031512,
+        0.3180346595804914
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.8812037037037037,
+        0.9650925925925926
+      ],
+      "denominator": 10800,
+      "estimate": 0.9262962962962963,
+      "losses": 796,
+      "n_bootstrap": 4000,
+      "numerator": 10004.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10004
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "radar",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "numerator": 1,
+      "wilson95": [
+        0.0029481597947862495,
+        0.08855129727590058
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.7964963912963867,
+    "view": "cars_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9875,
+      "numerator": 237,
+      "wilson95": [
+        0.9638999953789512,
+        0.9957399326780291
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "denominator": 10800,
+      "estimate": 1.0,
+      "losses": 0,
+      "n_bootstrap": 4000,
+      "numerator": 10800.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10800
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "desklib",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.05,
+      "numerator": 3,
+      "wilson95": [
+        0.01714950216439568,
+        0.13700516476348515
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.5,
+    "view": "cars_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 1.0,
+      "numerator": 240,
+      "wilson95": [
+        0.9842460800584412,
+        1.0
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "denominator": 10800,
+      "estimate": 1.0,
+      "losses": 0,
+      "n_bootstrap": 4000,
+      "numerator": 10800.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10800
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "desklib",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.9560732841491699,
+    "view": "cars_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9958333333333333,
+      "numerator": 239,
+      "wilson95": [
+        0.9767799274163702,
+        0.9992641019749173
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "denominator": 10800,
+      "estimate": 1.0,
+      "losses": 0,
+      "n_bootstrap": 4000,
+      "numerator": 10800.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10800
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "desklib",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "numerator": 1,
+      "wilson95": [
+        0.0029481597947862495,
+        0.08855129727590058
+      ]
+    },
+    "task_id": "asap2:23349",
+    "threshold": 0.603147566318512,
+    "view": "cars_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9666666666666667,
+      "numerator": 232,
+      "wilson95": [
+        0.935615138979119,
+        0.983014535742093
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.9722222222222222,
+      "numerator": 175,
+      "wilson95": [
+        0.9366319295515662,
+        0.9880778779669104
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9907407407407407,
+        0.9992592592592593
+      ],
+      "denominator": 10800,
+      "estimate": 0.9959259259259259,
+      "losses": 44,
+      "n_bootstrap": 4000,
+      "numerator": 10756.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10756
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "fast",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.05,
+      "numerator": 3,
+      "wilson95": [
+        0.01714950216439568,
+        0.13700516476348515
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.5,
+    "view": "venus_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9333333333333333,
+      "numerator": 224,
+      "wilson95": [
+        0.8944621699310614,
+        0.958551099452921
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.9111111111111111,
+      "numerator": 164,
+      "wilson95": [
+        0.860496082186412,
+        0.9445453973002615
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9907407407407407,
+        0.9992592592592593
+      ],
+      "denominator": 10800,
+      "estimate": 0.9959259259259259,
+      "losses": 44,
+      "n_bootstrap": 4000,
+      "numerator": 10756.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10756
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "fast",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.7177799670808953,
+    "view": "venus_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9708333333333333,
+      "numerator": 233,
+      "wilson95": [
+        0.9410304560608658,
+        0.9858012693274998
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.9722222222222222,
+      "numerator": 175,
+      "wilson95": [
+        0.9366319295515662,
+        0.9880778779669104
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.9907407407407407,
+        0.9992592592592593
+      ],
+      "denominator": 10800,
+      "estimate": 0.9959259259259259,
+      "losses": 44,
+      "n_bootstrap": 4000,
+      "numerator": 10756.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10756
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "fast",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.03333333333333333,
+      "numerator": 2,
+      "wilson95": [
+        0.009189319256197884,
+        0.11363774274308595
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.5532738062374477,
+    "view": "venus_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.275,
+      "numerator": 66,
+      "wilson95": [
+        0.2223885797371556,
+        0.3347006842365459
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.05,
+      "numerator": 9,
+      "wilson95": [
+        0.026525138483007187,
+        0.09228080964644453
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.6350925925925925,
+        0.8007407407407408
+      ],
+      "denominator": 10800,
+      "estimate": 0.7207407407407408,
+      "losses": 3016,
+      "n_bootstrap": 4000,
+      "numerator": 7784.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 7784
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "hc3",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.05,
+      "numerator": 3,
+      "wilson95": [
+        0.01714950216439568,
+        0.13700516476348515
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.5,
+    "view": "venus_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.4625,
+      "numerator": 111,
+      "wilson95": [
+        0.40050742719245885,
+        0.525674116803158
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.3277777777777778,
+      "numerator": 59,
+      "wilson95": [
+        0.2634275387606302,
+        0.3993253549679253
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.6350925925925925,
+        0.8007407407407408
+      ],
+      "denominator": 10800,
+      "estimate": 0.7207407407407408,
+      "losses": 3016,
+      "n_bootstrap": 4000,
+      "numerator": 7784.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 7784
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "hc3",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.13333333333333333,
+      "numerator": 8,
+      "wilson95": [
+        0.06914109480586976,
+        0.2416515967649961
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.0834447844158183,
+    "view": "venus_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.6,
+      "numerator": 144,
+      "wilson95": [
+        0.5369150750381051,
+        0.659934140973583
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.5277777777777778,
+      "numerator": 95,
+      "wilson95": [
+        0.4550302612186342,
+        0.5993644333412761
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.6350925925925925,
+        0.8007407407407408
+      ],
+      "denominator": 10800,
+      "estimate": 0.7207407407407408,
+      "losses": 3016,
+      "n_bootstrap": 4000,
+      "numerator": 7784.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 7784
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "hc3",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.18333333333333332,
+      "numerator": 11,
+      "wilson95": [
+        0.10557796889197642,
+        0.2991975374646805
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.026041447088835837,
+    "view": "venus_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.925,
+      "numerator": 222,
+      "wilson95": [
+        0.8845739334081344,
+        0.9520352346415408
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.8005555555555556,
+        0.9472222222222222
+      ],
+      "denominator": 10800,
+      "estimate": 0.8792592592592593,
+      "losses": 1304,
+      "n_bootstrap": 4000,
+      "numerator": 9496.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 9496
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "radar",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.3,
+      "numerator": 18,
+      "wilson95": [
+        0.19898166138769108,
+        0.42508707946914476
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.5,
+    "view": "venus_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.5833333333333334,
+      "numerator": 140,
+      "wilson95": [
+        0.5201270395088609,
+        0.6439139738342128
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.48333333333333334,
+      "numerator": 87,
+      "wilson95": [
+        0.41144454117128587,
+        0.5559186420927679
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.8005555555555556,
+        0.9472222222222222
+      ],
+      "denominator": 10800,
+      "estimate": 0.8792592592592593,
+      "losses": 1304,
+      "n_bootstrap": 4000,
+      "numerator": 9496.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 9496
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "radar",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.11666666666666667,
+      "numerator": 7,
+      "wilson95": [
+        0.057677206400560344,
+        0.22178788024170853
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.9319074749946594,
+    "view": "venus_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9125,
+      "numerator": 219,
+      "wilson95": [
+        0.8699448520048005,
+        0.9420581640434134
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 0.9388888888888889,
+      "numerator": 169,
+      "wilson95": [
+        0.8938988876150229,
+        0.9655372864315612
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        0.8005555555555556,
+        0.9472222222222222
+      ],
+      "denominator": 10800,
+      "estimate": 0.8792592592592593,
+      "losses": 1304,
+      "n_bootstrap": 4000,
+      "numerator": 9496.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 9496
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "radar",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.16666666666666666,
+      "numerator": 10,
+      "wilson95": [
+        0.09313176979191455,
+        0.28031613163614527
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.7964963912963867,
+    "view": "venus_full60",
+    "working_point": "cal_fpr05"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9625,
+      "numerator": 231,
+      "wilson95": [
+        0.9302797673678065,
+        0.9801478566862516
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "denominator": 10800,
+      "estimate": 1.0,
+      "losses": 0,
+      "n_bootstrap": 4000,
+      "numerator": 10800.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10800
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "desklib",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.15,
+      "numerator": 9,
+      "wilson95": [
+        0.08097440580167743,
+        0.26114589069778543
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.5,
+    "view": "venus_full60",
+    "working_point": "default_0.5"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.9958333333333333,
+      "numerator": 239,
+      "wilson95": [
+        0.9767799274163702,
+        0.9992641019749173
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "denominator": 10800,
+      "estimate": 1.0,
+      "losses": 0,
+      "n_bootstrap": 4000,
+      "numerator": 10800.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10800
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "desklib",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "numerator": 1,
+      "wilson95": [
+        0.0029481597947862495,
+        0.08855129727590058
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.9560732841491699,
+    "view": "venus_full60",
+    "working_point": "cal_fpr_strict"
+  },
+  {
+    "abstention_rate": {
+      "denominator": 240,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.0157539199415588
+      ]
+    },
+    "accuracy": {
+      "denominator": 240,
+      "estimate": 0.975,
+      "numerator": 234,
+      "wilson95": [
+        0.9465407405415174,
+        0.9884930355140018
+      ]
+    },
+    "ai_abstention": {
+      "denominator": 180,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.020895497921613035
+      ]
+    },
+    "ai_recall": {
+      "denominator": 180,
+      "estimate": 1.0,
+      "numerator": 180,
+      "wilson95": [
+        0.979104502078387,
+        1.0
+      ]
+    },
+    "auroc": {
+      "bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "denominator": 10800,
+      "estimate": 1.0,
+      "losses": 0,
+      "n_bootstrap": 4000,
+      "numerator": 10800.0,
+      "seed": 0,
+      "ties": 0,
+      "uncertainty": "Class-stratified percentile bootstrap; pair counts share essays, so binomial Wilson is invalid",
+      "wilson95": null,
+      "wins": 10800
+    },
+    "condition": "instruct_paraphrase_v2b",
+    "detector": "desklib",
+    "generator": "pooled",
+    "human_abstention": {
+      "denominator": 60,
+      "estimate": 0.0,
+      "numerator": 0,
+      "wilson95": [
+        0.0,
+        0.06017185214208982
+      ]
+    },
+    "human_fpr": {
+      "denominator": 60,
+      "estimate": 0.1,
+      "numerator": 6,
+      "wilson95": [
+        0.04664283447388419,
+        0.20149464723978766
+      ]
+    },
+    "task_id": "asap2:IN3_exploring_venus",
+    "threshold": 0.603147566318512,
+    "view": "venus_full60",
+    "working_point": "cal_fpr05"
+  }
+]

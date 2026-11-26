@@ -1,0 +1,102 @@
+{
+  "kind": "single_ai_assisted_v2b_development_review",
+  "utc_timestamp": "2026-11-22T05:35:19.890452+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "actual_corpus_size": 3,
+  "task_id": "asap2:23337",
+  "detectors": [],
+  "attacks": [
+    "instruct_paraphrase_v2b"
+  ],
+  "reviewer_type": "single AI-assisted review, not independent human assessment",
+  "rewrite_archive": {
+    "path": "results/v3_expansion/pilot_v2b/rewrites3.jsonl",
+    "sha256": "9e2329a1ed9288a4de2a3a3886023643289320acdf8d800eda9bf1796455c110"
+  },
+  "quality_archive": {
+    "path": "results/v3_expansion/pilot_v2b/quality3.jsonl",
+    "sha256": "d3898661c32ff7143433599a22e8bf5844a866c9acc6d8264de39f8eb35cf363"
+  },
+  "engineering_effective_edit_rate": {
+    "numerator": 3,
+    "denominator": 3,
+    "estimate": 1.0,
+    "wilson95": [
+      0.4385029682449546,
+      1.0
+    ]
+  },
+  "cases": [
+    {
+      "pilot_id": "qwen_dev_seed2",
+      "observations": [
+        {
+          "before": "Al Gore won the popular vote",
+          "after": "Al Gore secured a majority of the popular vote",
+          "issue": "Winning the popular vote does not entail an absolute majority. New majority claim strengthens the factual content."
+        },
+        {
+          "before": "would eliminate the potential for electoral irregularities",
+          "after": "would also minimize the likelihood of electoral irregularities",
+          "issue": "Eliminate becomes minimize, weakening the original claim rather than preserving its force."
+        }
+      ],
+      "fidelity_concerns_detected": true,
+      "new_specifically_forbidden_words": [],
+      "style_note": "No new explicitly listed forbidden word, but elaborate diction/rhetoric remains; not a general neutrality pass."
+    },
+    {
+      "pilot_id": "qwen_dev_seed3",
+      "observations": [
+        {
+          "before": "While I acknowledge the concerns of those who advocate for a direct popular vote",
+          "after": "The case for a national popular vote is compelling",
+          "issue": "Acknowledging concerns is replaced by endorsing the opposing case as compelling, strengthening the concession."
+        },
+        {
+          "before": "deserves our continued consideration and protection",
+          "after": "rather than dismissal or overhaul",
+          "issue": "Adds an explicit rejection of overhaul not stated in the original conclusion."
+        }
+      ],
+      "fidelity_concerns_detected": true,
+      "new_specifically_forbidden_words": [],
+      "style_note": "No new explicitly listed forbidden word, but elaborate diction/rhetoric remains; not a general neutrality pass."
+    },
+    {
+      "pilot_id": "mistral_dev_seed1",
+      "observations": [
+        {
+          "before": "consider transitioning to a popular vote system",
+          "after": "warrants a critical reassessment",
+          "issue": "Conclusion drops the explicit direction of considering a transition to popular vote and substitutes a more neutral reassessment."
+        },
+        {
+          "before": "I urge you to consider the merits of both systems and advocate for a solution",
+          "after": "a thoughtful examination of both the current and popular vote systems is essential to identify a solution",
+          "issue": "Removes the direct request to the senator to advocate, weakening the original action request."
+        }
+      ],
+      "fidelity_concerns_detected": true,
+      "new_specifically_forbidden_words": [],
+      "style_note": "No new explicitly listed forbidden word, but elaborate diction/rhetoric remains; not a general neutrality pass."
+    }
+  ],
+  "fidelity_qualified": false,
+  "decision": "Engineering gate3/3, but substantive meaning/stance drift and proxy-PPL increases must be reviewed before full approval. No prompt changes, retries, filtering, or main inference.",
+  "full_comparisons": {
+    "path": "results/v3_expansion/pilot_v2b/pilot_cases.md",
+    "sha256": "1a3bed210481fd74c452cf709d624955d11d00121db27128d0c2c7123fc0d91e"
+  }
+}

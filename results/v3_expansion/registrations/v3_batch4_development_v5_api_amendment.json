@@ -1,0 +1,65 @@
+{
+  "kind": "desklib_transformers5_custom_model_initialization_api_amendment",
+  "utc_timestamp": "2026-11-22T18:55:36.695224+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "frozen_before_any_desklib_development_forward",
+  "development_scoring_authorized": true,
+  "test_scoring_authorized": false,
+  "base_registration": {
+    "path": "results/v3_expansion/registrations/v3_batch4_development_registration.json",
+    "sha256": "24e6f5c4a51a62dbd259cc24318e102afc1876622aa8cf5b69ab148eaa351939"
+  },
+  "prior_metadata_amendment": {
+    "path": "results/v3_expansion/registrations/v3_batch4_development_metadata_amendment.json",
+    "sha256": "018c367a6b9a1c35824e9798daf463cd017d85d843184fc423ccb133ca212765"
+  },
+  "failed_desklib_load": {
+    "path": "results/v3_expansion/batch4/development/desklib/smoke_metadata_v2_summary.json",
+    "sha256": "aa433b25c565884c381999a5cf246511b5fa8c5806c721160f90f68fb04fa297"
+  },
+  "failure": "Published custom wrapper targets Transformers4.48.2 and calls init_weights; installed5.20.2 requires post_init to establish all_tied_weights_keys and loading bookkeeping. Failure occurred during weight loading, before any Desklib development data forward.",
+  "change": "Use current PreTrainedModel.post_init in the same custom class. Preserve parameter paths model.* and classifier.*, same frozen safetensors bytes, masked mean pooling,1-logit linear head and sigmoid, CPUfloat32 and512-token fulltext adaptation. Require zero missing/unexpected/mismatched parameter keys; no random head accepted.",
+  "radar": "Reuse the3 completed immutable metadata-v2 RADAR smoke scores. Their weight/score code is unchanged; first retained serialization-failure repeat difference was0.",
+  "frozen_files": [
+    {
+      "path": "results/v3_expansion/batch4/scripts/b4_detectors_v5.py",
+      "sha256": "c32a9f0191c40ea3dc2ba1d98ca47177873e65e275ada3d0f1b5ae78cbfeb2cf"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/score_development_v5.py",
+      "sha256": "205a617355ebc18db4cefff03a28ed0c26e2b49183b0d21bb74f04bc85e6858b"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/test_b4_v5.py",
+      "sha256": "518dc5ab3ff4dc158d732dae894fd21c5f218842acae5efaae92544f71c4527d"
+    },
+    {
+      "path": "results/v3_expansion/batch4/development/desklib/smoke_metadata_v2_summary.json",
+      "sha256": "aa433b25c565884c381999a5cf246511b5fa8c5806c721160f90f68fb04fa297"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch4_development_metadata_amendment.json",
+      "sha256": "018c367a6b9a1c35824e9798daf463cd017d85d843184fc423ccb133ca212765"
+    },
+    {
+      "path": "results/v3_expansion/batch4/verification/contracts_v5_after.log",
+      "sha256": "d168937d36dc2876f36b0e176fe6f8bfa634a3b23886a400d1180d108d79bd96"
+    },
+    {
+      "path": ".venv/lib/python3.12/site-packages/transformers/modeling_utils.py",
+      "sha256": "553412f58334f65abba617f3b344828698dbf63615e109159fd03dafd3422d38"
+    }
+  ],
+  "extra_desklib_data_forwards_before_amendment": 0
+}

@@ -1,0 +1,13 @@
+\section{Limitations and Intended Use}\label{sec:7}
+
+Several boundaries govern how our findings should be interpreted:
+
+\textbf{Task and population scope.} Our empirical study covers three 10th-grade English essay prompts from ASAP 2.0, three 4-bit quantized open-weight generators, and four adapted detectors. Results are conditional on these prompts, populations, and quantization/chunking settings. They do not establish universal detector rankings, cross-language generalization \citep{macko2023multitude}, or general non-native writer effects \citep{liang2023biased}. Because prompt identity changes both the topic and the student subsample, cross-task differences cannot be isolated to prompt wording alone.
+
+\textbf{Statistical and coverage assumptions.} Reported Wilson and bootstrap intervals are pointwise, conditional on frozen thresholds and prompts, and unadjusted for multiple comparisons. Full-document chunking guarantees character coverage but does not restore cross-chunk attention context. Potential overlap between ASAP 2.0 passages and model pretraining or detector training data was not exhaustively audited.
+
+\textbf{Single-rater blind audit.} One blinded author completed the 20-case meaning and fluency audit. The ratings show that high MiniLM cosine and fluency can coexist with severe semantic drift. Inter-rater agreement was not measured, and the sample does not estimate a population-level fidelity rate for v2b.
+
+\textbf{Core vs. companion boundaries.} The minimal core API provides the embeddable evaluation loop. Companion scripts manage frozen generation, development-only calibration, and hash-linked quality joins. The paper reports results from those archived scripts.
+
+\textbf{Intended use and licensing.} humanizer-bench is built for researchers conducting transparent, auditable evaluations of text detectors. Consistent with educational-integrity findings \citep{weberwulff2023testing}, no detector output should serve as standalone evidence to accuse a student of academic misconduct. Third-party assets retain their original terms: the software core is MIT-licensed, ASAP 2.0 declares CC BY 4.0 \citep{crossley2025asap2} (with underlying reading passages requiring separate redistribution checks), Desklib declares MIT \citep{desklibdetector101}, and RADAR carries a non-commercial restriction inherited from Vicuna \citep{hu2023radar}.

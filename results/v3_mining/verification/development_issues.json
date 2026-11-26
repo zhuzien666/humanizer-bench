@@ -1,0 +1,37 @@
+{
+  "kind": "retained_development_issues",
+  "issues": [
+    {
+      "step": "initial_sanitization_scan",
+      "status": "fixed_and_regression_tested",
+      "error_type": "ValueError",
+      "cause": "Repository-relative input paths were compared with an absolute repository root before normalization.",
+      "evidence": "results/v3_mining/verification/sanitizer_regression_before.log",
+      "repair": "Resolve candidate paths before repository-relative reporting. The new synthetic regression first fails against the unfixed scanner."
+    },
+    {
+      "step": "initial_figure_visual_review",
+      "status": "layout_revised",
+      "cause": "The initial Figure3 in-panel legend overlapped retained data points and a bar.",
+      "repair": "Move the shared legend below the data panels. Scientific data and denominators unchanged."
+    },
+    {
+      "step": "shell_check_wrapper",
+      "status": "fixed",
+      "cause": "A shell wrapper used a read-only exit-status variable name after the underlying analysis/tests had finished.",
+      "repair": "Use a normal task-specific variable name. Inspect underlying saved logs and rerun final checks."
+    },
+    {
+      "step": "first_complete_release_sanitization_scan",
+      "status": "fixed_and_regression_tested",
+      "error_type": "false_positive",
+      "cause": "The Windows-drive pattern lacked a word boundary and mistook the final letter of a prompt followed by serialized JSON newline escapes for a drive path.",
+      "evidence": [
+        "results/v3_mining/verification/sanitization_false_positive_attempt.json",
+        "results/v3_mining/verification/sanitizer_false_positive_before.log"
+      ],
+      "repair": "Require a non-word boundary before a drive letter. A targeted test first fails on the unfixed pattern; real Unix, Windows and host-leak fixtures remain blocked."
+    }
+  ],
+  "scope": "Development failures retained separately; no model, archive or scientific parameter was rerun or changed."
+}

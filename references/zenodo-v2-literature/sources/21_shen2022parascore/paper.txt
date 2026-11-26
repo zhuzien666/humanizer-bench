@@ -1,0 +1,853 @@
+                 On the Evaluation Metrics for Paraphrase Generation
+                 Lingfeng Shen♠∗ Lemao Liu♡                    Haiyun Jiang♡† Shuming Shi♡
+
+                    Department of Computer Science, Johns Hopkins University
+                      ♠
+                     ♡
+                       Natural Language Processing Center, Tencent AI Lab
+                                     lshen30@jh.edu
+                {redmondliu,haiyunjiang,shumingshi}@tencent.com
+
+
+                          Abstract                             Chang, 2021; Kumar et al., 2020). However, little
+     In this paper we revisit automatic metrics
+                                                               progress has been made in the automatic evaluation
+     for paraphrase evaluation and obtain two                  of this task. It is even unclear which metric is more
+     findings that disobey conventional wisdom:                reliable among many widely used metrics.
+     (1) Reference-free metrics achieve better per-               Most evaluation metrics used in previous para-
+     formance than their reference-based counter-              phrase generation research are not designed for
+     parts. (2) Most commonly used metrics do                  the task itself, but adopted from other evaluation
+     not align well with human annotation. Un-
+                                                               tasks, such as machine translation (MT) and sum-
+     derlying reasons behind the above findings
+     are explored through additional experiments               marization. However, paraphrase evaluation is in-
+     and in-depth analyses. Based on the exper-                herently different from the evaluation of most other
+     iments and analyses, we propose ParaScore,                tasks, because a good paraphrase typically obeys
+     a new evaluation metric for paraphrase gen-               two criteria (Gleitman and Gleitman, 1970; Chen
+     eration. It possesses the merits of reference-            and Dolan, 2011; Bhagat and Hovy, 2013): seman-
+     based and reference-free metrics and explic-              tic similarity (Sim) and lexical divergence (Div).
+     itly models lexical divergence. Based on
+                                                               Sim means that the paraphrase maintains similar
+     our analysis and improvements, our proposed
+     reference-based outperforms than reference-
+                                                               semantics to the input sentence, whereas Div re-
+     free metrics. Experimental results demon-                 quires that the paraphrase possesses lexical or syn-
+     strate that ParaScore significantly outperforms           tactic differences from the input. In contrast, tasks
+     existing metrics. Our codes and toolkit                   like machine translation have no requirement for
+     are released in https://github.com/                       Div. It is therefore uncertain whether the metrics
+     shadowkiller33/ParaScore.                                 borrowed from other tasks perform well in para-
+1    Introduction                                              phrase evaluation.
+                                                                  In this paper, we revisit automatic metrics for
+Paraphrase generation is a fundamental problem                 paraphrase evaluation. We collect a list of popu-
+in natural language processing (NLP), which has                lar metrics used in recent researches (Kumar et al.,
+been widely applied in versatile tasks, such as ques-          2019; Feng et al., 2021; Hegde and Patil, 2020; Sun
+tion answering (Dong et al., 2017; Lan and Xu,                 et al., 2021; Huang and Chang, 2021; Kumar et al.,
+2018; Gan and Ng, 2019; Abujabal et al., 2019),                2020), and computed their correlation with human
+machine translation (Madnani et al., 2012; Apidi-              annotation. Generally, these metrics fall into two
+anaki et al., 2018; Kajiwara, 2019), and semantic              categories, i.e., reference-based and reference-free
+parsing (Herzig and Berant, 2019; Wu et al., 2021;             metrics. The former is utilized much more fre-
+Cao et al., 2020). In particular, paraphrase genera-           quently than the latter.
+tion is also an important module in many writing
+                                                                  We first empirically quantify the matching de-
+assistant systems, such as QuillBot1 , Wordtune2
+                                                               gree between metric scores and human annotation,
+and Effidit3 (Shi et al., 2022). Recent years have
+                                                               on two datasets of different languages. Upon both
+witnessed rapid development in paraphrase gen-
+                                                               benchmarks, we make comprehensive experiments
+eration algorithms (Sun et al., 2021; Huang and
+                                                               to validate the reliability of existing metrics. Sur-
+    ∗
+       Work was done during an internship at Tencent AI Lab.   prisingly, we obtain two important findings: (1)
+    †
+       Corresponding author.
+    1
+      https://quillbot.com
+                                                               Reference-free metrics better align with human
+    2
+      https://www.wordtune.com/                                judgments than reference-based metrics on our
+    3
+      https://effidit.qq.com                                   benchmarks, which is counter-intuitive in related
+                                                           3178
+        Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 3178–3190
+                           December 7-11, 2022 ©2022 Association for Computational Linguistics
+evaluation tasks. (2) Most of these metrics (espe-                Dataset Our experiments selected two bench-
+cially the commonly-used BLEU and Rouge) do                       marks: Twitter-Para (English) and BQ-Para (Chi-
+not agree well with human evaluation.                             nese). Twitter-Para is from the Twitter dataset (Xu
+   Then we explore the potential reasons behind                   et al., 2014, 2015), while BQ-Para is built based
+the above findings through additional experiments.                on the BQ dataset (Chen et al., 2018). Specifically,
+For the first finding, we demonstrate that the per-               BQ-Para is constructed by us and serves as the first
+formance comparison between reference-free and                    Chinese dataset for paraphrase evaluation. Please
+reference-based metrics is largely affected by the                refer to Appendix A for more details about the two
+input-candidate and reference-candidate distance                  datasets.
+distribution. Specifically, reference-free metrics                   Specifically, considering that some metrics may
+are better because most paraphrase candidates in                  have hyper-parameters, so we use 10% data in
+the testset have larger lexical distances to the refer-           the benchmark as the dev set and tune the hyper-
+ence than to the input, but reference-based metrics               parameters on the dev set. Then the performance
+may be better for the minority candidates. To study               of metrics is evaluated on the remaining 90% data.
+the second finding, we design an approach based
+on attribution analysis (Ajzen and Fishbein, 1975;                Chosen Metrics We select the following well
+Anderson Jr et al., 1976) to decouple the factors                 known metrics: BLEU (Papineni et al., 2002),
+of semantic similarity and lexical divergence. Our                ROUGE (Lin, 2004), METEOR (Banerjee and
+experiments and analysis show that existing met-                  Lavie, 2005), BERTScore (Zhang et al., 2019),
+rics measure semantic similarity well, but tend to                and BARTScore (Yuan et al., 2021). Specifi-
+ignore lexical divergence.                                        cally, we consider two variants of BERTScore:
+   Based on our analyses, we propose a new family                 BERTScore(B) and BERTScore(R), based on
+of metrics named ParaScore for paraphrase eval-                   BERT (Devlin et al., 2019) and RoBERTa (Liu
+uation, which takes into account the merits from                  et al., 2019) respectively. For each metric M , we
+both reference-based and reference-free metrics                   consider its two variants, i.e., a reference-based
+and explicitly models lexical divergence. Exten-                  version and a reference-free version ‘M .Free’. In
+sive experiments show that our proposed metrics                   the reference-free version, the quality of a candi-
+significantly outperform the ones employed in pre-                date C is estimated by M (C, X), where X is the
+vious research.                                                   input. Similarly, in the reference-based version, the
+                                                                  formula is M (C, R), where R is the reference.
+   In summary, our main contributions are: 4
+   • We observe two interesting findings that dis-                2.2   Experimental Results
+obey conventional wisdom. First, reference-free
+metrics outperform reference-based ones on our                    For each dataset and metric, the score of each sen-
+benchmarks. Second, most existing metrics do not                  tence in the dataset is calculated by the metric. The
+align well with human annotation.                                 obtained scores are then compared with human an-
+   • Underlying reasons behind the above findings                 notation to check their correlation. The correlation
+are explored through additional experiments and                   scores, measured by Pearson and Spearman correla-
+in-depth analysis.                                                tions, are reported in Table 1. Several observations
+   • Based on the findings and analysis, we propose               can be made from the table.
+ParaScore, a family of evaluation metrics for para-               Reference-based vs. reference-free It can be
+phrase generation. They align significantly better                seen from the table that, for most metrics, their
+with human annotation than existing metrics.                      reference-free variants align better with human an-
+                                                                  notation than their reference-based counterparts.
+2    Revisiting Paraphrasing Metrics
+                                                                  This indicates that reference-free metrics perform
+2.1 Settings                                                      better in the paraphrase generation task, which is
+                                                                  somewhat counterintuitive. More detailed analysis
+In a supervised paraphrase evaluation scenario, we
+                                                                  about this observation will be given in Sec 3.
+are given an input sentence X and a reference R
+(the golden paraphrase of X). The goal is to evalu-               Low correlation The second observation is that,
+ate the quality of a paraphrase candidate C.                      the correlation between the metrics and human
+    4
+      The new dataset and the code of ParaScore is available at   judgments is not high. In other words, most of
+the supplementary materials.                                      the commonly-used metrics do not align well with
+                                                              3179
+                        Twitter-Para        BQ-Para            Since the two findings are more or less surpris-
+      Metric
+                        Pr.      Spr.      Pr.     Spr.      ing, some study is necessary to reveal the underly-
+                                                             ing reasons behind the findings. We hope the study
+     BLEU-4           -0.119    -0.104   0.127     0.144
+   BLEU-4.Free       -0.113↑   -0.101↑   0.109↓   0.136↓     helps to discover better metrics for paraphrase gen-
+                                                             eration. In-depth analysis to the two findings are
+     Rouge-1          0.271      0.276   0.229     0.206
+   Rouge-1.Free       0.292↑    0.300↑   0.264↑   0.232↑     shown in Sec 3 and Sec 4 respectively.
+     Rouge-2          0.181      0.144   0.226     0.216
+   Rouge-2.Free       0.228↑    0.189↑   0.252↑   0.242↑
+                                                             3     Reference-Free vs. Reference-Based
+     Rouge-L          0.249      0.239   0.221     0.204     The results in the previous section indicate that
+   Rouge-L.Free       0.266↑    0.253↑   0.260↑   0.230↑     reference-free metrics typically have better per-
+   METEOR             0.423      0.418      -         -      formance than their reference-based counterpart.
+  METEOR.Free         0.469↑    0.471↑      -         -      In this section, we investigate this finding by an-
+  BERTScore(B)        0.470      0.468   0.332     0.322     swering the following question: When and why do
+BERTScore(B).Free     0.491↑    0.488↑   0.397↑   0.392↑     reference-free metrics outperform their reference-
+  BERTScore(R)        0.368      0.358   0.387     0.376     based variants?
+BERTScore(R).Free     0.373↑    0.361↑   0.449↑   0.438↑
+    BARTScore         0.311      0.306   0.241     0.230     3.1    The Distance Effect
+  BARTScore.Free      0.295↓    0.286↓   0.282↑   0.263↑     Recall that the reference-based and reference-free
+                                                             variants of a metric M calculate the score of a
+Table 1: The Pearson (Pr.) and Spearman (Spr.) corre-
+                                                             candidate sentence C by M (C, R) and M (C, X)
+lations between popular metrics and human judgments
+on two datasets. Red text (or the text followed by ‘↑’)      respectively. Intuitively, as shown in (Freitag et al.,
+indicates that reference-free metrics are better, whereas    2020; Rei et al., 2021), if the lexical distance be-
+blue text (or the text followed by ‘↓’) means the op-        tween C and R is large, M (C, R) may not agree
+posite. Please note that we do not apply METEOR to           well with human annotation. Therefore, we guess
+BQ-Para since METEOR is based on the English Word-           the lexical distance Dist(C, R) between C and
+Net (Miller, 1995).                                          R may be an important factor that influences the
+                                                             performance of M (C, R) with respect to human
+                                                             evaluation.
+human annotation. BLEU-4 even shows a negative
+                                                                To verify this conjecture, we divide the candi-
+correlation with human annotation on Twitter-Para.
+                                                             dates in a benchmark (e.g., Twitter-Para) into four
+As the third observation, embedding-based met-
+                                                             equal-size groups (group 1 to group 4) according
+rics (e.g., BERTScore) tend to outperform ngram-
+                                                             to Dist(C, R),5 where elements in group 1 have
+based ones (including the variants of BLEU and
+                                                             small Dist(C, R) values. The performance of sev-
+Rouge). The main reason for this lies in the effec-
+                                                             eral reference-based metrics on such four groups
+tiveness of embedding-based metrics in capturing
+                                                             is shown in Figure 16 . It can be seen that when
+semantic similarity. Despite the better performance,
+                                                             Dist(C, R) grows larger, the performance of the
+embedding-based metrics are still far from satis-
+                                                             metrics decreases. There is a significant perfor-
+factory. On one hand, the results in the table show
+                                                             mance drop from group 3 to group 4 when the
+that the correlation scores for the embedding-based
+                                                             lexical distance is very large.
+metrics are not high enough. On the other hand,
+                                                                Similarly experiments are conducted for
+embedding-based metrics assign a very high score
+                                                             reference-free metrics. We separate the sentences
+for a candidate if it is the same as the input text.
+                                                             in Twitter-Para into four equal-size groups
+This is an obvious flaw, because it violates the lexi-
+                                                             according to Dist(C, X) and obtain the results
+cal divergence criterion of paraphrasing. Therefore,
+                                                             in Figure 2. Again, the correlation between each
+we can see obvious drawbacks for both ngram-
+                                                             metric and human annotation decreases when
+based and embedding-based metrics.
+                                                                 5
+   In summary, we have two findings from the ex-                   Here Dist is measured by normalized edit distance
+                                                             (NED), which is widely used in retrieving translation mem-
+perimental results: (1) Reference-free metrics out-          ory (Cai et al., 2021; He et al., 2021). Its definition is deferred
+perform reference-based ones on our benchmarks.              to Appendix C .
+                                                                 6
+(2) Most of the popular metrics (especially the                    We can see a counter-intuitive observation that the highest
+                                                             correlation on the subset is lower than the one on the whole set.
+commonly-used BLEU and Rouge) do not align                   This is a reasonable statistical phenomenon called Simpson’s
+well with human annotation.                                  paradox (Wagner, 1982).
+
+                                                          3180
+                                                              Here Dist(G, X) denotes the average lexical
+                                                           distance from the candidates in G to X.
+
+
+
+
+Figure 1: Performance of reference-based metrics sig-      Figure 3: The boundary is the vertical parallel of the
+nificantly degrades as Dist(R, C) becomes large.           ‘reference-input’ line, which separate candidates into
+                                                           two cases. Case I means Dist(R, C) is smaller than
+                                                           Dist(X, C), while Case II means the opposite.
+
+
+
+
+                                                                                Twitter-Para        BQ-Para
+                                                                Metric           I        II        I         II
+                                                                RougeL         0.357    0.191    0.352    0.193
+                                                              RougeL.Free      0.207    0.325    0.319    0.280
+                                                                Rouge1         0.367    0.223    0.362    0.199
+                                                              Rouge1.Free      0.267    0.345    0.308    0.270
+Figure 2: Performance of reference-free metrics signifi-        Rouge2         0.256    0.120    0.366    0.200
+cantly degrades as Dist(X, C) becomes large.                  Rouge2.Free      0.160    0.275    0.283    0.260
+                                                              BERTScore        0.284    0.162    0.404    0.319
+                                                            BERTScore.Free     0.191    0.277    0.400    0.417
+Dist(X, C) gets larger. A significant performance
+drop is observed when the lexical distance is very          ∆(M.F ree, M )     -0.110   +0.132   -0.044   +0.079
+large (see group 4). The above results indicate
+that small lexical distances are important for both        Table 2: The correlation of metrics concerning hu-
+                                                           man annotation on the two parts of Twitter-Para and
+reference-based and reference-free metrics to
+                                                           BQ-Para. ∆(M.F ree, M ) denotes the averaged cor-
+produce high-quality scores.                               relation difference between the reference-free metrics
+                                                           (M.F ree) and the reference-based metrics M per met-
+3.2 Average Distance Hypothesis                            ric. ∆(M.F ree, M ) > 0 indicates the reference-free
+According to the results in the previous subsection,       metric (M.F ree) is better.
+the average distance from a group of candidates to
+R or X has a large effect on the performance of a
+metric on this candidate group. It is reasonable to           To validate the above hypothesis, we divide a
+further guess that lexical distances also affects the      dataset into two parts (part-I and part-II) according
+performance comparison between reference-based             to whether Dist(C, R) > Dist(X, C) or not, as
+and reference-free metrics.                                shown in Figure 3. Then we compare the perfor-
+   Therefore we make the following average dis-            mance of reference-free and reference-based met-
+tance hypothesis:                                          rics on the two parts of data. The performance of
+   For a group of candidates G, a reference-based          reference-free and reference-based metrics on such
+metric outperforms its reference-free counterpart          cases are listed in Table 2. It is clearly shown that
+on G if Dist(G, R) is significantly larger than            reference-based metrics enjoy better performance
+Dist(G, X). Similarly, the reference-free ver-             on part-I, whereas reference-free metrics perform
+sion is better if Dist(G, X) is greatly larger than        better on part-II. Such results do verify our average
+Dist(G, R).                                                distance hypothesis.
+                                                       3181
+3.3 Why do Reference-Free Metrics Perform                     Applying attribution analysis to our scenario,
+    Better on our Benchmarks?                              we construct a subset S = {(X, Cj , Ck )}, where
+By employing the average distance hypothesis, we           (Cj , Ck ) is a paraphrase candidate pair for an input
+explain why reference-free metrics have higher per-        sentence X, such that the difference between Cj
+formance on our datasets. We calculate the propor-         and Ck on one criterion (Sim or Div) is significant
+tion of candidates in Case I and Case II (referring        but the difference on the other criterion is close to
+to Figure 3) on Para-Twitter and BQ-Twitter. The           zero. As a result, on such a subset S, the difference
+results are presented in Table 3. It is shown that         of human score between Cj and Ck is mainly at-
+there is a larger fraction of Case-II candidates than      tributed by the interested criterion. Then we can
+Case-I on each dataset. Therefore, according to            measure the correlation between human scores and
+the average distance hypothesis, it is reasonable to       a metric in the specific criterion.
+have the observation that reference-free metrics are
+                                                                               Twitter-Para       BQ-Para
+often better than their reference-based counterparts
+on both datasets.                                                              Ssim    Base      Ssim     Base
+                                                                    #num       583     9158      200     5156
+                     Twitter-Para        BQ-Para                      ρ       0.805    0.345    0.629    0.394
+
+     Metric           I        II        I         II
+                                                           Table 4: Pearson correlation of ∆S and ∆h on Ssim
+∆(M.F ree, M )     -0.110   +0.132    -0.044   +0.079      compared with that on paraphrase pairs filtered by only
+  Proportion       46.4%    53.6%     15.7%    84.3%       Eq.(1) only (Base). The results also demonstrate the
+                                                           necessity of the constraint Eq.(2).
+Table 3: The proportion of Case I and Case II can-
+didates on Twitter-Para and BQ-Para. A positive              Since there are no ground truth measures for
+∆(M.F ree, M ) means reference-free metrics are better,    Sim and Div, we use normalized edit distance
+whereas a negative value indicates that reference-based    (NED) and SimCSE (Gao et al., 2021b) as the sur-
+metrics have better performance.                           rogate ground truth of Div and Sim respectively.
+                                                           They are chosen for two reasons. First, they are
+                                                           widely used and proven to be good for measur-
+4   Decoupling Semantic Similarity and                     ing Div and Sim,. Second, they are not used as
+    Lexical Divergence                                     the metrics for paraphrase evaluation in this paper.
+In this section, we investigate why most metrics do        Therefore, the potential unfairness is reduced.7
+not align well with human annotation.                      4.2    Performance in Capturing Sim
+4.1 Attribution Analysis for Disentanglement               Formally, suppose the subset Ssim denotes all
+                                                           (X, Cj , Ck ) satisfying the following constraints:
+As illustrated earlier, a good paraphrase typically
+obeys two criteria: semantic similarity (Sim) and                  |Dist(X, Cj ) − Dist(X, Ck )| ≤ η1
+lexical divergence (Div). To seek the reasons be-                                                                     (1)
+                                                                    |Sim(X, Cj ) − Sim(X, Ck )| ≥ η2
+hind the low performance of the metrics, we may
+need to explore how well these metrics perform in          where Dist is a distance function for calculating
+terms of each criterion. However, only one human           Div, η1 is set as 0.05 and η2 is 0.15. 8
+score is available for a candidate on each dataset.          In addition, we define two quantities for each
+The score is about the overall paraphrasing qual-          tuple (X, Cj , Ck ) from Ssim as follows:
+ity rather than those for a single criterion (either
+semantic similarity or lexical divergence).                        ∆S = Sim(X, Cj ) − Sim(X, Ck )                     (2)
+   In this section, we propose an approach to de-                  ∆h = h(X, Cj ) − h(X, Ck )                         (3)
+couple the performance of the metrics in terms of
+                                                               7
+each criterion. This proposed approach is inspired               For example, if we use BERTScore to compute Sim, the
+                                                           statistics on S may be biased to BERTScore and thus becomes
+by attribution analysis (Anderson Jr et al., 1976;         unfair for other metrics.
+Ajzen and Fishbein, 1975) and its key idea is to               8
+                                                                 Intuitively, the disentanglement effect would be better
+analyze the attribution of one component (or di-           if η1 is more close to zero and η2 is much larger. However,
+                                                           this leads to the limited size of Ssim due to the contradictory
+mension) while controlling the attributions from           between Sim and Div, and hence the statistical correlation
+other components (or dimensions).                          on Ssim is not significant.
+
+                                                        3182
+         Metric            Twitter-Para      BQ-Para        higher distance scores does not guarantee better
+                                                            paraphrasing. This fact is in line with previous
+   BLEU-4.Free                 0.067          0.372         findings (Bhagat and Hovy, 2013). Let’s explain
+   Rouge-1.Free                0.574          0.430         by the examples in Table 6. It is reasonable for
+   Rouge-2.Free                0.400          0.350         candidate C1 to get a low human annotation score
+   Rouge-L.Free                0.481          0.388         due to its small lexical distance to the input X.
+   METEOR.Free                 0.499            -           Though C3 has a larger distance to X than C2 , they
+ BERTScore(B).Free             0.785          0.576         are assigned the same annotation score, possibly
+  BARTScore.Free               0.797          0.552         because both C2 and C3 are good enough in terms
+       Sim                     0.805          0.629         of Div from the viewpoint of human annotators.
+                                                            Such results show that when the distance is large
+Table 5: Pearson correlation of ∆M and ∆h on Ssim ,         (i.e., beyond a threshold), Div does not correlate
+the ‘semantic-promoted data’. This is an example to
+                                                            well with human score h.
+show that paraphrase quality does not increase as lexical
+divergenceincreases.
+                                                               Type                    Text               Dist    h
+                                                                X     NLP is a potential research field       -    -
+where h() refers to the human score. Then we mea-
+                                                               C1     NLP is a promising research field    0.21   0.4
+sure the correlation between ∆S and ∆h on Ssim ,               C2     NLP is a promising study area        0.53   1.0
+and the results are shown in Table 4. It can be seen           C3     The NLP field has high potential     0.79   1.0
+that the correlation is much higher on Ssim com-
+pared with that on all paraphrase pairs, indicating         Table 6: X and C refer to the input and candidate. This
+good disentanglement on Ssim . As Ssim is proper to         example shows that paraphrase quality annotated by
+                                                            human (h) does not always increase as the lexical diver-
+demonstrate how well a metric captures semantic
+                                                            gence (Dist) increases.
+similarity, we call it semantic-promoted data.
+  To investigate how well existing metrics capture
+semantic similarity, we add an extra definition:               We modify our decoupling strategy by further
+                                                            dividing Sdiv into two parts according to a distance
+         ∆M = M (X, Cj ) − M (X, Ck )                 (4)   threshold. We define d as follows:
+
+where M is a reference-free metric. Then we mea-               d(j, k) = min(Dist(X, Cj ), Dist(X, Ck )) (6)
+sure the correlation between ∆M and ∆h on the
+semantic-promoted data, and get the results in Ta-
+                                                            where d(j, k) represents the minimum Dist score
+ble 5. The results suggest that the embedding-based
+                                                            in (X, Cj , Ck ). We use 0.35 as the threshold to
+metrics (i.e., BERTScore.Free) significantly out-
+                                                            split Sdiv , with Sdiv1 containing all the tuples satis-
+perform word-overlap metrics (i.e., BLEU.Free)
+                                                            fying d(j, k) <= 0.35, and Sdiv2 containing other
+in capturing semantic similarity. Overall, the re-
+                                                            tuples. The Pearson correlation of ∆D and ∆h on
+sults show that some metrics perform pretty well
+                                                            the two subsets are listed in Table 7. According
+in capturing semantic similarity.
+                                                            to the results, the correlation is high on Sdiv1 but
+4.3 Performance in Capturing Div                            almost zero on Sdiv2 . This is consistent with our in-
+                                                            tuition that candidates with larger Div scores tend
+Similarly, to analyze the ability of metrics in captur-
+                                                            to have higher quality when the distances are under
+ing Div, we exchange Dist with Sim in Eq 1 and
+                                                            a threshold. However, increasing Div scores does
+obtain a subset of tuples named Sdiv (η1 = 0.05
+                                                            not improve quality when the distances exceed a
+and η2 = 0.10). In this case, the principal attribu-
+                                                            threshold.
+tion on Sdiv is lexical divergence. In addition, we
+define ∆D as follows:
+                                                                                Twitter-Para        BQ-Para
+
+       ∆D = Dist(X, Cj ) − Dist(X, Ck )               (5)                      Sdiv1      Sdiv2   Sdiv1   Sdiv2
+                                                                      #num      192       3876     290    6217
+Then we conduct analyses on Sdiv to examine the                         ρ      0.635      0.021   0.655   0.025
+effect of disentanglement for lexical divergence.
+It is interesting that the correlation between ∆D           Table 7: Pearson correlation of ∆D and ∆h on two
+and ∆h on Sdiv is almost zero, which indicates that         partitions of Sdiv controlled by a threshold (0.35).
+
+                                                        3183
+   The correlation between ∆M and ∆h on Sdiv1                            Metric
+                                                                                          Twitter-Para          BQ-Para
+are shown in Table 8. It is shown that the correla-                                    Pearson   Spearman   Pearson   Spearman
+tion scores for all the metrics (except for the Dist                 BERTScore(B)       0.470     0.468      0.332     0.322
+function itself) are negative, which means the met-                  BERTScore(R)       0.368     0.358      0.387     0.376
+                                                                      BARTScore         0.311     0.306      0.260     0.246
+rics tend to have opposite judgments with human                       iBLEU(0.2)        0.013     0.033      0.155     0.139
+annotators about the paraphrasing quality for the                  BERTScore(B).Free    0.491     0.488      0.397     0.392
+candidates in Sdiv1 .                                              BERT-iBLEU(B,4)      0.488     0.485      0.393     0.383
+                                                                       ParaScore        0.522     0.523      0.492     0.489
+                                                                     ParaScore.Free     0.492     0.489      0.398     0.393
+          Metric               Twitter-Para       BQ-Para
+                                                                                         Twitter(Extend)    BQ-Para(Extend)
+                                                                         Metric
+      BLEU-4.Free                  -0.197          -0.075                              Pearson   Spearman   Pearson   Spearman
+      Rouge-1.Free                 -0.385          -0.334            BERTScore(B)       0.427     0.432      0.248     0.267
+      Rouge-2.Free                 -0.377          -0.308            BERTScore(R)       0.334     0.329      0.299     0.317
+                                                                      BARTScore         0.280     0.276      0.199     0.206
+      Rouge-L.Free                 -0.426          -0.514             iBLEU(0.2)        0.011     0.032      0.129     0.121
+      METEOR.Free                  -0.233             -            BERTScore(B).Free    0.316     0.419      0.230     0.312
+    BERTScore(B).Free              -0.424          -0.347          BERT-iBLEU(B,4)      0.327     0.416      0.221     0.303
+                                                                       ParaScore        0.527     0.530      0.510     0.442
+     BARTScore.Free                -0.187          -0.263            ParaScore.Free     0.496     0.495      0.487     0.428
+         NED                       0.635           0.655
+                                                                   Table 9: The Pearson (Pr.) and Spearman (Spr.) cor-
+Table 8: Pearson correlation of ∆M and ∆h on Sdiv1 .               relations on two benchmarks. Specifically, we high-
+                                                                   light the best performance with Bold numbers. BERT-
+                                                                   iBLEU(B,4) means the encoder is BERT and β is 4.
+                                                                   iBLEU(0.2) indicates α is set as 0.2.
+5     New Metric: ParaScore
+5.1 ParaScore                                                      is natural to extend ParaScore to its reference-free
+Inspired by previous experiments and analyses, we                  version ParaScore.Free by removing R as follows:
+propose a new metric named ParaScore, as below,
+                                                                   ParaScore.Free = Sim(X, C) + ω · DS(X, C).
+    ParaScore = max(Sim(X, C), Sim(R, C))+
+                                      ω · DS(X, C) (7)             5.2   Experimental Results
+                                                                   Benchmarks and baselines Experiments are
+where ω is a hyper-parameter in our experiments.                   conducted on four datasets: Twitter-Para, BQ-Para,
+   Specifically, there are two functions in our de-                and the extended version of them. The extended
+sign. The first is max(Sim(X, C), Sim(R, C)),                      version of each dataset is built by adding 20% of the
+motivated by the analysis in §3.2. The second is                   input sentences as candidates. They are called Twit-
+the sectional function in DS for modeling lexical                  ter(Extend) and BQ(Extend) respectively. Since
+divergence, motivated by the analyses in §4.3:                     the newly added candidates are input sentences, ac-
+                                                                  cording to the requirements of paraphrasing, their
+                             γ      d>γ                            annotation scores are 0. The goal of adding the
+    DS(X, C) =                                              (8)
+                        d · γ+1
+                             γ  − 1 0 ≤d≤γ                         extended version of the datasets is to test the ro-
+                                                                   bustness of different metrics on various data dis-
+where γ is a hyper-parameter, d=Dist(X, C),                        tributions. In addition to the baselines in previ-
+which can be any proper distance metric. In our                    ous sections, we add two more baselines: BERT-
+experiments, Sim and Div are respectively instan-                  iBLEU (Niu et al., 2021) and iBLEU (Siddique
+tiated by BERTScore and NED 9 , and γ is fixed as                  et al., 2020; Liu et al., 2020), whose details are
+0.35.                                                              listed in Appendix D.
+   ParaScore defined in Eq. (7) involves the refer-
+ence R and thus it is a reference-based metric. It                 Performance comparison The performance of
+                                                                   each metric on the four datasets are listed in Ta-
+    9
+      Note that there may be other advanced metrics to instanti-   ble 9. Several observations can be made. First of
+ate Sim (e.g., SimCSE) and other heuristic combination (e.g.,
+weighted geometric mean) methods, which we leave as future         all, ParaScore performs significantly better than all
+work.                                                              the other metrics on all the datasets. It is also shown
+                                                               3184
+that ParaScore is much more robust than other                 the extended version of both benchmarks allevi-
+metrics. Second, on both Twitter-Para and BQ-                 ates such a drawback to some extent, it introduces
+Para, BERT-iBLEU performs worse than vanilla                  divergence into both datasets in a toy manner by
+BERTScore. Note that BERT-iBLEU (Niu et al.,                  copying the inputs rather than in a natural manner.
+2021) also considers lexical divergence, and it ap-           It would be important to build a better benchmark
+plies a harmonic weight mean of BERTScore (for                for paraphrase evaluation in the future.
+semantic similarity) and -BLEU.Free (for lexical
+divergence). However, according to results in Ta-             6   Related Work
+ble 9, it is only comparable to BERTScore.Free
+or even worse. This further indicates that 1) the             Automatic evaluation on structured outputs is crit-
+weighted harmonic mean formation is sub-optimal,              ical for structured prediction tasks in NLP such
+2) the sectional threshold is important as discussed          as machine translation, dialogue generation, sum-
+in §4.3, making the performance comparable to                 marization generation, and paraphrase generation.
+BERTScore.Free in most cases, as shown in Ap-                 There are many in-depth studies on automatic eval-
+pendix E.                                                     uation for machine translation (Papineni et al.,
+                                                              2002; Banerjee and Lavie, 2005; Xiang et al., 2022;
+                       Twitter(Extend)   BQ-Para(Extend)      Freitag et al., 2021), dialogue generation (Shen
+      Metric
+                        Pr.     Spr.      Pr.     Spr.        et al., 2018; Zhang et al., 2019; Sellam et al., 2020;
+                                                              Xiang et al., 2021; Chan et al., 2021; Gao et al.,
+     ParaScore         0.527   0.530     0.510    0.442
+ParaScore w/o thresh   0.358   0.450     0.266    0.333       2021a; Chen et al., 2021), and summarization gen-
+ ParaScore w/o max     0.496   0.495     0.487    0.428       eration (Lin, 2004; Zhao et al., 2019; Chen et al.,
+ ParaScore w/o DS      0.349   0.450     0.249    0.326       2021), but little progress has been made on auto-
+                                                              matic evaluation for paraphrase generation. Most
+Table 10: Ablation study on the ParaScore. ParaScore          previous works conduct paraphrase evaluation by
+w/o thresh means removing the sectional formation de-
+                                                              the reference-based MT metrics from the similar
+fined in Eq 8. ParaScore w/o DS means removing the
+lexical divergencescore.                                      tasks such as machine translation (Bannard and
+                                                              Callison-Burch, 2005; Callison-Burch, 2008; Cohn
+                                                              et al., 2008; Kumar et al., 2020; Goyal and Durrett,
+Ablation study We study of effect of three fac-               2020; Sun et al., 2021; Huang and Chang, 2021).
+tors of ParaScore: the max function, the DS func-             However, paraphrase evaluation is different from
+tion for divergence, and the threshold mechanism              these tasks: the paraphrase should possess lexical
+in Equ (8). The results are listed in Table 10. By            or syntactic differences toward the input sentence,
+comparing ParaScore with ‘ParaScore w/o DS’,                  which is not emphasized in these tasks.
+we can see that ParaScore significantly degrades
+                                                                 Generally, the metrics in paraphrase evaluation
+when removing DS or its sectional version, which
+                                                              can be divided into two kinds: reference-free and
+confirms the effectiveness of DS and the sectional
+                                                              reference-based metric. Most reference-based met-
+function for DS. These findings demonstrate that
+                                                              rics include BLEU (Papineni et al., 2002), Rouge
+a sectional function for Div is beneficial for para-
+                                                              (Lin, 2004), and METEOR (Banerjee and Lavie,
+phrase evaluation. According to the results, all of
+                                                              2005). In addition, the reference-free of these met-
+the above listed factors are essential for the effec-
+                                                              rics have also been used: Self-BLEU (Shu et al.,
+tiveness of ParaScore.
+                                                              2019) measures the BLEU score between the gener-
+Discussion According to Table 8, we can observe               ated paraphrase and input sentence. Moreover, the
+that existing metrics do not well consider the lex-           iBLEU (Choshen and Abend, 2018) score penalizes
+ical divergence, including BERTScore.Free. On                 repeating the input sentence in the generated para-
+the two original benchmarks, as shown in Table 9,             phrase. BERT-iBLEU (Zhou and Bhat, 2021) takes
+BERTScore.Free is still competitive with ParaS-               the weighted harmonic mean of the BERTscore
+core.Free, which explicitly models lexical diver-             (Zhang et al., 2019) and one minus self-BLEU.
+gence. This fact seems to disagree with the human             Previous works commonly utilize reference-based
+evaluation guideline that lexical divergence is also          metrics in evaluation, in this paper, we also pay
+important. Therefore, these results may reveal a po-          attention to the overlooked reference-free metrics.
+tential drawback in the original benchmarks: They                The difference between the existing works and
+overlook the role of lexical divergence. Although             our work is obvious. Existing works mainly em-
+                                                           3185
+ploy these metrics to evaluate the paraphrases gen-     References
+erated from a model. However, the reliability of        Abdalghani Abujabal, Rishiraj Saha Roy, Mohamed
+existing paraphrase metrics has not been evaluated        Yahya, and Gerhard Weikum. 2019. Comqa: A
+comprehensively. Thus, we prepare two paraphrase          community-sourced dataset for complex factoid ques-
+evaluation benchmarks (Chinese and English) and           tion answering with paraphrase clusters. In Proceed-
+                                                          ings of the 2019 Conference of the North American
+conduct comprehensive experiments to compare ex-          Chapter of the Association for Computational Lin-
+isting metrics’ performance on these benchmarks.          guistics: Human Language Technologies, Volume 1
+In particular, based on the empirical findings, this      (Long and Short Papers), pages 307–317.
+paper proposes a new framework for paraphrase
+                                                        Icek Ajzen and Martin Fishbein. 1975. A bayesian anal-
+evaluation.                                                ysis of attribution processes. Psychological bulletin,
+                                                           82(2):261.
+7   Conclusion
+                                                        W Thomas Anderson Jr, Eli P Cox III, and David G
+This paper first reviews the reliability of existing     Fulcher. 1976. Bank selection decisions and mar-
+metrics for paraphrasing evaluation by investigat-       ket segmentation: Determinant attribute analysis
+ing how well they correlate with human judgment.         reveals convenience-and sevice-oriented bank cus-
+Then, we find two interesting findings and further       tomers. Journal of marketing, 40(1):40–45.
+ask two questions behind them that are overlooked       Marianna Apidianaki, Guillaume Wisniewski, Anne Co-
+by the community: (1) why do reference-free met-          cos, and Chris Callison-Burch. 2018. Automated
+rics outperform reference-based ones? (2) what            paraphrase lattice creation for hyter machine trans-
+is the limitation of existing metrics? We deliver         lation evaluation. In Proceedings of the 2018 Con-
+                                                          ference of the North American Chapter of the Asso-
+detailed analyses of such two questions and present       ciation for Computational Linguistics: Human Lan-
+the explanation by disentangling paraphrase quality.      guage Technologies, Volume 2 (Short Papers), pages
+Based on our analyses, finally, we propose ParaS-        480–485.
+core (with both reference-based and reference-free
+                                                        Satanjeev Banerjee and Alon Lavie. 2005. Meteor: An
+implementations) for paraphrase evaluation, and           automatic metric for mt evaluation with improved cor-
+its effectiveness is validated through comprehen-         relation with human judgments. In Proceedings of
+sive experiments. In addition, we call for build-         the acl workshop on intrinsic and extrinsic evaluation
+ing better benchmarks which can faithfully reflect        measures for machine translation and/or summariza-
+                                                          tion, pages 65–72.
+the importance of lexical divergence in paraphrase
+evaluation; we hope it will shed light on the future    Colin Bannard and Chris Callison-Burch. 2005. Para-
+direction.                                                phrasing with bilingual parallel corpora. In Proceed-
+                                                          ings of the 43rd Annual Meeting of the Association
+Limitation                                                for Computational Linguistics (ACL’05), pages 597–
+                                                          604.
+One limitation in this paper is that it does not pro-
+                                                        Rahul Bhagat and Eduard Hovy. 2013. What is a para-
+vide a perfect benchmark which remarkably reflects        phrase? Computational Linguistics, 39(3):463–472.
+the importance of lexical divergence in a natural
+way rather than the heuristic way used in the ex-       Deng Cai, Yan Wang, Huayang Li, Wai Lam, and
+periments. Creating such a benchmark would be             Lemao Liu. 2021. Neural machine translation with
+                                                          monolingual translation memory. In Proceedings
+important for future studies on paraphrase evalua-        of the 59th Annual Meeting of the Association for
+tion. It is also interesting to examine the potential     Computational Linguistics and the 11th International
+benefits of the proposed ParaScore on such a bench-       Joint Conference on Natural Language Processing
+mark.                                                     (Volume 1: Long Papers), pages 7307–7318.
+
+                                                        Chris Callison-Burch. 2008. Syntactic constraints on
+Ethical Considerations                                    paraphrases extracted from parallel corpora. In Pro-
+                                                          ceedings of the 2008 Conference on Empirical Meth-
+The datasets used in this paper will not pose ethi-
+                                                          ods in Natural Language Processing, pages 196–205.
+cal problems. For the Twitter-Para dataset, it is a
+publicly available dataset. For the BQ-Para dataset,    Ruisheng Cao, Su Zhu, Chenyu Yang, Chen Liu, Rao
+its inputs are from the public dataset BQ and we          Ma, Yanbin Zhao, Lu Chen, and Kai Yu. 2020. Un-
+                                                          supervised dual paraphrasing for two-stage semantic
+recruited five annotators to manually annotate the        parsing. In Proceedings of the 58th Annual Meet-
+quality of paraphrases with the proper pay.               ing of the Association for Computational Linguistics,
+                                                          pages 6806–6817.
+
+                                                    3186
+Zhangming Chan, Lemao Liu, Juntao Li, Haisong              Markus Freitag, Ricardo Rei, Nitika Mathur, Chi-kiu Lo,
+  Zhang, Dongyan Zhao, Shuming Shi, and Rui Yan.             Craig Stewart, George Foster, Alon Lavie, and Ondřej
+  2021. Enhancing the open-domain dialogue evalua-           Bojar. 2021. Results of the WMT21 metrics shared
+  tion in latent space. In Findings of the Association       task: Evaluating metrics with expert-based human
+  for Computational Linguistics: ACL-IJCNLP 2021.            evaluations on TED and news domain. In Proceed-
+                                                             ings of the Sixth Conference on Machine Translation.
+David Chen and William B Dolan. 2011. Collecting
+  highly parallel data for paraphrase evaluation. In       Wee Chung Gan and Hwee Tou Ng. 2019. Improv-
+  Proceedings of the 49th annual meeting of the associ-     ing the robustness of question answering systems to
+  ation for computational linguistics: human language       question paraphrasing. In Proceedings of the 57th
+  technologies, pages 190–200.                              Annual Meeting of the Association for Computational
+                                                            Linguistics, pages 6065–6075.
+Jing Chen, Qingcai Chen, Xin Liu, Haijun Yang, Daohe
+   Lu, and Buzhou Tang. 2018. The bq corpus: A large-      Jun Gao, Wei Bi, Ruifeng Xu, and Shuming Shi. 2021a.
+   scale domain-specific chinese corpus for sentence         Ream: An enhancement approach to reference-based
+   semantic equivalence identification. In Proceedings       evaluation metrics for open-domain dialog genera-
+   of the 2018 conference on empirical methods in natu-      tion. In Proceedings of the 59th Annual Meeting of
+   ral language processing, pages 4946–4951.                 the Association for Computational Linguistics: Find-
+                                                             ings.
+Wang Chen, Piji Li, and Irwin King. 2021. A training-      Tianyu Gao, Xingcheng Yao, and Danqi Chen. 2021b.
+ free and reference-free summarization evaluation            Simcse: Simple contrastive learning of sentence em-
+ metric via centrality-weighted relevance and self-          beddings. In Proceedings of the 2021 Conference on
+ referenced redundancy. In Proceedings of the 59th           Empirical Methods in Natural Language Processing,
+ Annual Meeting of the Association for Computational         pages 6894–6910.
+ Linguistics.
+                                                           Lila R Gleitman and Henry Gleitman. 1970. Phrase and
+Leshem Choshen and Omri Abend. 2018. Automatic                paraphrase: Some innovative uses of language.
+  metric validation for grammatical error correction.
+  In Proceedings of the 56th Annual Meeting of the         Tanya Goyal and Greg Durrett. 2020. Neural syntactic
+  Association for Computational Linguistics (Volume          preordering for controlled paraphrase generation. In
+  1: Long Papers), pages 1372–1382.                          Proceedings of the 58th Annual Meeting of the Associ-
+                                                             ation for Computational Linguistics, pages 238–252.
+Trevor Cohn, Chris Callison-Burch, and Mirella Lapata.
+  2008. Constructing corpora for the development and       Qiuxiang He, Guoping Huang, Qu Cui, Li Li, and
+  evaluation of paraphrase systems. Computational            Lemao Liu. 2021. Fast and accurate neural machine
+  Linguistics, 34(4):597–614.                                translation with translation memory. In Proceedings
+                                                             of the 59th Annual Meeting of the Association for
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and                Computational Linguistics and the 11th International
+   Kristina Toutanova. 2019. Bert: Pre-training of deep      Joint Conference on Natural Language Processing
+   bidirectional transformers for language understand-       (Volume 1: Long Papers), pages 3170–3180.
+   ing. In Proceedings of the 2019 Conference of the
+  North American Chapter of the Association for Com-       Chaitra Hegde and Shrikumar Patil. 2020. Unsuper-
+   putational Linguistics: Human Language Technolo-          vised paraphrase generation using pre-trained lan-
+   gies, Volume 1 (Long and Short Papers), pages 4171–       guage models. arXiv preprint arXiv:2006.05477.
+  4186.                                                    Jonathan Herzig and Jonathan Berant. 2019. Don’t para-
+                                                             phrase, detect! rapid and effective data collection for
+Li Dong, Jonathan Mallinson, Siva Reddy, and Mirella         semantic parsing. In Proceedings of the 2019 Confer-
+   Lapata. 2017. Learning to paraphrase for question an-     ence on Empirical Methods in Natural Language Pro-
+   swering. In Proceedings of the 2017 Conference on         cessing and the 9th International Joint Conference
+   Empirical Methods in Natural Language Processing,         on Natural Language Processing (EMNLP-IJCNLP),
+   pages 875–886.                                            pages 3810–3820.
+Steven Y Feng, Varun Gangal, Jason Wei, Sarath Chan-       Kuan-Hao Huang and Kai-Wei Chang. 2021. Gener-
+   dar, Soroush Vosoughi, Teruko Mitamura, and Ed-           ating syntactically controlled paraphrases without
+   uard Hovy. 2021. A survey of data augmentation            using annotated parallel pairs. In Proceedings of the
+   approaches for nlp. In Findings of the Association        16th Conference of the European Chapter of the Asso-
+   for Computational Linguistics: ACL-IJCNLP 2021,           ciation for Computational Linguistics: Main Volume,
+   pages 968–988.                                            pages 1022–1033.
+Markus Freitag, David Grangier, and Isaac Caswell.         Tomoyuki Kajiwara. 2019. Negative lexically con-
+ 2020. Bleu might be guilty but references are not           strained decoding for paraphrase generation. In Pro-
+ innocent. In Proceedings of the 2020 Conference on          ceedings of the 57th Annual Meeting of the Asso-
+ Empirical Methods in Natural Language Processing            ciation for Computational Linguistics, pages 6047–
+ (EMNLP), pages 61–71.                                       6052.
+
+                                                       3187
+Ashutosh Kumar, Kabir Ahuja, Raghuram Vadapalli,            Thibault Sellam, Dipanjan Das, and Ankur P Parikh.
+  and Partha Talukdar. 2020. Syntax-guided controlled         2020. Bleurt: Learning robust metrics for text gener-
+  generation of paraphrases. Transactions of the Asso-        ation. ACL.
+  ciation for Computational Linguistics, 8:330–345.
+                                                            Xiaoyu Shen, Hui Su, Wenjie Li, and Dietrich Klakow.
+Ashutosh Kumar, Satwik Bhattamishra, Manik Bhan-              2018. Nexus network: Connecting the preceding and
+  dari, and Partha Talukdar. 2019. Submodular                 the following in dialogue generation. In Proceedings
+  optimization-based diverse paraphrasing and its ef-         of the 2018 Conference on Empirical Methods in
+  fectiveness in data augmentation. In Proceedings of         Natural Language Processing, pages 4316–4327.
+  the 2019 Conference of the North American Chap-
+  ter of the Association for Computational Linguistics:     Shuming Shi, Enbo Zhao, Duyu Tang, Yan Wang, Piji
+  Human Language Technologies, Volume 1 (Long and             Li, Wei Bi, Haiyun Jiang, Guoping Huang, Leyang
+  Short Papers), pages 3609–3619.                             Cui, Xinting Huang, et al. 2022. Effidit: Your ai
+Wuwei Lan and Wei Xu. 2018. Neural network models             writing assistant. arXiv preprint arXiv:2208.01815.
+ for paraphrase identification, semantic textual similar-
+ ity, natural language inference, and question answer-      Raphael Shu, Hideki Nakayama, and Kyunghyun Cho.
+ ing. In Proceedings of the 27th International Con-           2019. Generating diverse translations with sentence
+ ference on Computational Linguistics, pages 3890–            codes. In Proceedings of the 57th Annual Meeting of
+ 3902.                                                        the Association for Computational Linguistics, pages
+                                                              1823–1827.
+Chin-Yew Lin. 2004. Rouge: A package for automatic
+  evaluation of summaries. In Text summarization            AB Siddique, Samet Oymak, and Vagelis Hristidis.
+  branches out, pages 74–81.                                  2020. Unsupervised paraphrasing via deep reinforce-
+                                                              ment learning. In Proceedings of the 26th ACM
+Xianggen Liu, Lili Mou, Fandong Meng, Hao Zhou,              SIGKDD International Conference on Knowledge
+  Jie Zhou, and Sen Song. 2020. Unsupervised para-           Discovery & Data Mining, pages 1800–1809.
+  phrasing by simulated annealing. In Proceedings
+  of the 58th Annual Meeting of the Association for         Jiao Sun, Xuezhe Ma, and Nanyun Peng. 2021. Ae-
+  Computational Linguistics, pages 302–312.                    sop: Paraphrase generation with adaptive syntactic
+                                                               control. In Proceedings of the 2021 Conference on
+Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Man-
+                                                               Empirical Methods in Natural Language Processing,
+  dar Joshi, Danqi Chen, Omer Levy, Mike Lewis,
+                                                               pages 5176–5189.
+  Luke Zettlemoyer, and Veselin Stoyanov. 2019.
+  Roberta: A robustly optimized bert pretraining ap-
+                                                            Clifford H Wagner. 1982. Simpson’s paradox in real
+  proach. arXiv preprint arXiv:1907.11692.
+                                                              life. The American Statistician, 36(1):46–48.
+Nitin Madnani, Joel Tetreault, and Martin Chodorow.
+  2012. Re-examining machine translation metrics            Shan Wu, Bo Chen, Chunlei Xin, Xianpei Han, Le Sun,
+  for paraphrase identification. In Proceedings of the        Weipeng Zhang, Jiansong Chen, Fan Yang, and Xun-
+  2012 conference of the north american chapter of the        liang Cai. 2021. From paraphrasing to semantic pars-
+  association for computational linguistics: Human            ing: Unsupervised semantic parsing via synchronous
+  language technologies, pages 182–190.                       semantic decoding. In Proceedings of the 59th An-
+                                                              nual Meeting of the Association for Computational
+George A Miller. 1995. Wordnet: a lexical database for        Linguistics and the 11th International Joint Confer-
+  english. Communications of the ACM, 38(11):39–41.           ence on Natural Language Processing (Volume 1:
+                                                              Long Papers), pages 5110–5121.
+Tong Niu, Semih Yavuz, Yingbo Zhou, Nitish Shirish
+  Keskar, Huan Wang, and Caiming Xiong. 2021. Un-           Jiannan Xiang, Huayang Li, Yahui Liu, Lemao Liu,
+  supervised paraphrasing with pretrained language             Guoping Huang, Defu Lian, and Shuming Shi. 2022.
+  models. In Proceedings of the 2021 Conference on             Investigating data variance in evaluations of auto-
+  Empirical Methods in Natural Language Processing,            matic machine translation metrics. In Findings of
+  pages 5136–5150.                                             the Association for Computational Linguistics: ACL
+Kishore Papineni, Salim Roukos, Todd Ward, and Wei-            2022.
+  Jing Zhu. 2002. Bleu: a method for automatic evalu-
+  ation of machine translation. In Proceedings of the       Jiannan Xiang, Yahui Liu, Deng Cai, Huayang Li, Defu
+  40th annual meeting of the Association for Computa-          Lian, and Lemao Liu. 2021. Assessing dialogue
+  tional Linguistics, pages 311–318.                           systems with distribution distances. In Proceedings
+                                                               of the 59th Annual Meeting of the Association for
+Ricardo Rei, Ana C Farinha, Chrysoula Zerva, Daan              Computational Linguistics: Findings.
+  van Stigt, Craig Stewart, Pedro Ramos, Taisiya
+  Glushkova, André FT Martins, and Alon Lavie. 2021.        Wei Xu, Chris Callison-Burch, and William B Dolan.
+  Are references really needed? unbabel-ist 2021 sub-        2015. Semeval-2015 task 1: Paraphrase and seman-
+  mission for the metrics shared task. In Proceedings of     tic similarity in twitter (pit). In Proceedings of the
+  the Sixth Conference on Machine Translation, pages         9th international workshop on semantic evaluation
+  1030–1040.                                                 (SemEval 2015), pages 1–11.
+
+                                                        3188
+Wei Xu, Alan Ritter, Chris Callison-Burch, William B        hire professional annotators to provide a score be-
+ Dolan, and Yangfeng Ji. 2014. Extracting lexically         tween 0 − 1.0 to reflect its paraphrase quality. The
+ divergent paraphrases from twitter. Transactions of
+                                                            basic statistics of BQ-Para are listed in Table 12.
+ the Association for Computational Linguistics, 2:435–
+ 448.
+                                                            #input      #candidate        #reference       avg candidate
+Weizhe Yuan, Graham Neubig, and Pengfei Liu. 2021.
+ Bartscore: Evaluating generated text as text gener-            550         5550              550                 10
+ ation. Advances in Neural Information Processing
+ Systems, 34.                                               Table 12: The statistics of BQ-Para. There are 550 input
+                                                            sentences and each input sentence corresponds to one
+Tianyi Zhang, Varsha Kishore, Felix Wu, Kilian Q Wein-      standard reference. Besides, there are 5550 paraphrase
+   berger, and Yoav Artzi. 2019. Bertscore: Evaluating      candidates totally, and each input sentence owns 10
+   text generation with bert. ICLR.
+                                                            paraphrase candidates averagely.
+Wei Zhao, Maxime Peyrard, Fei Liu, Yang Gao, Chris-
+  tian M Meyer, and Steffen Eger. 2019. Moverscore:
+ Text generation evaluating with contextualized em-         C     Definition of normalized edit distance
+  beddings and earth mover distance. arXiv preprint
+  arXiv:1909.02622.                                         Given two sentences x and xi , the definition of
+                                                            normalized edit score is defined as follows:
+Jianing Zhou and Suma Bhat. 2021. Paraphrase genera-
+   tion: A survey of the state of the art. In Proceedings
+                                                                                               
+                                                                                    dist x, xi
+   of the 2021 Conference on Empirical Methods in                       N ED =                           (9)
+   Natural Language Processing, pages 5075–5086.                                   max (|x|, |xi |)
+
+A     Details of Twitter-Para                               where |x| is the length of sentence x.
+
+Our Twitter-Para is a pre-processed dataset based           D     Definition of BERT-iBLEU and iBLEU
+on (Xu et al., 2014, 2015). In the original dataset
+                                                            BERT-iBLEU is defined as follows:
+(Xu et al., 2014, 2015), there are some input sen-
+tences that have no corresponding references, so we             BERT-iBLEU =
+                                                                                               β + 1.0
+                                                                               β · BERTScore−1 + 1.0 · (1 − SelfBLEU)−1    (10)
+drop such input-candidate pairs to create Twitter-                SelfBLEU = BLEU(input, candidate)
+Para. Specifically, the human-annotated score
+ranges from 0∼1.0, where higher scores mean bet-            where β is a constant (usually set as 4).
+ter quality. The basic statistics of Twitter-Para are          iBLEU is a hybrid metric that computes the dif-
+listed in Table 11.                                         ference between BLEU and SelfBLEU, which is
+                                                            defined as follows:
+#input    #candidate      #reference     avg candidate
+                                                                      iBLEU = BLEU − α · SelfBLEU                         (11)
+    761       7159            761             9.41
+                                                            where α is a constant (usually set as 0.3).
+Table 11: The statistics of Twitter-Para. There are 761
+input sentences and each input sentence corresponds to
+                                                            E     A detailed analysis towards
+one standard reference. Besides, there are 7159 para-
+phrase candidates totally, and each input sentence owns           BERT-iBLEU
+9.41 paraphrase candidates averagely.
+                                                            Principally, we can formulate any existing met-
+                                                            rics into the combination of semantic similarity
+                                                            (Sim) and lexical divergence(Div), including BERT-
+B     Details of BQ-Para                                    iBLEU. Firstly, we recall the definition of BERT-
+Considering the absence of Chinese paraphrase               iBLEU:
+evaluation benchmarks, we build BQ-Para based                                                  β + 1.0
+                                                                BERT-iBLEU =
+on the BQ dataset. We select 550 sentences as input                            β · BERTScore−1 + 1.0 · (1 − SelfBLEU)−1
+
+sentences from BQ-dataset. Each sentence owns a
+                                                            Naturally, we re-write BERT-iBLEU as the follow-
+manually-written reference and also owns ten can-
+                                                            ing formation:
+didates. Specifically, such candidates are generated
+by popular paraphrase generation algorithms. Then,                                              β + 1.0
+for such a candidate, given the input sentence, we                BERT-iBLEU =
+                                                                                         β · Sim−1 + ·(Div)−1
+                                                        3189
+where Sim represents the BERTScore and Div de-
+notes (1-SelfBLEU). Though such a formation in-
+deed contains both lexical divergence and semantic
+similarity, it can not gaurantee that BERT-iBLEU
+is a good paraphrase metric that serves as a human-
+like automatic metric. Existing work (Niu et al.,
+2021) only shows that it outperforms n-gram-based
+metrics. The following experiments demonstrate an
+interesting conclusion: BERT-iBLEU consistently
+performs worse than SelfBERTScore, and then
+we present our analysis. The results are demon-
+strated in Table 13, from where we can see that
+BERT-iBLEU(B) consistently under-perform than
+BERTScore(B).
+
+                        Twitter-Para     BQ-Para
+       Metric
+                        Pr.     Spr.     Pr.    Spr.
+BERTScore(B).Free      0.491   0.488   0.397    0.392
+BERT-iBLEU(B,4)        0.488   0.485   0.393    0.383
+BERT-iBLEU(B,5)        0.490   0.488   0.395    0.392
+BERT-iBLEU(B,10)       0.490   0.488   0.396    0.389
+
+Table 13: The Pearson (Pr.) and Spearman (Spr.) corre-
+lations of vanilla BERTScore and BERT-iBLEU. We can
+see BERT-iBLEU consistently under-perform vanilla
+BERTScore on both benchmarks.
+
+  To explain such interesting results, we re-write
+BERT-iBLEU as follows:
+                            β + 1.0
+   BERT-iBLEU =
+                     β · Sim−1 + ·(Div)−1
+                     β · Sim · Div + Sim · Div
+                   =
+                           β · Div + Sim
+                            Sim · Div − Sim2
+                   = Sim +
+                               β · Div + Sim
+As we can see, BERT-iBLEU can be decoupled
+                                   2
+into two terms Sim and Sim·Div−Sim
+                          β·Div+Sim (We denote it
+as term ‘Mix’). According to the analysis in our
+paper, after removing the Sim, the remaining part,
+the ‘Mix’ term should be able to reflect diversity.
+However, the ‘Mix’ term does not represent mean-
+ingful aspects of paraphrase quality. Specifically,
+we investigate the correlation between the ‘Mix’
+term and human annotation, only resulting in cor-
+relations close to zero, indicating that the ‘Mix’
+term is improper since there is nearly no correla-
+tion between it and human annotation. Overall,
+BERT-iBLEU owns an improper combination of
+semantic similarity and diversity.
+
+
+                                                       3190
+

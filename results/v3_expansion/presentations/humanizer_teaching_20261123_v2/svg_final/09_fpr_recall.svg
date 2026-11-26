@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P09 modules: core, structure. Denominators → opposed population fields → metric readout. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · 先找分母</text><text x="56" y="138" font-size="42" font-weight="bold">FPR 与 Recall，问的是两群人</text></g>
+<g id="fpr" data-pptx-bounds="56 214 548 344"><rect x="56" y="214" width="548" height="344" fill="#FFFFFF"/><text x="88" y="266" font-size="32" font-weight="bold" fill="#C65D32">FPR · False Positive Rate</text><text x="88" y="328" fill="#1E293B">真人之中，有多少被误报？</text><text x="88" y="418" font-size="44" font-weight="bold" fill="#17324D">FP / 真人总数</text><text x="88" y="504" font-size="24" fill="#526475">关心的是对真人的误伤风险</text></g>
+<g id="recall" data-pptx-bounds="640 214 584 344"><rect x="640" y="214" width="584" height="344" fill="#EAF0F0"/><text x="672" y="266" font-size="32" font-weight="bold" fill="#087F8C">Recall · 检出率</text><text x="672" y="328" fill="#1E293B">AI 之中，有多少被检出？</text><text x="672" y="418" font-size="44" font-weight="bold" fill="#17324D">TP / AI 总数</text><text x="672" y="504" font-size="24" fill="#526475">关心的是对机器文本的检出能力</text></g>
+<g id="takeaway" data-pptx-bounds="56 580 1168 62" fill="#17324D"><text x="56" y="620" font-size="30" font-weight="bold">两者必须一起报告；只说“检测成功率”会隐藏代价。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">分母包括 Abstention；此处为指标定义，不是对总体风险的保证</text><text x="1224" y="682" text-anchor="end">09 / 40</text></g>
+</svg>

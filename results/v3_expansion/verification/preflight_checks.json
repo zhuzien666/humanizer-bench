@@ -1,0 +1,131 @@
+{
+  "kind": "independent_preflight_preservation_and_coverage_verification",
+  "utc_timestamp": "2026-11-21T22:45:42.144362+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "passed",
+  "frozen_bindings_checked": 52,
+  "preexisting_files_fingerprinted": 955,
+  "only_changed_preexisting_files": [
+    "results/v3_mining/figures/fig2_score_distributions.pdf",
+    "results/v3_mining/figures/fig2_score_distributions.png",
+    "results/v3_mining/figures/fig3_transitions_and_edit_intensity.pdf",
+    "results/v3_mining/figures/fig3_transitions_and_edit_intensity.png",
+    "results/v3_mining/figures/fig4_truncation_vs_fulltext.pdf",
+    "results/v3_mining/figures/fig4_truncation_vs_fulltext.png"
+  ],
+  "original_accepted_files_unchanged": 900,
+  "human_cohorts": {
+    "asap2:23337": 60,
+    "asap2:23349": 60,
+    "asap2:IN3_exploring_venus": 60
+  },
+  "future_generation_requests": 480,
+  "request_counts": [
+    {
+      "task_id": "asap2:23337",
+      "generator": "gemma",
+      "n": 60
+    },
+    {
+      "task_id": "asap2:23337",
+      "generator": "mistral",
+      "n": 60
+    },
+    {
+      "task_id": "asap2:23337",
+      "generator": "qwen",
+      "n": 60
+    },
+    {
+      "task_id": "asap2:23349",
+      "generator": "gemma",
+      "n": 60
+    },
+    {
+      "task_id": "asap2:23349",
+      "generator": "mistral",
+      "n": 30
+    },
+    {
+      "task_id": "asap2:23349",
+      "generator": "qwen",
+      "n": 30
+    },
+    {
+      "task_id": "asap2:IN3_exploring_venus",
+      "generator": "gemma",
+      "n": 60
+    },
+    {
+      "task_id": "asap2:IN3_exploring_venus",
+      "generator": "mistral",
+      "n": 60
+    },
+    {
+      "task_id": "asap2:IN3_exploring_venus",
+      "generator": "qwen",
+      "n": 60
+    }
+  ],
+  "actual_new_rewrites": 3,
+  "actual_new_test_generations": 0,
+  "actual_new_study_detector_scores": 0,
+  "pilot_rates": {
+    "technical_completion": {
+      "numerator": 3,
+      "denominator": 3,
+      "estimate": 1.0,
+      "wilson_95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    "effective_edit": {
+      "numerator": 1,
+      "denominator": 3,
+      "estimate": 0.3333333333333333,
+      "wilson_95": [
+        0.06149194472039626,
+        0.7923403991979521
+      ]
+    },
+    "format_only": {
+      "numerator": 0,
+      "denominator": 3,
+      "estimate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.5614970317550454
+      ]
+    },
+    "unchanged": {
+      "numerator": 0,
+      "denominator": 3,
+      "estimate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.5614970317550454
+      ]
+    }
+  },
+  "engineering_gate_passed": false,
+  "ready_for_full_batch3": false,
+  "readiness_reason": "Maintainer confirmation required; effective-edit pilot gate additionally fails.",
+  "previous_audit_failure_preserved": {
+    "path": "results/v3_expansion/pilot/quality_summary.json",
+    "sha256": "8b8011774b8c99a2a8d1de903095df51d018e59b4359bfb47752ab7061ab404f"
+  },
+  "guard_scope": "Pilot generation and quality workers report0 Python socket attempts and use offline pinned local model assets. Not a complete OS-level traffic audit.",
+  "wall_clock_seconds": 2.6379631249583326
+}

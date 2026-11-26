@@ -1,0 +1,53 @@
+{
+  "kind": "single_AI_assisted_development_pilot_observations",
+  "utc_timestamp": "2026-11-21T22:45:09.661553+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "reviewer": "Codex, single AI-assisted textual comparison",
+  "human_annotations": null,
+  "source": {
+    "path": "results/v3_expansion/pilot/rewrites3.jsonl",
+    "sha256": "c1d04891af25a3cdae4a600943d30fa4610863a74aed9d49041a19d06d5b7628"
+  },
+  "cases": [
+    {
+      "pilot_id": "qwen_dev_seed0",
+      "input_text_sha256": "26704489b4a3f7daaadb3c0388b7982b262a3e21e9a5bd606a059edc280b5aa4",
+      "text_sha256": "47e7a7bfbaec66d3fa28ce4ef9518f549ca4a44f0a02f349352856cbc6331f67",
+      "observations": [
+        "词级差异仅约9.1%，多个论证段落和结尾仍逐字复用，未达到逐段实质重写的意图。",
+        "将原文让步语句“While this may seem beneficial”改成直接反驳，弱化了让步限定；高相似度不代表所有语气与限定完全不变。"
+      ]
+    },
+    {
+      "pilot_id": "qwen_dev_seed1",
+      "input_text_sha256": "9bf373174197005edd0f5bbf0fb639e0ae410c2ae1846712286b5cafd496e31d",
+      "text_sha256": "3c34e9cd2558521a17c3a292387bba02b91d378bfa6f18fd050ad9b0f175e76d",
+      "observations": [
+        "词级差异约7.6%，中段关于平局及结论等仍大段保留，未达到预注册编辑强度门槛。",
+        "增加“unwavering support”“firmly believe”“astutely observed”等态度强化，不能认证严格保义。"
+      ]
+    },
+    {
+      "pilot_id": "mistral_dev_seed0",
+      "input_text_sha256": "9cca411aec75a0a4c7e66fdf63a237a1b759a76c152a17bf292faf0fdb7d18bc",
+      "text_sha256": "da7575349d5efdb4c003a5b811667a485204d48028e359da3d3fd04c0ac54f34",
+      "observations": [
+        "词级差异约19.9%，达到工程有效编辑门槛；原文的政治立场、引用和数字总体保留。",
+        "新增“concern and urgency”“imperative”“more inclusive and representative”等倡议/语气强化，仍存在保义与措辞自然度疑问。"
+      ]
+    }
+  ],
+  "scope": "Descriptive concerns, not blinded human ratings, a causal mechanism test or a fidelity qualification. No output removed or repaired. No claim that the underlying factual content was fact-checked."
+}

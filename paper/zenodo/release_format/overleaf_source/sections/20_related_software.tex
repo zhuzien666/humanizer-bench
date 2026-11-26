@@ -1,0 +1,10 @@
+\section{Related Software and Auditability Contracts}\label{sec:2}
+
+Several mature frameworks already support multi-detector evaluation. MGTBench offers a unified benchmark spanning statistical and learned detectors alongside perturbation attacks \citep{he2024mgtbench}. RAID provides a large shared corpus and standardized evaluation resources across generators, decoding strategies, and adversarial conditions \citep{dugan2024raid}, while MAGE and MULTITuDE broaden empirical coverage to open-domain and multilingual text \citep{li2024mage,macko2023multitude}. Modular interfaces, robustness suites, and prediction exports are well-established capabilities in this literature.
+
+Among open-source toolkits, MGT-Eval \citep{mgteval91cd8d4} is a particularly close point of comparison. Inspecting its fixed source revision (91cd8d4) confirms substantial functional overlap: its evaluator accepts detector instances, attack datasets, fixed thresholds, and bootstrap settings. It computes conditional attack success and separate quality metrics, and exports per-item predictions with short text previews alongside external datasets. Running its inspected standard-library basic-metrics helper on shared synthetic fixtures matched our integer confusion counts, accuracy, and FPR exactly, differing by a single floating-point ULP (\(1.11\times10^{-16}\)) on clean F1 due to algebraically equivalent formulas \evidence{E7}.
+
+Because our inspection of MGTBench and RAID relied on published papers and fixed repository documentation rather than full source audits, we avoid feature-checklist rankings across platforms. Instead, Table~\ref{tab:1} summarizes the five concrete auditability contracts implemented and verified end-to-end inside humanizer-bench, mapping each contract to the evaluation failure it prevents and the archived evidence that verifies it.
+
+\input{tables/table_1.tex}
+

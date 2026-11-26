@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "not_new_inference": true,
+  "source": "sources/teaching_facts.json",
+  "objects": [
+    {
+      "page": 31,
+      "object": "fpr-transport",
+      "mode": "direct-calc",
+      "scale": "0–15 FP, ticks, 20px/count",
+      "calculator_calls": 1,
+      "numeric_geometry": "all y/heights exact",
+      "categorical_layout": "authored spacing and width retained; category position is not a numeric x variable"
+    },
+    {
+      "page": 33,
+      "object": "cars-condition-recall",
+      "mode": "decomposable-calc",
+      "scale": "0–180 AI, ticks, 1.5px/count",
+      "calculator_calls": 3,
+      "numeric_geometry": "all12 y/heights exact",
+      "categorical_layout": "same-order equal206px group spacing, explicit32px bars and8px series gaps; generic single-series calculator x/width not substituted for authored clustered layout"
+    },
+    {
+      "page": 34,
+      "object": "hc3-generator-recall",
+      "mode": "decomposable-calc",
+      "scale": "0–60 AI, ticks, 5px/count",
+      "calculator_calls": 2,
+      "numeric_geometry": "all6 y/heights exact",
+      "categorical_layout": "same-order equal250px group spacing; authored two-series offsets preserved"
+    },
+    {
+      "page": 37,
+      "object": "human-fidelity",
+      "mode": "decomposable-calc",
+      "scale": "0–20 cases, deliberately hidden axis, native payload range,40px/count",
+      "calculator_calls": 3,
+      "numeric_geometry": "stacked widths280,320,200; cumulative x56,336,656; endpoint856 exact",
+      "categorical_layout": "one bar, authored88px thickness; numerical quantity uses length only"
+    }
+  ],
+  "native_delivery": "editable DrawingML shapes/text; not native Excel-linked Chart/Table substitution",
+  "all_4_plot_objects_accounted_for": true
+}

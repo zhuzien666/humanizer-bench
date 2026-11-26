@@ -1,0 +1,240 @@
+{
+  "status": "passed",
+  "inputs": [
+    {
+      "path": "results/v3_expansion/batch4/batch4_statistics.json",
+      "sha256": "7e761089f9b93dfca64ef235a43dc502e699310dccabc637ffc069bfd7c6ede9"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch4_registration.json",
+      "sha256": "ed7504eb81c24c1ce5f33a2ea3c3091d8d51de2b5a61bbb882cfbc24389b53bb"
+    },
+    {
+      "path": "results/v3_mining/v3_mining_review_candidate.zip",
+      "sha256": "17b161293f1ed23237e1beac019d2b998af4475a40f2fa2e3bd505924fd476ad"
+    },
+    {
+      "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1"
+    },
+    {
+      "path": "results/v3_mining/transition_anatomy.json",
+      "sha256": "62764c60c16427424947d5eeb8399b521f996d3f07da124ec01d31c1794f3a5f"
+    },
+    {
+      "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+      "sha256": "e8264b8d14b90bead5aabf45a87e74582719abd42f1e13315eae0700b3a3a57c"
+    }
+  ],
+  "historical_archive_members_verified": [
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/qwen/summary.json",
+      "role": "qwen:summary",
+      "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/qwen/scores.jsonl",
+      "role": "qwen:scores",
+      "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/qwen/rewrites.jsonl",
+      "role": "qwen:rewrites",
+      "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/qwen/input.jsonl",
+      "role": "qwen:input",
+      "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/mistral/summary.json",
+      "role": "mistral:summary",
+      "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/mistral/scores.jsonl",
+      "role": "mistral:scores",
+      "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/mistral/rewrites.jsonl",
+      "role": "mistral:rewrites",
+      "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+    },
+    {
+      "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+      "member": "humanizer-essay-demo/data/mistral/input.jsonl",
+      "role": "mistral:input",
+      "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+    }
+  ],
+  "models": [
+    {
+      "component": "fast_detect_gpt_fulltext_charmean",
+      "underlying": {
+        "name": "fast_detect_gpt",
+        "model_id": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "criterion_threshold": -0.3237347833091946,
+        "max_input_tokens": 512
+      },
+      "adaptation": "fulltext_charmean_v1",
+      "max_tokens": 512,
+      "overlap": 0,
+      "aggregation": "character-weighted arithmetic mean, neutral scores included",
+      "scope": "Adapted ranking score; not a calibrated document authorship probability"
+    },
+    {
+      "component": "hc3_roberta_fulltext_charmean",
+      "underlying": {
+        "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "trust_remote_code": false,
+        "max_tokens": 512,
+        "truncation": false,
+        "score_class": "ChatGPT",
+        "ai_class_index": 1,
+        "training": "Published HC3 checkpoint; no additional training",
+        "device": "cpu",
+        "threshold": 0.5,
+        "threshold_rule": "strict >; fixed before test",
+        "empty_input_policy": "neutral 0.5 without inference"
+      },
+      "adaptation": "fulltext_charmean_v1",
+      "max_tokens": 512,
+      "overlap": 0,
+      "aggregation": "character-weighted arithmetic mean, neutral scores included",
+      "scope": "Adapted ranking score; not a calibrated document authorship probability"
+    },
+    {
+      "component": "instruct_paraphrase",
+      "attack_index": 1,
+      "role": "single-candidate local instruction-model paraphraser",
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "trust_remote_code": false,
+      "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+      "user_prefix": "Paraphrase this passage:\n\n",
+      "max_input_tokens": 4096,
+      "tokenization": {
+        "add_special_tokens": false,
+        "truncation": false
+      },
+      "chat_template_options": {
+        "tokenize": false,
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "chat_template_sha256": null,
+      "generation_settings": {
+        "temperature": 0.0,
+        "sampler": "argmax",
+        "seed": 0,
+        "max_tokens": 2048,
+        "num_return_sequences": 1,
+        "draft_model": null,
+        "logits_processors": null,
+        "prompt_cache": null,
+        "max_kv_size": null,
+        "kv_bits": null,
+        "prefill_step_size": 2048
+      },
+      "model_config": null,
+      "quantization": null,
+      "device": null,
+      "device_info": null,
+      "runtime_versions": null,
+      "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+      "loaded_in_current_run": false
+    }
+  ],
+  "generators": {
+    "qwen": {
+      "model_id": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_input_tokens": 8192,
+      "max_new_tokens": 1536
+    },
+    "mistral": {
+      "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_input_tokens": 8192,
+      "max_new_tokens": 1536
+    }
+  },
+  "expanded_models": 4800,
+  "expanded_views": [
+    {
+      "generators": [
+        "gemma",
+        "mistral",
+        "qwen"
+      ],
+      "human_n": 60,
+      "per_generator_per_condition": 60,
+      "scope": "frozen view",
+      "task_id": "asap2:23349",
+      "view": "cars_full60"
+    },
+    {
+      "generators": [
+        "gemma",
+        "mistral",
+        "qwen"
+      ],
+      "human_n": 60,
+      "per_generator_per_condition": 60,
+      "scope": "frozen view",
+      "task_id": "asap2:IN3_exploring_venus",
+      "view": "venus_full60"
+    },
+    {
+      "generators": [
+        "mistral",
+        "qwen"
+      ],
+      "human_n": 30,
+      "per_generator_per_condition": 30,
+      "scope": "Old Qwen/Mistral source subset with NEW v2b outputs; no legacy Gemma exists",
+      "task_id": "asap2:23349",
+      "view": "cars_legacy30"
+    },
+    {
+      "generators": [
+        "mistral",
+        "qwen"
+      ],
+      "human_n": 60,
+      "per_generator_per_condition": 60,
+      "scope": "frozen view",
+      "task_id": "asap2:23349",
+      "view": "cars_qm_full60"
+    }
+  ],
+  "expanded_bootstrap": {
+    "auroc_wilson": "Not applicable. Shared essay pairs are dependent; use class-stratified bootstrap.",
+    "draws": 4000,
+    "method": "class-stratified percentile, paired same source; Python Random seed and floor quantiles match project metrics.core",
+    "seed": 0
+  },
+  "historical_clean_scores": 240,
+  "historical_unique_clean_texts": 90,
+  "historical_edits_with_detector_repeats": 240,
+  "no_inference": true,
+  "no_network": true
+}

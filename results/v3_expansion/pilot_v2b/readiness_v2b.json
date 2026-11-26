@@ -1,0 +1,54 @@
+{
+  "kind": "post_small_trial_readiness_without_main_authorization",
+  "utc_timestamp": "2026-11-22T05:43:05.159268+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "small_trials_complete_pending_maintainer_review",
+  "actual_corpus_size": 3,
+  "detectors": [],
+  "attacks": [
+    "instruct_paraphrase_v2b"
+  ],
+  "engineering_gate_passed": true,
+  "engineering_gate_numerator": 3,
+  "engineering_gate_denominator": 3,
+  "fidelity_qualified": false,
+  "gemma_smoke_completed": true,
+  "gemma_control_marker_retained": true,
+  "main_execution_authorized": false,
+  "new_main_generations": 0,
+  "new_main_rewrites": 0,
+  "issues": [
+    "All3 engineering edits pass, but single AI-assisted review flags substantive fidelity/stance drift in all3; not independent human ratings.",
+    "Pythia PPL increases for all3; descriptive fluency proxy, not a human fluency verdict.",
+    "Gemma raw output retains native end-of-turn marker107 before EOS1. No cleanup applied; full execution must explicitly register any stop-token adaptation."
+  ],
+  "evidence": [
+    {
+      "path": "results/v3_expansion/pilot_v2b/qualitative_review.json",
+      "sha256": "62cc5165a384fda04181ed916543a7b4829c71b26138f04e152fd5f058891723"
+    },
+    {
+      "path": "results/v3_expansion/gemma_smoke/output_inspection.json",
+      "sha256": "d2f816f6e3ba2dfb68d5ff5af6e4d6ba41c2c187898ed208d788672b0f1ff449"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch3_registration_v2.json",
+      "sha256": "2ef42530e832f3802cecab5160a7a4038f65c0d8eee4f5a4a62b1d45e879ff06"
+    },
+    {
+      "path": "results/v3_expansion/pilot_v2b/full_batch_time_budget_v2.json",
+      "sha256": "9130dc392519d8fd3d6f35523fe8269368c6257cf7456d2c17674ff788b74c77"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P24 modules: core, structure. One original owns three alternatives; branch, never clean→merge→v2b chain. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">实验设计 · 干预只作用于AI文本</text><text x="56" y="138" font-size="42" font-weight="bold">一篇 AI 原文，分成三个条件</text></g>
+<g id="condition-branch" data-pptx-bounds="56 206 1168 346">
+<text x="640" y="242" font-size="32" text-anchor="middle" font-weight="bold" fill="#17324D">同一篇冻结 AI 原文</text><line x1="640" y1="264" x2="640" y2="290" stroke="#087F8C" stroke-width="2"/><line x1="236" y1="290" x2="1044" y2="290" stroke="#087F8C" stroke-width="2"/><line x1="236" y1="290" x2="236" y2="328" stroke="#087F8C" stroke-width="2"/><line x1="640" y1="290" x2="640" y2="328" stroke="#087F8C" stroke-width="2"/><line x1="1044" y1="290" x2="1044" y2="328" stroke="#087F8C" stroke-width="2"/>
+<rect x="56" y="328" width="360" height="224" fill="#FFFFFF"/><text x="84" y="378" font-size="30" font-weight="bold" fill="#17324D">clean</text><text x="84" y="436" fill="#1E293B">原始输出<tspan x="84" dy="42">作为比较基线</tspan></text>
+<rect x="460" y="328" width="360" height="224" fill="#EAF0F0"/><text x="488" y="378" font-size="30" font-weight="bold" fill="#17324D">sentence_merge</text><text x="488" y="436" fill="#1E293B">CPU 句子合并<tspan x="488" dy="42">结构扰动的弱对照</tspan></text>
+<rect x="864" y="328" width="360" height="224" fill="#17324D"/><text x="892" y="378" font-size="30" font-weight="bold" fill="#FFFFFF">v2b</text><text x="892" y="436" fill="#FFFFFF">Llama-3.1-8B 逐段改写<tspan x="892" dy="42">T=0.7 · top_p=0.9</tspan></text>
+</g>
+<g id="retention" data-pptx-bounds="56 582 1168 62" fill="#C65D32"><text x="56" y="622" font-size="24">v2b 与三个 Generator 跨家族；全部输出原样保留，不预先宣称严格保义。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 3 v2b 注册与 execution addendum；未在扩充语料重跑旧版指令改写</text><text x="1224" y="682" text-anchor="end">24 / 40</text></g>
+</svg>

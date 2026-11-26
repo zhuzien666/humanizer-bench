@@ -1,0 +1,60 @@
+{
+  "kind": "independent_v2b_preflight_verification",
+  "utc_timestamp": "2026-11-22T05:44:55.550585+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "passed",
+  "preexisting_files_checked": 1080,
+  "preexisting_research_files_changed": [],
+  "changed_paths_including_os_metadata": [
+    "results/.DS_Store",
+    "results/external-codex-trial/.DS_Store",
+    "results/v3_mining/.DS_Store"
+  ],
+  "os_metadata_changes": [
+    "results/.DS_Store",
+    "results/external-codex-trial/.DS_Store",
+    "results/v3_mining/.DS_Store"
+  ],
+  "os_metadata_policy": "Only exact .DS_Store names are OS directory-view metadata, not research evidence. Concurrent changes were observed, not reverted or attributed to a verified process. Original strict-verifier failure retained in v2b_checks.log. No blanket claim that all900 raw filesystem entries are byte-identical.",
+  "original900_files_fingerprinted": 900,
+  "original900_identical": 899,
+  "original900_changed_os_metadata": [
+    "results/external-codex-trial/.DS_Store"
+  ],
+  "all_original_accepted_research_files_and_approved_figures_unchanged": true,
+  "frozen_bindings_checked": 130,
+  "development_rewrites_completed": 3,
+  "read_only_cached_generator_assets_checked": 17,
+  "paragraph_calls_completed": 20,
+  "complete_raw_reconstruction": true,
+  "semantic_and_causal_token_coverage": "all content tokens and every causal target after first, exactly once",
+  "gemma_development_smoke_completed": 1,
+  "new_main_generations": 0,
+  "new_main_rewrites": 0,
+  "study_detector_inference": "Not invoked; only existing project technical tests and registered quality models run.",
+  "planned_new_test_requests": 300,
+  "planned_reused_originals": 60,
+  "new_public_evidence_files_scanned": 26,
+  "sanitization_warnings": [],
+  "sanitization_scope": "New JSON/JSONL/Markdown evidence only, excludes raw third-party model assets and internal technical logs.",
+  "project_suite_log": {
+    "path": "results/v3_expansion/verification/v2b_project_suite.log",
+    "sha256": "07d0262106f6c2ca3223e5a489578eb80badd42d6f9bbe5d04fdbeb3ce7a64dd"
+  },
+  "property_tests_log": {
+    "path": "results/v3_expansion/verification/v2b_all_property_tests.log",
+    "sha256": "b986091cdd4d7aeb1185de9a51d74065913d71702d10fa5dada3e4c584a2ddd7"
+  },
+  "execution_authorized": false
+}

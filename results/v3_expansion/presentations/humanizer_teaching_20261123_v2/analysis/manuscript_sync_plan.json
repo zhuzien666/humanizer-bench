@@ -1,0 +1,49 @@
+{
+  "source_manuscript": "paper/zenodo/v3_integrated/manuscript.md",
+  "prior_ppt_preserved": true,
+  "main_slides": 40,
+  "appendix_slides": 0,
+  "latest_user_instruction": "同步即可，不需要在PowerPoint逐页播放",
+  "changes": [
+    "区分core默认严格比较与companion校准分析的sentinel guard",
+    "说明公开预注册与本地预设方案、官方split与研究任务划分的区别",
+    "保留全文覆盖和中立块，并解释抵消恰为0.5的处理",
+    "P20接入整合稿Figure A2和事后最大差异的选择限定",
+    "P38接入整合稿Figure4，联读排序与实际误报",
+    "20 cases不是20 raters，评分来源/独立性/过程未核实，不称为独立验证的人审研究",
+    "其余课堂图保留中文可编辑表达；与论文Table2/Figure2等工作点一致，不为追求图号一致改阈值或删样本"
+  ],
+  "imports": [
+    {
+      "source": "paper/zenodo/v3_integrated/manuscript.md",
+      "copy": "sources/manuscript_integrated_v3.md",
+      "sha256": "0b8836649eb6b4939bbbe8cb58036e9f4f968b0773d2117113013b39204ffcf9"
+    },
+    {
+      "source": "paper/zenodo/v3_integrated/figure-sources.json",
+      "copy": "sources/figure_sources_integrated_v3.json",
+      "sha256": "d35e9854b72ebe20a756ffb1e95820aca415e066f4c8e7406a215b31579a7dc7"
+    },
+    {
+      "source": "results/figure_redesign/20261123_selected_v3/case_analysis.json",
+      "copy": "sources/coverage_selected_case.json",
+      "sha256": "046930bd3f7b6751edb0044ed71c1ae50995deae4148c578054c6ba349aa65c2"
+    },
+    {
+      "source": "paper/zenodo/v3_integrated/figures/figure_A2.png",
+      "copy": "images/paper_figure_A2.png",
+      "sha256": "60fda378bf1eef132b3914cb8cae124635661c130635a2a9c3005d262e98f000"
+    },
+    {
+      "source": "paper/zenodo/v3_integrated/figures/figure_4.png",
+      "copy": "images/paper_figure_4.png",
+      "sha256": "092cee3f1dfd1c6ad22ca6f2d8075a0fc566ceb8e5d5ee33ce9b6a8451b7bb05"
+    }
+  ],
+  "not_doing": [
+    "科研模型推理",
+    "阈值重拟合",
+    "原科研文件编辑",
+    "PowerPoint播放检查"
+  ]
+}

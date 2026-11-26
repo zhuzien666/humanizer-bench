@@ -1,0 +1,67 @@
+[
+  {
+    "requested_url": "https://www.jmlr.org/papers/v22/20-303.html",
+    "fetched_at_utc": "2026-11-23T06:13:30.131797+00:00",
+    "status": 200,
+    "resolved_url": "https://www.jmlr.org/papers/v22/20-303.html",
+    "content_type": "text/html",
+    "path": "references/zenodo-v2-literature/sources/23_pineau2021reproducibility/record.html",
+    "bytes": 6617,
+    "sha256": "31455f7b094e852992ceb4b0cd1f0829f1031cd3036150fed7467213777dc4b4",
+    "citation_meta": {
+      "citation_title": [
+        "Improving Reproducibility in Machine Learning Research(A Report from the NeurIPS 2019 Reproducibility Program)"
+      ],
+      "citation_author": [
+        "Joelle Pineau",
+        "Philippe Vincent-Lamarre",
+        "Koustuv Sinha",
+        "Vincent Lariviere",
+        "Alina Beygelzimer",
+        "Florence d'Alche-Buc",
+        "Emily Fox",
+        "Hugo Larochelle"
+      ],
+      "citation_journal_title": [
+        "Journal of Machine Learning Research"
+      ],
+      "citation_volume": [
+        "22"
+      ],
+      "citation_issue": [
+        "164"
+      ],
+      "citation_firstpage": [
+        "1"
+      ],
+      "citation_lastpage": [
+        "20"
+      ],
+      "citation_pdf_url": [
+        "http://jmlr.org/papers/volume22/20-303/20-303.pdf"
+      ],
+      "citation_publication_date": [
+        "2021"
+      ],
+      "citation_public_url": [
+        "http://jmlr.org/papers/v22/20-303.html"
+      ],
+      "citation_abstract_html_url": [
+        "http://jmlr.org/papers/v22/20-303.html"
+      ],
+      "citation_issn": [
+        "1533-7928"
+      ]
+    }
+  },
+  {
+    "requested_url": "https://www.jmlr.org/papers/volume22/20-303/20-303.pdf",
+    "fetched_at_utc": "2026-11-23T06:13:30.552555+00:00",
+    "status": 200,
+    "resolved_url": "https://www.jmlr.org/papers/volume22/20-303/20-303.pdf",
+    "content_type": "application/pdf",
+    "path": "references/zenodo-v2-literature/sources/23_pineau2021reproducibility/paper.pdf",
+    "bytes": 1550385,
+    "sha256": "09e3ba1d1c3dc7111bc3dc112f40c5d0f3d9dbc4b8198ef8bdc48eb852f4da29"
+  }
+]

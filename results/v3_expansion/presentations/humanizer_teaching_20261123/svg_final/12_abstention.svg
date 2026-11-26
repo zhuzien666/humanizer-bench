@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · 项目自己的契约</text><text x="56" y="138" font-size="42" font-weight="bold">0.5 是本项目的 Abstention</text></g>
+<g id="neutral-value" data-pptx-bounds="56 232 410 306" fill="#17324D"><text x="56" y="332" font-size="76" font-weight="bold">0.5</text><text x="56" y="400" font-size="32" font-weight="bold">“No evidence”</text><text x="56" y="474" fill="#526475">不是“有50%概率是 AI”</text></g>
+<g id="neutral-rules" data-pptx-bounds="548 224 676 324" fill="#1E293B"><text x="548" y="268" font-size="30" font-weight="bold">精确等于 0.5 时</text><text x="548" y="336"><tspan font-weight="bold" fill="#C65D32">不发出 AI 指控</tspan>，即使 τ 更低</text><text x="548" y="402">仍计入 FPR、Recall 等指标的分母</text><text x="548" y="468">另外报告 Abstention Rate（弃权率）</text></g>
+<g id="not-proof" data-pptx-bounds="56 574 1168 66" fill="#C65D32"><text x="56" y="616" font-size="30" font-weight="bold">“没证据指控”不等于“已经证明是人写的”。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · architecture.md / Batch 4 decision_rule；此语义不是所有外部Detector的通用约定</text><text x="1224" y="682" text-anchor="end">12 / 40</text></g>
+</svg>

@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "timestamp": "2026-11-24T00:18:04.967938+00:00",
+  "protected_files_checked": 1417,
+  "protected_file_changes": [],
+  "source_data_rewritten": false,
+  "manuscript_rewritten": false,
+  "versions_before_this_turn_unchanged": true,
+  "tests": "423 passed in 36.95s",
+  "browser_check": "passed",
+  "visual_review": "passed",
+  "outputs": [
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/caption.md",
+      "sha256": "2d4a8ff2d181881401463cd614b5f497f1d1d4785dc66213b77c7a4153f61e2f"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/old_fig6/fig.embedded.svg",
+      "sha256": "a5d162b22e8ee93b402d5d714c846bae665d3a1e516b9bf149c3dbe381944eaf"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/old_fig6/fig.pdf",
+      "sha256": "075def35e45a77fd6c90e3c8ac2b7c3f0c17cc0b7cfa0baf04215da2c95abf8f"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/old_fig6/fig.png",
+      "sha256": "8653cf181e1a4d2a5ae701ef5d29e55f755f0d9728334a6d52a3438342a1086e"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/old_fig6/fig.svg",
+      "sha256": "8ea62b34897c2f5278ecb58839bf6b06f9177b3cdab9030f8f897c8e31e3667c"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/old_fig6/grayscale.png",
+      "sha256": "c3f8fbb2ffd335213f1583296294eced2049646fb8894ee6e53aa3c82a574f7a"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/refine_fig6.py",
+      "sha256": "98f079c3e1037f3cd96a77dc191aa460fb1ed091100a9379e7ebb988c082f5eb"
+    },
+    {
+      "path": "paper/figure_refinement/20261123_selected_v6/review.html",
+      "sha256": "5514087193e164e9eb6d928aa86e2d21ffee476f6ce2f2f547e432e0d50140b0"
+    }
+  ],
+  "scatter_coordinates_unchanged": true,
+  "axes_count": 4,
+  "count_panels_removed": true,
+  "title_font_pt": 12,
+  "fonts_embedded": true,
+  "annotation": "216c9f8f-578e-46eb-b007-cb9baaf25cb8"
+}

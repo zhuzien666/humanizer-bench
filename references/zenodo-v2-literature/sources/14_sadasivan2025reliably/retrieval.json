@@ -1,0 +1,49 @@
+[
+  {
+    "requested_url": "https://arxiv.org/abs/2303.11156v4",
+    "fetched_at_utc": "2026-11-23T06:13:28.386121+00:00",
+    "status": 200,
+    "resolved_url": "https://arxiv.org/abs/2303.11156v4",
+    "content_type": "text/html; charset=utf-8",
+    "path": "references/zenodo-v2-literature/sources/14_sadasivan2025reliably/record.html",
+    "bytes": 44287,
+    "sha256": "d6b3e07c91339588170a0906b9749fa4687a101f23c222bf10851b4cd5b9df6b",
+    "citation_meta": {
+      "citation_title": [
+        "Can AI-Generated Text be Reliably Detected?"
+      ],
+      "citation_author": [
+        "Sadasivan, Vinu Sankar",
+        "Kumar, Aounon",
+        "Balasubramanian, Sriram",
+        "Wang, Wenxiao",
+        "Feizi, Soheil"
+      ],
+      "citation_date": [
+        "2023/03/17"
+      ],
+      "citation_online_date": [
+        "2025/01/17"
+      ],
+      "citation_pdf_url": [
+        "https://arxiv.org/pdf/2303.11156"
+      ],
+      "citation_arxiv_id": [
+        "2303.11156"
+      ],
+      "citation_abstract": [
+        "Large Language Models (LLMs) perform impressively well in various applications. However, the potential for misuse of these models in activities such as plagiarism, generating fake news, and spamming has raised concern about their responsible use. Consequently, the reliable detection of AI-generated text has become a critical area of research. AI text detectors have shown to be effective under their specific settings. In this paper, we stress-test the robustness of these AI text detectors in the presence of an attacker. We introduce recursive paraphrasing attack to stress test a wide range of detection schemes, including the ones using the watermarking as well as neural network-based detectors, zero shot classifiers, and retrieval-based detectors. Our experiments conducted on passages, each approximately 300 tokens long, reveal the varying sensitivities of these detectors to our attacks. Our findings indicate that while our recursive paraphrasing method can significantly reduce detection rates, it only slightly degrades text quality in many cases, highlighting potential vulnerabilities in current detection systems in the presence of an attacker. Additionally, we investigate the susceptibility of watermarked LLMs to spoofing attacks aimed at misclassifying human-written text as AI-generated. We demonstrate that an attacker can infer hidden AI text signatures without white-box access to the detection method, potentially leading to reputational risks for LLM developers. Finally, we provide a theoretical framework connecting the AUROC of the best possible detector to the Total Variation distance between human and AI text distributions. This analysis offers insights into the fundamental challenges of reliable detection as language models continue to advance. Our code is publicly available at https://github.com/vinusankars/Reliability-of-AI-text-detectors."
+      ]
+    }
+  },
+  {
+    "requested_url": "https://arxiv.org/pdf/2303.11156v4",
+    "fetched_at_utc": "2026-11-23T06:13:28.538565+00:00",
+    "status": 200,
+    "resolved_url": "https://arxiv.org/pdf/2303.11156v4",
+    "content_type": "application/pdf",
+    "path": "references/zenodo-v2-literature/sources/14_sadasivan2025reliably/paper.pdf",
+    "bytes": 12370118,
+    "sha256": "b351d56fbef0c7d918eefe9301487b18e0af173bc764b3b0e20cedd5c66717e3"
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "kind": "v2b_technical_issues_and_retained_evidence",
+  "utc_timestamp": "2026-11-22T05:46:21.955758+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "recorded",
+  "detectors": [],
+  "issues": [
+    {
+      "kind": "download_transport",
+      "previous": {
+        "path": "results/v3_expansion/gemma_smoke/download_receipt.json",
+        "sha256": "a7b263ddae6159bacc7b7a72a042ee82b4d01e21575d6b1a1ec8cdbc1bebeaf8"
+      },
+      "resolution": {
+        "path": "results/v3_expansion/gemma_smoke/download_receipt_parallel.json",
+        "sha256": "ed348bcf70bfc0c15e1b5269ea6137bb8a8dbb3ce7dd5d7f781a9c93bd9ac35e"
+      },
+      "inference_effect": "No change in model bytes/request/prompt/seed; amendment frozen before Gemma inference."
+    },
+    {
+      "kind": "strict_preservation_verifier_os_metadata",
+      "initial_failure": {
+        "path": "results/v3_expansion/verification/v2b_checks.log",
+        "sha256": "0e3dac3bc3806ffe6b58862fb4dd0a14120106d35ac87a3cf750b72aeb0db3d2"
+      },
+      "resolution": {
+        "path": "results/v3_expansion/verification/v2b_preflight_checks.json",
+        "sha256": "0b8ed72bc7b0bef64ec7d867a3e21a658525f5165927db074ecf1021c28f98b8"
+      },
+      "policy": "Do not overwrite concurrent .DS_Store metadata. Disclose exact changes; scientific evidence checks remain strict."
+    },
+    {
+      "kind": "raw_gemma_terminal_marker",
+      "inspection": {
+        "path": "results/v3_expansion/gemma_smoke/output_inspection.json",
+        "sha256": "d2f816f6e3ba2dfb68d5ff5af6e4d6ba41c2c187898ed208d788672b0f1ff449"
+      },
+      "resolution": "Reported, no cleanup/retry. Future changed stop-token handling requires a frozen execution amendment."
+    },
+    {
+      "kind": "fidelity_drift_despite_edit_gate",
+      "inspection": {
+        "path": "results/v3_expansion/pilot_v2b/qualitative_review.json",
+        "sha256": "62cc5165a384fda04181ed916543a7b4829c71b26138f04e152fd5f058891723"
+      },
+      "resolution": "All raw outputs retained; no prompt tuning or regeneration. Pending maintainer review."
+    }
+  ]
+}

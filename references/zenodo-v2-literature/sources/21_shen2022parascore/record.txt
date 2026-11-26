@@ -1,0 +1,218 @@
+On the Evaluation Metrics for Paraphrase Generation - ACL Anthology
+ACL Anthology
+About
+Announcements
+Communication channels
+Related work
+Copyright
+Credits
+Volunteer
+Development
+Feedback
+Using
+Author directory
+Citing papers
+Links in the Anthology
+Data access
+All FAQs
+Details
+Anthology identifiers
+Names
+ORCID iDs
+DOIs
+Verified authors
+Contributions
+Submissions
+Corrections
+Maintain author pages
+Attachments
+GitHub
+On the Evaluation Metrics for Paraphrase Generation
+Lingfeng Shen,
+Lemao Liu,
+Haiyun Jiang,
+Shuming Shi
+Correct Metadata for
+Use this form to create a GitHub issue with structured data describing the correction. You will need a GitHub account.
+Once you create that issue, the correction will be reviewed by a staff member.
+⚠️ Mobile Users: Submitting this form to create a new issue will only work with github.com, not the GitHub Mobile app.
+Important: The Anthology treat PDFs as authoritative. Please use this form only to correct data
+that is out of line with the PDF. See our corrections
+guidelines if you need to change the PDF.
+Title
+Adjust the title. Retain tags such as
+<fixed-case>.
+Authors
+Adjust author names and order to match the
+PDF.
+Add Author
+Abstract
+Correct abstract if needed. Retain XML formatting tags such as <tex-math>. You may use <b>...</b> for bold, <i>...</i> for italic, <u>...</u> for underline, <sc>...</sc> for small-caps, <tt>...<tt> for typewriter text, <url>...</url> for URLs, <a href=...> for hyperlinks, and <par/> for paragraph breaks.
+Verification against PDF
+Ensure that the new title/authors match the snapshot below. (If there
+is no snapshot or it is too small, consult the PDF.)
+Authors concatenated from the text boxes above:
+ALL author names match the snapshot above—including
+middle initials, hyphens, and accents.Create GitHub issue for staff review
+AbstractIn this paper we revisit automatic metrics for paraphrase evaluation and obtain two findings that disobey conventional wisdom: (1) Reference-free metrics achieve better performance than their reference-based counterparts. (2) Most commonly used metrics do not align well with human annotation.Underlying reasons behind the above findings are explored through additional experiments and in-depth analyses.Based on the experiments and analyses, we propose ParaScore, a new evaluation metric for paraphrase generation. It possesses the merits of reference-based and reference-free metrics and explicitly models lexical divergence. Based on our analysis and improvements, our proposed reference-based outperforms than reference-free metrics.Experimental results demonstrate that ParaScore significantly outperforms existing metrics.Anthology ID:2022.emnlp-main.208Volume:Proceedings of the 2022 Conference on Empirical Methods in Natural Language ProcessingMonth:DecemberYear:2022Address:Abu Dhabi, United Arab EmiratesEditors:Yoav Goldberg,
+Zornitsa Kozareva,
+Yue ZhangVenue:EMNLPSIG:SIGDATPublisher:Association for Computational LinguisticsNote:Pages:3178–3190Language:URL:https://aclanthology.org/2022.emnlp-main.208/DOI:10.18653/v1/2022.emnlp-main.208Bibkey:shen-etal-2022-evaluationCite (ACL):Lingfeng Shen, Lemao Liu, Haiyun Jiang, and Shuming Shi. 2022. On the Evaluation Metrics for Paraphrase Generation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 3178–3190, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.Cite (Informal):On the Evaluation Metrics for Paraphrase Generation (Shen et al., EMNLP 2022)Copy Citation:BibTeX
+Markdown
+MODS XML
+Endnote
+More
+options…PDF:https://aclanthology.org/2022.emnlp-main.208.pdf
+PDF
+Cite
+Search
+Fix data
+Export citation
+BibTeX
+MODS XML
+Endnote
+Preformatted
+@inproceedings{shen-etal-2022-evaluation,
+title = "On the Evaluation Metrics for Paraphrase Generation",
+author = "Shen, Lingfeng  and
+Liu, Lemao  and
+Jiang, Haiyun  and
+Shi, Shuming",
+editor = "Goldberg, Yoav  and
+Kozareva, Zornitsa  and
+Zhang, Yue",
+booktitle = "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+month = dec,
+year = "2022",
+address = "Abu Dhabi, United Arab Emirates",
+publisher = "Association for Computational Linguistics",
+url = "https://aclanthology.org/2022.emnlp-main.208/",
+doi = "10.18653/v1/2022.emnlp-main.208",
+pages = "3178--3190",
+abstract = "In this paper we revisit automatic metrics for paraphrase evaluation and obtain two findings that disobey conventional wisdom: (1) Reference-free metrics achieve better performance than their reference-based counterparts. (2) Most commonly used metrics do not align well with human annotation.Underlying reasons behind the above findings are explored through additional experiments and in-depth analyses.Based on the experiments and analyses, we propose ParaScore, a new evaluation metric for paraphrase generation. It possesses the merits of reference-based and reference-free metrics and explicitly models lexical divergence. Based on our analysis and improvements, our proposed reference-based outperforms than reference-free metrics.Experimental results demonstrate that ParaScore significantly outperforms existing metrics."
+}
+Download as
+File
+Copy to Clipboard
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="shen-etal-2022-evaluation">
+<titleInfo>
+<title>On the Evaluation Metrics for Paraphrase Generation</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Lingfeng</namePart>
+<namePart type="family">Shen</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Lemao</namePart>
+<namePart type="family">Liu</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Haiyun</namePart>
+<namePart type="family">Jiang</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Shuming</namePart>
+<namePart type="family">Shi</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<originInfo>
+<dateIssued>2022-12</dateIssued>
+</originInfo>
+<typeOfResource>text</typeOfResource>
+<relatedItem type="host">
+<titleInfo>
+<title>Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Yoav</namePart>
+<namePart type="family">Goldberg</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Zornitsa</namePart>
+<namePart type="family">Kozareva</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Yue</namePart>
+<namePart type="family">Zhang</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<originInfo>
+<publisher>Association for Computational Linguistics</publisher>
+<place>
+<placeTerm type="text">Abu Dhabi, United Arab Emirates</placeTerm>
+</place>
+</originInfo>
+<genre authority="marcgt">conference publication</genre>
+</relatedItem>
+<abstract>In this paper we revisit automatic metrics for paraphrase evaluation and obtain two findings that disobey conventional wisdom: (1) Reference-free metrics achieve better performance than their reference-based counterparts. (2) Most commonly used metrics do not align well with human annotation.Underlying reasons behind the above findings are explored through additional experiments and in-depth analyses.Based on the experiments and analyses, we propose ParaScore, a new evaluation metric for paraphrase generation. It possesses the merits of reference-based and reference-free metrics and explicitly models lexical divergence. Based on our analysis and improvements, our proposed reference-based outperforms than reference-free metrics.Experimental results demonstrate that ParaScore significantly outperforms existing metrics.</abstract>
+<identifier type="citekey">shen-etal-2022-evaluation</identifier>
+<identifier type="doi">10.18653/v1/2022.emnlp-main.208</identifier>
+<location>
+<url>https://aclanthology.org/2022.emnlp-main.208/</url>
+</location>
+<part>
+<date>2022-12</date>
+<extent unit="page">
+<start>3178</start>
+<end>3190</end>
+</extent>
+</part>
+</mods>
+</modsCollection>
+Download as
+File
+Copy to Clipboard
+%0 Conference Proceedings
+%T On the Evaluation Metrics for Paraphrase Generation
+%A Shen, Lingfeng
+%A Liu, Lemao
+%A Jiang, Haiyun
+%A Shi, Shuming
+%Y Goldberg, Yoav
+%Y Kozareva, Zornitsa
+%Y Zhang, Yue
+%S Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing
+%D 2022
+%8 December
+%I Association for Computational Linguistics
+%C Abu Dhabi, United Arab Emirates
+%F shen-etal-2022-evaluation
+%X In this paper we revisit automatic metrics for paraphrase evaluation and obtain two findings that disobey conventional wisdom: (1) Reference-free metrics achieve better performance than their reference-based counterparts. (2) Most commonly used metrics do not align well with human annotation.Underlying reasons behind the above findings are explored through additional experiments and in-depth analyses.Based on the experiments and analyses, we propose ParaScore, a new evaluation metric for paraphrase generation. It possesses the merits of reference-based and reference-free metrics and explicitly models lexical divergence. Based on our analysis and improvements, our proposed reference-based outperforms than reference-free metrics.Experimental results demonstrate that ParaScore significantly outperforms existing metrics.
+%R 10.18653/v1/2022.emnlp-main.208
+%U https://aclanthology.org/2022.emnlp-main.208/
+%U https://doi.org/10.18653/v1/2022.emnlp-main.208
+%P 3178-3190
+Download as
+File
+Copy to Clipboard
+Markdown (Informal)
+[On the Evaluation Metrics for Paraphrase Generation](https://aclanthology.org/2022.emnlp-main.208/) (Shen et al., EMNLP 2022)
+On the Evaluation Metrics for Paraphrase Generation (Shen et al., EMNLP 2022)ACL
+Lingfeng Shen, Lemao Liu, Haiyun Jiang, and Shuming Shi. 2022. On the Evaluation Metrics for Paraphrase Generation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 3178–3190, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
+Copy Markdown to
+Clipboard
+Copy ACL to
+Clipboard
+ACL materials are Copyright © 1963–2026 ACL; other materials are copyrighted by their respective copyright holders. Materials prior to 2016 here are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International License. Permission is granted to make copies for the purposes of teaching and research. Materials published in or after 2016 are licensed on a Creative Commons Attribution 4.0 International License.
+The ACL Anthology is managed and built by the ACL Anthology team of volunteers.
+Site last built on 19 November 2026 at 21:17 UTC with commit 37f8244.

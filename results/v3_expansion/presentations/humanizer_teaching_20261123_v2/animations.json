@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "slides": {
+    "04_thinking_timeline": {
+      "groups": {
+        "stage-comparison": {"effect": "entrance_wipe", "effect_options": {"direction": "right"}, "order": 1, "trigger": "on-click", "duration": 0.45},
+        "stage-decision": {"effect": "entrance_wipe", "effect_options": {"direction": "right"}, "order": 2, "trigger": "on-click", "duration": 0.45},
+        "stage-attack": {"effect": "entrance_wipe", "effect_options": {"direction": "right"}, "order": 3, "trigger": "on-click", "duration": 0.45},
+        "stage-transfer": {"effect": "entrance_wipe", "effect_options": {"direction": "right"}, "order": 4, "trigger": "on-click", "duration": 0.45},
+        "stage-fidelity": {"effect": "entrance_wipe", "effect_options": {"direction": "right"}, "order": 5, "trigger": "on-click", "duration": 0.45},
+        "timeline-note": {"effect": "entrance_fade", "order": 6, "trigger": "after-previous", "delay": 0.15, "duration": 0.3}
+      }
+    },
+    "10_all_ai_thought_experiment": {
+      "groups": {
+        "answer-accuracy": {"effect": "entrance_fade", "order": 1, "trigger": "on-click", "duration": 0.35},
+        "answer-recall": {"effect": "entrance_fade", "order": 2, "trigger": "with-previous", "duration": 0.35},
+        "answer-fpr": {"effect": "entrance_fade", "order": 3, "trigger": "with-previous", "duration": 0.35},
+        "lesson": {"effect": "entrance_fade", "order": 4, "trigger": "after-previous", "delay": 0.15, "duration": 0.3}
+      }
+    },
+    "27_hc3_calibration": {
+      "groups": {
+        "equality-answer": {"effect": "entrance_fade", "order": 1, "trigger": "on-click", "duration": 0.35}
+      }
+    }
+  }
+}

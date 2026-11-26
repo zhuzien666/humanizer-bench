@@ -1,0 +1,513 @@
+{
+  "kind": "batch4_public_detector_catalog_before_any_new_scores",
+  "utc_timestamp": "2026-11-22T18:38:37.479620+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "models": {
+    "radar": {
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b",
+      "gated": false,
+      "private": false,
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "bytes": 1519,
+          "sha256": null,
+          "git_blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+        },
+        {
+          "filename": "README.md",
+          "bytes": 2972,
+          "sha256": null,
+          "git_blob_id": "378dd5e486b65ad458543d1283f8e33ea388d06b"
+        },
+        {
+          "filename": "config.json",
+          "bytes": 498,
+          "sha256": null,
+          "git_blob_id": "9c8f9c000848f2fa718293ff593724d20739fb21"
+        },
+        {
+          "filename": "merges.txt",
+          "bytes": 456318,
+          "sha256": null,
+          "git_blob_id": "226b0752cac7789c48f0cb3ec53eda48b7be36cc"
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "bytes": 1421627665,
+          "sha256": "4ea32c4a31b7004364df4fe672c5c763f3d5f32b7514aaeb2b5e47653bc89792",
+          "git_blob_id": "22171988810f534e1cd64b639d851f63fc00879e"
+        },
+        {
+          "filename": "tokenizer.json",
+          "bytes": 1355863,
+          "sha256": null,
+          "git_blob_id": "ad0bcbeb288f0d1373d88e0762e66357f55b8311"
+        },
+        {
+          "filename": "vocab.json",
+          "bytes": 898823,
+          "sha256": null,
+          "git_blob_id": "5606f48548d99a9829d10a96cd364b816b02cd21"
+        }
+      ],
+      "declared_license": null,
+      "README.md": {
+        "path": "results/v3_expansion/batch4/references/radar_README.md",
+        "sha256": "37ef71defa9ce6be9ec16f21ca021748e82ca517de3d91a67d640de86475dd97"
+      },
+      "config.json": {
+        "path": "results/v3_expansion/batch4/references/radar_config.json",
+        "sha256": "b0c3b797790df0d4e7cb9482091b77daa362d7f8f52929b43c651c94f76384e1"
+      }
+    },
+    "desklib": {
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7",
+      "gated": false,
+      "private": false,
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "bytes": 1519,
+          "sha256": null,
+          "git_blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+        },
+        {
+          "filename": "README.md",
+          "bytes": 6856,
+          "sha256": null,
+          "git_blob_id": "51fb028b331fbd7b1786b1f057eb3d76880fd119"
+        },
+        {
+          "filename": "added_tokens.json",
+          "bytes": 23,
+          "sha256": null,
+          "git_blob_id": "8ee2b3623dc526b123cde0aaa401755b82299af2"
+        },
+        {
+          "filename": "config.json",
+          "bytes": 890,
+          "sha256": null,
+          "git_blob_id": "8461c98809a6dbd9cb48614822890fd5f91aedb9"
+        },
+        {
+          "filename": "model.safetensors",
+          "bytes": 1736100972,
+          "sha256": "c024a1704c65f5a4bffeda58745c58fc0ed67d6ca07b158b068a257238815265",
+          "git_blob_id": "1bd1831385390b165f48556cd8e1719e6ef82393"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "bytes": 286,
+          "sha256": null,
+          "git_blob_id": "2c9cb07c8fdeeb5ac3ceafb170592e990b204dcd"
+        },
+        {
+          "filename": "spm.model",
+          "bytes": 2464616,
+          "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+          "git_blob_id": "b1b95e5b0fef33623979511f423eaeee465c46f0"
+        },
+        {
+          "filename": "tokenizer.json",
+          "bytes": 8656624,
+          "sha256": null,
+          "git_blob_id": "12cc2e86bad0e731393847b017b32a7405ebd4f8"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "bytes": 1315,
+          "sha256": null,
+          "git_blob_id": "d97990f914148256b78fc640156dbce40981c8f7"
+        }
+      ],
+      "declared_license": "mit",
+      "README.md": {
+        "path": "results/v3_expansion/batch4/references/desklib_README.md",
+        "sha256": "a9d2aee79852340b6420838fe2af0864f16245c950a128c428f842bca41181ff"
+      },
+      "config.json": {
+        "path": "results/v3_expansion/batch4/references/desklib_config.json",
+        "sha256": "a9512ad54a256ca2e26bb16336cfcaa7c93d071a8667c659044003ef3973a9e2"
+      }
+    },
+    "binoculars_observer": {
+      "model_id": "tiiuae/falcon-7b",
+      "revision": "ec89142b67d748a1865ea4451372db8313ada0d8",
+      "gated": false,
+      "private": false,
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "bytes": 1477,
+          "sha256": null,
+          "git_blob_id": "c7d9f3332a950355d5a77d85000f05e6f45435ea"
+        },
+        {
+          "filename": "README.md",
+          "bytes": 10348,
+          "sha256": null,
+          "git_blob_id": "256387e71880450f3356b4d1c1ac7f06a3858459"
+        },
+        {
+          "filename": "config.json",
+          "bytes": 1048,
+          "sha256": null,
+          "git_blob_id": "84d8843072cbc300692c6bccff5b9c08c430498e"
+        },
+        {
+          "filename": "configuration_falcon.py",
+          "bytes": 7163,
+          "sha256": null,
+          "git_blob_id": "def8c2bf7e0f85be115be9e6a79dd3c5aa50a99d"
+        },
+        {
+          "filename": "generation_config.json",
+          "bytes": 117,
+          "sha256": null,
+          "git_blob_id": "02b145e38790e52c2161b8d5ed97ee967bc3307e"
+        },
+        {
+          "filename": "model-00001-of-00002.safetensors",
+          "bytes": 9950994832,
+          "sha256": "02ebbe9c76d5f574bbacc8193a21e08246905e05b8e66d21a3149fd0ead3a636",
+          "git_blob_id": "13f7f9b14184daf0b382f46031a4f08ab8b52af9"
+        },
+        {
+          "filename": "model-00002-of-00002.safetensors",
+          "bytes": 4483408144,
+          "sha256": "b40ecba13b10a02a867975f8b6d76833e71987a49539d09e9d276ff9ef955a45",
+          "git_blob_id": "c6d7a54a07742acb285f67ac5657f92aaff178c2"
+        },
+        {
+          "filename": "model.safetensors.index.json",
+          "bytes": 17719,
+          "sha256": null,
+          "git_blob_id": "01868adf4ece8cf498340a535163d96b8d1e263b"
+        },
+        {
+          "filename": "modeling_falcon.py",
+          "bytes": 56920,
+          "sha256": null,
+          "git_blob_id": "834822cbe81585262b727c3fdbe520a34fd24ad4"
+        },
+        {
+          "filename": "pytorch_model-00001-of-00002.bin",
+          "bytes": 9951028193,
+          "sha256": "1c4b989693576ce79edf5f8f1a2d199d66c1448d35a126e52ba09cb67ca5da39",
+          "git_blob_id": "af8219bf0289b3b2e66f286d5edc7d5b61d41bfb"
+        },
+        {
+          "filename": "pytorch_model-00002-of-00002.bin",
+          "bytes": 4483421659,
+          "sha256": "11822397cd22f88cc56344b019cac4f04e4970e3775b7d5fc9263bc9fca8bdb1",
+          "git_blob_id": "4712c8099b9f22943a613ed3dc030a033e27c60a"
+        },
+        {
+          "filename": "pytorch_model.bin.index.json",
+          "bytes": 16924,
+          "sha256": null,
+          "git_blob_id": "1d92decce70fb4d5e840694c6947d2abfef27fdf"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "bytes": 281,
+          "sha256": null,
+          "git_blob_id": "24f43d813328da380b3d684c019f9c6d84df6b50"
+        },
+        {
+          "filename": "tokenizer.json",
+          "bytes": 2734130,
+          "sha256": null,
+          "git_blob_id": "24f2d2e20d26ae4f0729da0d008e0ee6d81fc560"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "bytes": 287,
+          "sha256": null,
+          "git_blob_id": "4aa644a0eca5b539ec8703d62d4b957c74a54963"
+        }
+      ],
+      "declared_license": "apache-2.0",
+      "README.md": {
+        "path": "results/v3_expansion/batch4/references/binoculars_observer_README.md",
+        "sha256": "95c8af3ae14c6becb4b4c211477179278b393c0de7c6baadd23b908523d7da92"
+      },
+      "config.json": {
+        "path": "results/v3_expansion/batch4/references/binoculars_observer_config.json",
+        "sha256": "ef0b96fb53bf7627eb115138bdfd36edb5661891816546f41ed91fb80f19ab31"
+      }
+    },
+    "binoculars_performer": {
+      "model_id": "tiiuae/falcon-7b-instruct",
+      "revision": "8782b5c5d8c9290412416618f36a133653e85285",
+      "gated": false,
+      "private": false,
+      "files": [
+        {
+          "filename": ".gitattributes",
+          "bytes": 1477,
+          "sha256": null,
+          "git_blob_id": "c7d9f3332a950355d5a77d85000f05e6f45435ea"
+        },
+        {
+          "filename": "README.md",
+          "bytes": 9852,
+          "sha256": null,
+          "git_blob_id": "cc23fb3273b302e6254abf1095b5f3025a5d74f4"
+        },
+        {
+          "filename": "config.json",
+          "bytes": 1048,
+          "sha256": null,
+          "git_blob_id": "84d8843072cbc300692c6bccff5b9c08c430498e"
+        },
+        {
+          "filename": "configuration_falcon.py",
+          "bytes": 7163,
+          "sha256": null,
+          "git_blob_id": "def8c2bf7e0f85be115be9e6a79dd3c5aa50a99d"
+        },
+        {
+          "filename": "coreml/text-generation/falcon-7b-64-float32.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 396524,
+          "sha256": "b12b1d5cab8d237975a831477e3cf5997eef5e932636a0654ef1695b04eb9412",
+          "git_blob_id": "78f6438b82d40644bb5195d2aefee91ad5d5ff41"
+        },
+        {
+          "filename": "coreml/text-generation/falcon-7b-64-float32.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 27693883200,
+          "sha256": "bc5be03ba082315bb432dbe51f3f80f9d6b1ee1ca05c40d072bad8b0f91c4f0f",
+          "git_blob_id": "65145e28d9d7ff9c89ca18cf8ac50b9005db9251"
+        },
+        {
+          "filename": "coreml/text-generation/falcon-7b-64-float32.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": null,
+          "git_blob_id": "d65a448c77eec0559db9db013a44eca0c9b0d795"
+        },
+        {
+          "filename": "generation_config.json",
+          "bytes": 117,
+          "sha256": null,
+          "git_blob_id": "02b145e38790e52c2161b8d5ed97ee967bc3307e"
+        },
+        {
+          "filename": "handler.py",
+          "bytes": 1154,
+          "sha256": null,
+          "git_blob_id": "70c059b13f10f3e20d34a31174dd7da53cfb93ad"
+        },
+        {
+          "filename": "model-00001-of-00002.safetensors",
+          "bytes": 9950994832,
+          "sha256": "b4515a8e32f81ab4fef65e10891fdb188bc45c4195620d447bc3263e132d9de5",
+          "git_blob_id": "18ee2199b6c15dff5d880545a570423a3c177168"
+        },
+        {
+          "filename": "model-00002-of-00002.safetensors",
+          "bytes": 4483408144,
+          "sha256": "d68a175bf005c2dd7fdd9956227b5691802c8d5a5b03897ed107e591017b33ea",
+          "git_blob_id": "b90902f849fa6017fc3b1ae48c1b91b8044552b9"
+        },
+        {
+          "filename": "model.safetensors.index.json",
+          "bytes": 17719,
+          "sha256": null,
+          "git_blob_id": "01868adf4ece8cf498340a535163d96b8d1e263b"
+        },
+        {
+          "filename": "modeling_falcon.py",
+          "bytes": 56920,
+          "sha256": null,
+          "git_blob_id": "834822cbe81585262b727c3fdbe520a34fd24ad4"
+        },
+        {
+          "filename": "pytorch_model-00001-of-00002.bin",
+          "bytes": 9951028193,
+          "sha256": "66acf4bebb68593952a51575cb02dbf258a606e236c6b82b6b60c3b1e9089e66",
+          "git_blob_id": "fc373b9b20a661af0d2e3671ade2b963f5a5fef5"
+        },
+        {
+          "filename": "pytorch_model-00002-of-00002.bin",
+          "bytes": 4483421659,
+          "sha256": "1de823c84b1c8b9889ac2a6c670ec6002a71776abd42cdf51bb3acd4c9938b29",
+          "git_blob_id": "ed32c6ba8d523d31ccfc88975912ba7ca7f8af17"
+        },
+        {
+          "filename": "pytorch_model.bin.index.json",
+          "bytes": 16924,
+          "sha256": null,
+          "git_blob_id": "1d92decce70fb4d5e840694c6947d2abfef27fdf"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "bytes": 281,
+          "sha256": null,
+          "git_blob_id": "24f43d813328da380b3d684c019f9c6d84df6b50"
+        },
+        {
+          "filename": "tokenizer.json",
+          "bytes": 2734130,
+          "sha256": null,
+          "git_blob_id": "24f2d2e20d26ae4f0729da0d008e0ee6d81fc560"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "bytes": 1132,
+          "sha256": null,
+          "git_blob_id": "d2868a719a7b6a28a88a564b5aa5e1136b63dcd7"
+        }
+      ],
+      "declared_license": "apache-2.0",
+      "README.md": {
+        "path": "results/v3_expansion/batch4/references/binoculars_performer_README.md",
+        "sha256": "eec2ab4cc339576a8c6b9b874d2d969147742294895ed62a5f81e8739171ca8f"
+      },
+      "config.json": {
+        "path": "results/v3_expansion/batch4/references/binoculars_performer_config.json",
+        "sha256": "ef0b96fb53bf7627eb115138bdfd36edb5661891816546f41ed91fb80f19ab31"
+      }
+    }
+  },
+  "queries": [
+    {
+      "url": "https://huggingface.co/api/models?search=falcon-7b&filter=mlx&limit=100",
+      "query": {
+        "search": "falcon-7b",
+        "filter": "mlx",
+        "limit": 100
+      },
+      "model_ids": [
+        "mlx-community/falcon-mamba-7b-4bit",
+        "mlx-community/falcon-mamba-7b-4bit-instruct",
+        "mlx-community/falcon-mamba-7b-8bit-instruct",
+        "mlx-community/falcon-mamba-7b-8bit",
+        "mlx-community/falcon-mamba-7b-bf16",
+        "mlx-community/Falcon3-7B-Instruct-4bit",
+        "mlx-community/Falcon3-7B-Instruct-3bit",
+        "mlx-community/Falcon3-7B-Instruct-6bit",
+        "mlx-community/Falcon3-7B-Instruct-8bit",
+        "mlx-community/Falcon3-Mamba-7B-Instruct-8bits",
+        "mlx-community/Falcon3-Mamba-7B-Instruct-4bits",
+        "TheBlueObserver/Falcon3-7B-Instruct-MLX",
+        "TheBlueObserver/Falcon3-7B-Instruct-MLX-0cb1b",
+        "TheBlueObserver/Falcon3-7B-Instruct-MLX-104ce",
+        "TheBlueObserver/Falcon3-7B-Instruct-MLX-196c8",
+        "mlx-community/Falcon3-Mamba-7B-Instruct",
+        "TheBlueObserver/Falcon3-7B-Instruct-MLX-8777b",
+        "TheBlueObserver/Falcon3-7B-Instruct-MLX-393a7",
+        "alexander583/Falcon3-7B-Instruct-Q4-mlx",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit-4bit",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit-6bit",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit-8bit",
+        "mlx-community/Falcon-H1-7B-Instruct-6bit",
+        "mlx-community/Falcon-H1-7B-Instruct-4bit",
+        "mlx-community/Falcon-H1R-7B-bf16",
+        "mlx-community/Falcon-H1R-7B-4bit",
+        "mlx-community/Falcon-H1R-7B-5bit",
+        "mlx-community/Falcon-H1R-7B-6bit",
+        "mlx-community/Falcon-H1R-7B-8bit",
+        "alexgusevski/Falcon-H1R-7B-q2-mlx",
+        "alexgusevski/Falcon-H1R-7B-q3-mlx",
+        "alexgusevski/Falcon-H1R-7B-q4-mlx",
+        "alexgusevski/Falcon-H1R-7B-q6-mlx",
+        "alexgusevski/Falcon-H1R-7B-q8-mlx",
+        "alexgusevski/Falcon-H1R-7B-mlx"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/api/models?search=falcon-7b&author=mlx-community&limit=100",
+      "query": {
+        "search": "falcon-7b",
+        "author": "mlx-community",
+        "limit": 100
+      },
+      "model_ids": [
+        "mlx-community/falcon-mamba-7b-4bit",
+        "mlx-community/falcon-mamba-7b-4bit-instruct",
+        "mlx-community/falcon-mamba-7b-8bit-instruct",
+        "mlx-community/falcon-mamba-7b-8bit",
+        "mlx-community/falcon-mamba-7b-bf16",
+        "mlx-community/Falcon3-7B-Instruct-4bit",
+        "mlx-community/Falcon3-7B-Instruct-3bit",
+        "mlx-community/Falcon3-7B-Instruct-6bit",
+        "mlx-community/Falcon3-7B-Instruct-8bit",
+        "mlx-community/Falcon3-Mamba-7B-Instruct-8bits",
+        "mlx-community/Falcon3-Mamba-7B-Instruct-4bits",
+        "mlx-community/Falcon3-Mamba-7B-Instruct",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit-4bit",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit-6bit",
+        "mlx-community/Falcon3-7B-Instruct-1.58bit-8bit",
+        "mlx-community/Falcon-H1-7B-Instruct-6bit",
+        "mlx-community/Falcon-H1-7B-Instruct-4bit",
+        "mlx-community/Falcon-H1R-7B-bf16",
+        "mlx-community/Falcon-H1R-7B-4bit",
+        "mlx-community/Falcon-H1R-7B-5bit",
+        "mlx-community/Falcon-H1R-7B-6bit",
+        "mlx-community/Falcon-H1R-7B-8bit"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/api/models?search=binoculars&filter=mlx&limit=100",
+      "query": {
+        "search": "binoculars",
+        "filter": "mlx",
+        "limit": 100
+      },
+      "model_ids": []
+    }
+  ],
+  "radar_official_space": {
+    "revision": "0b17bd20035a44d5bd4df265c03d088ea9389960",
+    "sources": [
+      {
+        "path": "results/v3_expansion/batch4/references/radar_space_app.py",
+        "sha256": "5a325af3b8d96831ca4661abeb9b3c50a593cfc12a5cb856dce30d6c321235d3"
+      }
+    ]
+  },
+  "binoculars_author_implementation": {
+    "revision": "c8ae2f90d50ee696418bc71d8d9e5020e5f9d7b8",
+    "sources": [
+      {
+        "path": "results/v3_expansion/batch4/references/binoculars_detector.py",
+        "sha256": "9724932e34a78e019c949ee986b34593f66e58f5975c9e76e359621ee0d1aade"
+      },
+      {
+        "path": "results/v3_expansion/batch4/references/binoculars_metrics.py",
+        "sha256": "863876e772893f03a3d2a6b82c4589123751c7b77f2499c2a8cd92159a2d7061"
+      },
+      {
+        "path": "results/v3_expansion/batch4/references/binoculars_utils.py",
+        "sha256": "14419a88cff22960049ce6228d4507160ac028859078199203da00dbc6210485"
+      }
+    ]
+  },
+  "installed_mlx_lm": {
+    "version": "0.32.2",
+    "classic_falcon_module_present": false,
+    "falcon_related_modules": [
+      "falcon_h1.py"
+    ]
+  },
+  "actual_corpus_size": 0,
+  "test_scoring_authorized": false,
+  "wall_clock_seconds": 4.884482624998782
+}

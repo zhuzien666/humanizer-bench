@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "id": "humanizer-fig1-selected",
+    "title": "Auditable evaluation and evidence replay",
+    "figure_kind": "whole-system",
+    "kind": "architecture",
+    "column": "double",
+    "template": "pipeline",
+    "palette": "custom",
+    "font": "arial",
+    "caption_draft": "Architecture and evidence flow in humanizer-bench. Frozen task preparation and actual responses supply the Dataset interface. Attack computes AI transformations once and shares the same variants across detector backends; human controls and clean AI inputs bypass transformation. The four colored detector tiles illustrate the essay application's Fast surrogate, HC3, RADAR and Desklib adapters, not a fixed set required by the core. The optional full-document adapter retains character spans and chunk-level evidence. Companion instrumentation incrementally records text, variants, hashes, chunks, scores and completion status. Failed or partial runs remain incomplete. Offline replay and study analysis read the hash-checked archive without new generation, rewriting or detector inference. Dashed connections supply development-frozen thresholds and separately joined quality records only to the study analysis. Core strict-threshold decisions and the companion calibrated sentinel-exclusion rule remain distinct. Quality joins do not certify fidelity or automatically filter examples. Icons are schematic, not experimental measurements.",
+    "notes": "User selected A. Retain its topology; replace explanatory small text with original vector symbols and move qualifications to the caption."
+  },
+  "containers": [
+    {
+      "id": "core",
+      "label": "Evaluation core",
+      "kind": "band",
+      "role": "boundary"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prepared",
+      "label": "Frozen inputs",
+      "kind": "module",
+      "role": "existing"
+    },
+    {
+      "id": "settings",
+      "label": "Frozen thresholds Quality records",
+      "kind": "module",
+      "role": "existing"
+    },
+    {
+      "id": "dataset",
+      "label": "Dataset Human AI",
+      "kind": "module",
+      "role": "existing",
+      "parent": "core"
+    },
+    {
+      "id": "attack",
+      "label": "Attack Shared AI variants",
+      "kind": "module",
+      "role": "existing",
+      "parent": "core"
+    },
+    {
+      "id": "detector",
+      "label": "Detectors Fast HC3 RADAR Desklib",
+      "kind": "module",
+      "role": "existing",
+      "parent": "core"
+    },
+    {
+      "id": "metrics",
+      "label": "Metrics Rates + ranking",
+      "kind": "module",
+      "role": "existing",
+      "parent": "core"
+    },
+    {
+      "id": "archive",
+      "label": "Evidence archive Text · chunks · scores",
+      "kind": "store",
+      "role": "existing"
+    },
+    {
+      "id": "analysis",
+      "label": "Offline replay Study analysis",
+      "kind": "module",
+      "role": "existing"
+    }
+  ],
+  "edges": [
+    {
+      "id": "prepared-dataset",
+      "from": "prepared",
+      "to": "dataset",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "variants",
+      "from": "dataset",
+      "to": "attack",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "scoring",
+      "from": "attack",
+      "to": "detector",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "summaries",
+      "from": "detector",
+      "to": "metrics",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "clean-bypass",
+      "from": "dataset",
+      "to": "detector",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "recording",
+      "from": "core",
+      "to": "archive",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "replay",
+      "from": "archive",
+      "to": "analysis",
+      "kind": "data",
+      "route": "orthogonal"
+    },
+    {
+      "id": "settings-analysis",
+      "from": "settings",
+      "to": "analysis",
+      "kind": "control",
+      "route": "orthogonal"
+    }
+  ],
+  "style_overrides": {
+    "palette_roles": {
+      "module": "#FFFFFF",
+      "stroke": "#91A6B5",
+      "text": "#213547",
+      "accent": "#EAF5F3",
+      "arrow": "#213547"
+    }
+  },
+  "notes": "Colored detector tiles use the same identities as the quantitative figure. Node icons are schematic. No new model, stage, automatic quality filter, or training loop is introduced. Companion recording is deliberately connected to the evaluation boundary, not represented as a storage guarantee of the core."
+}

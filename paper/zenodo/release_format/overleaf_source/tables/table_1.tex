@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Core auditability contracts enforced in humanizer-bench and the evaluation failures they prevent. E-labels refer to archived project evidence (Appendix~\ref{app:A.6}). Sources: E3, E6--E10, E12--E15.}
+\label{tab:1}
+\fontsize{9.3}{11.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{.235\linewidth}L{.255\linewidth}L{.22\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Audit Contract & Evaluation Failure Prevented & Implementation Layer & Verifiable Evidence \\
+\midrule
+Frozen inputs \& byte-identical shared rewrites & Stochastic regeneration drift across detectors & Core matrix runner + frozen companion inputs & Shared rewrite logs \& SHA-256 digests (E3, E13) \\
+Full-document chunk spans \& scores & Silent 512-token truncation and hidden aggregation & Full-document detector adapters & Character offsets, token counts \& exact recounts (E9, E13) \\
+Incremental partial-failure retention & Silent retries or erasure of interrupted runs & Companion checkpointing runner & Retained interrupted vs. accepted archives (E3) \\
+Zero-dependency offline hash-verified replay & Irreproducible statistics requiring GPU re-inference & Portable wheel + trial.py analyzer & Isolated relocation, tamper check \& Linux replay (E6, E9, E10) \\
+Hash-linked editing, quality \& rating records & Equating weak or meaning-drifting edits with evasion & Companion quality \& rating join scripts & Exact text-hash joins across all 3 axes (E12, E15) \\
+\bottomrule
+\end{tabularx}
+\end{table}

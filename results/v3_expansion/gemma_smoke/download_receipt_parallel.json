@@ -1,0 +1,667 @@
+{
+  "kind": "same_revision_parallel_range_download",
+  "utc_timestamp": "2026-11-22T05:33:53.042081+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "model_id": "mlx-community/gemma-2-9b-it-4bit",
+  "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+  "actual_corpus_size": 0,
+  "detectors": [],
+  "attacks": [],
+  "concurrent_requests": 8,
+  "chunk_bytes": 67108864,
+  "previous_attempt": {
+    "path": "results/v3_expansion/gemma_smoke/download_receipt.json",
+    "sha256": "a7b263ddae6159bacc7b7a72a042ee82b4d01e21575d6b1a1ec8cdbc1bebeaf8"
+  },
+  "diagnostic": {
+    "path": "results/v3_expansion/gemma_smoke/range_diagnostic.json",
+    "sha256": "673c6d58ad94dea4d3d33502a9ac834a57ce08bf8389e44ec9df193e31172471"
+  },
+  "ranges": [
+    {
+      "begin": 402653184,
+      "end_inclusive": 469762047,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000402653184-000469762047.part",
+      "sha256": "b4ff121cb7b5b6b5fceda28076ce7dfa7b2d094c00bef59922f05bbc513c0326",
+      "bytes": 67108864,
+      "wall_clock_seconds": 10.975766999996267
+    },
+    {
+      "begin": 201326592,
+      "end_inclusive": 268435455,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000201326592-000268435455.part",
+      "sha256": "bb56ce0e32c091007fdb97ca1a7acde9f513754694305048e2596662a3a37428",
+      "bytes": 67108864,
+      "wall_clock_seconds": 14.425254166009836
+    },
+    {
+      "begin": 536870912,
+      "end_inclusive": 603979775,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000536870912-000603979775.part",
+      "sha256": "1e2e070c4705567bfe5a6e9655442ced4296cab8d35a952ea29e7e9b2b4cbc8a",
+      "bytes": 67108864,
+      "wall_clock_seconds": 9.76277425000444
+    },
+    {
+      "begin": 134217728,
+      "end_inclusive": 201326591,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000134217728-000201326591.part",
+      "sha256": "4c4f54984cb2912dfbe3327465e90f578a519ad9f3283f7422f64006c3988940",
+      "bytes": 67108864,
+      "wall_clock_seconds": 26.29743270901963
+    },
+    {
+      "begin": 0,
+      "end_inclusive": 67108863,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000000000000-000067108863.part",
+      "sha256": "a76411574b3ada4b00fd15cf9e73351477cd8e5752e6f762d5b02f961c298d7b",
+      "bytes": 67108864,
+      "wall_clock_seconds": 28.77609725005459
+    },
+    {
+      "begin": 469762048,
+      "end_inclusive": 536870911,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000469762048-000536870911.part",
+      "sha256": "a56246b1a0cd7c6492e64b77f366d1f894cc4fc7cdb0a0a26c0b1a435ef82521",
+      "bytes": 67108864,
+      "wall_clock_seconds": 29.620847249985673
+    },
+    {
+      "begin": 603979776,
+      "end_inclusive": 671088639,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000603979776-000671088639.part",
+      "sha256": "c505b903da443844dc01d5bae63dee4f650acda1b47450a64772e282c598b70e",
+      "bytes": 67108864,
+      "wall_clock_seconds": 16.194428458984476
+    },
+    {
+      "begin": 268435456,
+      "end_inclusive": 335544319,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000268435456-000335544319.part",
+      "sha256": "49884cb776d2e1ce30586e364dc89f2752693c5b496bc7b4ab9441f70dbe4610",
+      "bytes": 67108864,
+      "wall_clock_seconds": 35.06770062504802
+    },
+    {
+      "begin": 805306368,
+      "end_inclusive": 872415231,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000805306368-000872415231.part",
+      "sha256": "c8e2ad3a0ba6028ffa504ef53571dc95b8bba172faa28aa7c195eb2f65694c89",
+      "bytes": 67108864,
+      "wall_clock_seconds": 8.256803416996263
+    },
+    {
+      "begin": 872415232,
+      "end_inclusive": 939524095,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000872415232-000939524095.part",
+      "sha256": "76aace94bfeac1deb34124fb4ee6802cc9a4857586df2c848cd2f393957dcb6f",
+      "bytes": 67108864,
+      "wall_clock_seconds": 9.641989208001178
+    },
+    {
+      "begin": 67108864,
+      "end_inclusive": 134217727,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000067108864-000134217727.part",
+      "sha256": "6bcfeb74743160ac367ddb652bfa8e763ccdcd91d36913859567fc43270d0ea2",
+      "bytes": 67108864,
+      "wall_clock_seconds": 42.09239708300447
+    },
+    {
+      "begin": 1006632960,
+      "end_inclusive": 1073741823,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001006632960-001073741823.part",
+      "sha256": "4df7ddcfcc65d48ab582505136a82d731afde744bfd0174d4ea2844389a19488",
+      "bytes": 67108864,
+      "wall_clock_seconds": 7.198566291015595
+    },
+    {
+      "begin": 335544320,
+      "end_inclusive": 402653183,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000335544320-000402653183.part",
+      "sha256": "8828a9b1bdcddd84a62d25bd994a0536a82b66384c4de63b9b9240de768479c6",
+      "bytes": 67108864,
+      "wall_clock_seconds": 43.73985129100038
+    },
+    {
+      "begin": 1073741824,
+      "end_inclusive": 1140850687,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001073741824-001140850687.part",
+      "sha256": "cfde6d9cd3c1c28994150f151a0a9f0ab8c3e18e9ad9fd5d42e56c30e7212601",
+      "bytes": 67108864,
+      "wall_clock_seconds": 10.627925332984887
+    },
+    {
+      "begin": 671088640,
+      "end_inclusive": 738197503,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000671088640-000738197503.part",
+      "sha256": "03fe730740bded3c07a7bde58e40c4f048060c7595061745346935623668729d",
+      "bytes": 67108864,
+      "wall_clock_seconds": 30.98018641700037
+    },
+    {
+      "begin": 1409286144,
+      "end_inclusive": 1476395007,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001409286144-001476395007.part",
+      "sha256": "cdf24ea226a6193dd4621034905492d3647b5585795a21c2abbc8ee845a33d79",
+      "bytes": 67108864,
+      "wall_clock_seconds": 6.188720041012857
+    },
+    {
+      "begin": 1207959552,
+      "end_inclusive": 1275068415,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001207959552-001275068415.part",
+      "sha256": "677f088ee0648c247e81f3798ef03a69505a85c8b1e5c4bf11cba0246dc14ff2",
+      "bytes": 67108864,
+      "wall_clock_seconds": 16.36117024999112
+    },
+    {
+      "begin": 1275068416,
+      "end_inclusive": 1342177279,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001275068416-001342177279.part",
+      "sha256": "04952f8c5c1bf7955b2941b6caec138f59df01a925ce1f338ec60e20893aca69",
+      "bytes": 67108864,
+      "wall_clock_seconds": 18.506317708001006
+    },
+    {
+      "begin": 1543503872,
+      "end_inclusive": 1610612735,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001543503872-001610612735.part",
+      "sha256": "ee08d6fa0c884504bff130f48100aa66530323dbdc6dbf04d9d97cceff6a1a03",
+      "bytes": 67108864,
+      "wall_clock_seconds": 7.812265292042866
+    },
+    {
+      "begin": 1342177280,
+      "end_inclusive": 1409286143,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001342177280-001409286143.part",
+      "sha256": "a1b6bdc544ed54b07efdb963685d4f5bbc6a028c1d38de7313ec3e42df89223b",
+      "bytes": 67108864,
+      "wall_clock_seconds": 18.35114658297971
+    },
+    {
+      "begin": 1744830464,
+      "end_inclusive": 1811939327,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001744830464-001811939327.part",
+      "sha256": "be06ac3c3a81dc52d7b2b96b60c6f831d5b72deb87d36c401a6c4712ee835e42",
+      "bytes": 67108864,
+      "wall_clock_seconds": 4.69774720800342
+    },
+    {
+      "begin": 939524096,
+      "end_inclusive": 1006632959,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000939524096-001006632959.part",
+      "sha256": "d4cf8d58a9a7575ac2aee70ac2bc83eda2733fdb8ee50c81be5b526772c24e7e",
+      "bytes": 67108864,
+      "wall_clock_seconds": 46.645072084036656
+    },
+    {
+      "begin": 1476395008,
+      "end_inclusive": 1543503871,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001476395008-001543503871.part",
+      "sha256": "bcef26d83b749ee48236ac46f7ef0c5581421fcf7a55ad9cb57971235555f2de",
+      "bytes": 67108864,
+      "wall_clock_seconds": 27.289760791987646
+    },
+    {
+      "begin": 1811939328,
+      "end_inclusive": 1879048191,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001811939328-001879048191.part",
+      "sha256": "9043abfe79ed630fd4e974a131db39617e968cce060eef51cdd999d6b3c820b8",
+      "bytes": 67108864,
+      "wall_clock_seconds": 22.782733875035774
+    },
+    {
+      "begin": 1946157056,
+      "end_inclusive": 2013265919,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001946157056-002013265919.part",
+      "sha256": "f5c9280e2b5deb65744406084b190048ac6361b40ab288c285b4d03057633eab",
+      "bytes": 67108864,
+      "wall_clock_seconds": 9.186957707977854
+    },
+    {
+      "begin": 2013265920,
+      "end_inclusive": 2080374783,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002013265920-002080374783.part",
+      "sha256": "cca117d8338af0802f74382b223654cd430feac74ac2661a1d0133298e9369c1",
+      "bytes": 67108864,
+      "wall_clock_seconds": 7.66372599999886
+    },
+    {
+      "begin": 2147483648,
+      "end_inclusive": 2214592511,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002147483648-002214592511.part",
+      "sha256": "8a4554e0f65822836a683d53c5b2de0e345b062e800b397525239fd38ffa651e",
+      "bytes": 67108864,
+      "wall_clock_seconds": 6.8152770409942605
+    },
+    {
+      "begin": 1677721600,
+      "end_inclusive": 1744830463,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001677721600-001744830463.part",
+      "sha256": "9b1749af524ca0a3a6c31b3289e308117995cff9bb770127078dc5e611398d73",
+      "bytes": 67108864,
+      "wall_clock_seconds": 32.74426658300217
+    },
+    {
+      "begin": 2214592512,
+      "end_inclusive": 2281701375,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002214592512-002281701375.part",
+      "sha256": "a508b0a58af8f7ce637990be22229faa4f071e90c59dfc2e6926a7fff28a2233",
+      "bytes": 67108864,
+      "wall_clock_seconds": 19.93314391601598
+    },
+    {
+      "begin": 738197504,
+      "end_inclusive": 805306367,
+      "path": "results/v3_expansion/models/gemma_download_ranges/000738197504-000805306367.part",
+      "sha256": "3c192223a20a66d02975a700c358e1bbd471b3d95ceba482fa80379525c6abce",
+      "bytes": 67108864,
+      "wall_clock_seconds": 88.2887072499725
+    },
+    {
+      "begin": 2348810240,
+      "end_inclusive": 2415919103,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002348810240-002415919103.part",
+      "sha256": "f00c9e20a5a459e961378b83da93833e43ba6f3debb597307f804648726fef5b",
+      "bytes": 67108864,
+      "wall_clock_seconds": 24.923124416032806
+    },
+    {
+      "begin": 2550136832,
+      "end_inclusive": 2617245695,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002550136832-002617245695.part",
+      "sha256": "2abd678a3461a8012928f8ad3371191961ab8526a755690e7f1486cdaa79b32e",
+      "bytes": 67108864,
+      "wall_clock_seconds": 5.777004083036445
+    },
+    {
+      "begin": 1879048192,
+      "end_inclusive": 1946157055,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001879048192-001946157055.part",
+      "sha256": "d06843090475e04858d6b57223be7e71ccad89a948ef3cf00e0282ec5b5d03d4",
+      "bytes": 67108864,
+      "wall_clock_seconds": 68.04182062501786
+    },
+    {
+      "begin": 2483027968,
+      "end_inclusive": 2550136831,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002483027968-002550136831.part",
+      "sha256": "4c1268ddfdb40ba390e347f119421d73e4a2c63eaa08118dd655751e9dce9cab",
+      "bytes": 67108864,
+      "wall_clock_seconds": 20.71549995901296
+    },
+    {
+      "begin": 1140850688,
+      "end_inclusive": 1207959551,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001140850688-001207959551.part",
+      "sha256": "ea74f543a35f167731c7073848c4fe4b6b8af35a1d2ed440e14d5b23fa35dbb3",
+      "bytes": 67108864,
+      "wall_clock_seconds": 97.81827124999836
+    },
+    {
+      "begin": 2818572288,
+      "end_inclusive": 2885681151,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002818572288-002885681151.part",
+      "sha256": "084ca332f566cdc1bb9ae7e356b0f623a346f8679477349085eee6000d0fddd8",
+      "bytes": 67108864,
+      "wall_clock_seconds": 4.964902959007304
+    },
+    {
+      "begin": 2885681152,
+      "end_inclusive": 2952790015,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002885681152-002952790015.part",
+      "sha256": "0627699ead937d6b3b87b614a84f3eaddabcbc1e31701879c7ac3f5cb8e158fb",
+      "bytes": 67108864,
+      "wall_clock_seconds": 5.23617170896614
+    },
+    {
+      "begin": 1610612736,
+      "end_inclusive": 1677721599,
+      "path": "results/v3_expansion/models/gemma_download_ranges/001610612736-001677721599.part",
+      "sha256": "56a2a6d458e6965dc90684b5d46b6f34610a236a463a27d9d93f4323de217fca",
+      "bytes": 67108864,
+      "wall_clock_seconds": 92.10951183299767
+    },
+    {
+      "begin": 2952790016,
+      "end_inclusive": 3019898879,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002952790016-003019898879.part",
+      "sha256": "4d82b03a2c15296a50d2d5c02aa540b7eeea07d0bcc682702b53f67b891d8028",
+      "bytes": 67108864,
+      "wall_clock_seconds": 6.091861082997639
+    },
+    {
+      "begin": 2415919104,
+      "end_inclusive": 2483027967,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002415919104-002483027967.part",
+      "sha256": "dcd54f13c05b699e2adabcd3d385180ee53ba2fe0cec8c65493b8dbdd9d3ef93",
+      "bytes": 67108864,
+      "wall_clock_seconds": 70.36090712499572
+    },
+    {
+      "begin": 3154116608,
+      "end_inclusive": 3221225471,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003154116608-003221225471.part",
+      "sha256": "4a8176d675bfe89ccf33091ee69a587a5a97c651ccb42cc970582686a1e1c2a8",
+      "bytes": 67108864,
+      "wall_clock_seconds": 5.6943367079948075
+    },
+    {
+      "begin": 2617245696,
+      "end_inclusive": 2684354559,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002617245696-002684354559.part",
+      "sha256": "01ee8413ebd2b759049c852af7d56ebceb4f9961e600854c71efda3a0135cd03",
+      "bytes": 67108864,
+      "wall_clock_seconds": 65.02745424996829
+    },
+    {
+      "begin": 2281701376,
+      "end_inclusive": 2348810239,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002281701376-002348810239.part",
+      "sha256": "5690df3e671d2595025820938e8e06f1ac9914ed7d82c5cd4f2403147f4a95aa",
+      "bytes": 67108864,
+      "wall_clock_seconds": 102.5001351670362
+    },
+    {
+      "begin": 3288334336,
+      "end_inclusive": 3355443199,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003288334336-003355443199.part",
+      "sha256": "51a6ba6023af8bee881575d947e530b690c82b7b06c2fb1e1e6b1200d688caaf",
+      "bytes": 67108864,
+      "wall_clock_seconds": 6.536754333006684
+    },
+    {
+      "begin": 3221225472,
+      "end_inclusive": 3288334335,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003221225472-003288334335.part",
+      "sha256": "a9ca13b2cc58f73f4732f6c1dca1029022ac037901c53b82c62a7016c0c127d7",
+      "bytes": 67108864,
+      "wall_clock_seconds": 16.790248541045003
+    },
+    {
+      "begin": 2080374784,
+      "end_inclusive": 2147483647,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002080374784-002147483647.part",
+      "sha256": "cb3d5b680950d60c2869df9e008c2a8bff1bd1781e50af3fe1e69daa846a4fd1",
+      "bytes": 67108864,
+      "wall_clock_seconds": 123.40432183397934
+    },
+    {
+      "begin": 3556769792,
+      "end_inclusive": 3623878655,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003556769792-003623878655.part",
+      "sha256": "899da0b81039c899d7c586f625525f47c2dae140db9393b37abe62c1d227a187",
+      "bytes": 67108864,
+      "wall_clock_seconds": 5.4538444999489
+    },
+    {
+      "begin": 3019898880,
+      "end_inclusive": 3087007743,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003019898880-003087007743.part",
+      "sha256": "7b815d477f32d5f4001cb55aa6867d4d5911d1719626ac24213a4339e27800a9",
+      "bytes": 67108864,
+      "wall_clock_seconds": 64.34761833300581
+    },
+    {
+      "begin": 3489660928,
+      "end_inclusive": 3556769791,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003489660928-003556769791.part",
+      "sha256": "d990f6b690a0db1d4fb4a5921cb4efb5696a918864ba14adab64f6786d2c7d6c",
+      "bytes": 67108864,
+      "wall_clock_seconds": 19.650132249982562
+    },
+    {
+      "begin": 3690987520,
+      "end_inclusive": 3758096383,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003690987520-003758096383.part",
+      "sha256": "53610f4a88de5ffc3767263a228ed37ce7187ab39f3bd479b7a69068067e4d77",
+      "bytes": 67108864,
+      "wall_clock_seconds": 6.4128552920301445
+    },
+    {
+      "begin": 3087007744,
+      "end_inclusive": 3154116607,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003087007744-003154116607.part",
+      "sha256": "4c74a3260457c6e706076e73c89ed92b2eaef1e5077e55758ffbf20f8e30b6fe",
+      "bytes": 67108864,
+      "wall_clock_seconds": 68.75384270900395
+    },
+    {
+      "begin": 3758096384,
+      "end_inclusive": 3825205247,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003758096384-003825205247.part",
+      "sha256": "88debef43637a66a9ffcb078e48b62ddd2e306b73724cefee1d5fb7ee2a1d43c",
+      "bytes": 67108864,
+      "wall_clock_seconds": 7.955496749957092
+    },
+    {
+      "begin": 2751463424,
+      "end_inclusive": 2818572287,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002751463424-002818572287.part",
+      "sha256": "9b3d5634a4936e5f3e6da82c8ec0b1827db7e246088fdbfaede62b2212e03704",
+      "bytes": 67108864,
+      "wall_clock_seconds": 92.22281437501078
+    },
+    {
+      "begin": 2684354560,
+      "end_inclusive": 2751463423,
+      "path": "results/v3_expansion/models/gemma_download_ranges/002684354560-002751463423.part",
+      "sha256": "a8ea3040841d9b799eb9bbc2a828f8f5953619c9ae02ca860fa46682860f1bed",
+      "bytes": 67108864,
+      "wall_clock_seconds": 93.25311087496812
+    },
+    {
+      "begin": 3623878656,
+      "end_inclusive": 3690987519,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003623878656-003690987519.part",
+      "sha256": "9a5930da767059d02b41ad1dd8662c2e7e440217035f1a92f5fc42e43351c68c",
+      "bytes": 67108864,
+      "wall_clock_seconds": 15.415217917005066
+    },
+    {
+      "begin": 4160749568,
+      "end_inclusive": 4227858431,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004160749568-004227858431.part",
+      "sha256": "e88259e2126a965a2cd78d3212bb1b1a4f42a2e60af08f40d5aebd9b28ce66d1",
+      "bytes": 67108864,
+      "wall_clock_seconds": 5.881494458997622
+    },
+    {
+      "begin": 3959422976,
+      "end_inclusive": 4026531839,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003959422976-004026531839.part",
+      "sha256": "aa0e489a4e43b200a1b5b44ba4ba7596e889d1d08c08bcc2f34b7aa5dbfb2a8c",
+      "bytes": 67108864,
+      "wall_clock_seconds": 9.476417833007872
+    },
+    {
+      "begin": 3355443200,
+      "end_inclusive": 3422552063,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003355443200-003422552063.part",
+      "sha256": "e1b689be6aa13da8aa1eb8cdac332b85de4073abc43f93afc3c07ff2204afd47",
+      "bytes": 67108864,
+      "wall_clock_seconds": 40.8294375409605
+    },
+    {
+      "begin": 3892314112,
+      "end_inclusive": 3959422975,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003892314112-003959422975.part",
+      "sha256": "f064b7b0de97d83eb371670a4d244c5bdfc5274677167dee03ff33191d266ec8",
+      "bytes": 67108864,
+      "wall_clock_seconds": 15.393331500003114
+    },
+    {
+      "begin": 4093640704,
+      "end_inclusive": 4160749567,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004093640704-004160749567.part",
+      "sha256": "f9b687b6cc28ea0349a3e5a1c6d1db659c0598a2d2cefb879f0cda39781258c5",
+      "bytes": 67108864,
+      "wall_clock_seconds": 10.863039166026283
+    },
+    {
+      "begin": 3825205248,
+      "end_inclusive": 3892314111,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003825205248-003892314111.part",
+      "sha256": "4c128460a34a9c21c04989acd2edc1c3b8fe5d759b8fc888b4ed00d5691469f8",
+      "bytes": 67108864,
+      "wall_clock_seconds": 18.04157508298522
+    },
+    {
+      "begin": 4362076160,
+      "end_inclusive": 4429185023,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004362076160-004429185023.part",
+      "sha256": "4bf6546311c63f9019b83921e2e674d7840f5c708dd943579986a36aea4be2cd",
+      "bytes": 67108864,
+      "wall_clock_seconds": 7.0479791249963455
+    },
+    {
+      "begin": 4429185024,
+      "end_inclusive": 4496293887,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004429185024-004496293887.part",
+      "sha256": "00ea6b85e9d8764627678d24ef7aa189d4ac5acf12597abbe535e27ab630ec0c",
+      "bytes": 67108864,
+      "wall_clock_seconds": 8.469833416980691
+    },
+    {
+      "begin": 4630511616,
+      "end_inclusive": 4697620479,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004630511616-004697620479.part",
+      "sha256": "701d5b0573008740388931121529c4787e31850c721be6a7eac2d419aa0422ea",
+      "bytes": 67108864,
+      "wall_clock_seconds": 7.838935665960889
+    },
+    {
+      "begin": 4563402752,
+      "end_inclusive": 4630511615,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004563402752-004630511615.part",
+      "sha256": "9da306a24f2012f6499c27f91caf63f22a91ca8eda787b6bbfbf5cdc63b5da10",
+      "bytes": 67108864,
+      "wall_clock_seconds": 15.27547674998641
+    },
+    {
+      "begin": 4697620480,
+      "end_inclusive": 4764729343,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004697620480-004764729343.part",
+      "sha256": "8d91fa38796eff0fc40c85d241ea37360e4306268622f37220d26c018c879b2c",
+      "bytes": 67108864,
+      "wall_clock_seconds": 11.28370550001273
+    },
+    {
+      "begin": 4496293888,
+      "end_inclusive": 4563402751,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004496293888-004563402751.part",
+      "sha256": "9a8a31beecc3ed0b2e52390eb8301ae57624e750fcabc30ea3c5e68ce451353e",
+      "bytes": 67108864,
+      "wall_clock_seconds": 29.404018541041296
+    },
+    {
+      "begin": 4764729344,
+      "end_inclusive": 4831838207,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004764729344-004831838207.part",
+      "sha256": "ccd21e33fe40fe99090ba1bc5a833f1f705d8437e8624b87f29741d8c5075834",
+      "bytes": 67108864,
+      "wall_clock_seconds": 19.849579041008838
+    },
+    {
+      "begin": 4966055936,
+      "end_inclusive": 5033164799,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004966055936-005033164799.part",
+      "sha256": "2b4c5b411b94110c514577ee0deee8d16ceedde557790cd8365c367aea22c56d",
+      "bytes": 67108864,
+      "wall_clock_seconds": 6.3687724160263315
+    },
+    {
+      "begin": 4227858432,
+      "end_inclusive": 4294967295,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004227858432-004294967295.part",
+      "sha256": "0870edeeffc8cd412d8626db18744bcb08be8c20107d306c47d43d1bb8bc1230",
+      "bytes": 67108864,
+      "wall_clock_seconds": 42.91386387497187
+    },
+    {
+      "begin": 5167382528,
+      "end_inclusive": 5199450665,
+      "path": "results/v3_expansion/models/gemma_download_ranges/005167382528-005199450665.part",
+      "sha256": "c9f51591a694520d7e759fae81d46ec304e30b51f9afaef6c8e4f9a8ca828cf6",
+      "bytes": 32068138,
+      "wall_clock_seconds": 3.2598351670312695
+    },
+    {
+      "begin": 3422552064,
+      "end_inclusive": 3489660927,
+      "path": "results/v3_expansion/models/gemma_download_ranges/003422552064-003489660927.part",
+      "sha256": "e255918dd09f632d37b6a487c8c4095d1f425291a428dd4f925a6d2887fefc3a",
+      "bytes": 67108864,
+      "wall_clock_seconds": 89.20076258300105
+    },
+    {
+      "begin": 5033164800,
+      "end_inclusive": 5100273663,
+      "path": "results/v3_expansion/models/gemma_download_ranges/005033164800-005100273663.part",
+      "sha256": "90f54e45cbe6a4171ce21ad61c261ecc7a361c7a28c45812a5f35535ef0e5d9b",
+      "bytes": 67108864,
+      "wall_clock_seconds": 15.494559209037106
+    },
+    {
+      "begin": 4026531840,
+      "end_inclusive": 4093640703,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004026531840-004093640703.part",
+      "sha256": "19891010bb3192c692ccb159b495f052739233799cbabf6ac8af040b101acaf9",
+      "bytes": 67108864,
+      "wall_clock_seconds": 61.16024975001346
+    },
+    {
+      "begin": 5100273664,
+      "end_inclusive": 5167382527,
+      "path": "results/v3_expansion/models/gemma_download_ranges/005100273664-005167382527.part",
+      "sha256": "56375c8d1a51480e626499aa64ffbcd39c1fc5cb8ecbbebdbae142ca33cf133b",
+      "bytes": 67108864,
+      "wall_clock_seconds": 16.312711915990803
+    },
+    {
+      "begin": 4898947072,
+      "end_inclusive": 4966055935,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004898947072-004966055935.part",
+      "sha256": "9282a2e66cb4de98e76bac526c4cea5da6c98f9bc3c3650a89e70d5d3aa690ad",
+      "bytes": 67108864,
+      "wall_clock_seconds": 33.883039625012316
+    },
+    {
+      "begin": 4294967296,
+      "end_inclusive": 4362076159,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004294967296-004362076159.part",
+      "sha256": "d4978adb914bffe4d910c61480eccd65ba01df6e8c0c469fa8cd9ac84323884f",
+      "bytes": 67108864,
+      "wall_clock_seconds": 68.82240800000727
+    },
+    {
+      "begin": 4831838208,
+      "end_inclusive": 4898947071,
+      "path": "results/v3_expansion/models/gemma_download_ranges/004831838208-004898947071.part",
+      "sha256": "37183db97bc55025c2643cb1dac3c882f364d899036395f2ba8ef0b6d8ae965d",
+      "bytes": 67108864,
+      "wall_clock_seconds": 54.65811404102715
+    }
+  ],
+  "files": [
+    {
+      "path": "results/v3_expansion/models/third_generator/model.safetensors",
+      "sha256": "48a7ecf7042ed2be8de55f9db624ef25848874a516e4080d29b0db35f4ec2a2c",
+      "bytes": 5199450666
+    }
+  ],
+  "technical_change": "Download transport only. First attempt deliberately interrupted for low throughput, retained as failed. Hub client removed its incomplete scratch file on KeyboardInterrupt. No prior model inference, pin, prompt, task, seed or model asset changed.",
+  "wall_clock_seconds": 317.9043242500047
+}

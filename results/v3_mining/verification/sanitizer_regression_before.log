@@ -1,0 +1,19 @@
+......E....
+======================================================================
+ERROR: test_sanitization_accepts_repository_relative_candidates (test_mining.MiningProperties.test_sanitization_accepts_repository_relative_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_mining/scripts/test_mining.py", line 82, in test_sanitization_accepts_repository_relative_candidates
+    result = scan([path.relative_to(root)], root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_mining/scripts/check_public_sanitization.py", line 52, in scan
+    contents = [(path.relative_to(root).as_posix(), path.read_bytes())]
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'results/v3_mining/verification/tmpzh1gdxl_/safe.md' is not in the subpath of '/Users/zienzhu/Developer/humanizer-bench'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.065s
+
+FAILED (errors=1)

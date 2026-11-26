@@ -1,0 +1,56 @@
+{
+  "kind": "registered_single_gemma_smoke_after_transport_amendment",
+  "utc_timestamp": "2026-11-22T05:39:49.897833+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 8000,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "task_id": "asap2:23337",
+  "model": {
+    "model_id": "mlx-community/gemma-2-9b-it-4bit",
+    "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1536
+  },
+  "actual_corpus_size": 1,
+  "detectors": [],
+  "attacks": [],
+  "registration": {
+    "path": "results/v3_expansion/registrations/gemma_smoke_registration.json",
+    "sha256": "c10d66798498204bfb2757741ceded3619a8143fdaf2515b2c083f8047c8b86f"
+  },
+  "transport_amendment": {
+    "path": "results/v3_expansion/registrations/gemma_smoke_transport_amendment.json",
+    "sha256": "139867fd44d57fa03007131426d6242247663ba1db18c2a513078f68752ea740"
+  },
+  "download_receipt": {
+    "path": "results/v3_expansion/gemma_smoke/download_receipt_parallel.json",
+    "sha256": "ed348bcf70bfc0c15e1b5269ea6137bb8a8dbb3ce7dd5d7f781a9c93bd9ac35e"
+  },
+  "memory_scope": "MLX peak allocated memory in decimal GB on unified memory; not separate physical VRAM or whole-system memory.",
+  "output_policy": "One original frozen request. No retry or quality-based selection.",
+  "generation_tps": 15.487896841054722,
+  "peak_mlx_memory_gb": 7.043677958,
+  "generated_tokens": 469,
+  "input_tokens": 3545,
+  "single_essay_seconds": 49.159205959003884,
+  "archive": {
+    "path": "results/v3_expansion/gemma_smoke/generation.json",
+    "sha256": "6791d147626e358bec00fcfb8a1ad7476dcf5a5adffd9ebc63ee3851eaad0061"
+  },
+  "network_guard": {
+    "python_socket_attempts": 0
+  },
+  "wall_clock_seconds": 51.47138633299619
+}

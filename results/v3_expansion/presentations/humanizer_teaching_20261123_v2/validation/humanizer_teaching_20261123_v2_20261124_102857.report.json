@@ -1,0 +1,535 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/exports/humanizer_teaching_20261123_v2_20261124_102857.pptx",
+    "bytes": 314258
+  },
+  "source": {
+    "svg_slide_count": 40,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "4383c1ed04e94bd80486bec875dadb3025813a4105d302f7aff1278b67bb4533",
+      "file_count": 40,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "5d224bd6564766218ec02f4b2e5435786412615557ec1980adb4bcc485c3246a"
+        },
+        {
+          "file": "02_two_errors.svg",
+          "sha256": "c0511592e774a6107a4a19630497f5dba6cc8da10f597ea0efb3a5398ffd7a22"
+        },
+        {
+          "file": "03_accuracy_not_enough.svg",
+          "sha256": "8af2491b7c52eaf55d3289dafa4eebb94635e217574392b18e4abe174c0cb2d6"
+        },
+        {
+          "file": "04_thinking_timeline.svg",
+          "sha256": "f061444d650a6df4d764eead38f92be9e496d617692227f6a1f6cf1cc7c94ec5"
+        },
+        {
+          "file": "05_llm_tokens.svg",
+          "sha256": "2f3faa0d46f416ac93299ca5649cec57af945281b19234e936986ea84cc58076"
+        },
+        {
+          "file": "06_three_roles.svg",
+          "sha256": "fa8621afbde5fbaa83fa50fff414ad8fa1dbc647e028049dbc76eb993528664c"
+        },
+        {
+          "file": "07_score_threshold.svg",
+          "sha256": "7e94e075296bf4c6beaaade943f170c1d79a61bede1a59a4f29c9cc47dcfafbe"
+        },
+        {
+          "file": "08_confusion_matrix.svg",
+          "sha256": "a58144b1a67f02ad771ce8948279778b494a593924bb04cdeebd7f513dd726b8"
+        },
+        {
+          "file": "09_fpr_recall.svg",
+          "sha256": "12b51d55a7274a850492f135f92dcacbff0bccb22235215f4a6ee3405964584f"
+        },
+        {
+          "file": "10_all_ai_thought_experiment.svg",
+          "sha256": "8cd788bf873b6f915c5683feb086af64e1ae80b4b08c304e1d4c323877ff1d4d"
+        },
+        {
+          "file": "11_auroc_example.svg",
+          "sha256": "b9584971526033627c0c95e84eea28ad07ed61dacdf3eb59d8ef3781e1c9dc18"
+        },
+        {
+          "file": "12_abstention.svg",
+          "sha256": "940e935a06d2bbd2bbfd6ff3d8f53eb545a730c2ef653264b2c693de09a486dd"
+        },
+        {
+          "file": "13_confounding.svg",
+          "sha256": "c139510a44fb7f3726d5a9f2f89b01f9d5c92466d18be1cee7684ab890b0e12f"
+        },
+        {
+          "file": "14_research_questions.svg",
+          "sha256": "fc99eed1a41f0026c6ffa725d7463cb27078fed0f471fb620135f958a5b13cbc"
+        },
+        {
+          "file": "15_project_contribution.svg",
+          "sha256": "7ed42809ae9680edb154dadfe1d5baf3e67b2ba6af12e0283a56e0c69274f3c5"
+        },
+        {
+          "file": "16_four_interfaces.svg",
+          "sha256": "7bbe5a80369cab25bd39a98bae5b977db37cca3b49fa988b08197a3b11937251"
+        },
+        {
+          "file": "17_one_essay_pipeline.svg",
+          "sha256": "d032bfeabe94c1ca88b74782c83eb10c927524f3dccee194032272d61cb1654a"
+        },
+        {
+          "file": "18_reproducibility.svg",
+          "sha256": "e2f386e7c5a96184c91e71961e18678d58768844680ec7f757b99fbbd431949e"
+        },
+        {
+          "file": "19_fulltext_chunks.svg",
+          "sha256": "80827bdd51da0d432155be959d388e5d36340a5438d64b21dbf9e5ffcccf66d7"
+        },
+        {
+          "file": "20_replay_integrity.svg",
+          "sha256": "f953e334643357c81d0c410171e17ca63a33d86b4fa577cb30d8f93e3a62e7f5"
+        },
+        {
+          "file": "21_dataset_roles.svg",
+          "sha256": "dd074c3a9f4003edc90969389a4dca4326dc6e5b7c59da9a108c50af091c3481"
+        },
+        {
+          "file": "22_generator_choice.svg",
+          "sha256": "60112488465cf5a02c122f1f627dc4b087432ad02c8cae6995319650e6c051e2"
+        },
+        {
+          "file": "23_detector_choice.svg",
+          "sha256": "622dbb262996ec9e6e1fdb1db7a995045fd8b8a8179dd361b7baccd8333a853c"
+        },
+        {
+          "file": "24_rewrite_conditions.svg",
+          "sha256": "d6f268001af4d758dad4f5e3974619c00c104318669fe279cb983c69410b0da0"
+        },
+        {
+          "file": "25_sample_accounting.svg",
+          "sha256": "43b45f9d8760dc2e75d476116ff59313c42a0a7f7116e0b595955dbc2112ea47"
+        },
+        {
+          "file": "26_calibration_rules.svg",
+          "sha256": "7f04a0f91eeef3324247e71cf3c6bfd1be734414b7add3447c436dedfd03cd2e"
+        },
+        {
+          "file": "27_hc3_calibration.svg",
+          "sha256": "fc50ccb72f8a0a9cf0af7fbc1ceeec9aef55ad94864550902579c4967f788e0a"
+        },
+        {
+          "file": "28_freeze_before_test.svg",
+          "sha256": "75f323f60781f081cf86bf399b846f8d1e7e743742f66183d55836756d9f74ae"
+        },
+        {
+          "file": "29_quality_axes.svg",
+          "sha256": "27ecec49f12226e99eb8da6eeb9f3d162e7dcab0535243d1f4a3586bc8c4f728"
+        },
+        {
+          "file": "30_paired_comparison.svg",
+          "sha256": "0306dbc6b0c50f8d47b1dbe29f33c7129262f78592fd3867e9bd9bab37b22748"
+        },
+        {
+          "file": "31_threshold_transfer.svg",
+          "sha256": "40d291fcbb36a2f1d70d0b69475621bfc12a15c08a71bdf163d962454727529a"
+        },
+        {
+          "file": "32_joint_fpr_recall.svg",
+          "sha256": "2b7767f3b41433f404f25ad03c69d9ee6105ae585495f73744bc7087cd557862"
+        },
+        {
+          "file": "33_rewrite_heterogeneity.svg",
+          "sha256": "41f39682d6d7ec36fd2acbb4289d0d3dfbefec22dda4ec10859e4ff84a97b19c"
+        },
+        {
+          "file": "34_generator_strata.svg",
+          "sha256": "f0bd1ebd23113c4b80638e370a82ab4367985e8624726dc0c7905df3a27c9d67"
+        },
+        {
+          "file": "35_bidirectional_flips.svg",
+          "sha256": "27fdc3cc281affe151807268eb52197fa4223b3ce368d574071fa04e33100faf"
+        },
+        {
+          "file": "36_automatic_quality.svg",
+          "sha256": "adc4d9c5a0e6ee2ba17b74aabdf228977b7c5b322ea175838f4e10bc229f630f"
+        },
+        {
+          "file": "37_human_review.svg",
+          "sha256": "c9bb869f7e1de9400e841981daec158ad518941408a992c287f419c17aa7821f"
+        },
+        {
+          "file": "38_desklib_ceiling.svg",
+          "sha256": "19fe733fe141b9fe6c2d52907fe348ebf079bd8aa481b0e47ff96218f90f1533"
+        },
+        {
+          "file": "39_findings_connected.svg",
+          "sha256": "712ceef8ee1faf749eb92aa3ec302d898044a5a607e9a3890608ebbf2092e76b"
+        },
+        {
+          "file": "40_conclusions.svg",
+          "sha256": "81a5847cd7f7824e502be681abb9407a0ec1c0254ff9bd4682643782faabe992"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 40,
+    "notes": 40,
+    "masters": 1,
+    "layouts": 1
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/validation/svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "4383c1ed04e94bd80486bec875dadb3025813a4105d302f7aff1278b67bb4533",
+      "file_count": 40,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "5d224bd6564766218ec02f4b2e5435786412615557ec1980adb4bcc485c3246a"
+        },
+        {
+          "file": "02_two_errors.svg",
+          "sha256": "c0511592e774a6107a4a19630497f5dba6cc8da10f597ea0efb3a5398ffd7a22"
+        },
+        {
+          "file": "03_accuracy_not_enough.svg",
+          "sha256": "8af2491b7c52eaf55d3289dafa4eebb94635e217574392b18e4abe174c0cb2d6"
+        },
+        {
+          "file": "04_thinking_timeline.svg",
+          "sha256": "f061444d650a6df4d764eead38f92be9e496d617692227f6a1f6cf1cc7c94ec5"
+        },
+        {
+          "file": "05_llm_tokens.svg",
+          "sha256": "2f3faa0d46f416ac93299ca5649cec57af945281b19234e936986ea84cc58076"
+        },
+        {
+          "file": "06_three_roles.svg",
+          "sha256": "fa8621afbde5fbaa83fa50fff414ad8fa1dbc647e028049dbc76eb993528664c"
+        },
+        {
+          "file": "07_score_threshold.svg",
+          "sha256": "7e94e075296bf4c6beaaade943f170c1d79a61bede1a59a4f29c9cc47dcfafbe"
+        },
+        {
+          "file": "08_confusion_matrix.svg",
+          "sha256": "a58144b1a67f02ad771ce8948279778b494a593924bb04cdeebd7f513dd726b8"
+        },
+        {
+          "file": "09_fpr_recall.svg",
+          "sha256": "12b51d55a7274a850492f135f92dcacbff0bccb22235215f4a6ee3405964584f"
+        },
+        {
+          "file": "10_all_ai_thought_experiment.svg",
+          "sha256": "8cd788bf873b6f915c5683feb086af64e1ae80b4b08c304e1d4c323877ff1d4d"
+        },
+        {
+          "file": "11_auroc_example.svg",
+          "sha256": "b9584971526033627c0c95e84eea28ad07ed61dacdf3eb59d8ef3781e1c9dc18"
+        },
+        {
+          "file": "12_abstention.svg",
+          "sha256": "940e935a06d2bbd2bbfd6ff3d8f53eb545a730c2ef653264b2c693de09a486dd"
+        },
+        {
+          "file": "13_confounding.svg",
+          "sha256": "c139510a44fb7f3726d5a9f2f89b01f9d5c92466d18be1cee7684ab890b0e12f"
+        },
+        {
+          "file": "14_research_questions.svg",
+          "sha256": "fc99eed1a41f0026c6ffa725d7463cb27078fed0f471fb620135f958a5b13cbc"
+        },
+        {
+          "file": "15_project_contribution.svg",
+          "sha256": "7ed42809ae9680edb154dadfe1d5baf3e67b2ba6af12e0283a56e0c69274f3c5"
+        },
+        {
+          "file": "16_four_interfaces.svg",
+          "sha256": "7bbe5a80369cab25bd39a98bae5b977db37cca3b49fa988b08197a3b11937251"
+        },
+        {
+          "file": "17_one_essay_pipeline.svg",
+          "sha256": "d032bfeabe94c1ca88b74782c83eb10c927524f3dccee194032272d61cb1654a"
+        },
+        {
+          "file": "18_reproducibility.svg",
+          "sha256": "e2f386e7c5a96184c91e71961e18678d58768844680ec7f757b99fbbd431949e"
+        },
+        {
+          "file": "19_fulltext_chunks.svg",
+          "sha256": "80827bdd51da0d432155be959d388e5d36340a5438d64b21dbf9e5ffcccf66d7"
+        },
+        {
+          "file": "20_replay_integrity.svg",
+          "sha256": "f953e334643357c81d0c410171e17ca63a33d86b4fa577cb30d8f93e3a62e7f5"
+        },
+        {
+          "file": "21_dataset_roles.svg",
+          "sha256": "dd074c3a9f4003edc90969389a4dca4326dc6e5b7c59da9a108c50af091c3481"
+        },
+        {
+          "file": "22_generator_choice.svg",
+          "sha256": "60112488465cf5a02c122f1f627dc4b087432ad02c8cae6995319650e6c051e2"
+        },
+        {
+          "file": "23_detector_choice.svg",
+          "sha256": "622dbb262996ec9e6e1fdb1db7a995045fd8b8a8179dd361b7baccd8333a853c"
+        },
+        {
+          "file": "24_rewrite_conditions.svg",
+          "sha256": "d6f268001af4d758dad4f5e3974619c00c104318669fe279cb983c69410b0da0"
+        },
+        {
+          "file": "25_sample_accounting.svg",
+          "sha256": "43b45f9d8760dc2e75d476116ff59313c42a0a7f7116e0b595955dbc2112ea47"
+        },
+        {
+          "file": "26_calibration_rules.svg",
+          "sha256": "7f04a0f91eeef3324247e71cf3c6bfd1be734414b7add3447c436dedfd03cd2e"
+        },
+        {
+          "file": "27_hc3_calibration.svg",
+          "sha256": "fc50ccb72f8a0a9cf0af7fbc1ceeec9aef55ad94864550902579c4967f788e0a"
+        },
+        {
+          "file": "28_freeze_before_test.svg",
+          "sha256": "75f323f60781f081cf86bf399b846f8d1e7e743742f66183d55836756d9f74ae"
+        },
+        {
+          "file": "29_quality_axes.svg",
+          "sha256": "27ecec49f12226e99eb8da6eeb9f3d162e7dcab0535243d1f4a3586bc8c4f728"
+        },
+        {
+          "file": "30_paired_comparison.svg",
+          "sha256": "0306dbc6b0c50f8d47b1dbe29f33c7129262f78592fd3867e9bd9bab37b22748"
+        },
+        {
+          "file": "31_threshold_transfer.svg",
+          "sha256": "40d291fcbb36a2f1d70d0b69475621bfc12a15c08a71bdf163d962454727529a"
+        },
+        {
+          "file": "32_joint_fpr_recall.svg",
+          "sha256": "2b7767f3b41433f404f25ad03c69d9ee6105ae585495f73744bc7087cd557862"
+        },
+        {
+          "file": "33_rewrite_heterogeneity.svg",
+          "sha256": "41f39682d6d7ec36fd2acbb4289d0d3dfbefec22dda4ec10859e4ff84a97b19c"
+        },
+        {
+          "file": "34_generator_strata.svg",
+          "sha256": "f0bd1ebd23113c4b80638e370a82ab4367985e8624726dc0c7905df3a27c9d67"
+        },
+        {
+          "file": "35_bidirectional_flips.svg",
+          "sha256": "27fdc3cc281affe151807268eb52197fa4223b3ce368d574071fa04e33100faf"
+        },
+        {
+          "file": "36_automatic_quality.svg",
+          "sha256": "adc4d9c5a0e6ee2ba17b74aabdf228977b7c5b322ea175838f4e10bc229f630f"
+        },
+        {
+          "file": "37_human_review.svg",
+          "sha256": "c9bb869f7e1de9400e841981daec158ad518941408a992c287f419c17aa7821f"
+        },
+        {
+          "file": "38_desklib_ceiling.svg",
+          "sha256": "19fe733fe141b9fe6c2d52907fe348ebf079bd8aa481b0e47ff96218f90f1533"
+        },
+        {
+          "file": "39_findings_connected.svg",
+          "sha256": "712ceef8ee1faf749eb92aa3ec302d898044a5a607e9a3890608ebbf2092e76b"
+        },
+        {
+          "file": "40_conclusions.svg",
+          "sha256": "81a5847cd7f7824e502be681abb9407a0ec1c0254ff9bd4682643782faabe992"
+        }
+      ]
+    },
+    "summary": {
+      "total": 40,
+      "passed": 23,
+      "warnings": 17,
+      "errors": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 20,
+        "issues": [
+          {
+            "file": "01_cover.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[22]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "03_accuracy_not_enough.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[14]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "08_confusion_matrix.svg",
+            "message": "data-pptx-replace-with marker confusion-grid: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'TP · True Positive正确检出', 'FN · False Negative漏检', 'FP · False Positive误报', 'TN · True Negative未误报' (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "08_confusion_matrix.svg",
+            "message": "data-pptx-replace-with marker confusion-grid: Native PPTX table header style not projected from fallback: columns[].align \"l\" (header cells export centred unless align is set) (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "08_confusion_matrix.svg",
+            "message": "data-pptx-replace-with marker confusion-grid: Native PPTX table first-column text style not projected from fallback: bold (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "19_fulltext_chunks.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): context-limit:font-size None -> '20'; text[24]:font-size '20' -> None; text[25]:font-size '20' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "20_replay_integrity.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (3 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): postselection-caution:font-size None -> '20'; text[17]:font-size '20' -> None; text[18]:font-size '20' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "20_replay_integrity.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"selected-coverage-case\"> x=972.0, y=224.0..260.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "23_detector_choice.svg",
+            "message": "data-pptx-replace-with marker detector-roster: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: 'Fast-DetectGPT 风格，非原论文配置' (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "25_sample_accounting.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[9]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "27_hc3_calibration.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "31_threshold_transfer.svg",
+            "message": "data-pptx-replace-with marker fpr-transport: Native PPTX chart visible text not projected: '3/60', '2/60', '11/60', '真人误报篇数（各60篇）'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "32_joint_fpr_recall.svg",
+            "message": "data-pptx-replace-with marker joint-errors: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '5/60 · 8.3%', '165/180 · 91.7%', '2/60 · 3.3%', '175/180 · 97.2%', 'CI [3.6,18.1]%', and 27 more (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "33_rewrite_heterogeneity.svg",
+            "message": "data-pptx-replace-with marker cars-condition-recall: Native PPTX chart visible text not projected: '检出数 / 180 AI'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "34_generator_strata.svg",
+            "message": "data-pptx-replace-with marker hc3-generator-recall: Native PPTX chart visible text not projected: '检出数 / 各60 AI'. Use categories/data labels/axis labels/legend or companion text. For formatted value labels, set data_labels.number_format to match the fallback. (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "35_bidirectional_flips.svg",
+            "message": "data-pptx-replace-with marker venus-transitions: Native PPTX table fallback text is missing from metadata columns/rows and will disappear with --native-charts-and-tables: '45', '仍未指控', '35', 'Recovered · 0→1', '40', and 3 more (blocks --native-charts-and-tables export)"
+          },
+          {
+            "file": "36_automatic_quality.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "37_human_review.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[7]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "38_desklib_ceiling.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"auroc-reading\"> x=928.0, y=292.0..338.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "40_conclusions.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (1 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[19]:font-size '26' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Microsoft YaHei, Arial"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 2,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.4,
+      "stagger": 0.5,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/presentations/humanizer_teaching_20261123_v2/backup/20261124_102857/svg_output",
+  "conversion_trace_path": null
+}

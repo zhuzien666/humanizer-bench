@@ -1,0 +1,260 @@
+RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors - ACL Anthology
+ACL Anthology
+About
+Announcements
+Communication channels
+Related work
+Copyright
+Credits
+Volunteer
+Development
+Feedback
+Using
+Author directory
+Citing papers
+Links in the Anthology
+Data access
+All FAQs
+Details
+Anthology identifiers
+Names
+ORCID iDs
+DOIs
+Verified authors
+Contributions
+Submissions
+Corrections
+Maintain author pages
+Attachments
+GitHub
+RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors
+Liam Dugan,
+Alyssa Hwang,
+Filip Trhlík,
+Andrew Zhu,
+Josh Magnus Ludan,
+Hainiu Xu,
+Daphne Ippolito,
+Chris Callison-Burch
+Correct Metadata for
+Use this form to create a GitHub issue with structured data describing the correction. You will need a GitHub account.
+Once you create that issue, the correction will be reviewed by a staff member.
+⚠️ Mobile Users: Submitting this form to create a new issue will only work with github.com, not the GitHub Mobile app.
+Important: The Anthology treat PDFs as authoritative. Please use this form only to correct data
+that is out of line with the PDF. See our corrections
+guidelines if you need to change the PDF.
+Title
+Adjust the title. Retain tags such as
+<fixed-case>.
+Authors
+Adjust author names and order to match the
+PDF.
+Add Author
+Abstract
+Correct abstract if needed. Retain XML formatting tags such as <tex-math>. You may use <b>...</b> for bold, <i>...</i> for italic, <u>...</u> for underline, <sc>...</sc> for small-caps, <tt>...<tt> for typewriter text, <url>...</url> for URLs, <a href=...> for hyperlinks, and <par/> for paragraph breaks.
+Verification against PDF
+Ensure that the new title/authors match the snapshot below. (If there
+is no snapshot or it is too small, consult the PDF.)
+Authors concatenated from the text boxes above:
+ALL author names match the snapshot above—including
+middle initials, hyphens, and accents.Create GitHub issue for staff review
+AbstractMany commercial and open-source models claim to detect machine-generated text with extremely high accuracy (99% or more). However, very few of these detectors are evaluated on shared benchmark datasets and even when they are, the datasets used for evaluation are insufficiently challenging—lacking variations in sampling strategy, adversarial attacks, and open-source generative models. In this work we present RAID: the largest and most challenging benchmark dataset for machine-generated text detection. RAID includes over 6 million generations spanning 11 models, 8 domains, 11 adversarial attacks and 4 decoding strategies. Using RAID, we evaluate the out-of-domain and adversarial robustness of 8 open- and 4 closed-source detectors and find that current detectors are easily fooled by adversarial attacks, variations in sampling strategies, repetition penalties, and unseen generative models. We release our data along with a leaderboard to encourage future research.Anthology ID:2024.acl-long.674Volume:Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)Month:AugustYear:2024Address:Bangkok, ThailandEditors:Lun-Wei Ku,
+Andre Martins,
+Vivek SrikumarVenue:ACLSIG:Publisher:Association for Computational LinguisticsNote:Pages:12463–12492Language:URL:https://aclanthology.org/2024.acl-long.674/DOI:10.18653/v1/2024.acl-long.674Bibkey:dugan-etal-2024-raidCite (ACL):Liam Dugan, Alyssa Hwang, Filip Trhlík, Andrew Zhu, Josh Magnus Ludan, Hainiu Xu, Daphne Ippolito, and Chris Callison-Burch. 2024. RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12463–12492, Bangkok, Thailand. Association for Computational Linguistics.Cite (Informal):RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors (Dugan et al., ACL 2024)Copy Citation:BibTeX
+Markdown
+MODS XML
+Endnote
+More
+options…PDF:https://aclanthology.org/2024.acl-long.674.pdfVideo: https://aclanthology.org/2024.acl-long.674.mp4
+PDF
+Cite
+Search
+Video
+Fix data
+Export citation
+BibTeX
+MODS XML
+Endnote
+Preformatted
+@inproceedings{dugan-etal-2024-raid,
+title = "{RAID}: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors",
+author = "Dugan, Liam  and
+Hwang, Alyssa  and
+Trhl{\'i}k, Filip  and
+Zhu, Andrew  and
+Ludan, Josh Magnus  and
+Xu, Hainiu  and
+Ippolito, Daphne  and
+Callison-Burch, Chris",
+editor = "Ku, Lun-Wei  and
+Martins, Andre  and
+Srikumar, Vivek",
+booktitle = "Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+month = aug,
+year = "2024",
+address = "Bangkok, Thailand",
+publisher = "Association for Computational Linguistics",
+url = "https://aclanthology.org/2024.acl-long.674/",
+doi = "10.18653/v1/2024.acl-long.674",
+pages = "12463--12492",
+abstract = "Many commercial and open-source models claim to detect machine-generated text with extremely high accuracy (99{\%} or more). However, very few of these detectors are evaluated on shared benchmark datasets and even when they are, the datasets used for evaluation are insufficiently challenging{---}lacking variations in sampling strategy, adversarial attacks, and open-source generative models. In this work we present RAID: the largest and most challenging benchmark dataset for machine-generated text detection. RAID includes over 6 million generations spanning 11 models, 8 domains, 11 adversarial attacks and 4 decoding strategies. Using RAID, we evaluate the out-of-domain and adversarial robustness of 8 open- and 4 closed-source detectors and find that current detectors are easily fooled by adversarial attacks, variations in sampling strategies, repetition penalties, and unseen generative models. We release our data along with a leaderboard to encourage future research."
+}
+Download as
+File
+Copy to Clipboard
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="dugan-etal-2024-raid">
+<titleInfo>
+<title>RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Liam</namePart>
+<namePart type="family">Dugan</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Alyssa</namePart>
+<namePart type="family">Hwang</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Filip</namePart>
+<namePart type="family">Trhlík</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Andrew</namePart>
+<namePart type="family">Zhu</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Josh</namePart>
+<namePart type="given">Magnus</namePart>
+<namePart type="family">Ludan</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Hainiu</namePart>
+<namePart type="family">Xu</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Daphne</namePart>
+<namePart type="family">Ippolito</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Chris</namePart>
+<namePart type="family">Callison-Burch</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<originInfo>
+<dateIssued>2024-08</dateIssued>
+</originInfo>
+<typeOfResource>text</typeOfResource>
+<relatedItem type="host">
+<titleInfo>
+<title>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Lun-Wei</namePart>
+<namePart type="family">Ku</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Andre</namePart>
+<namePart type="family">Martins</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Vivek</namePart>
+<namePart type="family">Srikumar</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<originInfo>
+<publisher>Association for Computational Linguistics</publisher>
+<place>
+<placeTerm type="text">Bangkok, Thailand</placeTerm>
+</place>
+</originInfo>
+<genre authority="marcgt">conference publication</genre>
+</relatedItem>
+<abstract>Many commercial and open-source models claim to detect machine-generated text with extremely high accuracy (99% or more). However, very few of these detectors are evaluated on shared benchmark datasets and even when they are, the datasets used for evaluation are insufficiently challenging—lacking variations in sampling strategy, adversarial attacks, and open-source generative models. In this work we present RAID: the largest and most challenging benchmark dataset for machine-generated text detection. RAID includes over 6 million generations spanning 11 models, 8 domains, 11 adversarial attacks and 4 decoding strategies. Using RAID, we evaluate the out-of-domain and adversarial robustness of 8 open- and 4 closed-source detectors and find that current detectors are easily fooled by adversarial attacks, variations in sampling strategies, repetition penalties, and unseen generative models. We release our data along with a leaderboard to encourage future research.</abstract>
+<identifier type="citekey">dugan-etal-2024-raid</identifier>
+<identifier type="doi">10.18653/v1/2024.acl-long.674</identifier>
+<location>
+<url>https://aclanthology.org/2024.acl-long.674/</url>
+</location>
+<part>
+<date>2024-08</date>
+<extent unit="page">
+<start>12463</start>
+<end>12492</end>
+</extent>
+</part>
+</mods>
+</modsCollection>
+Download as
+File
+Copy to Clipboard
+%0 Conference Proceedings
+%T RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors
+%A Dugan, Liam
+%A Hwang, Alyssa
+%A Trhlík, Filip
+%A Zhu, Andrew
+%A Ludan, Josh Magnus
+%A Xu, Hainiu
+%A Ippolito, Daphne
+%A Callison-Burch, Chris
+%Y Ku, Lun-Wei
+%Y Martins, Andre
+%Y Srikumar, Vivek
+%S Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)
+%D 2024
+%8 August
+%I Association for Computational Linguistics
+%C Bangkok, Thailand
+%F dugan-etal-2024-raid
+%X Many commercial and open-source models claim to detect machine-generated text with extremely high accuracy (99% or more). However, very few of these detectors are evaluated on shared benchmark datasets and even when they are, the datasets used for evaluation are insufficiently challenging—lacking variations in sampling strategy, adversarial attacks, and open-source generative models. In this work we present RAID: the largest and most challenging benchmark dataset for machine-generated text detection. RAID includes over 6 million generations spanning 11 models, 8 domains, 11 adversarial attacks and 4 decoding strategies. Using RAID, we evaluate the out-of-domain and adversarial robustness of 8 open- and 4 closed-source detectors and find that current detectors are easily fooled by adversarial attacks, variations in sampling strategies, repetition penalties, and unseen generative models. We release our data along with a leaderboard to encourage future research.
+%R 10.18653/v1/2024.acl-long.674
+%U https://aclanthology.org/2024.acl-long.674/
+%U https://doi.org/10.18653/v1/2024.acl-long.674
+%P 12463-12492
+Download as
+File
+Copy to Clipboard
+Markdown (Informal)
+[RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors](https://aclanthology.org/2024.acl-long.674/) (Dugan et al., ACL 2024)
+RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors (Dugan et al., ACL 2024)ACL
+Liam Dugan, Alyssa Hwang, Filip Trhlík, Andrew Zhu, Josh Magnus Ludan, Hainiu Xu, Daphne Ippolito, and Chris Callison-Burch. 2024. RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12463–12492, Bangkok, Thailand. Association for Computational Linguistics.
+Copy Markdown to
+Clipboard
+Copy ACL to
+Clipboard
+ACL materials are Copyright © 1963–2026 ACL; other materials are copyrighted by their respective copyright holders. Materials prior to 2016 here are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International License. Permission is granted to make copies for the purposes of teaching and research. Materials published in or after 2016 are licensed on a Creative Commons Attribution 4.0 International License.
+The ACL Anthology is managed and built by the ACL Anthology team of volunteers.
+Site last built on 19 November 2026 at 21:17 UTC with commit 37f8244.

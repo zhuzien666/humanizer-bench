@@ -1,0 +1,77 @@
+{
+  "kind": "latex_packaging_verification_not_new_experimental_results",
+  "verified_at_utc": "2026-11-25T05:04:02.783271+00:00",
+  "content_authority": "author-supplied humanizer_bench_v4_polished.docx",
+  "source_word_sha256": "cdd39e493030849f2dfdce9e34c818dcbba4e6ff38ee9dcc62609651ea86d846",
+  "final_outputs": [
+    {
+      "path": "paper/zenodo/v4_latex/humanizer_bench_v4_overleaf.zip",
+      "bytes": 716148,
+      "sha256": "a16ffca7729c04d613c05cf438e2ff0be0ddc41b7ef458d178785d6636e02c1b"
+    },
+    {
+      "path": "paper/zenodo/v4_latex/humanizer_bench_v4_preprint.pdf",
+      "bytes": 855767,
+      "sha256": "ef3d019336c289853ad10ab9a4c2b5dbb09f7ac2f4996a049124036337a1e6b0"
+    }
+  ],
+  "portable_verification": {
+    "zip_extracted_outside_repository": true,
+    "main_file_at_zip_root": "main.tex",
+    "compiler": "pdfLaTeX (TeX Live 2026)",
+    "bibliography": "BibTeX / unsrtnat",
+    "passes": "pdfLaTeX; BibTeX; pdfLaTeX; pdfLaTeX",
+    "page_count": 20,
+    "final_latex_warnings": 0,
+    "undefined_citations_or_references": 0,
+    "overfull_or_underfull_boxes": 0,
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "final_render_pixel_identical_to_reviewed_pages": true,
+    "hosted_overleaf_upload_performed": false
+  },
+  "content_verification": {
+    "tables": 8,
+    "independently_compared_table_data_cells": 297,
+    "figures": 8,
+    "embedded_word_figures_byte_identical": 7,
+    "recovered_figure": "A2: archived v3 asset",
+    "new_figure_5_from_v4_word": true,
+    "native_equations": 2,
+    "reference_count": 35,
+    "citation_order_preserved": true,
+    "evidence_index_unchanged_from_v3": true,
+    "model_configuration_unchanged_from_v3": true,
+    "source_word_unchanged": true,
+    "body_wording_rewritten": false,
+    "author_identity_not_imported_from_other_paper": true
+  },
+  "repository_tests": {
+    "passed": 423,
+    "log": "results/latex_packaging/20261124_v4/project-tests.log"
+  },
+  "before_public_deposit": [
+    "Fill confirmed author names, affiliations, contact, ORCID and reserved DOI in metadata.tex as applicable.",
+    "Confirm manuscript license and final scope of public companion evidence separately."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "first_step_readiness_not_full_execution_approval",
+  "utc_timestamp": "2026-11-21T22:49:13.460020+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "preflight_completed_full_batch3_not_ready",
+  "ready_for_full_batch3": false,
+  "new_study_generations": 0,
+  "new_development_rewrites": 3,
+  "new_study_detector_scores": 0,
+  "engineering_gate_passed": false,
+  "pilot_rates": {
+    "technical_completion": {
+      "numerator": 3,
+      "denominator": 3,
+      "estimate": 1.0,
+      "wilson_95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    "effective_edit": {
+      "numerator": 1,
+      "denominator": 3,
+      "estimate": 0.3333333333333333,
+      "wilson_95": [
+        0.06149194472039626,
+        0.7923403991979521
+      ]
+    },
+    "format_only": {
+      "numerator": 0,
+      "denominator": 3,
+      "estimate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.5614970317550454
+      ]
+    },
+    "unchanged": {
+      "numerator": 0,
+      "denominator": 3,
+      "estimate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.5614970317550454
+      ]
+    }
+  },
+  "outstanding": [
+    "Maintainer confirmation before any full Batch3 inference.",
+    "Current v2 rewrite prompt fails the frozen3-of3 effective-edit gate; never silently lower the gate or regenerate these3.",
+    "High cosine and unchanged numeric strings do not certify fidelity; single AI-assisted review observes rhetorical strengthening and a concession change.",
+    "Gemma weights/runtime preflight still deferred; source transcript has AI-assisted, not independent human, proofreading.",
+    "20-case human blind annotations unmeasured."
+  ],
+  "suggested_next_decision": "Review the draft cohort/model allocation separately. If continuing attack development, authorize a new paragraph-level rewrite protocol and fresh, disjoint development pilot; do not launch the failed v2 prompt at scale.",
+  "registration": {
+    "path": "results/v3_expansion/registrations/v3_batch3_registration.json",
+    "sha256": "d6bbf0dcf8c252f9b022132adc8b24e6ba499c72ef0734077d2e07f415a51c9f"
+  },
+  "quality_api_amendment": {
+    "path": "results/v3_expansion/registrations/pilot_quality_api_amendment.json",
+    "sha256": "1d14e9bc9f754a78f90b339b72a5c7a4264bc8afa9cb3d3896ba15ffc7ae80d2"
+  }
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "interfaces",
+    "label": "未编号接口表",
+    "goal": "说明哪些研究对象可以替换，以及一次比较中必须冻结什么。",
+    "current": "4 行 × 3 列，放在引言；与新 Fig1 的架构说明重叠。",
+    "optimized": "保留原字段，突出可变对象与冻结记录的对应关系；建议并入 Fig1 图注或方法段，不单独占表。",
+    "placement": "并入 Fig1 或方法段",
+    "source_line": 33,
+    "rows": 4,
+    "columns": 3
+  },
+  {
+    "id": "t1",
+    "label": "Table 1",
+    "goal": "证明软件实际实施了哪些审计约束，同时界定实现边界。",
+    "current": "6 行 × 4 列，同时罗列约束、实现、证据和边界，长句较密。",
+    "optimized": "将约束与边界相邻，方便先看承诺及其限制，再查实现与证据；保留所有内容。",
+    "placement": "正文保留",
+    "source_line": 60,
+    "rows": 6,
+    "columns": 4
+  },
+  {
+    "id": "t2",
+    "label": "Table 2",
+    "goal": "量化开发集拟合的阈值如何迁移到两个测试任务，避免把 FPR05 当成测试误报保证。",
+    "current": "12 行 × 6 列，每个检测器重复三次；与误报图展示同一组主要趋势。",
+    "optimized": "按检测器合并行头，计数／比例与区间分两行；保留阈值精度、三种工作点和全部区间。正文看趋势，附录查精确值。",
+    "placement": "建议附录完整保留",
+    "source_line": 156,
+    "rows": 12,
+    "columns": 6
+  },
+  {
+    "id": "t3a",
+    "label": "Table 3a",
+    "goal": "显示 Cars 上改写影响是否因生成器而异，尤其防止汇总掩盖方向相反的组。",
+    "current": "12 行 × 8 列，Recall、Merge、翻转计数和 AUROC 混放。",
+    "optimized": "主面板只比较 Clean、v2b 和差值；Merge、L/R、AUROC 移到同页可展开明细，所有数值仍可查。",
+    "placement": "建议附录，与 3b 配套",
+    "source_line": 187,
+    "rows": 12,
+    "columns": 8
+  },
+  {
+    "id": "t3b",
+    "label": "Table 3b",
+    "goal": "在 Venus 上检查生成器分层变化，判断 Cars 的现象是否跨任务出现。",
+    "current": "12 行 × 8 列，结构与 3a 完全重复。",
+    "optimized": "与 3a 使用相同列序和分组，分离核心比较与次要指标，便于跨任务查阅。",
+    "placement": "建议附录，与 3a 配套",
+    "source_line": 204,
+    "rows": 12,
+    "columns": 8
+  },
+  {
+    "id": "t3c",
+    "label": "Table 3c",
+    "goal": "给出主要改写效应的大小与配对不确定性，并与实际测试误报一起阅读。",
+    "current": "8 行 × 6 列，有配对差值区间，但实际人类 FPR 需跳转 Table 2。",
+    "optimized": "作为正文主结果表。按任务分组，将 Table 2 同工作点的实际人类 FPR 直接并列；L/R 留明细，不再画翻转柱。",
+    "placement": "正文主结果表",
+    "source_line": 221,
+    "rows": 8,
+    "columns": 6
+  },
+  {
+    "id": "t4",
+    "label": "Table 4",
+    "goal": "让人工意义／流畅度评价、自动质量代理和检测器变化能逐例对账。",
+    "current": "20 行 × 10 列，P/m/M、Fl、F/H/R/D 等缩写密集，正文难以快速阅读。",
+    "optimized": "拆为同一 ID 对齐的质量面板和检测面板，展开 Meaning 与检测器名称；20 例全部保留，不重新筛选。",
+    "placement": "建议附录，正文概述并举例",
+    "source_line": 250,
+    "rows": 20,
+    "columns": 10
+  },
+  {
+    "id": "t5",
+    "label": "Table 5",
+    "goal": "展示同一批历史分块分数在不同聚合规则下会产生不同判断，而不是新模型实验。",
+    "current": "10 行 × 6 列，历史 Qwen、每类 30 篇；与最新扩展版 Fig5 不是同一口径。",
+    "optimized": "按检测器和 Clean／Merge 拆成四个小表，以字符均值为比较基准。显著标明 Historical n=30，不替换成新 Fig5 的数据。",
+    "placement": "建议附录敏感性分析",
+    "source_line": 295,
+    "rows": 10,
+    "columns": 6
+  },
+  {
+    "id": "t6",
+    "label": "Table 6",
+    "goal": "防止从已验证的软件行为或有限任务结果外推到尚未验证的结论。",
+    "current": "7 行 × 2 列，长句与 Limitations 正文重复。",
+    "optimized": "保持“已建立证据／不能推出”逐行对应，优化对齐和行距。建议并入局限性正文，避免保留一张重复长表。",
+    "placement": "建议并入局限性正文",
+    "source_line": 346,
+    "rows": 7,
+    "columns": 2
+  },
+  {
+    "id": "a1",
+    "label": "Table A1",
+    "goal": "提供从论文证据标识 E1–E17 到可复核文件的索引。",
+    "current": "17 行 × 3 列，长文件名占据较多横向空间。",
+    "optimized": "证据键固定在首列，文件名独立换行并保留原文；提供完整索引文件入口，不缩写或重写哈希证据。",
+    "placement": "附录保留",
+    "source_line": 454,
+    "rows": 17,
+    "columns": 3
+  },
+  {
+    "id": "a2",
+    "label": "Table A2",
+    "goal": "精确标识生成器、改写器、检测器和质量模型的不可变版本。",
+    "current": "10 行 × 3 列，完整 checkpoint 名称与 40 位 revision 较长。",
+    "optimized": "按模型职责分组，checkpoint 与完整 revision 使用可换行等宽文本；不截短提交标识。",
+    "placement": "附录保留",
+    "source_line": 478,
+    "rows": 10,
+    "columns": 3
+  },
+  {
+    "id": "a3",
+    "label": "Table A3",
+    "goal": "说明每个任务／生成器的生成种子，并标识历史输出的复用与扩展。",
+    "current": "6 行 × 3 列，重复任务和生成器名称。",
+    "optimized": "转为任务 × 生成器矩阵，两行即可对照全部种子；保留 Cars 的两段种子和非语义配对说明。",
+    "placement": "附录保留",
+    "source_line": 495,
+    "rows": 6,
+    "columns": 3
+  }
+]

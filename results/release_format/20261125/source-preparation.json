@@ -1,0 +1,24 @@
+{
+  "kind": "release_format_cleanup_without_new_experiments",
+  "table_file_and_label_mapping": {
+    "1": "1",
+    "3": "2",
+    "A1": "A1",
+    "2": "A2",
+    "A2": "A3",
+    "A3": "A4",
+    "A4": "A5",
+    "A5": "A6",
+    "evidence_guide": "A7"
+  },
+  "release_fields_left_blank_at_author_request": [
+    "DOI",
+    "repository URL",
+    "manuscript license"
+  ],
+  "remote_CI_status_claim_unchanged": true,
+  "all_figures_unchanged": true,
+  "research_evidence_index_and_model_configuration_unchanged": true,
+  "upstream_xurl_source": "https://mirrors.ctan.org/macros/latex/contrib/xurl.zip",
+  "xurl_sty_sha256": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
+}

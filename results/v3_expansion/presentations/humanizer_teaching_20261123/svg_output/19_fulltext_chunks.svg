@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P19 modules: core, structure. Coverage → character-weighted pooling → unscaled chunk exemplars; no quantitative geometry. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">软件架构 · Full-text adaptation</text><text x="56" y="138" font-size="42" font-weight="bold">全文分块，是覆盖全文而非读懂全局</text></g>
+<g id="coverage" data-pptx-bounds="56 204 1168 86" fill="#1E293B"><text x="56" y="240">按各 Detector 的 Tokenizer 分块，不重叠，覆盖每个字符。</text><text x="56" y="282" font-size="20" fill="#526475">下面仅为情景示意 Scenario，框宽不表示字符长度。</text></g>
+<g id="chunk-one" data-pptx-bounds="56 320 360 146"><rect x="56" y="320" width="360" height="146" fill="#FFFFFF"/><text x="82" y="366" font-size="30" font-weight="bold" fill="#17324D">Chunk 1</text><text x="82" y="422" fill="#1E293B">200 字符 · Score 0.2</text></g>
+<g id="chunk-two" data-pptx-bounds="452 320 360 146"><rect x="452" y="320" width="360" height="146" fill="#FFFFFF"/><text x="478" y="366" font-size="30" font-weight="bold" fill="#17324D">Chunk 2</text><text x="478" y="422" fill="#1E293B">500 字符 · Score 0.8</text></g>
+<g id="chunk-neutral" data-pptx-bounds="848 320 376 146"><rect x="848" y="320" width="376" height="146" fill="#EAF0F0"/><text x="874" y="366" font-size="30" font-weight="bold" fill="#17324D">Chunk 3</text><text x="874" y="422" fill="#1E293B">300 字符 · Score 0.5</text></g>
+<g id="weighted-rule" data-pptx-bounds="56 502 1168 66" fill="#17324D"><text x="56" y="544" font-size="30" font-weight="bold">(200×0.2 + 500×0.8 + 300×0.5) / 1000 = 0.59</text></g>
+<g id="context-limit" data-pptx-bounds="56 588 1168 54" fill="#C65D32"><text x="56" y="622" font-size="24">中立块也保留在加权中；每块模型仍看不到其他块的上下文。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · FullTextDetector 契约；示例值为教学构造，不是实际评分</text><text x="1224" y="682" text-anchor="end">19 / 40</text></g>
+</svg>

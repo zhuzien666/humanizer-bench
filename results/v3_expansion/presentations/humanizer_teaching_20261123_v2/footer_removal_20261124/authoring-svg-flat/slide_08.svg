@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="shape-4" data-pptx-object="group" data-pptx-frame="54.32 59.33 582.12 103.35" data-pptx-source-ref="slide:4">
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="55.2 59.33 287.18 30.8" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 55.2 59.33 L 342.38 59.33 L 342.38 90.13 L 55.2 90.13 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.2" y="78" text-anchor="start" xml:space="preserve" font-size="20" fill="#087F8C" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">必备概念 · Confusion Matrix</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="54.32 98 582.12 64.68" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 54.32 98 L 636.44 98 L 636.44 162.68 L 54.32 162.68 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="54.32" y="138" text-anchor="start" xml:space="preserve" font-size="42" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">四格表，装下全部判对与判错</tspan></text>
+</g>
+</g>
+<g id="shape-19" data-pptx-object="group" data-pptx-frame="56 210 1168 348" data-pptx-source-ref="slide:19">
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="56 210 1168 76" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 56 210 L 1224 210 L 1224 286 L 56 286 Z" fill="#17324D" stroke="none" data-pptx-part="geometry" />
+
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="56 286 1168 272" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 56 286 L 1224 286 L 1224 558 L 56 558 Z" fill="#FFFFFF" stroke="none" data-pptx-part="geometry" />
+
+</g>
+<g id="shape-10" data-pptx-object="group" data-pptx-frame="78.96 232.67 908.22 40.04" data-pptx-source-ref="slide:10">
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="78.96 232.67 112.32 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 78.96 232.67 L 191.28 232.67 L 191.28 272.71 L 78.96 272.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="78.96" y="258" text-anchor="start" xml:space="preserve" font-size="26" fill="#FFFFFF" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">真实标签</tspan></text>
+</g>
+<g id="shape-8" data-pptx-object="shape" data-pptx-frame="358.96 232.67 156.66 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:8" data-pptx-semantic-object="shape">
+<path d="M 358.96 232.67 L 515.62 232.67 L 515.62 272.71 L 358.96 272.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="358.96" y="258" text-anchor="start" xml:space="preserve" font-size="26" fill="#FFFFFF" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">发出 AI 指控</tspan></text>
+</g>
+<g id="shape-9" data-pptx-object="shape" data-pptx-frame="802.96 232.67 184.22 40.04" data-pptx-prst="rect" data-pptx-source-ref="slide:9" data-pptx-semantic-object="shape">
+<path d="M 802.96 232.67 L 987.18 232.67 L 987.18 272.71 L 802.96 272.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="802.96" y="258" text-anchor="start" xml:space="preserve" font-size="26" fill="#FFFFFF" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">未发出 AI 指控</tspan></text>
+</g>
+</g>
+<g id="shape-11" data-pptx-object="shape" data-pptx-frame="56 422 1168 1" data-pptx-geometry-kind="custom" data-pptx-source-ref="slide:11" data-pptx-semantic-object="shape">
+<path d="M 56 422 L 1224 422" data-pptx-part="geometry" fill="none" stroke-width="1" stroke="#D7DFE3" />
+</g>
+<g id="shape-18" data-pptx-object="group" data-pptx-frame="78.8 304.67 965.44 220.04" data-pptx-source-ref="slide:18">
+<g id="shape-12" data-pptx-object="shape" data-pptx-frame="78.8 326.67 32.39 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:12" data-pptx-semantic-object="shape">
+<path d="M 78.8 326.67 L 111.19 326.67 L 111.19 372.87 L 78.8 372.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="78.8" y="356" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">AI</tspan></text>
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="78.8 462.67 102.02 46.2" data-pptx-prst="rect" data-pptx-source-ref="slide:13" data-pptx-semantic-object="shape">
+<path d="M 78.8 462.67 L 180.82 462.67 L 180.82 508.87 L 78.8 508.87 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="78.8" y="492" text-anchor="start" xml:space="preserve" font-size="30" fill="#17324D" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">Human</tspan></text>
+</g>
+<g id="shape-14" data-pptx-object="shape" data-pptx-frame="358.96 304.67 226.98 84.04" data-pptx-prst="rect" data-pptx-source-ref="slide:14" data-pptx-semantic-object="shape">
+<path d="M 358.96 304.67 L 585.94 304.67 L 585.94 388.71 L 358.96 388.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="358.96" y="338" text-anchor="start" xml:space="preserve" font-size="26" fill="#17324D" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="44"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">TP · True Positive</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">正确检出</tspan></text>
+</g>
+<g id="shape-15" data-pptx-object="shape" data-pptx-frame="802.96 304.67 241.28 84.04" data-pptx-prst="rect" data-pptx-source-ref="slide:15" data-pptx-semantic-object="shape">
+<path d="M 802.96 304.67 L 1044.24 304.67 L 1044.24 388.71 L 802.96 388.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="802.96" y="338" text-anchor="start" xml:space="preserve" font-size="26" fill="#C65D32" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="44"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">FN · False Negative</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">漏检</tspan></text>
+</g>
+<g id="shape-16" data-pptx-object="shape" data-pptx-frame="358.96 440.67 234.78 84.04" data-pptx-prst="rect" data-pptx-source-ref="slide:16" data-pptx-semantic-object="shape">
+<path d="M 358.96 440.67 L 593.74 440.67 L 593.74 524.71 L 358.96 524.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="358.96" y="474" text-anchor="start" xml:space="preserve" font-size="26" fill="#C65D32" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="44"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">FP · False Positive</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">误报</tspan></text>
+</g>
+<g id="shape-17" data-pptx-object="shape" data-pptx-frame="802.96 440.67 233.48 84.04" data-pptx-prst="rect" data-pptx-source-ref="slide:17" data-pptx-semantic-object="shape">
+<path d="M 802.96 440.67 L 1036.44 440.67 L 1036.44 524.71 L 802.96 524.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="802.96" y="474" text-anchor="start" xml:space="preserve" font-size="26" fill="#17324D" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="44"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">TN · True Negative</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">未误报</tspan></text>
+</g>
+</g>
+</g>
+<g id="shape-21" data-pptx-object="group" data-pptx-frame="55.04 601.33 670.25 36.96" data-pptx-source-ref="slide:21">
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="55.04 601.33 670.25 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 55.04 601.33 L 725.29 601.33 L 725.29 638.29 L 55.04 638.29 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="55.04" y="624" text-anchor="start" xml:space="preserve" font-size="24" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">“Positive”指 Detector 发出指控，不表示“积极”或“好”。</tspan></text>
+</g>
+</g>
+<g id="shape-24" data-pptx-object="group" data-pptx-frame="55.36 666 1169.28 24.64" data-pptx-source-ref="slide:24">
+
+<g id="shape-23" data-pptx-object="shape" data-pptx-frame="1166.54 666 58.1 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:23" data-pptx-semantic-object="shape">
+<path d="M 1166.54 666 L 1224.64 666 L 1224.64 690.64 L 1166.54 690.64 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="1224.64" y="682" text-anchor="end" xml:space="preserve" font-size="16" fill="#526475" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">08 / 40</tspan></text>
+</g>
+</g></svg>

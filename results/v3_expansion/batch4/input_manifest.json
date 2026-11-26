@@ -1,0 +1,89 @@
+{
+  "kind": "batch4_frozen_dev_and_test_input_identity_manifest",
+  "utc_timestamp": "2026-11-22T18:45:24.574705+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "development": {
+    "n": 60,
+    "source": {
+      "path": "results/v3_expansion/corpora/dev23337_humans60.jsonl",
+      "sha256": "ac938e360ac1796ee5efd6ae71adb623f302c861fb020e8fbd887a96e40631d5"
+    },
+    "minimal_copy": {
+      "path": "results/v3_expansion/batch4/dev_humans60.jsonl",
+      "sha256": "a0a8d040024057d59982379f7dd85af857b84c22f733b81ae40c2e06d57f7ca2"
+    },
+    "task_id": "asap2:23337",
+    "smoke_sample_ids": [
+      "ASAP2:5150134",
+      "ASAP2:5178301",
+      "ASAP2:5064333"
+    ],
+    "smoke_rule": "First3 in preexisting frozen developer cohort file order, before any new score."
+  },
+  "test": {
+    "n": 1200,
+    "manifest": {
+      "path": "results/v3_expansion/batch4/test1200_manifest.jsonl",
+      "sha256": "294d6f4530b45f20a71ae6d82e483417d4bb7c9a8cca5f9eb6c08ee8cb20e1cf"
+    },
+    "scores_computed": 0,
+    "unique_text_hashes": 1200,
+    "instances_not_filtered_or_deduplicated": true,
+    "per_task": {
+      "human": 60,
+      "clean_ai": 180,
+      "merge_ai": 180,
+      "v2b_ai": 180
+    },
+    "tasks": [
+      "asap2:23349",
+      "asap2:IN3_exploring_venus"
+    ]
+  },
+  "legacy_overlap_plan": {
+    "path": "results/v3_expansion/batch4/legacy_overlap_plan.json",
+    "sha256": "7a6136b82fdcf2c1b1d43b9d3b9ff5717ab8ba58fc0f2ab3d45dbd20ecec396a"
+  },
+  "source_hashes": [
+    {
+      "path": "results/v3_expansion/corpora/test_ai_originals360_v2.jsonl",
+      "sha256": "aa36ce67ee3006e28b152a3904df0eaf0efec3fef2ed50d4473af113caff72d1"
+    },
+    {
+      "path": "results/v3_expansion/corpora/test_ai_originals360_v2_manifest.json",
+      "sha256": "76131e2d2e0f31ebd6d27d3e42c523ac4cad3e3600ad59b9fcd67aa60b6af78c"
+    },
+    {
+      "path": "results/v3_expansion/corpora/test23349_humans60.jsonl",
+      "sha256": "12989d8d09b7c65cb5c61224bb735a5b8097a1d5eb14b316460c3949a628bc97"
+    },
+    {
+      "path": "results/v3_expansion/corpora/test_venus_humans60.jsonl",
+      "sha256": "fe12392116ddbf62d0a4c89482f3b2152d9926389aa9728529366bb9b3f622d1"
+    },
+    {
+      "path": "results/v3_expansion/rewrites/sentence_merge360.jsonl",
+      "sha256": "6084196296917ac7c5f0452bc5c7caab067577e75ca901b575ad0e9a3297885f"
+    },
+    {
+      "path": "results/v3_expansion/rewrites/v2b360.jsonl",
+      "sha256": "d995adda4103592a7dad2291e6dcb4ce2815f6e76fc6bab73102101fcb035ee2"
+    },
+    {
+      "path": "results/v3_expansion/batch3_completion_summary.json",
+      "sha256": "cb4f24fecc7c205367a6e56bc8d437ef23a1808dfc0ae1777cf7ef04b72cb70f"
+    }
+  ],
+  "privacy": "Do not copy student protected-demographic or writing-grade metadata into detector score records."
+}

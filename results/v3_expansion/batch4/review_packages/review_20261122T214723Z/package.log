@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/review_packages/review_20261122T214723Z/package_review.py", line 154, in <module>
+    main()
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_expansion/batch4/review_packages/review_20261122T214723Z/package_review.py", line 125, in main
+    raise ValueError('Review packaging privacy findings before ZIP creation')
+ValueError: Review packaging privacy findings before ZIP creation

@@ -1,0 +1,1002 @@
+{
+  "status": "completed",
+  "kind": "figure_refinement_bound_saved_evidence",
+  "utc_timestamp": "2026-11-23T22:44:07.831874+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "Frozen ASAP2 expanded study; no mixing with historical30 diagnostic rows",
+  "split": "Cars held-out for forests/counts; both held-out tasks in the fixed20-case rated subset",
+  "fig5_cells": [
+    {
+      "detector": "fast",
+      "condition": "human",
+      "metric": "human_fpr",
+      "first": {
+        "numerator": 5,
+        "denominator": 60,
+        "estimate": 0.08333333333333333,
+        "wilson95": [
+          0.03612045660173077,
+          0.18068942018334405
+        ]
+      },
+      "full": {
+        "numerator": 5,
+        "denominator": 60,
+        "estimate": 0.08333333333333333,
+        "wilson95": [
+          0.03612045660173077,
+          0.18068942018334405
+        ]
+      }
+    },
+    {
+      "detector": "fast",
+      "condition": "clean",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson95": [
+          0.93982814785791,
+          1.0
+        ]
+      },
+      "full": {
+        "numerator": 60,
+        "denominator": 60,
+        "estimate": 1.0,
+        "wilson95": [
+          0.93982814785791,
+          1.0
+        ]
+      }
+    },
+    {
+      "detector": "fast",
+      "condition": "sentence_merge",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 49,
+        "denominator": 60,
+        "estimate": 0.8166666666666667,
+        "wilson95": [
+          0.7008024625353195,
+          0.8944220311080235
+        ]
+      },
+      "full": {
+        "numerator": 48,
+        "denominator": 60,
+        "estimate": 0.8,
+        "wilson95": [
+          0.6821819419437212,
+          0.881714946771025
+        ]
+      }
+    },
+    {
+      "detector": "fast",
+      "condition": "instruct_paraphrase_v2b",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 52,
+        "denominator": 60,
+        "estimate": 0.8666666666666667,
+        "wilson95": [
+          0.7583484032350039,
+          0.9308589051941303
+        ]
+      },
+      "full": {
+        "numerator": 53,
+        "denominator": 60,
+        "estimate": 0.8833333333333333,
+        "wilson95": [
+          0.7782121197582914,
+          0.9423227935994396
+        ]
+      }
+    },
+    {
+      "detector": "hc3",
+      "condition": "human",
+      "metric": "human_fpr",
+      "first": {
+        "numerator": 0,
+        "denominator": 60,
+        "estimate": 0.0,
+        "wilson95": [
+          0.0,
+          0.06017185214208982
+        ]
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 60,
+        "estimate": 0.0,
+        "wilson95": [
+          0.0,
+          0.06017185214208982
+        ]
+      }
+    },
+    {
+      "detector": "hc3",
+      "condition": "clean",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 25,
+        "denominator": 60,
+        "estimate": 0.4166666666666667,
+        "wilson95": [
+          0.30064278558341617,
+          0.5427191897735988
+        ]
+      },
+      "full": {
+        "numerator": 25,
+        "denominator": 60,
+        "estimate": 0.4166666666666667,
+        "wilson95": [
+          0.30064278558341617,
+          0.5427191897735988
+        ]
+      }
+    },
+    {
+      "detector": "hc3",
+      "condition": "sentence_merge",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 11,
+        "denominator": 60,
+        "estimate": 0.18333333333333332,
+        "wilson95": [
+          0.10557796889197642,
+          0.2991975374646805
+        ]
+      },
+      "full": {
+        "numerator": 11,
+        "denominator": 60,
+        "estimate": 0.18333333333333332,
+        "wilson95": [
+          0.10557796889197642,
+          0.2991975374646805
+        ]
+      }
+    },
+    {
+      "detector": "hc3",
+      "condition": "instruct_paraphrase_v2b",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 4,
+        "denominator": 60,
+        "estimate": 0.06666666666666667,
+        "wilson95": [
+          0.026228698724506214,
+          0.15925357313197164
+        ]
+      },
+      "full": {
+        "numerator": 5,
+        "denominator": 60,
+        "estimate": 0.08333333333333333,
+        "wilson95": [
+          0.03612045660173077,
+          0.18068942018334405
+        ]
+      }
+    },
+    {
+      "detector": "radar",
+      "condition": "human",
+      "metric": "human_fpr",
+      "first": {
+        "numerator": 6,
+        "denominator": 60,
+        "estimate": 0.1,
+        "wilson95": [
+          0.04664283447388419,
+          0.20149464723978766
+        ]
+      },
+      "full": {
+        "numerator": 10,
+        "denominator": 60,
+        "estimate": 0.16666666666666666,
+        "wilson95": [
+          0.09313176979191455,
+          0.28031613163614527
+        ]
+      }
+    },
+    {
+      "detector": "radar",
+      "condition": "clean",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 50,
+        "denominator": 60,
+        "estimate": 0.8333333333333334,
+        "wilson95": [
+          0.7196838683638547,
+          0.9068682302080855
+        ]
+      },
+      "full": {
+        "numerator": 55,
+        "denominator": 60,
+        "estimate": 0.9166666666666666,
+        "wilson95": [
+          0.8193105798166558,
+          0.9638795433982692
+        ]
+      }
+    },
+    {
+      "detector": "radar",
+      "condition": "sentence_merge",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 45,
+        "denominator": 60,
+        "estimate": 0.75,
+        "wilson95": [
+          0.6276792992295219,
+          0.8422347746994332
+        ]
+      },
+      "full": {
+        "numerator": 47,
+        "denominator": 60,
+        "estimate": 0.7833333333333333,
+        "wilson95": [
+          0.6637997242680522,
+          0.8687695595180969
+        ]
+      }
+    },
+    {
+      "detector": "radar",
+      "condition": "instruct_paraphrase_v2b",
+      "metric": "ai_recall",
+      "first": {
+        "numerator": 32,
+        "denominator": 60,
+        "estimate": 0.5333333333333333,
+        "wilson95": [
+          0.40893427027157897,
+          0.653720939585615
+        ]
+      },
+      "full": {
+        "numerator": 49,
+        "denominator": 60,
+        "estimate": 0.8166666666666667,
+        "wilson95": [
+          0.7008024625353195,
+          0.8944220311080235
+        ]
+      }
+    }
+  ],
+  "fig5_scope": {
+    "source_generator": "mistral",
+    "task": "Car-Free Cities",
+    "per_class_n": 60
+  },
+  "highlighted_maximum": {
+    "criterion": "largest full-text minus first-chunk AI recall at frozen score >0.5",
+    "post_hoc": true,
+    "candidate_cells": 72,
+    "pool": "2 tasks × 4 detectors × 3 source generators × 3 conditions",
+    "ai_per_cell": 60,
+    "no_threshold_search": true,
+    "metric_fixed_to_previous_fig5": "recall, not AUROC",
+    "ties": "none; deterministic lexical tie break specified in code",
+    "interpretation": "An observed maximum illustrating a possible effect, not an average effect or generator comparison",
+    "case": {
+      "task": "asap2:23349",
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "human_n": 60,
+      "ai_n": 60,
+      "first_fpr": {
+        "numerator": 6,
+        "denominator": 60
+      },
+      "full_fpr": {
+        "numerator": 10,
+        "denominator": 60
+      },
+      "first_recall": {
+        "numerator": 32,
+        "denominator": 60
+      },
+      "full_recall": {
+        "numerator": 49,
+        "denominator": 60
+      },
+      "first_auc": 0.89,
+      "full_auc": 0.9061111111111111,
+      "ai_multichunk": 55,
+      "ai_score_changes": 55,
+      "ai_decision_flips": 17,
+      "ai_first_positive_full_negative": 0,
+      "ai_first_negative_full_positive": 17,
+      "max_abs_ai_score_change": 0.27677562677007195,
+      "first_abstentions": 0,
+      "full_abstentions": 0
+    },
+    "difference": {
+      "direction": "full text minus first chunk",
+      "estimate": 0.2833333333333333,
+      "paired_bootstrap95": [
+        0.16666666666666674,
+        0.4
+      ],
+      "n_bootstrap": 4000,
+      "seed": 0,
+      "scope": "Pointwise conditional illustration; not multiplicity- or post-selection-adjusted"
+    }
+  },
+  "fig6_transition_cells": [
+    {
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "lost": 1,
+      "recovered": 0,
+      "n": 60,
+      "clean_positive": 1,
+      "after_positive": 0
+    },
+    {
+      "detector": "hc3",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "lost": 1,
+      "recovered": 0,
+      "n": 60,
+      "clean_positive": 1,
+      "after_positive": 0
+    },
+    {
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "lost": 14,
+      "recovered": 0,
+      "n": 60,
+      "clean_positive": 25,
+      "after_positive": 11
+    },
+    {
+      "detector": "hc3",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "lost": 21,
+      "recovered": 1,
+      "n": 60,
+      "clean_positive": 25,
+      "after_positive": 5
+    },
+    {
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "sentence_merge",
+      "lost": 5,
+      "recovered": 0,
+      "n": 60,
+      "clean_positive": 60,
+      "after_positive": 55
+    },
+    {
+      "detector": "radar",
+      "generator": "qwen",
+      "condition": "instruct_paraphrase_v2b",
+      "lost": 4,
+      "recovered": 0,
+      "n": 60,
+      "clean_positive": 60,
+      "after_positive": 56
+    },
+    {
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "sentence_merge",
+      "lost": 8,
+      "recovered": 0,
+      "n": 60,
+      "clean_positive": 55,
+      "after_positive": 47
+    },
+    {
+      "detector": "radar",
+      "generator": "mistral",
+      "condition": "instruct_paraphrase_v2b",
+      "lost": 9,
+      "recovered": 3,
+      "n": 60,
+      "clean_positive": 55,
+      "after_positive": 49
+    }
+  ],
+  "fig6_review_points": [
+    {
+      "case_id": "case_001",
+      "detector": "hc3",
+      "generator": "gemma",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.5759803921568627,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.00030800458625890315,
+      "rewrite_score": 0.0870533975457823,
+      "absolute_score_change": 0.0867453929595234
+    },
+    {
+      "case_id": "case_001",
+      "detector": "radar",
+      "generator": "gemma",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.5759803921568627,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.9636285305023193,
+      "rewrite_score": 0.8790325560582483,
+      "absolute_score_change": 0.08459597444407108
+    },
+    {
+      "case_id": "case_002",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6538461538461539,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.9904851317405701,
+      "rewrite_score": 0.2055349200963974,
+      "absolute_score_change": 0.7849502116441727
+    },
+    {
+      "case_id": "case_002",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6538461538461539,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.9725401401519775,
+      "rewrite_score": 0.9482077360153198,
+      "absolute_score_change": 0.024332404136657715
+    },
+    {
+      "case_id": "case_003",
+      "detector": "hc3",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5916473317865429,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.0002920709375757724,
+      "rewrite_score": 0.007767761948475797,
+      "absolute_score_change": 0.007475691010900024
+    },
+    {
+      "case_id": "case_003",
+      "detector": "radar",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5916473317865429,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9580408930778503,
+      "rewrite_score": 0.9589156495436426,
+      "absolute_score_change": 0.0008747564657922702
+    },
+    {
+      "case_id": "case_004",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.55893536121673,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9992311000823975,
+      "rewrite_score": 0.9955898523330688,
+      "absolute_score_change": 0.0036412477493286133
+    },
+    {
+      "case_id": "case_004",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.55893536121673,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.980064332485199,
+      "rewrite_score": 0.7207844853401184,
+      "absolute_score_change": 0.25927984714508057
+    },
+    {
+      "case_id": "case_005",
+      "detector": "hc3",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.579408543263965,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.0006551625803723027,
+      "rewrite_score": 0.08283201148026291,
+      "absolute_score_change": 0.0821768488998906
+    },
+    {
+      "case_id": "case_005",
+      "detector": "radar",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.579408543263965,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.9795128842869453,
+      "rewrite_score": 0.9132482201331104,
+      "absolute_score_change": 0.06626466415383492
+    },
+    {
+      "case_id": "case_006",
+      "detector": "hc3",
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.585929648241206,
+      "human_fluency": 5,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.1531125620014433,
+      "rewrite_score": 0.1725884197461943,
+      "absolute_score_change": 0.019475857744750996
+    },
+    {
+      "case_id": "case_006",
+      "detector": "radar",
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.585929648241206,
+      "human_fluency": 5,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.857726921776211,
+      "rewrite_score": 0.7133002538806411,
+      "absolute_score_change": 0.1444266678955699
+    },
+    {
+      "case_id": "case_007",
+      "detector": "hc3",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5480880648899189,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.0003321992699056864,
+      "rewrite_score": 0.06266676717105818,
+      "absolute_score_change": 0.06233456790115249
+    },
+    {
+      "case_id": "case_007",
+      "detector": "radar",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5480880648899189,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.9777464866638184,
+      "rewrite_score": 0.9728184956481404,
+      "absolute_score_change": 0.004927991015677979
+    },
+    {
+      "case_id": "case_008",
+      "detector": "hc3",
+      "generator": "qwen",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5328638497652582,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.0022219894600317537,
+      "rewrite_score": 0.0007213331788517099,
+      "absolute_score_change": 0.0015006562811800438
+    },
+    {
+      "case_id": "case_008",
+      "detector": "radar",
+      "generator": "qwen",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5328638497652582,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.9779071826604927,
+      "rewrite_score": 0.9316230868059328,
+      "absolute_score_change": 0.04628409585455995
+    },
+    {
+      "case_id": "case_009",
+      "detector": "hc3",
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.4956521739130435,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.29306801151263673,
+      "rewrite_score": 0.32650473571099375,
+      "absolute_score_change": 0.033436724198357026
+    },
+    {
+      "case_id": "case_009",
+      "detector": "radar",
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.4956521739130435,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.7753025913865943,
+      "rewrite_score": 0.5553736445866434,
+      "absolute_score_change": 0.2199289467999509
+    },
+    {
+      "case_id": "case_010",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.563816604708798,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9991982579231262,
+      "rewrite_score": 0.9969161748886108,
+      "absolute_score_change": 0.002282083034515381
+    },
+    {
+      "case_id": "case_010",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.563816604708798,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9338935613632202,
+      "rewrite_score": 0.7493589520454407,
+      "absolute_score_change": 0.18453460931777954
+    },
+    {
+      "case_id": "case_011",
+      "detector": "hc3",
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.4899665551839465,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.2997544858186605,
+      "rewrite_score": 0.354875871964561,
+      "absolute_score_change": 0.05512138614590051
+    },
+    {
+      "case_id": "case_011",
+      "detector": "radar",
+      "generator": "qwen",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.4899665551839465,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.8577692876594462,
+      "rewrite_score": 0.716158348863775,
+      "absolute_score_change": 0.1416109387956711
+    },
+    {
+      "case_id": "case_012",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.613390928725702,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.022923233753775984,
+      "rewrite_score": 0.028088662012634852,
+      "absolute_score_change": 0.005165428258858868
+    },
+    {
+      "case_id": "case_012",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.613390928725702,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.9684923107412197,
+      "rewrite_score": 0.9204798915090352,
+      "absolute_score_change": 0.04801241923218447
+    },
+    {
+      "case_id": "case_013",
+      "detector": "hc3",
+      "generator": "qwen",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5379388448471121,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.03055290476227206,
+      "rewrite_score": 0.00038149067869693183,
+      "absolute_score_change": 0.03017141408357513
+    },
+    {
+      "case_id": "case_013",
+      "detector": "radar",
+      "generator": "qwen",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.5379388448471121,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9396988878870762,
+      "rewrite_score": 0.8690055169831918,
+      "absolute_score_change": 0.07069337090388439
+    },
+    {
+      "case_id": "case_014",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.7964323189926548,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.9976383381236763,
+      "rewrite_score": 0.0012370045929142803,
+      "absolute_score_change": 0.996401333530762
+    },
+    {
+      "case_id": "case_014",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.7964323189926548,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.992240451152812,
+      "rewrite_score": 0.9590941877341738,
+      "absolute_score_change": 0.033146263418638244
+    },
+    {
+      "case_id": "case_015",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.6018518518518519,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.25974543707567177,
+      "rewrite_score": 0.3443359739857543,
+      "absolute_score_change": 0.0845905369100825
+    },
+    {
+      "case_id": "case_015",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.6018518518518519,
+      "human_fluency": 4,
+      "meaning_preservation": "minor_drift",
+      "clean_score": 0.811954360488027,
+      "rewrite_score": 0.7057411015194381,
+      "absolute_score_change": 0.10621325896858891
+    },
+    {
+      "case_id": "case_016",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.7040816326530612,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.06938997557710104,
+      "rewrite_score": 0.2526756485452628,
+      "absolute_score_change": 0.18328567296816178
+    },
+    {
+      "case_id": "case_016",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.7040816326530612,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.9294266984638379,
+      "rewrite_score": 0.7411747387742903,
+      "absolute_score_change": 0.18825195968954755
+    },
+    {
+      "case_id": "case_017",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.6388888888888888,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.051002403882134416,
+      "rewrite_score": 0.25214530364111626,
+      "absolute_score_change": 0.20114289975898184
+    },
+    {
+      "case_id": "case_017",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:23349",
+      "token_dissimilarity": 0.6388888888888888,
+      "human_fluency": 4,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.7005409604187985,
+      "rewrite_score": 0.7131858490281695,
+      "absolute_score_change": 0.012644888609370963
+    },
+    {
+      "case_id": "case_018",
+      "detector": "hc3",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6138392857142857,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.0002917336686091491,
+      "rewrite_score": 0.0019409367988492906,
+      "absolute_score_change": 0.0016492031302401415
+    },
+    {
+      "case_id": "case_018",
+      "detector": "radar",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6138392857142857,
+      "human_fluency": 4,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9831635327326271,
+      "rewrite_score": 0.9718488117688382,
+      "absolute_score_change": 0.011314720963788938
+    },
+    {
+      "case_id": "case_019",
+      "detector": "hc3",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6591478696741855,
+      "human_fluency": 3,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.00031464971834793687,
+      "rewrite_score": 0.006321416620839484,
+      "absolute_score_change": 0.006006766902491547
+    },
+    {
+      "case_id": "case_019",
+      "detector": "radar",
+      "generator": "gemma",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6591478696741855,
+      "human_fluency": 3,
+      "meaning_preservation": "major_drift",
+      "clean_score": 0.9827509522438049,
+      "rewrite_score": 0.9966856284564235,
+      "absolute_score_change": 0.013934676212618569
+    },
+    {
+      "case_id": "case_020",
+      "detector": "hc3",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6280884265279584,
+      "human_fluency": 3,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9749402403831482,
+      "rewrite_score": 0.1273529827594757,
+      "absolute_score_change": 0.8475872576236725
+    },
+    {
+      "case_id": "case_020",
+      "detector": "radar",
+      "generator": "mistral",
+      "task_id": "asap2:IN3_exploring_venus",
+      "token_dissimilarity": 0.6280884265279584,
+      "human_fluency": 3,
+      "meaning_preservation": "preserved",
+      "clean_score": 0.9724632501602173,
+      "rewrite_score": 0.9879835844039917,
+      "absolute_score_change": 0.015520334243774414
+    }
+  ],
+  "human_fluency_counts": {
+    "4": 17,
+    "5": 1,
+    "3": 2
+  },
+  "descriptive_spearman": {
+    "hc3": {
+      "token_dissimilarity": 0.45112781954887216,
+      "human_fluency": -0.1464876011937278
+    },
+    "radar": {
+      "token_dissimilarity": -0.3744360902255639,
+      "human_fluency": 0.3498753449998953
+    }
+  },
+  "interpretation": "No claim of zero correlation, independence or causality; fluency is nearly constant (17/20 rated4). Direction is discarded only in requested absolute-change scatter.",
+  "threshold": 0.5,
+  "seed": 0,
+  "bootstrap_draws_source": 4000,
+  "models": {
+    "fast": {
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "parameters": {
+        "model_name": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "max_length": 512,
+        "criterion_threshold": -0.3237347833091946,
+        "precision_audit": true
+      }
+    },
+    "hc3": {
+      "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+      "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+      "parameters": {
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "max_tokens": 512
+      }
+    },
+    "radar": {
+      "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+    },
+    "desklib": {
+      "model_id": "desklib/ai-text-detector-v1.01",
+      "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+    }
+  },
+  "library_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "source_library_versions": {
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "torch": "2.14.1",
+    "transformers": "5.20.2"
+  },
+  "inputs": [
+    {
+      "path": "results/v3_expansion/batch4/execution/test_scores4800.jsonl",
+      "sha256": "2fe9c59758d7d34722338eccba9dce6cfe2e5379b8ff1e2a71c4b7808ec1ad0b"
+    },
+    {
+      "path": "results/v3_expansion/batch4/test1200_manifest.jsonl",
+      "sha256": "294d6f4530b45f20a71ae6d82e483417d4bb7c9a8cca5f9eb6c08ee8cb20e1cf"
+    },
+    {
+      "path": "results/v3_expansion/batch4/review_packages/review_20261122T214723Z/blind_review_analysis/blind_review_joined20.json",
+      "sha256": "dab068bc654ab93562f305d2c8e709c580a41da0c1cd8042eadf66564c2a79ca"
+    },
+    {
+      "path": "results/v3_expansion/batch4/review_packages/review_20261122T214723Z/ratings.csv",
+      "sha256": "9a951e9486d0c71bbe491250f770884dfbd8dd55eba0ef5e0903e581adbe5fa3"
+    },
+    {
+      "path": "results/v3_expansion/rewrites_quality_v3.jsonl",
+      "sha256": "50f44a45316fc78bddef28490efd66e109a0f589361cb9abdf978a41b5249f0a"
+    },
+    {
+      "path": "results/v3_expansion/batch4/batch4_statistics.json",
+      "sha256": "7e761089f9b93dfca64ef235a43dc502e699310dccabc637ffc069bfd7c6ede9"
+    }
+  ],
+  "no_model_inference": true,
+  "wall_clock_seconds": 0.2403882920043543
+}

@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Frozen operating points and transported human false-positive rates. Test entries show FP/60, percentage, and Wilson 95\% interval. Dev FP reflects fitted development exceedances. Source: E13.}
+\label{tab:A1}
+\fontsize{9.3}{11.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l r c Y Y@{}}
+\toprule
+\stackcell{Detector\\(point)} & Threshold & \stackcell{Dev\\FP} & \stackcell{Cars FPR\\{}[95\% CI]} & \stackcell{Venus FPR\\{}[95\% CI]} \\
+\midrule
+\stackcell{Fast\\(Default)} & 0.500000 & 4/60 & \stackcell{5/60 (8.3\%)\\{}[3.6, 18.1]} & \stackcell{3/60 (5.0\%)\\{}[1.7, 13.7]} \\
+\stackcell{Fast\\(Strict)} & 0.717780 & 0/60 & \stackcell{2/60 (3.3\%)\\{}[0.9, 11.4]} & \stackcell{0/60 (0.0\%)\\{}[0.0, 6.0]} \\
+\stackcell{Fast\\(FPR05)} & 0.553274 & 3/60 & \stackcell{5/60 (8.3\%)\\{}[3.6, 18.1]} & \stackcell{2/60 (3.3\%)\\{}[0.9, 11.4]} \\
+\addlinespace[3pt]
+\stackcell{HC3\\(Default)} & 0.500000 & 0/60 & \stackcell{0/60 (0.0\%)\\{}[0.0, 6.0]} & \stackcell{3/60 (5.0\%)\\{}[1.7, 13.7]} \\
+\stackcell{HC3\\(Strict)} & 0.083445 & 0/60 & \stackcell{2/60 (3.3\%)\\{}[0.9, 11.4]} & \stackcell{8/60 (13.3\%)\\{}[6.9, 24.2]} \\
+\stackcell{HC3\\(FPR05)} & 0.026041 & 3/60 & \stackcell{2/60 (3.3\%)\\{}[0.9, 11.4]} & \stackcell{11/60 (18.3\%)\\{}[10.6, 29.9]} \\
+\addlinespace[3pt]
+\stackcell{RADAR\\(Default)} & 0.500000 & 17/60 & \stackcell{10/60 (16.7\%)\\{}[9.3, 28.0]} & \stackcell{18/60 (30.0\%)\\{}[19.9, 42.5]} \\
+\stackcell{RADAR\\(Strict)} & 0.931907 & 0/60 & \stackcell{0/60 (0.0\%)\\{}[0.0, 6.0]} & \stackcell{7/60 (11.7\%)\\{}[5.8, 22.2]} \\
+\stackcell{RADAR\\(FPR05)} & 0.796496 & 3/60 & \stackcell{1/60 (1.7\%)\\{}[0.3, 8.9]} & \stackcell{10/60 (16.7\%)\\{}[9.3, 28.0]} \\
+\addlinespace[3pt]
+\stackcell{Desklib\\(Default)} & 0.500000 & 6/60 & \stackcell{3/60 (5.0\%)\\{}[1.7, 13.7]} & \stackcell{9/60 (15.0\%)\\{}[8.1, 26.1]} \\
+\stackcell{Desklib\\(Strict)} & 0.956073 & 0/60 & \stackcell{0/60 (0.0\%)\\{}[0.0, 6.0]} & \stackcell{1/60 (1.7\%)\\{}[0.3, 8.9]} \\
+\stackcell{Desklib\\(FPR05)} & 0.603148 & 3/60 & \stackcell{1/60 (1.7\%)\\{}[0.3, 8.9]} & \stackcell{6/60 (10.0\%)\\{}[4.7, 20.1]} \\
+\bottomrule
+\end{tabularx}
+\end{table}

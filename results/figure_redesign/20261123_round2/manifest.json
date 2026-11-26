@@ -1,0 +1,1437 @@
+{
+  "kind": "archive_only_figure_redesign_round2",
+  "status": "completed_candidates_pending_user_selection",
+  "utc_timestamp": "2026-11-23T20:49:24.836740+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "sources": {
+    "status": "passed",
+    "inputs": [
+      {
+        "path": "results/v3_expansion/batch4/batch4_statistics.json",
+        "sha256": "7e761089f9b93dfca64ef235a43dc502e699310dccabc637ffc069bfd7c6ede9"
+      },
+      {
+        "path": "results/v3_expansion/registrations/v3_batch4_registration.json",
+        "sha256": "ed7504eb81c24c1ce5f33a2ea3c3091d8d51de2b5a61bbb882cfbc24389b53bb"
+      },
+      {
+        "path": "results/v3_mining/v3_mining_review_candidate.zip",
+        "sha256": "17b161293f1ed23237e1beac019d2b998af4475a40f2fa2e3bd505924fd476ad"
+      },
+      {
+        "path": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "sha256": "d34fcea333b698de2d4646472fd1cbce7d96be6d1a36947b9f21a392f51a05b1"
+      },
+      {
+        "path": "results/v3_mining/transition_anatomy.json",
+        "sha256": "62764c60c16427424947d5eeb8399b521f996d3f07da124ec01d31c1794f3a5f"
+      },
+      {
+        "path": "results/v3_mining/chunk_aggregation_sensitivity.json",
+        "sha256": "e8264b8d14b90bead5aabf45a87e74582719abd42f1e13315eae0700b3a3a57c"
+      }
+    ],
+    "historical_archive_members_verified": [
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/summary.json",
+        "role": "qwen:summary",
+        "sha256": "aaa3b3bff66524088906c4530aa2ca318e8b437ecef9c389a451749b7dfa1a33"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/scores.jsonl",
+        "role": "qwen:scores",
+        "sha256": "8c2dc6440dad7bba1adc70212edd9e139d7d56d19d5c64a035597910f023da3a"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/rewrites.jsonl",
+        "role": "qwen:rewrites",
+        "sha256": "0c38110f20e87ca2e8834fa57407f9196259d1db3fbee91b9545266d19f47cd5"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/qwen/input.jsonl",
+        "role": "qwen:input",
+        "sha256": "0f6440dc0a5f1adf7f53743940af933308e23aefed23618e8dce3dcd237d3e52"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/summary.json",
+        "role": "mistral:summary",
+        "sha256": "5652fffed154ebcd8badac5c862d5b5a3cc4b4a12881ef68908dbf9b7886f94e"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/scores.jsonl",
+        "role": "mistral:scores",
+        "sha256": "e9bba7d55b11480b0df3aa27e97ad53d84d94f78aafefb918b2bc3140fc7d150"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/rewrites.jsonl",
+        "role": "mistral:rewrites",
+        "sha256": "1e017f4b1c7c7e30dca7b22472dd8bbc4a24e9eda7c3aa995c5d3beb67f7c330"
+      },
+      {
+        "archive": "results/portable/20261121-200424-844356/humanizer-essay-demo.zip",
+        "member": "humanizer-essay-demo/data/mistral/input.jsonl",
+        "role": "mistral:input",
+        "sha256": "ed07a0882eeac3c78d9038808929de3e12add1d810de424fda288a0452b24269"
+      }
+    ],
+    "models": [
+      {
+        "component": "fast_detect_gpt_fulltext_charmean",
+        "underlying": {
+          "name": "fast_detect_gpt",
+          "model_id": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "criterion_threshold": -0.3237347833091946,
+          "max_input_tokens": 512
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "hc3_roberta_fulltext_charmean",
+        "underlying": {
+          "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "tokenizer_revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "trust_remote_code": false,
+          "max_tokens": 512,
+          "truncation": false,
+          "score_class": "ChatGPT",
+          "ai_class_index": 1,
+          "training": "Published HC3 checkpoint; no additional training",
+          "device": "cpu",
+          "threshold": 0.5,
+          "threshold_rule": "strict >; fixed before test",
+          "empty_input_policy": "neutral 0.5 without inference"
+        },
+        "adaptation": "fulltext_charmean_v1",
+        "max_tokens": 512,
+        "overlap": 0,
+        "aggregation": "character-weighted arithmetic mean, neutral scores included",
+        "scope": "Adapted ranking score; not a calibrated document authorship probability"
+      },
+      {
+        "component": "instruct_paraphrase",
+        "attack_index": 1,
+        "role": "single-candidate local instruction-model paraphraser",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "requested_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "tokenizer_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "trust_remote_code": false,
+        "system_prompt": "You are a careful English copy editor. Paraphrase the passage supplied by the user without changing its meaning. Retain every substantive statement, relationship, qualification, named entity, number, unit, mathematical expression, code fragment, and list item. Do not add information, omit details, correct factual claims, or answer questions in the passage. Rephrase wording and sentence structure where safe; preserve a phrase exactly when changing it could change its meaning. Return only the rewritten passage, with no preface, commentary, quotation wrapper, or reasoning.",
+        "user_prefix": "Paraphrase this passage:\n\n",
+        "max_input_tokens": 4096,
+        "tokenization": {
+          "add_special_tokens": false,
+          "truncation": false
+        },
+        "chat_template_options": {
+          "tokenize": false,
+          "add_generation_prompt": true,
+          "enable_thinking": false
+        },
+        "chat_template_sha256": null,
+        "generation_settings": {
+          "temperature": 0.0,
+          "sampler": "argmax",
+          "seed": 0,
+          "max_tokens": 2048,
+          "num_return_sequences": 1,
+          "draft_model": null,
+          "logits_processors": null,
+          "prompt_cache": null,
+          "max_kv_size": null,
+          "kv_bits": null,
+          "prefill_step_size": 2048
+        },
+        "model_config": null,
+        "quantization": null,
+        "device": null,
+        "device_info": null,
+        "runtime_versions": null,
+        "peak_memory_scope": "MLX process-wide high-water mark; not reset per passage",
+        "loaded_in_current_run": false
+      }
+    ],
+    "generators": {
+      "qwen": {
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      },
+      "mistral": {
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_input_tokens": 8192,
+        "max_new_tokens": 1536
+      }
+    },
+    "expanded_models": 4800,
+    "expanded_views": [
+      {
+        "generators": [
+          "gemma",
+          "mistral",
+          "qwen"
+        ],
+        "human_n": 60,
+        "per_generator_per_condition": 60,
+        "scope": "frozen view",
+        "task_id": "asap2:23349",
+        "view": "cars_full60"
+      },
+      {
+        "generators": [
+          "gemma",
+          "mistral",
+          "qwen"
+        ],
+        "human_n": 60,
+        "per_generator_per_condition": 60,
+        "scope": "frozen view",
+        "task_id": "asap2:IN3_exploring_venus",
+        "view": "venus_full60"
+      },
+      {
+        "generators": [
+          "mistral",
+          "qwen"
+        ],
+        "human_n": 30,
+        "per_generator_per_condition": 30,
+        "scope": "Old Qwen/Mistral source subset with NEW v2b outputs; no legacy Gemma exists",
+        "task_id": "asap2:23349",
+        "view": "cars_legacy30"
+      },
+      {
+        "generators": [
+          "mistral",
+          "qwen"
+        ],
+        "human_n": 60,
+        "per_generator_per_condition": 60,
+        "scope": "frozen view",
+        "task_id": "asap2:23349",
+        "view": "cars_qm_full60"
+      }
+    ],
+    "expanded_bootstrap": {
+      "auroc_wilson": "Not applicable. Shared essay pairs are dependent; use class-stratified bootstrap.",
+      "draws": 4000,
+      "method": "class-stratified percentile, paired same source; Python Random seed and floor quantiles match project metrics.core",
+      "seed": 0
+    },
+    "historical_clean_scores": 240,
+    "historical_unique_clean_texts": 90,
+    "historical_edits_with_detector_repeats": 240,
+    "no_inference": true,
+    "no_network": true
+  },
+  "split": "Frozen held-out tests; development points explicitly identified",
+  "threshold": "Unchanged registered working points; historical strict score > 0.5",
+  "seed": "No new stochastic computation; source CIs bootstrap seed 0",
+  "figures": {
+    "old_fig2_compact": {
+      "description": "Selected C, tighter panel spacing",
+      "placement": "Main; selected layout",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.65,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 8,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 24
+      }
+    },
+    "old_fig1_A": {
+      "description": "Detector facets",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.7,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 36
+      }
+    },
+    "old_fig1_B": {
+      "description": "Working-point forests",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 2.85,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 3,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 36
+      }
+    },
+    "old_fig3_A": {
+      "description": "Task-faceted interval points",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 2.85,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 2,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 24
+      }
+    },
+    "old_fig3_B": {
+      "description": "Condition-faceted interval forests",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.5,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 6,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 24
+      }
+    },
+    "old_fig4_A": {
+      "description": "Empirical CDFs",
+      "placement": "Appendix candidate",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.85,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 0
+      }
+    },
+    "old_fig4_B": {
+      "description": "Boxes and exact-score stacked dots",
+      "placement": "Appendix candidate",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.85,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 0
+      }
+    },
+    "old_fig5_A": {
+      "description": "Horizontal first/full forests",
+      "placement": "Appendix candidate",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.65,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 2,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 28
+      }
+    },
+    "old_fig5_B": {
+      "description": "Stacked categorical first/full intervals",
+      "placement": "Appendix candidate",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.65,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 2,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 28
+      }
+    },
+    "old_fig6_A": {
+      "description": "Lost/Recovered + pooled edit scatter",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 4.25,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 4
+      }
+    },
+    "old_fig6_B": {
+      "description": "All transition counts + generator-faceted edits",
+      "placement": "Main",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 4.25,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 6,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 2
+      }
+    },
+    "old_figA1_A": {
+      "description": "Metric-faceted cohort forests",
+      "placement": "Appendix",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.6,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 4,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 32
+      }
+    },
+    "old_figA1_B": {
+      "description": "Detector-faceted cohort comparison",
+      "placement": "Appendix",
+      "audit": {
+        "status": "passed",
+        "width_inches": 7.0,
+        "height_inches": 3.7,
+        "minimum_font_pt": 8.0,
+        "clipped_text": [],
+        "text_overlaps": [],
+        "axes": 8,
+        "grid": false,
+        "ticks": "in; top, right, bottom, left",
+        "spine_width_pt": 1.1,
+        "skill_layout_issues": [],
+        "data_artists": 32
+      }
+    }
+  },
+  "library_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "wall_clock_seconds": 825.069,
+  "protected_files_checked": 1043,
+  "protected_file_changes": [],
+  "vector_pdfs_verified": 13,
+  "comparison_pdf_pages": 7,
+  "user_selection": "pending",
+  "outputs": [
+    {
+      "path": "paper/figure_candidates/20261123_round2/captions.md",
+      "sha256": "45e323cf4e98ba6556f2bd154ce25fbc1ea5efa558071fc073415a1f50423be6"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/comparison.html",
+      "sha256": "5b041c29f215b1ddefadc5680667c7bda2ae21125dea3b3c22c14f2f1ac4147a"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/comparison.pdf",
+      "sha256": "e1f2f9b9b65eb065285b4b5107615d3699840330364946d1dc085946d5887530"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/design_plan.md",
+      "sha256": "095d7d31b17f739c3cbb083f605c79139cedfb786d11bd8a62fa0efe3caafe8e"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/generate_candidates.py",
+      "sha256": "f1bf2506b608a29942ed9cf266394f41a0747feae577d14c127625413057a1d8"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_A/audit.json",
+      "sha256": "fffd3f614f2c43fdcebc84f765d3b64363040f40732aa9aa6481c9eb4763c794"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_A/fig.embedded.svg",
+      "sha256": "f7c0242eb0a86275d1e8deb3daa46034100b6a0e26544f05fffdb7ef350bb471"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_A/fig.pdf",
+      "sha256": "22bcb0e3c0312bedb685307563c256f017cb32311640dc439359829eb214e03b"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_A/fig.png",
+      "sha256": "63e458fc0d2d56ff213c6359d1a215ef610f9d48829093f52c31e1dfef49bc03"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_A/fig.svg",
+      "sha256": "d279026e5b07a5deea9d688fdf8b8ebe5d67dd85387d72b1d93529be77876a43"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_A/grayscale.png",
+      "sha256": "0c7cd0bc08ffa42f06ac6f827997b6f7414f003c581e92fcf8e39b7812422963"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_B/audit.json",
+      "sha256": "62f5e45598aeb51d5c639ab5b9795611040f333478f0c65352bbff05d4a01f4c"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_B/fig.embedded.svg",
+      "sha256": "ae3bdb06854d089a22df0878606b1c577070500dc3db7be95968f19aa0db7d0a"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_B/fig.pdf",
+      "sha256": "17e6b6c6bf35e9dcf6ce7004378db037d528a18a884b5b3cfe273de547f943e3"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_B/fig.png",
+      "sha256": "2425c64f143a216ef2b25e6e62f4eeedf23b005c8aede955517dbddcc5a65891"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_B/fig.svg",
+      "sha256": "314c59c7ef4d56b6f7f903daa3de96079eed95a5f6d640f414ceebd103c0cfc7"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_B/grayscale.png",
+      "sha256": "ab19c8f4c51f70578ddf3af3cce477aeec4e68663a27fc1e99c92d0d1a6b4776"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig1_comparison.png",
+      "sha256": "098d145e8fa5a0eafde5cf5523e9478968440289c4fa4d31aa87677a8075b9a6"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig2_compact/audit.json",
+      "sha256": "28fdeeb6196c849cf6f51ccf4cdcce3d6416188a43f2b788e8f5a5da848b55ae"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig2_compact/fig.embedded.svg",
+      "sha256": "4934ddb54ba9125cf16a01bdeec910764596139d0b0588a17d97f85331ecd9d0"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig2_compact/fig.pdf",
+      "sha256": "841fd1c64fdbb0b9d86ed082240d103a750e56da94a4ad4183f90a611b0c5aec"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig2_compact/fig.png",
+      "sha256": "15983577ea82f28a1ac02270f81cad0dce219cf7f496100e0e5f6bf4b09b1ac1"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig2_compact/fig.svg",
+      "sha256": "6135b5217efc9bbe849bcabf0f499ef7389210c1fc8a837759f6c504a7c6ca74"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig2_compact/grayscale.png",
+      "sha256": "62f518181b4bdd27d7ddcfc608975fa86078343fb4e45806d672734d79d21222"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_A/audit.json",
+      "sha256": "de3d020dfbd47c7bf675dc9d74a9fd039b7fbfd925475b334a986de2370d56e6"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_A/fig.embedded.svg",
+      "sha256": "ddf69b39add53f8324bf1a96835db7247366d0558c894d67107d6d504c67acb7"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_A/fig.pdf",
+      "sha256": "b14e169a751c7804478aac3cea20eee5de04dec015053f238bfbb3b7a5905632"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_A/fig.png",
+      "sha256": "8a7bcd537b03cddb4217ee81d730899012889f374b5b9fbf2ddd38bb6d0310fe"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_A/fig.svg",
+      "sha256": "ed01cde545875366694f616302763da1d1c641eaeb2ef49b4d087acacd85a6de"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_A/grayscale.png",
+      "sha256": "4a83b10094c3b8d9edc27a5d97fe1f623e01a382af50b138b9d2e86f29ee5712"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_B/audit.json",
+      "sha256": "55dee775ffebf6dd2a41b21b894be9a7369bbac4aad382895b3ea66ebdd9d686"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_B/fig.embedded.svg",
+      "sha256": "a9a5b74458eccb615f07aa5eeb87b496fc4934469ef3eb6b816fec20347039a9"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_B/fig.pdf",
+      "sha256": "a0249b9cc86f834ad3b0fc1504cc0610ce42b61e4bddaf75368e1614d1bd1dce"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_B/fig.png",
+      "sha256": "d360a1d7c2666a40afbbb8e14d0d1a4ce4ca260d0514a2a654814d20576ec59f"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_B/fig.svg",
+      "sha256": "a13897e21ec4d1fd7a11bd244491adf5ace4a6fb18078cdfbef07bb3b6301cae"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_B/grayscale.png",
+      "sha256": "ccd2dc0148646c453a0a0c84421df3607690f11058e983a6c35178c178f516cd"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig3_comparison.png",
+      "sha256": "030eb9b80cb6c11b2389e31c95f57f133c52b35c52932cf30a8dfbd6401c3735"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_A/audit.json",
+      "sha256": "de456a984917b89b110f5f26979012b693db7734ecaebaebaad08247defe15c5"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_A/fig.embedded.svg",
+      "sha256": "b5d67433607b37d0f45de812adcc221582d9ef54e5b142c668a44d8188d9dd38"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_A/fig.pdf",
+      "sha256": "453649486689eae5a9d869e2caca9d1918817c7ca97ba7680ec43e7dfea6ba5a"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_A/fig.png",
+      "sha256": "61ed1e73985271ec950e0b45ae944dc19c844d239d887ce61ca16d7458bce5df"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_A/fig.svg",
+      "sha256": "e485da7b5b7046793e7e5cff8af6f1ceec60452cbe7cc50dcb5bdf2c75cbd287"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_A/grayscale.png",
+      "sha256": "5e627b58ac59fae0e0377300f0795767fbe316b4593f5107b9aa06475ea6da1f"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_B/audit.json",
+      "sha256": "de456a984917b89b110f5f26979012b693db7734ecaebaebaad08247defe15c5"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_B/fig.embedded.svg",
+      "sha256": "2d33fba228886b113e711a96f8fa89122da1cc01e90523653b1b45110f59035c"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_B/fig.pdf",
+      "sha256": "d95803d27e6b3205ec237f8e87020e4800fc360ca08b690d2ba8203b0af9d968"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_B/fig.png",
+      "sha256": "679bc1102834667fa0f72d5ace5051e4b81d8a417da49ccc13fdd7a8fdf16312"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_B/fig.svg",
+      "sha256": "539c0b0994805e59552ad8eedcffea56f1bbac9ccbe712f7541492fc46a5c3a0"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_B/grayscale.png",
+      "sha256": "e00769f50ed76efb0df532bcd20ff18ad3f8171af70012b49c25f9416bc53f2f"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig4_comparison.png",
+      "sha256": "dbef42e6ac79b6c267328ed1b30fe02339568d8f9d48d788399ac9d7f2a3fe0f"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_A/audit.json",
+      "sha256": "0aaa622fd2963c01faa8e00362fa41556c2d5cd4f9cbe70f3b022d031f60ab33"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_A/fig.embedded.svg",
+      "sha256": "22218e5584c2d32cb6c7c9805f0b2933ab0b98e51316bf5bd8df122887b309ec"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_A/fig.pdf",
+      "sha256": "055e3757bb0977d78407facbfae04b0902401c1a86db01417772ed37ef3574ce"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_A/fig.png",
+      "sha256": "e357f1659b5f2accaba73ff235bf27e77100ad7628f6798a8c1eacfbc847dc04"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_A/fig.svg",
+      "sha256": "65279b133641837088b41c127fabbd832dede90f3c2847f40b18de489e880cb4"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_A/grayscale.png",
+      "sha256": "ca56b38496e3ab600bf745ccf41fb36594da29d6750022bc0c97950c9b22fb1b"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_B/audit.json",
+      "sha256": "0aaa622fd2963c01faa8e00362fa41556c2d5cd4f9cbe70f3b022d031f60ab33"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_B/fig.embedded.svg",
+      "sha256": "ef90e18d220f1aaa3038add91031a023af7cd6857c4f9642022b6d71ee7516ef"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_B/fig.pdf",
+      "sha256": "abf7c76d2f8a80e2f84abb4393dffdb4faab1f0d4e24efa261d543307958668a"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_B/fig.png",
+      "sha256": "f5a9a466de0e5ec4d8d8e4f08984e85ae33e038a98e3f3a3bdb1de6ca935b2aa"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_B/fig.svg",
+      "sha256": "a9a8f16f42a00a883de09349cee4de3a8e7e39cafd87a776a00a0ad6b03e60f6"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_B/grayscale.png",
+      "sha256": "b9571d605f9002f0cba4b14f3d790f795a75b3fc9365178b591cfba9558c9c01"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig5_comparison.png",
+      "sha256": "1dc0e2e1d59045c62cbf65a9106cea617d5f1f9817668d5afd9b1b7828dc9f43"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_A/audit.json",
+      "sha256": "7e3044e8100ca33b6f071b19b37a9081ad1334ccf30348c796ce0f0a5ead93a4"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_A/fig.embedded.svg",
+      "sha256": "c59ccd9fbdf07d334da41c79dd2e762bd7d007222855aeaab4f07e31385fcaee"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_A/fig.pdf",
+      "sha256": "025be61ee1cce28f2e056d6e717701444d44843ffced6c397f901e747cbc2f5e"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_A/fig.png",
+      "sha256": "1aef3c46f8b18a82a3bc32f9687a5eb28556a1012b9a5b21222d2390d0746443"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_A/fig.svg",
+      "sha256": "901d2ac2a08ecf0ddf81b1f42acc88d2c599b09f076647d3d920193fef06d6f8"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_A/grayscale.png",
+      "sha256": "fef1ec0021499113f4603e4b7bcc0ba29cd884a598cb4aa077b46d6fb2bf1ab9"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_B/audit.json",
+      "sha256": "d3e19729ebad8592dc69dfb25eb12e460cdf5b900264e6e79c680360ac95f6f8"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_B/fig.embedded.svg",
+      "sha256": "3457de5e818b477ce553e52370c0dd0bee9b1a22bf537c1cc8643170a6bf61d7"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_B/fig.pdf",
+      "sha256": "aa68582da5a8914c7601cc22380e7edb0d0bb9241308ce03467afb5f509a0a34"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_B/fig.png",
+      "sha256": "b366cbc0f381b44f5b7a2b27af9b7230c1a5600e667413d056a308b1add6e1e5"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_B/fig.svg",
+      "sha256": "6a9ee858bd07d0be9a3a0f940055377a7253faf1ba19f9f4478b0158718e19e8"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_B/grayscale.png",
+      "sha256": "7db866ddef74917ddf14f81495d35829909395d1d2720bc57ca1c2fd39be9108"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_fig6_comparison.png",
+      "sha256": "abed5a58d9847d184be136966654a269be73138d1451d0969f1fe840f95c54ec"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_A/audit.json",
+      "sha256": "0b75ebbff07a301381fc19601ecc319c36f8e5e15feb91892b32f15d29986e26"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_A/fig.embedded.svg",
+      "sha256": "c4e77ae5ff5adbe21d522b34433ba7232cdc16cda259469edd1c3baeda93128a"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_A/fig.pdf",
+      "sha256": "3eb56543d705f8e53e1aebfa3fec7c8d380b4404d13579ebbe0d787fb0185ebc"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_A/fig.png",
+      "sha256": "7caf709491b08797ba324be7d0eabd40e45c1be22ea2bae49cf83708889a3ed7"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_A/fig.svg",
+      "sha256": "008649d2b224d8cf0102f0c9ebb58acc9f0d4c3b60b8dfb9a1103a74249bb452"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_A/grayscale.png",
+      "sha256": "af2dce89ca7c092aed5788461718c8bbfc7267df3407e037122fb661530749b9"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_B/audit.json",
+      "sha256": "08bc020b9bf92ec933333c172f3a707ba8d1b62a64bc3d97453399ba5af86f33"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_B/fig.embedded.svg",
+      "sha256": "db1e2f4dbedb66c2420a8cf7431eeb958ec55fe12ff0e18e760cfd147fdba40b"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_B/fig.pdf",
+      "sha256": "9fec7f4aeffc027ef5a6a4455c3e568f6276637a959be2ed05fed5f72e0ae82c"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_B/fig.png",
+      "sha256": "726cb70db989c23a2bbcbd5988dce2f5f8ca4008ce3f3bde6bd27b4696621793"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_B/fig.svg",
+      "sha256": "f022350b82cbc19f774cc5c5be109889f99047ba290bedd27491c6b3df3bd092"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_B/grayscale.png",
+      "sha256": "440254efe18c9847d2df8da2cd471d55f95240b2e4b3d2002e4b4845e8223961"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/old_figA1_comparison.png",
+      "sha256": "950b9d5234dca9efca9fa65b6af871ffc321def2c7cbc39e9f63b9083a27a680"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/package_review.py",
+      "sha256": "ff8eb08a439af462839c360c9dd99158eee401571d73653dea7acd16aed40d98"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round2/palette.json",
+      "sha256": "38deec3f31bbba38f1b53e02fe3066909fad165f16e42932f1769e2208e2c2ae"
+    }
+  ],
+  "packaging_wall_clock_seconds": 3.5535219999728724,
+  "verification": {
+    "status": "completed_candidates_pending_user_selection",
+    "utc_timestamp": "2026-11-23T20:53:46.434983+00:00",
+    "remaining_figures": 6,
+    "versions_per_remaining_figure": 2,
+    "selected_fig2_compact_revision": 1,
+    "earlier_selected_fig1": "unchanged",
+    "source_statistical_values": "all retained estimates, intervals and exact score/edit coordinates verified against frozen archives",
+    "protected_files_checked": 1043,
+    "protected_file_changes": [],
+    "layout_checks": "all 13 pass: no clipped/overlapping text, no missing glyphs, font >=8pt, full 1.1pt frames, inward ticks, no grids",
+    "exports": "13 vector PDFs with embedded fonts, 13 portable text-editable SVGs, 13 300dpi PNGs",
+    "visual_review": "all six A/B boards, compact Fig2, grayscale redundancy, seven-page PDF rendering and representative browser SVG rendering inspected; no outstanding defects",
+    "browser": {
+      "status": "passed",
+      "loaded_figures": 13,
+      "candidate_pairs": 6,
+      "zoom_dialogs_checked": 13,
+      "horizontal_overflow": false,
+      "page_errors": [],
+      "external_network_requests": [],
+      "standalone_svg_checks": [
+        {
+          "name": "old_fig1_A",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig1_B",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig2_compact",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig3_A",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig3_B",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig4_A",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig4_B",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig5_A",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig5_B",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig6_A",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_fig6_B",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_figA1_A",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        },
+        {
+          "name": "old_figA1_B",
+          "computed_text_families": [
+            "Arimo"
+          ],
+          "arimo_loaded": true
+        }
+      ],
+      "font_regression": "Broken embedded CSS failed the browser font check before normalization; all 13 fixed SVGs pass."
+    },
+    "pytest": {
+      "passed": 423,
+      "seconds": 34.3,
+      "log": "results/figure_redesign/20261123_round2/pytest.log"
+    },
+    "user_selection": "pending; no manuscript replacement or appendix migration performed"
+  },
+  "finished_utc_timestamp": "2026-11-23T20:53:46.434983+00:00",
+  "source_model_configurations": {
+    "inference_library_versions": {
+      "datasets": "5.1.0",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "torch": "2.14.1",
+      "transformers": "5.20.2"
+    },
+    "models": [
+      {
+        "role": "Generator qwen",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "parameters": {
+          "model_id": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Generator mistral",
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "parameters": {
+          "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+          "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Generator gemma",
+        "model_id": "mlx-community/gemma-2-9b-it-4bit",
+        "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+        "parameters": {
+          "model_id": "mlx-community/gemma-2-9b-it-4bit",
+          "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Rewriter v2b",
+        "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+        "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+        "parameters": {
+          "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+          "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      },
+      {
+        "role": "Detector Fast",
+        "model_id": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "parameters": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      },
+      {
+        "role": "Detector HC3",
+        "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "parameters": {
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "max_tokens": 512
+        }
+      },
+      {
+        "role": "Detector RADAR",
+        "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+        "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+      },
+      {
+        "role": "Detector Desklib",
+        "model_id": "desklib/ai-text-detector-v1.01",
+        "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+      },
+      {
+        "role": "Quality semantic",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "parameters": {
+          "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "max_total_tokens": 256,
+          "content_tokens_per_chunk": 254,
+          "aggregation": "Attention-mask token mean pooling per chunk, L2 normalize chunks, content-token-weighted mean then L2 document normalization; cosine on whole-document vectors.",
+          "truncation": false,
+          "overlap_tokens": 0,
+          "dtype": "float32",
+          "device": "cpu"
+        }
+      },
+      {
+        "role": "Quality fluency",
+        "model_id": "EleutherAI/pythia-160m-deduped",
+        "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+        "parameters": {
+          "model_id": "EleutherAI/pythia-160m-deduped",
+          "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+          "context_tokens": 2048,
+          "stride_tokens": 512,
+          "dtype": "float32",
+          "device": "cpu",
+          "score": "Mean causal negative log likelihood over every token after the first, once; exp(mean NLL). Delta=rewrite minus clean. Sliding context if needed, no silent truncation."
+        }
+      }
+    ],
+    "generation_seed_ranges": {
+      "asap2:23349": {
+        "qwen": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "mistral": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "gemma": [
+          1100,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1108,
+          1109,
+          1110,
+          1111,
+          1112,
+          1113,
+          1114,
+          1115,
+          1116,
+          1117,
+          1118,
+          1119,
+          1120,
+          1121,
+          1122,
+          1123,
+          1124,
+          1125,
+          1126,
+          1127,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1133,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142,
+          1143,
+          1144,
+          1145,
+          1146,
+          1147,
+          1148,
+          1149,
+          1150,
+          1151,
+          1152,
+          1153,
+          1154,
+          1155,
+          1156,
+          1157,
+          1158,
+          1159
+        ]
+      },
+      "asap2:IN3_exploring_venus": {
+        "qwen": [
+          5000,
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5009,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5018,
+          5019,
+          5020,
+          5021,
+          5022,
+          5023,
+          5024,
+          5025,
+          5026,
+          5027,
+          5028,
+          5029,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5035,
+          5036,
+          5037,
+          5038,
+          5039,
+          5040,
+          5041,
+          5042,
+          5043,
+          5044,
+          5045,
+          5046,
+          5047,
+          5048,
+          5049,
+          5050,
+          5051,
+          5052,
+          5053,
+          5054,
+          5055,
+          5056,
+          5057,
+          5058,
+          5059
+        ],
+        "mistral": [
+          6000,
+          6001,
+          6002,
+          6003,
+          6004,
+          6005,
+          6006,
+          6007,
+          6008,
+          6009,
+          6010,
+          6011,
+          6012,
+          6013,
+          6014,
+          6015,
+          6016,
+          6017,
+          6018,
+          6019,
+          6020,
+          6021,
+          6022,
+          6023,
+          6024,
+          6025,
+          6026,
+          6027,
+          6028,
+          6029,
+          6030,
+          6031,
+          6032,
+          6033,
+          6034,
+          6035,
+          6036,
+          6037,
+          6038,
+          6039,
+          6040,
+          6041,
+          6042,
+          6043,
+          6044,
+          6045,
+          6046,
+          6047,
+          6048,
+          6049,
+          6050,
+          6051,
+          6052,
+          6053,
+          6054,
+          6055,
+          6056,
+          6057,
+          6058,
+          6059
+        ],
+        "gemma": [
+          7000,
+          7001,
+          7002,
+          7003,
+          7004,
+          7005,
+          7006,
+          7007,
+          7008,
+          7009,
+          7010,
+          7011,
+          7012,
+          7013,
+          7014,
+          7015,
+          7016,
+          7017,
+          7018,
+          7019,
+          7020,
+          7021,
+          7022,
+          7023,
+          7024,
+          7025,
+          7026,
+          7027,
+          7028,
+          7029,
+          7030,
+          7031,
+          7032,
+          7033,
+          7034,
+          7035,
+          7036,
+          7037,
+          7038,
+          7039,
+          7040,
+          7041,
+          7042,
+          7043,
+          7044,
+          7045,
+          7046,
+          7047,
+          7048,
+          7049,
+          7050,
+          7051,
+          7052,
+          7053,
+          7054,
+          7055,
+          7056,
+          7057,
+          7058,
+          7059
+        ]
+      }
+    },
+    "fast_criterion_cutoff": -0.3237347833091946,
+    "fulltext_budget": 512,
+    "native_gemma_stop_ids": [
+      1,
+      107
+    ]
+  }
+}

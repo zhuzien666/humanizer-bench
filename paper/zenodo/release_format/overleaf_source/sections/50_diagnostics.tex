@@ -1,0 +1,21 @@
+\section{Diagnostic Counterexamples: When Audit Contracts Are Relaxed}\label{sec:5}
+
+To illustrate concretely what goes wrong when standard benchmarks relax individual auditability contracts, we analyze a nested initial cohort on Car-Free Cities (30 human essays and 30 essays each from Qwen3-8B and Mistral-7B, yielding 720 archived scores under Fast and HC3) alongside a full-cohort truncation check from Section~\ref{sec:4}. Every diagnostic below runs offline on archived chunks and text digests with zero new model inference \evidence{E1--E5, E16}.
+
+\subsection{Perfect ranking paired with threshold failure}\label{sec:5.1}
+
+On clean HC3--Qwen essays, AUROC reaches a perfect 1.0000: every human reference scores at or below 0.0064, whereas every Qwen essay scores at or above 0.0221. Yet at the fixed 0.5 threshold, HC3 flags only 1/30 (3.3\%) AI essays (0/30 human FPR). As Figure~\ref{fig:A1} shows on a symlog scale, the entire separation gap sits far to the left of 0.5. AUROC alone suggests flawless detection, whereas fixed-threshold recall suggests nearly complete failure. Only archiving full score distributions alongside frozen thresholds exposes the actual operating-point mismatch [\citenum{fawcett2006roc}; E4].
+
+\subsection{Truncation loss and aggregation reversals}\label{sec:5.2}
+
+In the nested cohort, 21/30 human essays (70\%), 30/30 Qwen essays (100\%), and 21/30 Mistral essays (70\%) exceed a 512-token window \evidence{E11}, meaning first-chunk evaluation routinely discards substantial prose. On the expanded Car-Free Cities Mistral cohort (Figure~\ref{fig:A2}), restricting RADAR to the first 512-token chunk drops v2b recall from 49/60 (81.7\%) under character-weighted full-document scoring to 32/60 (53.3\%), a +28.3 pp gap (paired bootstrap 95\% CI [16.7, 40.0] pp). While this represents the largest single recall discrepancy across all 72 expanded cells rather than an average effect, it demonstrates how drastically silent truncation can skew reported robustness \evidence{E13, E18}.
+
+Chunk aggregation rules exert equally dramatic leverage. Reanalyzing the exact same archived HC3--Qwen clean chunk scores at threshold 0.5, switching from character-weighted mean to max\_chunk jumps AI recall from 1/30 (3.3\%) to 27/30 (90.0\%) while holding human FPR at 0/30. Yet applying the identical max\_chunk rule to Fast-DetectGPT doubles human false accusations from 4/30 (13.3\%) to 8/30 (26.7\%) \evidence{E16}. Without declaring and archiving chunk-level coverage and aggregation rules, two studies evaluating the same model weights can reach opposite conclusions.
+
+\subsection{Weak-edit illusions, single-token fragility, and counter-intuitive false positives}\label{sec:5.3}
+
+Unlike the cross-family v2b rewriter in Section~\ref{sec:4}, the nested archive evaluated a naive whole-passage greedy rewrite using Qwen3-8B itself. Under that setup, 20/30 Qwen rewrites differed only by stripping literal Markdown ** emphasis or whitespace, leaving Fast's detection unchanged at 30/30 (0.00 pp drop). Without an edit-intensity audit, such null changes are easily misread as strong resistance to paraphrasing \evidence{E5, E16}.
+
+Item-level word diffs also expose striking surface fragility. In Mistral row 54, deleting the single leading token Title: (0.11\% dissimilarity, with the essay body untouched) collapsed HC3's document score from 0.9917 to 0.1106. Conversely, in row 31, removing the title line alone raised HC3's score from 0.0694 to 0.9952. Retaining exact text spans and chunk boundaries makes such sensitivities immediately inspectable rather than burying them inside aggregate accuracy drops \evidence{E16}.
+
+Finally, matching prompts narrows genre differences without eliminating surface confounders: median lengths in the nested cohort remain 499 words (human), 547.5 (Qwen), and 459 (Mistral), with sentence-length coefficients of variation of 0.4593, 0.2931, and 0.3626. Yet false accusations do not stem solely from polished, AI-like student prose: human essay ASAP2:5420707 is filled with informal exclamations and conspicuous misspellings (``black colored Handa... BOOM!! ... out fo style truckand ruine''), yet Fast flags it at 0.5576 while HC3 scores it 0.0003 \evidence{E11, E16}.

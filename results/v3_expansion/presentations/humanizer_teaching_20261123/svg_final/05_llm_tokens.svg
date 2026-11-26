@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#087F8C" /></marker></defs>
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · 先认识模型在做什么</text><text x="56" y="138" font-size="42" font-weight="bold">LLM 怎样写出下一段？</text></g>
+<g id="input" data-pptx-bounds="56 224 300 224"><rect x="56" y="224" width="300" height="224" rx="8" fill="#FFFFFF" /><text x="84" y="276" font-size="30" font-weight="bold" fill="#17324D">题目 + 阅读材料</text><text fill="#1E293B" x="84" y="342">写什么？</text><text fill="#1E293B" x="84" y="384">依据什么来写？</text></g>
+<g id="continuation" data-pptx-bounds="410 224 438 224"><rect x="410" y="224" width="438" height="224" rx="8" fill="#EAF0F0" /><text x="438" y="276" font-size="30" font-weight="bold" fill="#17324D">Large Language Model</text><text fill="#1E293B" x="438" y="342">预测下一个 Token</text><text fill="#1E293B" x="438" y="384">采样 → 接上 → 继续预测</text></g>
+<g id="output" data-pptx-bounds="902 224 322 224"><rect x="902" y="224" width="322" height="224" rx="8" fill="#17324D" /><text x="930" y="276" font-size="30" font-weight="bold" fill="#FFFFFF">Essay</text><text fill="#FFFFFF" x="930" y="342">逐步形成整篇文本</text><text fill="#FFFFFF" x="930" y="384">并非一次吐出答案</text></g>
+<g id="input-edge" data-pptx-bounds="358 312 50 26"><line x1="364" y1="326" x2="400" y2="326" stroke="#087F8C" stroke-width="2" marker-end="url(#arrow)" /></g>
+<g id="output-edge" data-pptx-bounds="850 312 50 26"><line x1="856" y1="326" x2="892" y2="326" stroke="#087F8C" stroke-width="2" marker-end="url(#arrow)" /></g>
+<g id="token-definition" data-pptx-bounds="56 506 1168 126" fill="#1E293B"><text x="56" y="548" font-size="30" font-weight="bold">Token 是模型处理的文本片段，不等于一个 word。</text><text x="56" y="600" fill="#526475">本项目固定题目与材料，并记录生成参数与随机种子。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">概念示意 · 模型与生成配置以冻结注册为准</text><text x="1224" y="682" text-anchor="end">05 / 40</text></g>
+</svg>

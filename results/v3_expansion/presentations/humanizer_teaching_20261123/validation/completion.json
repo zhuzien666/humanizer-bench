@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "pages": 40,
+  "appendices": 0,
+  "notes": 40,
+  "speaker_notes_characters": 17274,
+  "language": "中文讲解 + English专业术语",
+  "canvas": "16:9",
+  "animated_pages": [
+    4,
+    10,
+    27
+  ],
+  "native_editability": "all DrawingML text/shapes; no flattened image slides, no Excel-linked Chart/Table substitution",
+  "quality_gate_blocking_errors": 0,
+  "quality_gate_advisories": 17,
+  "project_tests": "423 passed in 59.51s",
+  "source_hash_recheck": "12 archived sources and imported copies unchanged",
+  "new_research_inference": false,
+  "original_research_archives_modified": false,
+  "delivery_sha256": {
+    "exports/humanizer_bench_教学课件_40页.pptx": "37826834e61e5e1c4343edb79ac874a571b3dde85124110a3ff5acda82c09c1d",
+    "exports/humanizer_bench_教学课件_静态预览.pdf": "18aa909094534bb2fa6ca402d10170b3eefae4c59516de21fc71a9b1ca831e2c",
+    "notes/total.md": "03f7c60cf08d60ea1b367c6b3c25524cd556312a5bcfd260a74aac2a2ee39885"
+  },
+  "limitations": [
+    "Animation tree and native PPTX package verified, not live-played in PowerPoint.",
+    "Fonts are not embedded; use PowerPoint with Microsoft YaHei/Arial or equivalent installed.",
+    "Static PDF is rendered directly from authoritative SVG pages; it is not a slideshow recording.",
+    "LibreOffice preview had missing CJK and later unwanted line wrapping; not delivered as the preview."
+  ],
+  "review_preview": "validation/final_preview_contact_sheet.png"
+}

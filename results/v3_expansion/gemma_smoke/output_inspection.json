@@ -1,0 +1,43 @@
+{
+  "kind": "gemma_smoke_raw_terminal_token_inspection",
+  "utc_timestamp": "2026-11-22T05:43:05.129630+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "development",
+  "seed": 8000,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "completed",
+  "actual_corpus_size": 1,
+  "task_id": "asap2:23337",
+  "model": {
+    "model_id": "mlx-community/gemma-2-9b-it-4bit",
+    "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_input_tokens": 8192,
+    "max_new_tokens": 1536
+  },
+  "detectors": [],
+  "attacks": [],
+  "archive": {
+    "path": "results/v3_expansion/gemma_smoke/generation.json",
+    "sha256": "6791d147626e358bec00fcfb8a1ad7476dcf5a5adffd9ebc63ee3851eaad0061"
+  },
+  "whitespace_word_count_including_control_marker": 372,
+  "generated_tokens": 469,
+  "final_token_ids": [
+    107,
+    1
+  ],
+  "config_eos_token_id": 1,
+  "raw_ends_with_end_of_turn": true,
+  "diagnosis": "Pinned config declares EOS1 only. Stream emitted chat end-of-turn107 before EOS1; raw text therefore retains the control marker. No model/output change or extra generation was performed.",
+  "action_now": "Retain exact raw output and report the artifact. Current v2 draft is NOT a claim that this is a clean-prose-qualified Gemma output. Any later native-chat-stop or control-token handling must be specified in a new frozen execution amendment before full inference; no silent cleanup."
+}

@@ -1,0 +1,284 @@
+{
+  "source": "<DataFrame>",
+  "n_rows": 144,
+  "n_cols": 7,
+  "columns": {
+    "task": {
+      "type": "categorical",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "n_unique": 4,
+      "categories": [
+        [
+          "cars_full60",
+          36
+        ],
+        [
+          "cars_legacy30",
+          36
+        ],
+        [
+          "cars_qm_full60",
+          36
+        ],
+        [
+          "venus_full60",
+          36
+        ]
+      ],
+      "min_group_n": 36,
+      "max_group_n": 36,
+      "small_groups_flag": false
+    },
+    "detector": {
+      "type": "categorical",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "n_unique": 4,
+      "categories": [
+        [
+          "desklib",
+          36
+        ],
+        [
+          "fast",
+          36
+        ],
+        [
+          "hc3",
+          36
+        ],
+        [
+          "radar",
+          36
+        ]
+      ],
+      "min_group_n": 36,
+      "max_group_n": 36,
+      "small_groups_flag": false
+    },
+    "condition": {
+      "type": "categorical",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "n_unique": 3,
+      "categories": [
+        [
+          "clean",
+          48
+        ],
+        [
+          "instruct_paraphrase_v2b",
+          48
+        ],
+        [
+          "sentence_merge",
+          48
+        ]
+      ],
+      "min_group_n": 48,
+      "max_group_n": 48,
+      "small_groups_flag": false
+    },
+    "working_point": {
+      "type": "categorical",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "n_unique": 3,
+      "categories": [
+        [
+          "cal_fpr05",
+          48
+        ],
+        [
+          "cal_fpr_strict",
+          48
+        ],
+        [
+          "default_0.5",
+          48
+        ]
+      ],
+      "min_group_n": 48,
+      "max_group_n": 48,
+      "small_groups_flag": false
+    },
+    "fpr": {
+      "type": "continuous",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "mean": 0.061111111111111116,
+      "median": 0.03333333333333333,
+      "sd": 0.06666666666666667,
+      "min": 0.0,
+      "max": 0.3,
+      "skewness": 1.3139467592592589,
+      "skew_label": "highly skewed",
+      "n_outliers_iqr": 3,
+      "outlier_lo": -0.13124999999999998,
+      "outlier_hi": 0.21874999999999997,
+      "needs_log_axis": false
+    },
+    "recall": {
+      "type": "continuous",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "mean": 0.7300733024691358,
+      "median": 0.8916666666666666,
+      "sd": 0.3322514380282845,
+      "min": 0.0,
+      "max": 1.0,
+      "skewness": -1.0298477139905478,
+      "skew_label": "highly skewed",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -0.18923611111111105,
+      "outlier_hi": 1.7135416666666665,
+      "needs_log_axis": false
+    },
+    "auroc": {
+      "type": "continuous",
+      "n_total": 144,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 144,
+      "mean": 0.9444685570987654,
+      "median": 0.9724999999999999,
+      "sd": 0.08192844796520062,
+      "min": 0.6468518518518519,
+      "max": 1.0,
+      "skewness": -2.260481668686376,
+      "skew_label": "highly skewed",
+      "n_outliers_iqr": 12,
+      "outlier_lo": 0.8141493055555555,
+      "outlier_hi": 1.10984375,
+      "needs_log_axis": false
+    }
+  },
+  "correlation": {
+    "columns": [
+      "fpr",
+      "recall",
+      "auroc"
+    ],
+    "matrix": {
+      "fpr": {
+        "fpr": 1.0,
+        "recall": 0.33,
+        "auroc": -0.312
+      },
+      "recall": {
+        "fpr": 0.33,
+        "recall": 1.0,
+        "auroc": 0.45
+      },
+      "auroc": {
+        "fpr": -0.312,
+        "recall": 0.45,
+        "auroc": 1.0
+      }
+    },
+    "pairs_sorted": [
+      {
+        "a": "recall",
+        "b": "auroc",
+        "r": 0.450434387127563,
+        "magnitude": "moderate"
+      },
+      {
+        "a": "fpr",
+        "b": "recall",
+        "r": 0.3295466835061174,
+        "magnitude": "moderate"
+      },
+      {
+        "a": "fpr",
+        "b": "auroc",
+        "r": -0.3123965291339823,
+        "magnitude": "moderate"
+      }
+    ]
+  },
+  "group_summary": {
+    "by": [
+      "detector",
+      "condition"
+    ],
+    "n_groups": 12,
+    "min_n_per_group": 12,
+    "max_n_per_group": 12,
+    "median_n_per_group": 12,
+    "small_groups_flag": false,
+    "tiny_groups_flag": false,
+    "per_group_counts": [
+      [
+        "('desklib', 'clean')",
+        12
+      ],
+      [
+        "('desklib', 'instruct_paraphrase_v2b')",
+        12
+      ],
+      [
+        "('desklib', 'sentence_merge')",
+        12
+      ],
+      [
+        "('fast', 'clean')",
+        12
+      ],
+      [
+        "('fast', 'instruct_paraphrase_v2b')",
+        12
+      ],
+      [
+        "('fast', 'sentence_merge')",
+        12
+      ],
+      [
+        "('hc3', 'clean')",
+        12
+      ],
+      [
+        "('hc3', 'instruct_paraphrase_v2b')",
+        12
+      ],
+      [
+        "('hc3', 'sentence_merge')",
+        12
+      ],
+      [
+        "('radar', 'clean')",
+        12
+      ],
+      [
+        "('radar', 'instruct_paraphrase_v2b')",
+        12
+      ],
+      [
+        "('radar', 'sentence_merge')",
+        12
+      ]
+    ]
+  },
+  "warnings": [],
+  "suggestions": [
+    "分类 vs 连续，样本量充足 → 箱线图 / 小提琴图，或带误差棒的柱状图（误差棒说明 SD/SEM/CI）",
+    "≥3 个连续变量 → 相关性热力图（['fpr', 'recall', 'auroc']）或 pairplot 散点矩阵",
+    "分类维度组合数 = 144（task, detector, condition, working_point 全交叉），**一张图塞不下**——建议按某一维拆成多面板，或选择子集。",
+    "fpr 高度偏态（skew=1.31）→ 考虑对数变换或小提琴图代替均值柱图",
+    "recall 高度偏态（skew=-1.03）→ 考虑对数变换或小提琴图代替均值柱图",
+    "auroc 高度偏态（skew=-2.26）→ 考虑对数变换或小提琴图代替均值柱图"
+  ]
+}

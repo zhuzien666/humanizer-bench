@@ -1,0 +1,15 @@
+\section{Conclusion and Availability}\label{sec:8}
+
+humanizer-bench turns auditable detector evaluation into an executable contract connecting frozen text identities, shared transformations, chunk-level evidence, and zero-inference replay. Applied across two held-out essay prompts, three generator families, and four detectors, the framework shows that development-calibrated thresholds can drift substantially across prompts, controlling human FPR exposes steep strong-rewrite degradation in RADAR alongside rewrite-associated recovery on Gemma in HC3, and high embedding similarity readily masks major semantic drift. Preserving complete, hash-linked evidence allows every summary and counterexample to be inspected and reanalyzed without repeating costly model inference.
+
+\textbf{Availability.} Companion packages contain the library source, immutable manifests, verification scripts, and portable replay bundle, while excluding third-party model weights and restricted source materials. \ifx\CodeRepositoryURL\empty\else
+The code repository is \expandafter\url\expandafter{\CodeRepositoryURL}.
+\fi
+\ifx\PreprintDOI\empty\else
+The archival record is identified by DOI \href{https://doi.org/\PreprintDOI}{\expandafter\nolinkurl\expandafter{\PreprintDOI}}.
+\fi
+\ifx\ManuscriptLicense\empty\else
+The manuscript is distributed under \ManuscriptLicense.
+\fi
+
+\textbf{AI assistance and human responsibility.} We used OpenAI Codex and Gemini to assist with software engineering, test automation and language polishing under author supervision. The 20-case blinded meaning and fluency audit in Section~\ref{sec:4.4} was completed independently by human without access to model identities, automated quality metrics, or detector scores. Human authors assume full responsibility for all claims and released artifacts.

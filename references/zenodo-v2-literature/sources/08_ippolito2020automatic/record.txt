@@ -1,0 +1,229 @@
+Automatic Detection of Generated Text is Easiest when Humans are Fooled - ACL Anthology
+ACL Anthology
+About
+Announcements
+Communication channels
+Related work
+Copyright
+Credits
+Volunteer
+Development
+Feedback
+Using
+Author directory
+Citing papers
+Links in the Anthology
+Data access
+All FAQs
+Details
+Anthology identifiers
+Names
+ORCID iDs
+DOIs
+Verified authors
+Contributions
+Submissions
+Corrections
+Maintain author pages
+Attachments
+GitHub
+Automatic Detection of Generated Text is Easiest when Humans are Fooled
+Daphne Ippolito,
+Daniel Duckworth,
+Chris Callison-Burch,
+Douglas Eck
+Correct Metadata for
+Use this form to create a GitHub issue with structured data describing the correction. You will need a GitHub account.
+Once you create that issue, the correction will be reviewed by a staff member.
+⚠️ Mobile Users: Submitting this form to create a new issue will only work with github.com, not the GitHub Mobile app.
+Important: The Anthology treat PDFs as authoritative. Please use this form only to correct data
+that is out of line with the PDF. See our corrections
+guidelines if you need to change the PDF.
+Title
+Adjust the title. Retain tags such as
+<fixed-case>.
+Authors
+Adjust author names and order to match the
+PDF.
+Add Author
+Abstract
+Correct abstract if needed. Retain XML formatting tags such as <tex-math>. You may use <b>...</b> for bold, <i>...</i> for italic, <u>...</u> for underline, <sc>...</sc> for small-caps, <tt>...<tt> for typewriter text, <url>...</url> for URLs, <a href=...> for hyperlinks, and <par/> for paragraph breaks.
+Verification against PDF
+Ensure that the new title/authors match the snapshot below. (If there
+is no snapshot or it is too small, consult the PDF.)
+Authors concatenated from the text boxes above:
+ALL author names match the snapshot above—including
+middle initials, hyphens, and accents.Create GitHub issue for staff review
+AbstractRecent advancements in neural language modelling make it possible to rapidly generate vast amounts of human-sounding text. The capabilities of humans and automatic discriminators to detect machine-generated text have been a large source of research interest, but humans and machines rely on different cues to make their decisions. Here, we perform careful benchmarking and analysis of three popular sampling-based decoding strategies—top-k, nucleus sampling, and untruncated random sampling—and show that improvements in decoding methods have primarily optimized for fooling humans. This comes at the expense of introducing statistical abnormalities that make detection easy for automatic systems. We also show that though both human and automatic detector performance improve with longer excerpt length, even multi-sentence excerpts can fool expert human raters over 30% of the time. Our findings reveal the importance of using both human and automatic detectors to assess the humanness of text generation systems.Anthology ID:2020.acl-main.164Volume:Proceedings of the 58th Annual Meeting of the Association for Computational LinguisticsMonth:JulyYear:2020Address:OnlineEditors:Dan Jurafsky,
+Joyce Chai,
+Natalie Schluter,
+Joel TetreaultVenue:ACLSIG:Publisher:Association for Computational LinguisticsNote:Pages:1808–1822Language:URL:https://aclanthology.org/2020.acl-main.164/DOI:10.18653/v1/2020.acl-main.164Bibkey:ippolito-etal-2020-automaticCite (ACL):Daphne Ippolito, Daniel Duckworth, Chris Callison-Burch, and Douglas Eck. 2020. Automatic Detection of Generated Text is Easiest when Humans are Fooled. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 1808–1822, Online. Association for Computational Linguistics.Cite (Informal):Automatic Detection of Generated Text is Easiest when Humans are Fooled (Ippolito et al., ACL 2020)Copy Citation:BibTeX
+Markdown
+MODS XML
+Endnote
+More
+options…PDF:https://aclanthology.org/2020.acl-main.164.pdfVideo: http://slideslive.com/38928914
+PDF
+Cite
+Search
+Video
+Fix data
+Export citation
+BibTeX
+MODS XML
+Endnote
+Preformatted
+@inproceedings{ippolito-etal-2020-automatic,
+title = "Automatic Detection of Generated Text is Easiest when Humans are Fooled",
+author = "Ippolito, Daphne  and
+Duckworth, Daniel  and
+Callison-Burch, Chris  and
+Eck, Douglas",
+editor = "Jurafsky, Dan  and
+Chai, Joyce  and
+Schluter, Natalie  and
+Tetreault, Joel",
+booktitle = "Proceedings of the 58th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics",
+month = jul,
+year = "2020",
+address = "Online",
+publisher = "Association for Computational Linguistics",
+url = "https://aclanthology.org/2020.acl-main.164/",
+doi = "10.18653/v1/2020.acl-main.164",
+pages = "1808--1822",
+abstract = "Recent advancements in neural language modelling make it possible to rapidly generate vast amounts of human-sounding text. The capabilities of humans and automatic discriminators to detect machine-generated text have been a large source of research interest, but humans and machines rely on different cues to make their decisions. Here, we perform careful benchmarking and analysis of three popular sampling-based decoding strategies{---}top-\textit{k}, nucleus sampling, and untruncated random sampling{---}and show that improvements in decoding methods have primarily optimized for fooling humans. This comes at the expense of introducing statistical abnormalities that make detection easy for automatic systems. We also show that though both human and automatic detector performance improve with longer excerpt length, even multi-sentence excerpts can fool expert human raters over 30{\%} of the time. Our findings reveal the importance of using both human and automatic detectors to assess the humanness of text generation systems."
+}
+Download as
+File
+Copy to Clipboard
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="ippolito-etal-2020-automatic">
+<titleInfo>
+<title>Automatic Detection of Generated Text is Easiest when Humans are Fooled</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Daphne</namePart>
+<namePart type="family">Ippolito</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Daniel</namePart>
+<namePart type="family">Duckworth</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Chris</namePart>
+<namePart type="family">Callison-Burch</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Douglas</namePart>
+<namePart type="family">Eck</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<originInfo>
+<dateIssued>2020-07</dateIssued>
+</originInfo>
+<typeOfResource>text</typeOfResource>
+<relatedItem type="host">
+<titleInfo>
+<title>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Dan</namePart>
+<namePart type="family">Jurafsky</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Joyce</namePart>
+<namePart type="family">Chai</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Natalie</namePart>
+<namePart type="family">Schluter</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Joel</namePart>
+<namePart type="family">Tetreault</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<originInfo>
+<publisher>Association for Computational Linguistics</publisher>
+<place>
+<placeTerm type="text">Online</placeTerm>
+</place>
+</originInfo>
+<genre authority="marcgt">conference publication</genre>
+</relatedItem>
+<abstract>Recent advancements in neural language modelling make it possible to rapidly generate vast amounts of human-sounding text. The capabilities of humans and automatic discriminators to detect machine-generated text have been a large source of research interest, but humans and machines rely on different cues to make their decisions. Here, we perform careful benchmarking and analysis of three popular sampling-based decoding strategies—top-k, nucleus sampling, and untruncated random sampling—and show that improvements in decoding methods have primarily optimized for fooling humans. This comes at the expense of introducing statistical abnormalities that make detection easy for automatic systems. We also show that though both human and automatic detector performance improve with longer excerpt length, even multi-sentence excerpts can fool expert human raters over 30% of the time. Our findings reveal the importance of using both human and automatic detectors to assess the humanness of text generation systems.</abstract>
+<identifier type="citekey">ippolito-etal-2020-automatic</identifier>
+<identifier type="doi">10.18653/v1/2020.acl-main.164</identifier>
+<location>
+<url>https://aclanthology.org/2020.acl-main.164/</url>
+</location>
+<part>
+<date>2020-07</date>
+<extent unit="page">
+<start>1808</start>
+<end>1822</end>
+</extent>
+</part>
+</mods>
+</modsCollection>
+Download as
+File
+Copy to Clipboard
+%0 Conference Proceedings
+%T Automatic Detection of Generated Text is Easiest when Humans are Fooled
+%A Ippolito, Daphne
+%A Duckworth, Daniel
+%A Callison-Burch, Chris
+%A Eck, Douglas
+%Y Jurafsky, Dan
+%Y Chai, Joyce
+%Y Schluter, Natalie
+%Y Tetreault, Joel
+%S Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics
+%D 2020
+%8 July
+%I Association for Computational Linguistics
+%C Online
+%F ippolito-etal-2020-automatic
+%X Recent advancements in neural language modelling make it possible to rapidly generate vast amounts of human-sounding text. The capabilities of humans and automatic discriminators to detect machine-generated text have been a large source of research interest, but humans and machines rely on different cues to make their decisions. Here, we perform careful benchmarking and analysis of three popular sampling-based decoding strategies—top-k, nucleus sampling, and untruncated random sampling—and show that improvements in decoding methods have primarily optimized for fooling humans. This comes at the expense of introducing statistical abnormalities that make detection easy for automatic systems. We also show that though both human and automatic detector performance improve with longer excerpt length, even multi-sentence excerpts can fool expert human raters over 30% of the time. Our findings reveal the importance of using both human and automatic detectors to assess the humanness of text generation systems.
+%R 10.18653/v1/2020.acl-main.164
+%U https://aclanthology.org/2020.acl-main.164/
+%U https://doi.org/10.18653/v1/2020.acl-main.164
+%P 1808-1822
+Download as
+File
+Copy to Clipboard
+Markdown (Informal)
+[Automatic Detection of Generated Text is Easiest when Humans are Fooled](https://aclanthology.org/2020.acl-main.164/) (Ippolito et al., ACL 2020)
+Automatic Detection of Generated Text is Easiest when Humans are Fooled (Ippolito et al., ACL 2020)ACL
+Daphne Ippolito, Daniel Duckworth, Chris Callison-Burch, and Douglas Eck. 2020. Automatic Detection of Generated Text is Easiest when Humans are Fooled. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 1808–1822, Online. Association for Computational Linguistics.
+Copy Markdown to
+Clipboard
+Copy ACL to
+Clipboard
+ACL materials are Copyright © 1963–2026 ACL; other materials are copyrighted by their respective copyright holders. Materials prior to 2016 here are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International License. Permission is granted to make copies for the purposes of teaching and research. Materials published in or after 2016 are licensed on a Creative Commons Attribution 4.0 International License.
+The ACL Anthology is managed and built by the ACL Anthology team of volunteers.
+Site last built on 19 November 2026 at 21:17 UTC with commit 37f8244.

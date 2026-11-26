@@ -1,0 +1,395 @@
+{
+  "source": "<DataFrame>",
+  "n_rows": 240,
+  "n_cols": 11,
+  "columns": {
+    "generator": {
+      "type": "categorical",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "n_unique": 2,
+      "categories": [
+        [
+          "mistral",
+          120
+        ],
+        [
+          "qwen",
+          120
+        ]
+      ],
+      "min_group_n": 120,
+      "max_group_n": 120,
+      "small_groups_flag": false
+    },
+    "detector": {
+      "type": "categorical",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "n_unique": 2,
+      "categories": [
+        [
+          "fast_detect_gpt_fulltext_charmean",
+          120
+        ],
+        [
+          "hc3_roberta_fulltext_charmean",
+          120
+        ]
+      ],
+      "min_group_n": 120,
+      "max_group_n": 120,
+      "small_groups_flag": false
+    },
+    "attack": {
+      "type": "categorical",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "n_unique": 2,
+      "categories": [
+        [
+          "instruct_paraphrase",
+          120
+        ],
+        [
+          "sentence_merge",
+          120
+        ]
+      ],
+      "min_group_n": 120,
+      "max_group_n": 120,
+      "small_groups_flag": false
+    },
+    "category": {
+      "type": "categorical",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "n_unique": 3,
+      "categories": [
+        [
+          "substantive_edit",
+          192
+        ],
+        [
+          "format_only",
+          40
+        ],
+        [
+          "unchanged",
+          8
+        ]
+      ],
+      "min_group_n": 8,
+      "max_group_n": 192,
+      "small_groups_flag": true
+    },
+    "clean_score": {
+      "type": "continuous",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "mean": 0.672565283108906,
+      "median": 0.9105963699413373,
+      "sd": 0.35097814824476786,
+      "min": 0.0018340175287216807,
+      "max": 0.9992311000823975,
+      "skewness": -0.5665462459531635,
+      "skew_label": "moderately skewed",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -0.7113462642899967,
+      "outlier_hi": 1.9638145152612534,
+      "needs_log_axis": true
+    },
+    "rewrite_score": {
+      "type": "continuous",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "mean": 0.5618323137361813,
+      "median": 0.6580527003640564,
+      "sd": 0.34113471592238687,
+      "min": 0.0005601853496077707,
+      "max": 0.999159574508667,
+      "skewness": -0.19234678097570235,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 0,
+      "outlier_lo": -0.6904133136873236,
+      "outlier_hi": 1.8523670806141261,
+      "needs_log_axis": true
+    },
+    "delta_score": {
+      "type": "continuous",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "mean": -0.11073296937272453,
+      "median": -0.03930490874356403,
+      "sd": 0.2173643046611948,
+      "min": -0.8810820257500266,
+      "max": 0.9258437200989766,
+      "skewness": -0.31278691823830623,
+      "skew_label": "approximately symmetric",
+      "n_outliers_iqr": 19,
+      "outlier_lo": -0.4513266020639296,
+      "outlier_hi": 0.2691015876607391,
+      "needs_log_axis": false
+    },
+    "token_dissimilarity": {
+      "type": "continuous",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "mean": 0.08203596009349798,
+      "median": 0.04339607163365683,
+      "sd": 0.10634355570590515,
+      "min": 0.0,
+      "max": 0.4647482014388489,
+      "skewness": 1.750035412043577,
+      "skew_label": "highly skewed",
+      "n_outliers_iqr": 46,
+      "outlier_lo": -0.055265506125646444,
+      "outlier_hi": 0.12295967698678652,
+      "needs_log_axis": false
+    },
+    "word_count_ratio": {
+      "type": "continuous",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "mean": 0.9901101948872547,
+      "median": 1.0,
+      "sd": 0.027953861714594033,
+      "min": 0.8386243386243386,
+      "max": 1.0142045454545454,
+      "skewness": -3.8570982411188655,
+      "skew_label": "highly skewed",
+      "n_outliers_iqr": 64,
+      "outlier_lo": 1.0,
+      "outlier_hi": 1.0,
+      "needs_log_axis": false
+    },
+    "exact_unchanged": {
+      "type": "boolean",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "n_unique": 2,
+      "categories": [
+        [
+          "False",
+          232
+        ],
+        [
+          "True",
+          8
+        ]
+      ],
+      "min_group_n": 8,
+      "max_group_n": 232,
+      "small_groups_flag": true
+    },
+    "format_only": {
+      "type": "boolean",
+      "n_total": 240,
+      "n_null": 0,
+      "missing_rate": 0.0,
+      "n": 240,
+      "n_unique": 2,
+      "categories": [
+        [
+          "False",
+          200
+        ],
+        [
+          "True",
+          40
+        ]
+      ],
+      "min_group_n": 40,
+      "max_group_n": 200,
+      "small_groups_flag": false
+    }
+  },
+  "correlation": {
+    "columns": [
+      "clean_score",
+      "rewrite_score",
+      "delta_score",
+      "token_dissimilarity",
+      "word_count_ratio"
+    ],
+    "matrix": {
+      "clean_score": {
+        "clean_score": 1.0,
+        "rewrite_score": 0.803,
+        "delta_score": -0.354,
+        "token_dissimilarity": 0.064,
+        "word_count_ratio": -0.05
+      },
+      "rewrite_score": {
+        "clean_score": 0.803,
+        "rewrite_score": 1.0,
+        "delta_score": 0.273,
+        "token_dissimilarity": 0.035,
+        "word_count_ratio": -0.09
+      },
+      "delta_score": {
+        "clean_score": -0.354,
+        "rewrite_score": 0.273,
+        "delta_score": 1.0,
+        "token_dissimilarity": -0.048,
+        "word_count_ratio": -0.06
+      },
+      "token_dissimilarity": {
+        "clean_score": 0.064,
+        "rewrite_score": 0.035,
+        "delta_score": -0.048,
+        "token_dissimilarity": 1.0,
+        "word_count_ratio": -0.666
+      },
+      "word_count_ratio": {
+        "clean_score": -0.05,
+        "rewrite_score": -0.09,
+        "delta_score": -0.06,
+        "token_dissimilarity": -0.666,
+        "word_count_ratio": 1.0
+      }
+    },
+    "pairs_sorted": [
+      {
+        "a": "clean_score",
+        "b": "rewrite_score",
+        "r": 0.8030985526955036,
+        "magnitude": "very strong"
+      },
+      {
+        "a": "token_dissimilarity",
+        "b": "word_count_ratio",
+        "r": -0.6660833053467567,
+        "magnitude": "strong"
+      },
+      {
+        "a": "clean_score",
+        "b": "delta_score",
+        "r": -0.35430542164385026,
+        "magnitude": "moderate"
+      },
+      {
+        "a": "rewrite_score",
+        "b": "delta_score",
+        "r": 0.2726513588863698,
+        "magnitude": "weak"
+      },
+      {
+        "a": "rewrite_score",
+        "b": "word_count_ratio",
+        "r": -0.08983085489866564,
+        "magnitude": "negligible"
+      },
+      {
+        "a": "clean_score",
+        "b": "token_dissimilarity",
+        "r": 0.06434246177920513,
+        "magnitude": "negligible"
+      },
+      {
+        "a": "delta_score",
+        "b": "word_count_ratio",
+        "r": -0.060211354716452475,
+        "magnitude": "negligible"
+      },
+      {
+        "a": "clean_score",
+        "b": "word_count_ratio",
+        "r": -0.05002198571070985,
+        "magnitude": "negligible"
+      },
+      {
+        "a": "delta_score",
+        "b": "token_dissimilarity",
+        "r": -0.04840011427321897,
+        "magnitude": "negligible"
+      },
+      {
+        "a": "rewrite_score",
+        "b": "token_dissimilarity",
+        "r": 0.03535946457879383,
+        "magnitude": "negligible"
+      }
+    ]
+  },
+  "group_summary": {
+    "by": [
+      "detector",
+      "generator",
+      "category"
+    ],
+    "n_groups": 8,
+    "min_n_per_group": 4,
+    "max_n_per_group": 56,
+    "median_n_per_group": 30,
+    "small_groups_flag": true,
+    "tiny_groups_flag": false,
+    "per_group_counts": [
+      [
+        "('fast_detect_gpt_fulltext_charmean', 'mistral', 'substantive_edit')",
+        56
+      ],
+      [
+        "('fast_detect_gpt_fulltext_charmean', 'mistral', 'unchanged')",
+        4
+      ],
+      [
+        "('fast_detect_gpt_fulltext_charmean', 'qwen', 'format_only')",
+        20
+      ],
+      [
+        "('fast_detect_gpt_fulltext_charmean', 'qwen', 'substantive_edit')",
+        40
+      ],
+      [
+        "('hc3_roberta_fulltext_charmean', 'mistral', 'substantive_edit')",
+        56
+      ],
+      [
+        "('hc3_roberta_fulltext_charmean', 'mistral', 'unchanged')",
+        4
+      ],
+      [
+        "('hc3_roberta_fulltext_charmean', 'qwen', 'format_only')",
+        20
+      ],
+      [
+        "('hc3_roberta_fulltext_charmean', 'qwen', 'substantive_edit')",
+        40
+      ]
+    ]
+  },
+  "warnings": [
+    "列 'category' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。",
+    "列 'exact_unchanged' 至少有一个类别 n<10 — 小样本必须展示原始数据点，不要只画均值柱状图。"
+  ],
+  "suggestions": [
+    "分类 vs 连续，小样本（每组 n<10）→ **箱线图/小提琴图 + stripplot 叠加原始点**；**避免**只画均值柱状图，会掩盖分布。",
+    "≥3 个连续变量 → 相关性热力图（['clean_score', 'rewrite_score', 'delta_score', 'token_dissimilarity', 'word_count_ratio']）或 pairplot 散点矩阵",
+    "分类维度组合数 = 96（generator, detector, attack, category, exact_unchanged, format_only 全交叉），**一张图塞不下**——建议按某一维拆成多面板，或选择子集。",
+    "clean_score 跨数个量级（0.00183 ~ 0.999）→ 用对数 y 轴",
+    "rewrite_score 跨数个量级（0.00056 ~ 0.999）→ 用对数 y 轴",
+    "token_dissimilarity 高度偏态（skew=1.75）→ 考虑对数变换或小提琴图代替均值柱图",
+    "word_count_ratio 高度偏态（skew=-3.86）→ 考虑对数变换或小提琴图代替均值柱图"
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">综合① · 将前面的发现串起来</text><text x="56" y="138" font-size="42" font-weight="bold">把发现连起来：问题从来不只在改写</text></g>
+<g id="evidence-chain" data-pptx-bounds="56 218 1168 324">
+<line x1="78" y1="252" x2="1178" y2="252" stroke="#D7DFE3" stroke-width="3" />
+<g id="chain-input"><circle cx="78" cy="252" r="22" fill="#17324D" /><text x="56" y="330" font-size="30" font-weight="bold" fill="#17324D">比较条件</text><text fill="#1E293B" font-size="24" x="56" y="392">同题、共享原文</text><text fill="#1E293B" font-size="24" x="56" y="432">与改写输入</text><text x="56" y="510" font-size="20" fill="#526475">先让差异可解释</text></g>
+<g id="chain-metric"><circle cx="382" cy="252" r="22" fill="#087F8C" /><text x="360" y="330" font-size="30" font-weight="bold" fill="#17324D">指标拆分</text><text fill="#1E293B" font-size="24" x="360" y="392">排序 ≠ 门槛</text><text fill="#1E293B" font-size="24" x="360" y="432">Recall ≠ 误报保护</text><text x="360" y="510" font-size="20" fill="#526475">跨题仍会FPR漂移</text></g>
+<g id="chain-context"><circle cx="686" cy="252" r="22" fill="#087F8C" /><text x="664" y="330" font-size="30" font-weight="bold" fill="#17324D">条件效应</text><text fill="#1E293B" font-size="24" x="664" y="392">Detector × Generator</text><text fill="#1E293B" font-size="24" x="664" y="432">还要看题目与双向翻转</text><text x="664" y="510" font-size="20" fill="#526475">平均排名会藏起差异</text></g>
+<g id="chain-quality"><circle cx="990" cy="252" r="22" fill="#C65D32" /><text x="968" y="330" font-size="30" font-weight="bold" fill="#17324D">质量证据</text><text fill="#1E293B" font-size="24" x="968" y="392">确实改写 ≠ 保义</text><text fill="#1E293B" font-size="24" x="968" y="432">自动审计 + 人工核对</text><text x="968" y="510" font-size="20" fill="#526475">低检出不自动等于无损规避</text></g>
+</g>
+<g id="synthesis" data-pptx-bounds="56 574 1168 70" fill="#17324D"><text x="56" y="618" font-size="30" font-weight="bold">所以，本项目得到的是条件明确的证据，不是一张通用 Detector 排行榜。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">课程综合 · 基于前述设计、Batch 4全量结果与固定20例Human Review</text><text x="1224" y="682" text-anchor="end">39 / 40</text></g>
+</svg>

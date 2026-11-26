@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#087F8C" /></marker></defs>
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF" />
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">必备概念 · 分清角色</text><text x="56" y="138" font-size="42" font-weight="bold">三个角色，做的是三件事</text></g>
+<g id="roles-flow" data-pptx-bounds="56 220 1168 304">
+<line x1="394" y1="300" x2="456" y2="300" stroke="#087F8C" stroke-width="2" marker-end="url(#arrow)" /><line x1="806" y1="300" x2="868" y2="300" stroke="#087F8C" stroke-width="2" marker-end="url(#arrow)" />
+<g id="generator"><rect x="56" y="220" width="336" height="300" fill="#FFFFFF" /><text x="84" y="268" font-size="24" fill="#087F8C">从材料写作文</text><text x="84" y="330" font-size="32" font-weight="bold" fill="#17324D">Generator</text><text fill="#1E293B" x="84" y="396">输入：题目和材料</text><text fill="#1E293B" x="84" y="438">输出：AI 原文</text></g>
+<g id="rewriter"><rect x="468" y="220" width="336" height="300" fill="#EAF0F0" /><text x="496" y="268" font-size="24" fill="#087F8C">修改已有作文</text><text x="496" y="330" font-size="32" font-weight="bold" fill="#17324D">Rewriter</text><text fill="#1E293B" x="496" y="396">输入：已有 AI 原文</text><text fill="#1E293B" x="496" y="438">输出：改写版本</text></g>
+<g id="detector"><rect x="880" y="220" width="344" height="300" fill="#17324D" /><text x="908" y="268" font-size="24" fill="#FFFFFF">评估文本的信号</text><text x="908" y="330" font-size="32" font-weight="bold" fill="#FFFFFF">Detector</text><text fill="#FFFFFF" x="908" y="396">输入：待检测文本</text><text fill="#FFFFFF" x="908" y="438">输出：Score</text></g>
+</g>
+<g id="human-guard" data-pptx-bounds="56 562 1168 70" fill="#C65D32"><text x="56" y="608" font-size="30" font-weight="bold">真人作文不送去改写，保持 Human FPR 对照不变。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · architecture.md；Batch 3 / Batch 4 冻结设计</text><text x="1224" y="682" text-anchor="end">06 / 40</text></g>
+</svg>

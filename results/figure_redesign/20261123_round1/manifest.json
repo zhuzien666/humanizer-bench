@@ -1,0 +1,586 @@
+{
+  "kind": "offline_figure_layout_candidates",
+  "status": "completed",
+  "utc_timestamp": "2026-11-23T19:45:17.243567+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "git_branch": "sprint",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "Batch4 authorized held-out test execution and offline analysis",
+  "detectors": [
+    "fast",
+    "hc3",
+    "radar",
+    "desklib"
+  ],
+  "attack": "instruct_paraphrase_v2b (saved, no new generation)",
+  "actual_corpus_size_per_task": {
+    "human": 60,
+    "rewritten_ai": 180
+  },
+  "thresholds": "All archived detector-specific thresholds for default_0.5, cal_fpr_strict and cal_fpr05; exact values in plotted_cells.json",
+  "seed": 0,
+  "source_model_configurations": {
+    "inference_library_versions": {
+      "datasets": "5.1.0",
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "torch": "2.14.1",
+      "transformers": "5.20.2"
+    },
+    "models": [
+      {
+        "role": "Generator qwen",
+        "model_id": "mlx-community/Qwen3-8B-4bit",
+        "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+        "parameters": {
+          "model_id": "mlx-community/Qwen3-8B-4bit",
+          "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Generator mistral",
+        "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+        "parameters": {
+          "model_id": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+          "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Generator gemma",
+        "model_id": "mlx-community/gemma-2-9b-it-4bit",
+        "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+        "parameters": {
+          "model_id": "mlx-community/gemma-2-9b-it-4bit",
+          "revision": "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 8192,
+          "max_new_tokens": 1536
+        }
+      },
+      {
+        "role": "Rewriter v2b",
+        "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+        "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+        "parameters": {
+          "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+          "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_input_tokens": 4096,
+          "max_new_tokens": 1024
+        }
+      },
+      {
+        "role": "Detector Fast",
+        "model_id": "distilbert/distilgpt2",
+        "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        "parameters": {
+          "model_name": "distilbert/distilgpt2",
+          "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "max_length": 512,
+          "criterion_threshold": -0.3237347833091946,
+          "precision_audit": true
+        }
+      },
+      {
+        "role": "Detector HC3",
+        "model_id": "Hello-SimpleAI/chatgpt-detector-roberta",
+        "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+        "parameters": {
+          "revision": "d2b342c61775d5dd0221808a79983ed3b86ffd86",
+          "max_tokens": 512
+        }
+      },
+      {
+        "role": "Detector RADAR",
+        "model_id": "TrustSafeAI/RADAR-Vicuna-7B",
+        "revision": "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+      },
+      {
+        "role": "Detector Desklib",
+        "model_id": "desklib/ai-text-detector-v1.01",
+        "revision": "5fdea974cd4287c61674951ec78803aa274e2fb7"
+      },
+      {
+        "role": "Quality semantic",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "parameters": {
+          "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "max_total_tokens": 256,
+          "content_tokens_per_chunk": 254,
+          "aggregation": "Attention-mask token mean pooling per chunk, L2 normalize chunks, content-token-weighted mean then L2 document normalization; cosine on whole-document vectors.",
+          "truncation": false,
+          "overlap_tokens": 0,
+          "dtype": "float32",
+          "device": "cpu"
+        }
+      },
+      {
+        "role": "Quality fluency",
+        "model_id": "EleutherAI/pythia-160m-deduped",
+        "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+        "parameters": {
+          "model_id": "EleutherAI/pythia-160m-deduped",
+          "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+          "context_tokens": 2048,
+          "stride_tokens": 512,
+          "dtype": "float32",
+          "device": "cpu",
+          "score": "Mean causal negative log likelihood over every token after the first, once; exp(mean NLL). Delta=rewrite minus clean. Sliding context if needed, no silent truncation."
+        }
+      }
+    ],
+    "generation_seed_ranges": {
+      "asap2:23349": {
+        "qwen": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "mistral": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159
+        ],
+        "gemma": [
+          1100,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1108,
+          1109,
+          1110,
+          1111,
+          1112,
+          1113,
+          1114,
+          1115,
+          1116,
+          1117,
+          1118,
+          1119,
+          1120,
+          1121,
+          1122,
+          1123,
+          1124,
+          1125,
+          1126,
+          1127,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1133,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142,
+          1143,
+          1144,
+          1145,
+          1146,
+          1147,
+          1148,
+          1149,
+          1150,
+          1151,
+          1152,
+          1153,
+          1154,
+          1155,
+          1156,
+          1157,
+          1158,
+          1159
+        ]
+      },
+      "asap2:IN3_exploring_venus": {
+        "qwen": [
+          5000,
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5009,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5018,
+          5019,
+          5020,
+          5021,
+          5022,
+          5023,
+          5024,
+          5025,
+          5026,
+          5027,
+          5028,
+          5029,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5035,
+          5036,
+          5037,
+          5038,
+          5039,
+          5040,
+          5041,
+          5042,
+          5043,
+          5044,
+          5045,
+          5046,
+          5047,
+          5048,
+          5049,
+          5050,
+          5051,
+          5052,
+          5053,
+          5054,
+          5055,
+          5056,
+          5057,
+          5058,
+          5059
+        ],
+        "mistral": [
+          6000,
+          6001,
+          6002,
+          6003,
+          6004,
+          6005,
+          6006,
+          6007,
+          6008,
+          6009,
+          6010,
+          6011,
+          6012,
+          6013,
+          6014,
+          6015,
+          6016,
+          6017,
+          6018,
+          6019,
+          6020,
+          6021,
+          6022,
+          6023,
+          6024,
+          6025,
+          6026,
+          6027,
+          6028,
+          6029,
+          6030,
+          6031,
+          6032,
+          6033,
+          6034,
+          6035,
+          6036,
+          6037,
+          6038,
+          6039,
+          6040,
+          6041,
+          6042,
+          6043,
+          6044,
+          6045,
+          6046,
+          6047,
+          6048,
+          6049,
+          6050,
+          6051,
+          6052,
+          6053,
+          6054,
+          6055,
+          6056,
+          6057,
+          6058,
+          6059
+        ],
+        "gemma": [
+          7000,
+          7001,
+          7002,
+          7003,
+          7004,
+          7005,
+          7006,
+          7007,
+          7008,
+          7009,
+          7010,
+          7011,
+          7012,
+          7013,
+          7014,
+          7015,
+          7016,
+          7017,
+          7018,
+          7019,
+          7020,
+          7021,
+          7022,
+          7023,
+          7024,
+          7025,
+          7026,
+          7027,
+          7028,
+          7029,
+          7030,
+          7031,
+          7032,
+          7033,
+          7034,
+          7035,
+          7036,
+          7037,
+          7038,
+          7039,
+          7040,
+          7041,
+          7042,
+          7043,
+          7044,
+          7045,
+          7046,
+          7047,
+          7048,
+          7049,
+          7050,
+          7051,
+          7052,
+          7053,
+          7054,
+          7055,
+          7056,
+          7057,
+          7058,
+          7059
+        ]
+      }
+    },
+    "fast_criterion_cutoff": -0.3237347833091946,
+    "fulltext_budget": 512,
+    "native_gemma_stop_ids": [
+      1,
+      107
+    ]
+  },
+  "statistics_input": {
+    "path": "results/v3_expansion/batch4/batch4_statistics.json",
+    "sha256": "7e761089f9b93dfca64ef235a43dc502e699310dccabc637ffc069bfd7c6ede9"
+  },
+  "protected_files_checked": 151,
+  "protected_file_changes": [],
+  "statistical_observations": 24,
+  "original_marginal_rate_intervals": 48,
+  "no_new_inference": true,
+  "no_threshold_refit": true,
+  "no_data_point_jitter": true,
+  "no_new_uncertainty_estimates": true,
+  "library_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "playwright": "1.65.2",
+    "torch": null,
+    "transformers": null,
+    "datasets": null
+  },
+  "wall_clock_seconds_packaging_and_audit": 0.598,
+  "wall_clock_seconds": 309.689,
+  "timing_scope": "From completed source-hash freeze to packaging audit, including candidate layout review and rendering.",
+  "candidate_outputs": [
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_A/fig.svg",
+      "sha256": "6e8639089fef2d7ef3c8096397a8f3446782fe892a5721ff0f127e7df11cf10e"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_A/fig.pdf",
+      "sha256": "838e078a93d59f49e3295032486a188e40242339f88e7e88b0b029c64ec58629"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_A/fig.png",
+      "sha256": "368bc0b0349dd66a4204cd796855e435b7905a998985ed394a5524aa984bd294"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_B/fig.svg",
+      "sha256": "3e472a2ae646487fedb707dbdccfc695f15db8298e0b8cc5cdc6d7293a53f150"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_B/fig.pdf",
+      "sha256": "3d5ebece456bc22cbb11252282c48c2a45dc980c556e2c8aa9602d5facb1c588"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_B/fig.png",
+      "sha256": "7afecbfda5e8455f0f0acf84524873b2c375195d86432c4fe886f510df8d223b"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_C/fig.svg",
+      "sha256": "3f9a088117664723e0bbb606950b632396c6a07927c93cf55681855c00ad3a6b"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_C/fig.pdf",
+      "sha256": "22e104c79317d207bc402a499468c2bad3a13528a87bbdc2233ae7fda5dc12cd"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/fig1_C/fig.png",
+      "sha256": "872da17ebe04b6f3303030f83515aa12b53195e4da1dee001dfe59b133be3fb8"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_A/fig.svg",
+      "sha256": "341ac9d6dd74b4b6587fdb4c6a70805bf516a8740d19a9b8de90b7b026f34959"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_A/fig.pdf",
+      "sha256": "e9267bfee2da0f1f82cce16a62a637dfc68ed98cdc9c65df86cc9b4c32629d3e"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_A/fig.png",
+      "sha256": "cb4b3698bf23c0baeee721fef0edea0195ded8739b20cd8802eb3c4f99afc41b"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_B/fig.svg",
+      "sha256": "c1ed3798535baf9a78da29e8e2029c6576e457d263056179c83b8c9a3cbe9824"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_B/fig.pdf",
+      "sha256": "13e14a4d235ad5fd076ee90f7f41c30843c3eadf7f8a885ae1de3997abad2050"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_B/fig.png",
+      "sha256": "8bb71604785afb503d1826e06c1d61bf385b682438dc2ee6f7488cde6aefbb35"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_C/fig.svg",
+      "sha256": "ab810e6291e18f526dca8097972db78bdd58f759af19fd682868c0597a8f86e0"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_C/fig.pdf",
+      "sha256": "554eab44a1b7030bba46e2020c1600aacde6b771d88dcf1cac0c78ed2baf48f3"
+    },
+    {
+      "path": "paper/figure_candidates/20261123_round1/old_fig2_C/fig.png",
+      "sha256": "43270613e635cb905e1fb786d40dbb8015ea1b6e7b13a4cf8e2bd908249c06be"
+    }
+  ],
+  "user_selection": "pending; no original manuscript figure replaced",
+  "architecture_check_notes": {
+    "container_edge": "The recording arrow originates at the evaluation boundary, intentionally representing companion instrumentation across core inputs/outputs.",
+    "B_width": "A two-column modular overview is deliberate for this candidate; it is not asserted to be a single-column systems-paper layout.",
+    "C_height": "The execution/replay candidate intentionally uses more vertical space; compare its footprint with A before selecting."
+  },
+  "raw_data_scope": "Reads the accepted summary statistics only. Does not open, rewrite or regenerate raw text/score archives.",
+  "gallery_check": {
+    "status": "passed",
+    "six_images_loaded": true,
+    "zoom_open_close": true,
+    "javascript_errors": []
+  },
+  "project_test_suite": {
+    "passed": 423,
+    "seconds": 56.74
+  },
+  "visual_review": "All six candidate previews and both same-width comparison sheets inspected. Initial header/legend collisions and one arrow-label overlap were corrected; no selection or final-polish pass performed."
+}

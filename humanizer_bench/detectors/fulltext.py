@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 
-from .base import BaseDetector
+from .base import BaseDetector, UnscorableInputError
 
 
 def split_full_text(text, token_length, *, max_tokens=512):
@@ -66,6 +66,14 @@ class FullTextDetector(BaseDetector):
                 "scope": "Adapted ranking score; not a calibrated document authorship probability"}
 
     def score(self, text):
+        return self._score(text, checked=False)
+
+    def score_checked(self, text):
+        """Require every chunk to be scorable; never drop or impute a failed tail."""
+        self.validate_input(text)
+        return self._score(text, checked=True)
+
+    def _score(self, text, *, checked):
         chunks = split_full_text(text, self.token_length, max_tokens=self.max_tokens)
         self.last_details = {"chunks": chunks, "covered_characters": len(text),
                              "neutral_character_fraction": None, "status": "running"}
@@ -76,24 +84,31 @@ class FullTextDetector(BaseDetector):
                 return score
             weighted, neutral = [], 0
             for chunk in chunks:
-                score = self.detector.score(chunk["text"])
+                if checked:
+                    self.last_details["active_chunk"] = {"start": chunk["start"], "end": chunk["end"]}
+                    score = self.detector.score_checked(chunk["text"])
+                else:
+                    score = self.detector.score(chunk["text"])
                 if not math.isfinite(score) or not 0 <= score <= 1:
                     raise ValueError("Chunk score must be finite and within [0, 1]")
                 chunk["score"] = score
                 chunk["detector_details"] = getattr(self.detector, "last_details", None)
                 length = chunk["end"] - chunk["start"]
                 weighted.append(length * score)
-                neutral += length if score == 0.5 else 0
+                neutral += length if not checked and score == 0.5 else 0
             score = math.fsum(weighted) / len(text)
             raw_score = score
-            if score == 0.5 and neutral != len(text):
+            if not checked and score == 0.5 and neutral != len(text):
                 # Opposing evidence may average to a decision tie. Keep the
                 # strict human tie-break without manufacturing "no evidence".
                 score = math.nextafter(0.5, 0.0)
             self.last_details.update(status="completed", score=score,
                                      raw_aggregate_score=raw_score,
-                                     neutral_character_fraction=neutral / len(text))
+                                     neutral_character_fraction=None if checked else neutral / len(text))
+            if checked:
+                self.last_details.pop("active_chunk")
             return score
         except BaseException as error:
-            self.last_details.update(status="failed", error={"type": type(error).__name__, "message": str(error)})
+            status = "unable_to_judge" if isinstance(error, UnscorableInputError) else "failed"
+            self.last_details.update(status=status, error={"type": type(error).__name__, "message": str(error)})
             raise

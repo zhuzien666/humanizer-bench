@@ -1,0 +1,61 @@
+{
+  "kind": "batch4_development_loading_metadata_serialization_amendment",
+  "utc_timestamp": "2026-11-22T18:52:24.446478+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "status": "frozen_before_technical_repeat_and_remaining_development_scores",
+  "development_scoring_authorized": true,
+  "test_scoring_authorized": false,
+  "base_registration": {
+    "path": "results/v3_expansion/registrations/v3_batch4_development_registration.json",
+    "sha256": "24e6f5c4a51a62dbd259cc24318e102afc1876622aa8cf5b69ab148eaa351939"
+  },
+  "failed_smoke": {
+    "path": "results/v3_expansion/batch4/development/radar/smoke_summary.json",
+    "sha256": "32ea00e37f1517f3465fa77d0199c2a1c8024c2dfb11c70f77638779f52312d0"
+  },
+  "failure": "Transformers5 loading_info.to_dict contains Python sets. RADAR weight load and first development document score completed, but result metadata serialization failed before committing a score checkpoint. Original failure and partial chunk/logit/score evidence preserved.",
+  "change": "Only recursively convert metadata sets to sorted JSON lists. PublishedClassifier._load and .score are inherited without modification; all weights, score mathematics, dtypes, thread counts, inputs, thresholds/order-statistic rules remain unchanged.",
+  "technical_repeat": {
+    "sample_id": "ASAP2:5150134",
+    "n_additional_previously_uncommitted_forwards": 1,
+    "policy": "Repeat only the same first development human; compare to retained partial score at abs+rel1e-12 with exact abstention. No score-based choice or sample replacement. Both original partial and completed output retained."
+  },
+  "counts": "240 distinct completed developer document scores; first3new-detector scores reused within60. One additional retained RADAR serialization-failure forward, not a different sample.",
+  "frozen_files": [
+    {
+      "path": "results/v3_expansion/batch4/scripts/b4_detectors_metadata.py",
+      "sha256": "a9aac44345aea67e0b00644e2eb39842273dda9caf652d7721d05bb798c122b6"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/score_development_metadata.py",
+      "sha256": "77ef0ad796ed5c20d5d6951e8d10ea083084ca82e3b60af29a9dba24ad7e438f"
+    },
+    {
+      "path": "results/v3_expansion/batch4/scripts/test_b4_metadata.py",
+      "sha256": "fefefea11ca6398d82dd8e440e9abe4fbec6f3bb0e9ae9eaefb2b203bb20e5ec"
+    },
+    {
+      "path": "results/v3_expansion/batch4/development/radar/smoke_summary.json",
+      "sha256": "32ea00e37f1517f3465fa77d0199c2a1c8024c2dfb11c70f77638779f52312d0"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch4_development_registration.json",
+      "sha256": "24e6f5c4a51a62dbd259cc24318e102afc1876622aa8cf5b69ab148eaa351939"
+    },
+    {
+      "path": "results/v3_expansion/batch4/verification/contracts_metadata_after.log",
+      "sha256": "e642f0f9edf1f583174fc6e28056435a17ffe748431857af77f825ad69ef2a52"
+    }
+  ]
+}

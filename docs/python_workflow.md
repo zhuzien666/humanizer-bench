@@ -1,5 +1,8 @@
 # Python workflow: frozen source text, shared rewrites, reusable scores
 
+For new evaluations, use the [explicit input-validation interface](input_validation.md).
+It reports unscorable inputs as errors, separately from numerical detector scores.
+
 This guide describes the local research API. The teaching CLI and registry are
 not needed. The evaluation core uses the standard library; model adapters load
 their optional dependencies only when invoked. Dataset/model licences still

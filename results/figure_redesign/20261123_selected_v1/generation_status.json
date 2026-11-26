@@ -1,0 +1,20 @@
+{
+  "kind": "selected_figure_refinement",
+  "status": "completed; refinement, font export and data/style verification passed",
+  "utc_timestamp": "2026-11-23T20:26:04.591251+00:00",
+  "source_sha256": "7e761089f9b93dfca64ef235a43dc502e699310dccabc637ffc069bfd7c6ede9",
+  "seed": 0,
+  "detectors": [
+    "fast",
+    "hc3",
+    "radar",
+    "desklib"
+  ],
+  "attack": "saved instruct_paraphrase_v2b",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "Batch4 authorized held-out test execution and offline analysis",
+  "actual_corpus_size_per_task": 240,
+  "thresholds": "unchanged; exact values retained in plotted_cells.json",
+  "wall_clock_seconds": 0.339,
+  "no_new_model_inference": true
+}

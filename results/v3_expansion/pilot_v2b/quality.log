@@ -1,0 +1,6 @@
+W1121 21:31:31.422000 11820 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12447.08it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1985.03it/s]
+qwen_dev_seed2 {'unchanged': False, 'format_only': False, 'token_dissimilarity': 0.521982414068745, 'word_count_before': 602, 'word_count_after': 649, 'word_count_ratio': 1.0780730897009967, 'effective_edit': True, 'category': 'non_format_edit'} cosine 0.9567463994026184
+qwen_dev_seed3 {'unchanged': False, 'format_only': False, 'token_dissimilarity': 0.4405986903648269, 'word_count_before': 537, 'word_count_after': 532, 'word_count_ratio': 0.9906890130353817, 'effective_edit': True, 'category': 'non_format_edit'} cosine 0.976897120475769
+mistral_dev_seed1 {'unchanged': False, 'format_only': False, 'token_dissimilarity': 0.5614194722474977, 'word_count_before': 531, 'word_count_after': 568, 'word_count_ratio': 1.0696798493408664, 'effective_edit': True, 'category': 'non_format_edit'} cosine 0.9307305216789246

@@ -1,0 +1,477 @@
+{
+  "status": "passed",
+  "points": [
+    {
+      "view": "cars_full60",
+      "detector": "fast",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.08333333333333333,
+        0.9333333333333333
+      ],
+      "wilson_fpr": [
+        0.03612045660173077,
+        0.18068942018334405
+      ],
+      "wilson_recall": [
+        0.8871013100703047,
+        0.9614559250642973
+      ],
+      "color": "#26739B",
+      "marker": "o"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "fast",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.03333333333333333,
+        0.7277777777777777
+      ],
+      "wilson_fpr": [
+        0.009189319256197884,
+        0.11363774274308595
+      ],
+      "wilson_recall": [
+        0.658501486914975,
+        0.78753500847629
+      ],
+      "color": "#26739B",
+      "marker": "s"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "fast",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.08333333333333333,
+        0.9166666666666666
+      ],
+      "wilson_fpr": [
+        0.03612045660173077,
+        0.18068942018334405
+      ],
+      "wilson_recall": [
+        0.867070280480355,
+        0.9488501379183008
+      ],
+      "color": "#26739B",
+      "marker": "^"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "hc3",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.0,
+        0.03888888888888889
+      ],
+      "wilson_fpr": [
+        0.0,
+        0.06017185214208982
+      ],
+      "wilson_recall": [
+        0.018963292190413962,
+        0.07808477811507361
+      ],
+      "color": "#B35C14",
+      "marker": "o"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "hc3",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.03333333333333333,
+        0.7222222222222222
+      ],
+      "wilson_fpr": [
+        0.009189319256197884,
+        0.11363774274308595
+      ],
+      "wilson_recall": [
+        0.652666840879483,
+        0.7824907155998001
+      ],
+      "color": "#B35C14",
+      "marker": "s"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "hc3",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.03333333333333333,
+        0.85
+      ],
+      "wilson_fpr": [
+        0.009189319256197884,
+        0.11363774274308595
+      ],
+      "wilson_recall": [
+        0.7905553743256242,
+        0.8948177771292465
+      ],
+      "color": "#B35C14",
+      "marker": "^"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "radar",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.16666666666666666,
+        0.8722222222222222
+      ],
+      "wilson_fpr": [
+        0.09313176979191455,
+        0.28031613163614527
+      ],
+      "wilson_recall": [
+        0.8155638865813233,
+        0.9133250205214758
+      ],
+      "color": "#2E7D59",
+      "marker": "o"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "radar",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.0,
+        0.044444444444444446
+      ],
+      "wilson_fpr": [
+        0.0,
+        0.06017185214208982
+      ],
+      "wilson_recall": [
+        0.022690093453176893,
+        0.08523691576429276
+      ],
+      "color": "#2E7D59",
+      "marker": "s"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "radar",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.016666666666666666,
+        0.25
+      ],
+      "wilson_fpr": [
+        0.0029481597947862495,
+        0.08855129727590058
+      ],
+      "wilson_recall": [
+        0.19241308938031512,
+        0.3180346595804914
+      ],
+      "color": "#2E7D59",
+      "marker": "^"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "desklib",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.05,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.01714950216439568,
+        0.13700516476348515
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#9457A4",
+      "marker": "o"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "desklib",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.0,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.0,
+        0.06017185214208982
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#9457A4",
+      "marker": "s"
+    },
+    {
+      "view": "cars_full60",
+      "detector": "desklib",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.016666666666666666,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.0029481597947862495,
+        0.08855129727590058
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#9457A4",
+      "marker": "^"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "fast",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.05,
+        0.9722222222222222
+      ],
+      "wilson_fpr": [
+        0.01714950216439568,
+        0.13700516476348515
+      ],
+      "wilson_recall": [
+        0.9366319295515662,
+        0.9880778779669104
+      ],
+      "color": "#26739B",
+      "marker": "o"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "fast",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.0,
+        0.9111111111111111
+      ],
+      "wilson_fpr": [
+        0.0,
+        0.06017185214208982
+      ],
+      "wilson_recall": [
+        0.860496082186412,
+        0.9445453973002615
+      ],
+      "color": "#26739B",
+      "marker": "s"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "fast",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.03333333333333333,
+        0.9722222222222222
+      ],
+      "wilson_fpr": [
+        0.009189319256197884,
+        0.11363774274308595
+      ],
+      "wilson_recall": [
+        0.9366319295515662,
+        0.9880778779669104
+      ],
+      "color": "#26739B",
+      "marker": "^"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "hc3",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.05,
+        0.05
+      ],
+      "wilson_fpr": [
+        0.01714950216439568,
+        0.13700516476348515
+      ],
+      "wilson_recall": [
+        0.026525138483007187,
+        0.09228080964644453
+      ],
+      "color": "#B35C14",
+      "marker": "o"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "hc3",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.13333333333333333,
+        0.3277777777777778
+      ],
+      "wilson_fpr": [
+        0.06914109480586976,
+        0.2416515967649961
+      ],
+      "wilson_recall": [
+        0.2634275387606302,
+        0.3993253549679253
+      ],
+      "color": "#B35C14",
+      "marker": "s"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "hc3",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.18333333333333332,
+        0.5277777777777778
+      ],
+      "wilson_fpr": [
+        0.10557796889197642,
+        0.2991975374646805
+      ],
+      "wilson_recall": [
+        0.4550302612186342,
+        0.5993644333412761
+      ],
+      "color": "#B35C14",
+      "marker": "^"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "radar",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.3,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.19898166138769108,
+        0.42508707946914476
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#2E7D59",
+      "marker": "o"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "radar",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.11666666666666667,
+        0.48333333333333334
+      ],
+      "wilson_fpr": [
+        0.057677206400560344,
+        0.22178788024170853
+      ],
+      "wilson_recall": [
+        0.41144454117128587,
+        0.5559186420927679
+      ],
+      "color": "#2E7D59",
+      "marker": "s"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "radar",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.16666666666666666,
+        0.9388888888888889
+      ],
+      "wilson_fpr": [
+        0.09313176979191455,
+        0.28031613163614527
+      ],
+      "wilson_recall": [
+        0.8938988876150229,
+        0.9655372864315612
+      ],
+      "color": "#2E7D59",
+      "marker": "^"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "desklib",
+      "working_point": "default_0.5",
+      "estimate_xy": [
+        0.15,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.08097440580167743,
+        0.26114589069778543
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#9457A4",
+      "marker": "o"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "desklib",
+      "working_point": "cal_fpr_strict",
+      "estimate_xy": [
+        0.016666666666666666,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.0029481597947862495,
+        0.08855129727590058
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#9457A4",
+      "marker": "s"
+    },
+    {
+      "view": "venus_full60",
+      "detector": "desklib",
+      "working_point": "cal_fpr05",
+      "estimate_xy": [
+        0.1,
+        1.0
+      ],
+      "wilson_fpr": [
+        0.04664283447388419,
+        0.20149464723978766
+      ],
+      "wilson_recall": [
+        0.979104502078387,
+        1.0
+      ],
+      "color": "#9457A4",
+      "marker": "^"
+    }
+  ],
+  "point_count": 24,
+  "interval_count": 48,
+  "coordinate_jitter": false,
+  "all_eight_axes": {
+    "grid": false,
+    "ticks": "in",
+    "top_right_ticks": true,
+    "four_spines": true,
+    "spine_width_pt": 1.1
+  },
+  "figure_level_text": [
+    "(a)  Car-Free Cities",
+    "(b)  Exploring Venus",
+    "Human false-positive rate",
+    "AI recall after v2b rewriting"
+  ]
+}

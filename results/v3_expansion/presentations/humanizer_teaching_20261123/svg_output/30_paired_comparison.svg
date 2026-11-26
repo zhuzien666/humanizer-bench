@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei, Arial" font-size="26" data-pptx-page-role="content">
+<!-- P30 modules: core, structure. Same source owns before/after → paired outcomes, then resampling together. -->
+<rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+<g id="title" data-pptx-bounds="56 48 1168 114" fill="#17324D"><text x="56" y="78" font-size="20" fill="#087F8C">实验设计 · 不把重复测量当独立样本</text><text x="56" y="138" font-size="42" font-weight="bold">为什么一定要 Paired Comparison？</text></g>
+<g id="paired-source" data-pptx-bounds="56 210 536 310"><rect x="56" y="210" width="536" height="310" fill="#FFFFFF"/><text x="84" y="258" font-size="30" font-weight="bold" fill="#17324D">按同一 source_id 对齐</text><text x="84" y="330" fill="#1E293B">原文 A001 ↔ 改写 A001<tspan x="84" dy="48">不是随机找另一篇来比较</tspan></text><text x="84" y="456" font-size="24" fill="#087F8C">Bootstrap 抽到 A001 时，前后一起抽。</text></g>
+<g id="paired-flips" data-pptx-bounds="660 210 564 310" fill="#17324D"><text x="660" y="258" font-size="30" font-weight="bold">先数双向变化</text><text x="660" y="330" fill="#C65D32">Lost：1 → 0，原来检出、后来漏检</text><text x="660" y="390" fill="#087F8C">Recovered：0 → 1，原来漏检、后来检出</text><text x="660" y="468" font-size="30" font-weight="bold">ΔRecall = (Recovered − Lost) / N</text></g>
+<g id="bootstrap-rule" data-pptx-bounds="56 558 1168 94" fill="#1E293B"><text x="56" y="596">Paired Bootstrap 4,000 次，seed=0；同一次重抽样保留配对与类分层。</text><text x="56" y="640" font-size="24" fill="#526475">Confidence Interval（置信区间）表达抽样不确定性；不是只比较两条边际区间。</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 662 1168 28" font-size="16" fill="#526475"><text x="56" y="682">来源 · Batch 4 bootstrap / rewrite_effects；N为参与比较的AI原文数</text><text x="1224" y="682" text-anchor="end">30 / 40</text></g>
+</svg>

@@ -1,0 +1,1261 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+  
+    
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="5fPGCLllnWrvFxH9QWI0l1TadV7byeEvfPcyK2VkS_s"/>
+    <meta name="google-site-verification" content="Rp5zp04IKW-s1IbpTOGB7Z6XY60oloZD5C3kTM-AiY4"/>
+
+    
+    
+    <meta name="generator" content="InvenioRDM 15.0"/>
+
+    
+    
+    
+  <meta property="og:image" content="https://zenodo.org/static/images/zenodo-og.png" />
+  <meta name="twitter:image" content="https://zenodo.org/static/images/zenodo-og.png" />
+  
+    <meta name="description" content="The goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the…" />
+    <meta name="citation_title" content="A large-scale corpus for assessing source-based writing quality: ASAP 2.0" />
+    <meta name="citation_author" content="Crossley, Scott" />
+    <meta name="citation_doi" content="10.5281/zenodo.14781349" />
+    <meta name="citation_abstract_html_url" content="https://zenodo.org/records/14781349" />
+    <meta property="og:title" content="A large-scale corpus for assessing source-based writing quality:…" />
+    <meta property="og:description" content="The goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the…" />
+    <meta property="og:url" content="https://zenodo.org/records/14781349" />
+    <meta property="og:site_name" content="Zenodo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@zenodo_org" />
+    <meta name="twitter:title" content="A large-scale corpus for assessing source-based writing quality:…" />
+    <meta name="twitter:description" content="The goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the…" />
+    
+      <meta name="citation_pdf_url" content="https://zenodo.org/records/14781349/files/asap_2_paper_preprint.pdf"/>
+    <link rel="alternate" type="application/pdf" href="https://zenodo.org/records/14781349/files/asap_2_paper_preprint.pdf">
+    <link rel="item" type="application/pdf" href="https://zenodo.org/records/14781349/files/asap_2_paper_preprint.pdf">
+
+
+<link rel="canonical" href="https://zenodo.org/records/14781349">
+      
+      
+      <title>A large-scale corpus for assessing source-based writing quality: ASAP 2.0 | Zenodo</title>
+      <link rel="shortcut icon" type="image/x-icon" href="/static/favicon.ico"/>
+          <link rel="apple-touch-icon" sizes="120x120" href="/static/apple-touch-icon-120.png"/>
+          <link rel="apple-touch-icon" sizes="152x152" href="/static/apple-touch-icon-152.png"/>
+          <link rel="apple-touch-icon" sizes="167x167" href="/static/apple-touch-icon-167.png"/>
+          <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png"/>
+    
+      <link rel="stylesheet" href="/static/dist/css/6874.fd964dbd2ced5d3f.css" />
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+    
+  </head>
+
+  <body data-invenio-config='{"isMathJaxEnabled": "//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"}'  itemscope itemtype="http://schema.org/WebPage" data-spy="scroll" data-target=".scrollspy-target">
+      <a id="skip-to-main" class="ui button primary ml-5 mt-5 skip-link" href="#main">Skip to main</a>
+      <!--[if lt IE 8]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+      <![endif]-->
+    
+
+<div>
+  <header class="theme header">
+
+    <div class="outer-navbar">
+      <div class="ui container invenio-header-container">
+        <nav id="invenio-nav" class="ui inverted menu borderless p-0">
+          <div class="item logo p-0">
+                      <a class="logo-link" href="https://zenodo.org/">
+                      <img class="ui image rdm-logo"
+                            src="/static/images/invenio-rdm.svg"
+                            alt="Zenodo home"/>
+                    </a>
+          </div>
+
+          <div id="rdm-burger-toggle">
+            <button
+              id="rdm-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Menu"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="invenio-menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <nav
+            id="invenio-menu"
+            aria-labelledby="rdm-burger-menu-icon"
+            class="ui fluid menu borderless mobile-hidden"
+          >
+            <button
+              id="rdm-close-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Close menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+
+    
+    
+    
+      <div class="item p-0 search-bar">
+        <div id="header-search-bar" data-options='[{"key": "records", "text": "All Zenodo", "value": "/search"}]'>
+          <div class="ui fluid search">
+            <div class="ui icon input">
+              <input
+                autocomplete="off"
+                aria-label="Search records"
+                placeholder="Search records..."
+                type="text"
+                tabindex="0"
+                class="prompt"
+                value=""
+              >
+              <button class="ui icon button right-floated search" aria-label="Search">
+                <i aria-hidden="true" class="search icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+                  <div class="item">
+                    <a href="/communities">Communities</a>
+                  </div>
+
+              
+                <div class="item">
+                  <a href="/me/uploads">My dashboard</a>
+                </div>
+              
+              <div class="right menu item">
+    <form>
+      <a
+        href="/login/?next=/records/14781349"
+        class="ui button auth-button" aria-busy="false" aria-live="polite" aria-label="Log in"
+      >
+        <i class="sign-in icon auth-icon" aria-hidden="true"></i>
+        Log in
+      </a>
+      
+        <a href="/signup/" class="ui button signup">
+          <i class="edit outline icon"></i>
+          Sign up
+        </a>
+      
+    </form>
+              </div>
+          </nav>
+        </nav>
+      </div>
+    </div>
+      
+      
+    
+      
+    
+    
+      
+        <div class="ui info message top attached m-0 inv-banner" id="banner-104">
+          <div class="ui container">
+              <p><strong>Planned intervention</strong>: On Thursday, November 26th between 08:00-08:05 (UTC), Zenodo will be unavailable for 5 minutes because of a scheduled database migration.</p>
+<div></div>
+          </div>
+        </div>
+      
+    
+  </header>
+</div>
+
+  <main id="main">
+    <div class="invenio-page-body">
+<span id="detail-share-btn-require-link-expiration"
+        data-share-btn-require-link-expiration='false'>
+
+  <section id="banners" class="banners" aria-label="Information banner">
+    <!-- COMMUNITY HEADER: hide it when displaying the submission request -->
+    
+      
+    
+    <!-- /COMMUNITY HEADER -->
+
+    <!-- PREVIEW HEADER -->
+    
+    <!-- /PREVIEW HEADER -->
+
+    
+  </section>
+
+
+  <div class="ui container">
+    <div class="ui relaxed grid mt-5">
+      <div class="two column row top-padded">
+
+        
+        <article
+          class="sixteen wide tablet eleven wide computer column main-record-content">
+          
+
+              
+
+              
+
+              <section id="record-info"
+                       aria-label="Publication date and version number">
+                <div class="ui grid middle aligned">
+                  <div class="two column row">
+                    <div class="left floated left aligned column">
+                      <span class="ui" title="Publication date">
+                        Published January 31, 2025
+                      </span>
+                      <span
+                        class="label text-muted"> | Version v1</span>
+                    </div>
+                    <div class="right floated right aligned column">
+
+                      
+                      
+                        
+                          
+                        
+                        
+                          
+                        
+                        <a href="/search?q=&amp;f=resource_type%3Apublication"
+                           role="note"
+                           class="ui label horizontal small neutral mb-5"
+                           aria-label="Resource type"
+                        >
+                          Publication
+                        </a>
+                      
+
+                      <span role="note"
+                            class="ui label horizontal small access-status open mb-5"
+                            data-tooltip="The record and files are publicly accessible."
+                            data-inverted=""
+                            aria-label="Access status"
+                      >
+                        
+                          <i class="icon unlock"
+                             aria-hidden="true"></i>
+                        
+                        <span
+                          aria-label="The record and files are publicly accessible.">
+                          Open
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="ui divider hidden"></div><section id="record-title-section"
+                       aria-label="Record title, authors and contributors">
+                <h1 id="record-title"
+                    class="wrap-overflowing-text">A large-scale corpus for assessing source-based writing quality: ASAP 2.0</h1>
+
+                
+                  <section id="creatibutors"
+                           aria-label="Authors and contributors"><div class="ui grid">
+
+  
+    <div id="creators-section" class="row ui accordion affiliations">
+      <div class="sixteen wide mobile twelve wide tablet thirteen wide computer column">
+        <h3 class="sr-only">Authors/Creators</h3>
+        <ul class="creatibutors">
+          
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Georgia State University">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Georgia State University"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Crossley,+Scott%22"
+    >
+      <span class="creatibutor-name">Crossley, Scott</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+        
+        <a href="https://orcid.org/0000-0002-5148-0273"
+           aria-label="Crossley, Scott's ORCID profile"
+           title="Crossley, Scott's ORCID profile">
+          <img class="ml-5 inline-id-icon"
+               src="/static/images/orcid.svg"
+               alt="ORCID icon"/>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+</li>
+  
+        </ul>
+      </div>
+
+      
+        
+<div id="creators-affiliations-title"
+     class="ui sixteen wide tablet three wide computer column title right aligned bottom aligned">
+  <button class="ui affiliations-button trigger button mini mr-0"
+          aria-controls="creators-affiliations"
+          data-open-text="Show affiliations"
+          data-close-text="Hide affiliations"
+          aria-expanded="false"
+  >
+    Show affiliations
+  </button>
+</div>
+
+<section class="ui sixteen wide column content" id="creators-affiliations" aria-label="Affiliations for creators">
+  
+  <ul>
+    
+    <li data-affiliation-ref="1">
+      1.
+
+      
+        
+        
+
+        
+          <a class="no-text-decoration"
+             href="https://ror.org/03qt6ba18"
+             aria-label="Georgia State University's ROR profile"
+             title="Georgia State University's ROR profile"
+          >
+            <img class="ml-5 inline-id-icon"
+                 src="/static/images/ror-icon.svg"
+                 alt="ROR icon"
+            />
+          </a>
+        
+      
+
+      Georgia State University
+    </li>
+    
+  </ul>
+
+</section>
+
+      
+    </div>
+  
+
+  
+
+</div>
+                  </section>
+                
+              </section>
+
+
+
+  <section id="description" class="rel-mt-2 rich-input-content" aria-label="Record description">
+    <h2 id="description-heading" class="sr-only">Description</h2>
+    
+    <div style="word-wrap: break-word;">
+      <p>The goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the state level from 6<sup>th</sup>, 8<sup>th</sup>, 9<sup>th</sup>, and 10<sup>th</sup> grade students. All essays were sourced-based, requiring students to read and integrate source information into their responses. There were seven prompts in total. Of the ~25,000 essays, 12,871 essays were sourced from the PERSUADE 2.0 corpus (Crossley et al, in press) and 11,829 of the essays have never been released (see Table 1 for descriptives of essays by prompt and grade level). Essays were selected to maximize the amount of demographic information available for each writer including English Language Learning (ELL) status, economic background (disadvantaged or not), disability status, race/ethnicity, gender, and grade level. However, 4,005 essays from the PERSUADE 2.0 corpus did not include information about economic or disability status. An additional 41 essays in the PERSUADE 2.0 corpus did not include ELL status. Of the new essays, 309 did not include ELL status and five did not include race/ethnicity information.</p>
+    </div>
+  </section>
+
+
+<section
+      id="record-files" class="rel-mt-2 rel-mb-3"
+      aria-label="Files"
+    ><h2 id="files-heading">Files</h2>
+            
+  <div class="ui accordion panel mb-10 open" href="#files-preview-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div
+        role="button"
+        id="files-preview-accordion-trigger"
+        aria-controls="files-preview-accordion-panel"
+        aria-expanded="true"
+        tabindex="0"
+        class="trigger"
+        aria-label="File preview"
+      >
+        <span id="preview-file-title">asap_2_paper_preprint.pdf</span>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+    <div
+      role="region"
+      id="files-preview-accordion-panel"
+      aria-labelledby="files-preview-accordion-trigger"
+      class="active content preview-container pt-0 open"
+    >
+      <div>
+        
+  
+  <iframe
+    title="Preview"
+    class="preview-iframe"
+    id="preview-iframe"
+    name="preview-iframe"
+    src="/records/14781349/preview/asap_2_paper_preprint.pdf?include_deleted=0"
+    tabindex="-1"
+  >
+  </iframe>
+      </div>
+    </div>
+  </div>
+  <div class="ui accordion panel mb-10 open" href="#files-list-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div role="button" id="files-list-accordion-trigger" aria-controls="files-list-accordion-panel" aria-expanded="true" tabindex="0" class="trigger">
+        Files
+        <small class="text-muted"> (184.0 kB)</small>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+
+    <div role="region" id="files-list-accordion-panel" aria-labelledby="files-list-accordion-trigger" class="active content pt-0">
+      
+      <div>
+        
+  <table id="file-list-table" class="ui striped table files fluid open">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Size</th>
+        <th class>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14781349/files/asap_2_paper_preprint.pdf?download=1">asap_2_paper_preprint.pdf</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:5b82b203ba0e53f860f4d203ed36351b
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>184.0 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14781349/preview/asap_2_paper_preprint.pdf?include_deleted=0" target="preview-iframe" data-file-key="asap_2_paper_preprint.pdf">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14781349/files/asap_2_paper_preprint.pdf?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+    </tbody>
+  </table>
+      </div>
+    </div>
+  </div>
+
+    </section>
+              
+
+  <section id="additional-details" class="rel-mt-2" aria-label="Additional record details">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  </section>
+    
+    <section
+      id="citations-search"
+      data-record-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14781349", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:14781349", "provider": "oai"}}'
+      data-record-parent-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14781348", "provider": "datacite"}}'
+      data-citations-endpoint="https://zenodo-broker.web.cern.ch/api/relationships"
+      aria-label="Record citations"
+      class="rel-mb-1"
+    >
+    </section>
+  
+        </article>
+
+        
+        <aside class="sixteen wide tablet five wide computer column sidebar"
+               aria-label="Record details">
+          
+
+
+
+
+<section id="metrics" aria-label="Metrics" class="ui segment rdm-sidebar sidebar-container">
+
+
+<div class="ui tiny two statistics rel-mt-1">
+  
+  
+
+  <div class="ui statistic">
+    <div class="value">789</div>
+    <div class="label">
+      <i aria-hidden="true" class="eye icon"></i>
+      Views
+    </div>
+  </div>
+
+  <div class="ui statistic">
+    <div class="value">555</div>
+    <div class="label">
+      <i aria-hidden="true" class="download icon"></i>
+      Downloads
+    </div>
+  </div>
+</div>
+
+<div class="ui accordion rel-mt-1 centered">
+  <div class="title trigger" tabindex="0">
+    <i class="caret right icon" aria-hidden="true"></i>
+    <span
+      data-open-text="Show more details"
+      data-close-text="Show less details"
+    >
+      Show more details
+    </span>
+  </div>
+
+  <div class="content">
+    <table id="record-statistics" class="ui definition table fluid">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="right aligned">All versions</th>
+          <th class="right aligned">This version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Views
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total views
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    789
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    789
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Downloads
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total downloads
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    555
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    555
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Data volume
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total data volume
+            </p>
+          </td>
+
+          <td data-label="All versions" class="right aligned">119.2 MB</td>
+          <td data-label="This version" class="right aligned">119.2 MB</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="text-align-center rel-mt-1">
+      <small>
+        <a href="https://zenodo.org/help/statistics">More info on how stats are collected....</a>
+      </small>
+    </p>
+  </div>
+
+</div>
+
+</section>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Versions</h2>
+  <div id="record-versions" class="ui segment rdm-sidebar bottom attached pl-0 pr-0 pt-0">
+    <div class="versions">
+      <div id="recordVersions" data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2025-01-31T16:02:57.369188+00:00", "custom_fields": {}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "496545", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/496545/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:496545", "self": "https://zenodo.org/api/users/496545"}, "profile": {"affiliations": "Vanderbilt University", "full_name": "Scott Crossley"}, "username": "scrossley", "verified_at": null}}}}, "files": {"count": 1, "enabled": true, "entries": {"asap_2_paper_preprint.pdf": {"access": {"hidden": false}, "checksum": "md5:5b82b203ba0e53f860f4d203ed36351b", "ext": "pdf", "id": "db05e87e-515f-435e-8b08-75cbd7dbf4ff", "key": "asap_2_paper_preprint.pdf", "links": {"content": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf/content", "iiif_api": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf", "iiif_canvas": "https://zenodo.org/api/iiif/record:14781349/canvas/asap_2_paper_preprint.pdf", "iiif_info": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/info.json", "self": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf"}, "metadata": {}, "mimetype": "application/pdf", "size": 183973, "storage_class": "L"}}, "order": [], "total_bytes": 183973}, "id": "14781349", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/14781349/access", "access_grants": "https://zenodo.org/api/records/14781349/access/grants", "access_links": "https://zenodo.org/api/records/14781349/access/links", "access_request": "https://zenodo.org/api/records/14781349/access/request", "access_users": "https://zenodo.org/api/records/14781349/access/users", "communities": "https://zenodo.org/api/records/14781349/communities", "communities-suggestions": "https://zenodo.org/api/records/14781349/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.14781349", "draft": "https://zenodo.org/api/records/14781349/draft", "file_modification": "https://zenodo.org/api/records/14781349/file-modification", "files": "https://zenodo.org/api/records/14781349/files", "latest": "https://zenodo.org/api/records/14781349/versions/latest", "latest_html": "https://zenodo.org/records/14781349/latest", "media_files": "https://zenodo.org/api/records/14781349/media-files", "parent": "https://zenodo.org/api/records/14781348", "parent_doi": "https://doi.org/10.5281/zenodo.14781348", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14781348", "parent_html": "https://zenodo.org/records/14781348", "preview_html": "https://zenodo.org/records/14781349?preview=1", "quota_increase": "https://zenodo.org/api/records/14781349/quota-increase", "request_deletion": "https://zenodo.org/api/records/14781349/request-deletion", "requests": "https://zenodo.org/api/records/14781349/requests", "reserve_doi": "https://zenodo.org/api/records/14781349/draft/pids/doi", "self": "https://zenodo.org/api/records/14781349", "self_doi": "https://doi.org/10.5281/zenodo.14781349", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14781349", "self_html": "https://zenodo.org/records/14781349", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14781349/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14781349/sequence/default", "thumbnails": {"10": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E10,/0/default.jpg", "100": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E100,/0/default.jpg", "1200": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E1200,/0/default.jpg", "250": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E250,/0/default.jpg", "50": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E50,/0/default.jpg", "750": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E750,/0/default.jpg"}, "versions": "https://zenodo.org/api/records/14781349/versions"}, "media_files": {"count": 1, "enabled": true, "entries": {"asap_2_paper_preprint.pdf.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "3c35c82a-b918-4da1-a028-82dc114240a3", "key": "asap_2_paper_preprint.pdf.ptif", "links": {"content": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf.ptif/content", "self": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "db05e87e-515f-435e-8b08-75cbd7dbf4ff", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}}, "order": [], "total_bytes": 0}, "metadata": {"creators": [{"affiliations": [{"id": "03qt6ba18", "identifiers": [{"identifier": "03qt6ba18", "scheme": "ror"}, {"identifier": "grid.256304.6", "scheme": "grid"}, {"identifier": "0000 0004 1936 7400", "scheme": "isni"}], "name": "Georgia State University"}], "person_or_org": {"family_name": "Crossley", "given_name": "Scott", "identifiers": [{"identifier": "0000-0002-5148-0273", "scheme": "orcid"}], "name": "Crossley, Scott", "type": "personal"}}], "description": "\u003cp\u003eThe goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the state level from 6\u003csup\u003eth\u003c/sup\u003e, 8\u003csup\u003eth\u003c/sup\u003e, 9\u003csup\u003eth\u003c/sup\u003e, and 10\u003csup\u003eth\u003c/sup\u003e grade students. All essays were sourced-based, requiring students to read and integrate source information into their responses. There were seven prompts in total. Of the ~25,000 essays, 12,871 essays were sourced from the PERSUADE 2.0 corpus (Crossley et al, in press) and 11,829 of the essays have never been released (see Table 1 for descriptives of essays by prompt and grade level). Essays were selected to maximize the amount of demographic information available for each writer including English Language Learning (ELL) status, economic background (disadvantaged or not), disability status, race/ethnicity, gender, and grade level. However, 4,005 essays from the PERSUADE 2.0 corpus did not include information about economic or disability status. An additional 41 essays in the PERSUADE 2.0 corpus did not include ELL status. Of the new essays, 309 did not include ELL status and five did not include race/ethnicity information.\u003c/p\u003e", "publication_date": "2025-01-31", "publisher": "Zenodo", "resource_type": {"id": "publication", "title": {"de": "Publikation", "en": "Publication"}}, "rights": [{"description": {"en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."}, "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title": {"en": "Creative Commons Attribution 4.0 International"}}], "title": "A large-scale corpus for assessing source-based writing quality: ASAP 2.0"}, "parent": {"access": {"owned_by": {"user": "496545"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "14781348", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14781348", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14781349", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:14781349", "provider": "oai"}}, "revision_id": 4, "stats": {"all_versions": {"data_volume": 119214504.0, "downloads": 648, "unique_downloads": 555, "unique_views": 789, "views": 845}, "this_version": {"data_volume": 119214504.0, "downloads": 648, "unique_downloads": 555, "unique_views": 789, "views": 845}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "created_date_l10n_long": "January 31, 2025", "creators": {"affiliations": [[1, "Georgia State University", "03qt6ba18"]], "creators": [{"affiliations": [[1, "Georgia State University"]], "person_or_org": {"family_name": "Crossley", "given_name": "Scott", "identifiers": [{"identifier": "0000-0002-5148-0273", "scheme": "orcid"}], "name": "Crossley, Scott", "type": "personal"}}]}, "custom_fields": {}, "description_stripped": "The goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the state level from 6th, 8th, 9th, and 10th grade students. All essays were sourced-based, requiring students to read and integrate source information into their responses. There were seven prompts in total. Of the ~25,000 essays, 12,871 essays were sourced from the PERSUADE 2.0 corpus (Crossley et al, in press) and 11,829 of the essays have never been released (see Table 1 for descriptives of essays by prompt and grade level). Essays were selected to maximize the amount of demographic information available for each writer including English Language Learning (ELL) status, economic background (disadvantaged or not), disability status, race/ethnicity, gender, and grade level. However, 4,005 essays from the PERSUADE 2.0 corpus did not include information about economic or disability status. An additional 41 essays in the PERSUADE 2.0 corpus did not include ELL status. Of the new essays, 309 did not include ELL status and five did not include race/ethnicity information.", "is_draft": false, "publication_date_l10n_long": "January 31, 2025", "publication_date_l10n_medium": "Jan 31, 2025", "resource_type": {"id": "publication", "title_l10n": "Publication"}, "rights": [{"description_l10n": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.", "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title_l10n": "Creative Commons Attribution 4.0 International"}], "updated_date_l10n_long": "January 31, 2025", "version": "v1"}, "updated": "2025-01-31T16:02:57.728570+00:00", "versions": {"index": 1, "is_latest": true}}' data-preview='false'>
+        <div class="rel-p-1"></div>
+        <div class="ui fluid placeholder rel-mr-1 rel-ml-1"></div>
+        <div class="header">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="sidebar-container">
+  <h2 class="ui small top attached header">External resources</h2>
+  <dl id="external-resource" aria-label="External resources" class="ui bottom attached segment rdm-sidebar external resource details-list">
+
+    <dt class="ui tiny header">Indexed in</dt>
+      <ul class="ui list no-bullet m-0">
+              <li class="item flex align-items-center">
+
+                
+                  <img class="ui image" src="/static/images/openaire.svg" alt="" width="32">
+                
+
+                <div class="content">
+                  <a
+                    class="header"
+                    href="https://explore.openaire.eu/search/result?pid=10.5281/zenodo.14781349"
+                    target="_blank"
+                    rel="noreferrer"
+                  >OpenAIRE
+                  </a>
+
+                  </div>
+              </li></ul></dl>
+</div>
+<div
+  id="sidebar-communities-manage"
+  data-user-communities-memberships='{}'
+  data-record-community-endpoint='https://zenodo.org/api/records/14781349/communities'
+  data-record-community-search-endpoint='https://zenodo.org/api/records/14781349/communities-suggestions'
+  data-record-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": null, "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/14781349/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-record-user-community-search-endpoint=''
+  data-record-user-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordUserCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": [["membership", "true"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/14781349/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-pending-communities-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "status", "field": "status", "title": "Status"}], "appId": "InvenioAppRdm.RecordRequests", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": [["expand", "1"], ["is_open", "true"], ["type", "community-inclusion"], ["type", "community-submission"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}, {"text": "50", "value": 50}]}, "searchApi": {"axios": {"headers": {"Accept": "application/json"}, "url": "https://zenodo.org/api/records/14781349/requests", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}, {"sortBy": "newestactivity", "text": "Newest activity"}, {"sortBy": "oldestactivity", "text": "Oldest activity"}], "sortOrderDisabled": true}'
+  data-permissions='{"can_edit": false, "can_immediately_delete": false, "can_manage": false, "can_media_read_files": true, "can_moderate": false, "can_new_version": false, "can_read_files": true, "can_remove_community_from_record": false, "can_request_deletion": false, "can_review": false, "can_update_draft": false, "can_view": false, "removable_community_ids": []}'
+  data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2025-01-31T16:02:57.369188+00:00", "custom_fields": {}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "496545", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/496545/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:496545", "self": "https://zenodo.org/api/users/496545"}, "profile": {"affiliations": "Vanderbilt University", "full_name": "Scott Crossley"}, "username": "scrossley", "verified_at": null}}}}, "files": {"count": 1, "enabled": true, "entries": {"asap_2_paper_preprint.pdf": {"access": {"hidden": false}, "checksum": "md5:5b82b203ba0e53f860f4d203ed36351b", "ext": "pdf", "id": "db05e87e-515f-435e-8b08-75cbd7dbf4ff", "key": "asap_2_paper_preprint.pdf", "links": {"content": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf/content", "iiif_api": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/full/0/default.png", "iiif_base": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf", "iiif_canvas": "https://zenodo.org/api/iiif/record:14781349/canvas/asap_2_paper_preprint.pdf", "iiif_info": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/info.json", "self": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf"}, "metadata": {}, "mimetype": "application/pdf", "size": 183973, "storage_class": "L"}}, "order": [], "total_bytes": 183973}, "id": "14781349", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/14781349/access", "access_grants": "https://zenodo.org/api/records/14781349/access/grants", "access_links": "https://zenodo.org/api/records/14781349/access/links", "access_request": "https://zenodo.org/api/records/14781349/access/request", "access_users": "https://zenodo.org/api/records/14781349/access/users", "communities": "https://zenodo.org/api/records/14781349/communities", "communities-suggestions": "https://zenodo.org/api/records/14781349/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.14781349", "draft": "https://zenodo.org/api/records/14781349/draft", "file_modification": "https://zenodo.org/api/records/14781349/file-modification", "files": "https://zenodo.org/api/records/14781349/files", "latest": "https://zenodo.org/api/records/14781349/versions/latest", "latest_html": "https://zenodo.org/records/14781349/latest", "media_files": "https://zenodo.org/api/records/14781349/media-files", "parent": "https://zenodo.org/api/records/14781348", "parent_doi": "https://doi.org/10.5281/zenodo.14781348", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14781348", "parent_html": "https://zenodo.org/records/14781348", "preview_html": "https://zenodo.org/records/14781349?preview=1", "quota_increase": "https://zenodo.org/api/records/14781349/quota-increase", "request_deletion": "https://zenodo.org/api/records/14781349/request-deletion", "requests": "https://zenodo.org/api/records/14781349/requests", "reserve_doi": "https://zenodo.org/api/records/14781349/draft/pids/doi", "self": "https://zenodo.org/api/records/14781349", "self_doi": "https://doi.org/10.5281/zenodo.14781349", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14781349", "self_html": "https://zenodo.org/records/14781349", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14781349/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14781349/sequence/default", "thumbnails": {"10": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E10,/0/default.jpg", "100": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E100,/0/default.jpg", "1200": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E1200,/0/default.jpg", "250": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E250,/0/default.jpg", "50": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E50,/0/default.jpg", "750": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E750,/0/default.jpg"}, "versions": "https://zenodo.org/api/records/14781349/versions"}, "media_files": {"count": 1, "enabled": true, "entries": {"asap_2_paper_preprint.pdf.ptif": {"access": {"hidden": true}, "ext": "ptif", "id": "3c35c82a-b918-4da1-a028-82dc114240a3", "key": "asap_2_paper_preprint.pdf.ptif", "links": {"content": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf.ptif/content", "self": "https://zenodo.org/api/records/14781349/files/asap_2_paper_preprint.pdf.ptif"}, "metadata": null, "mimetype": "application/octet-stream", "processor": {"source_file_id": "db05e87e-515f-435e-8b08-75cbd7dbf4ff", "status": "finished", "type": "image-tiles"}, "size": 0, "storage_class": "L"}}, "order": [], "total_bytes": 0}, "metadata": {"creators": [{"affiliations": [{"id": "03qt6ba18", "identifiers": [{"identifier": "03qt6ba18", "scheme": "ror"}, {"identifier": "grid.256304.6", "scheme": "grid"}, {"identifier": "0000 0004 1936 7400", "scheme": "isni"}], "name": "Georgia State University"}], "person_or_org": {"family_name": "Crossley", "given_name": "Scott", "identifiers": [{"identifier": "0000-0002-5148-0273", "scheme": "orcid"}], "name": "Crossley, Scott", "type": "personal"}}], "description": "\u003cp\u003eThe goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the state level from 6\u003csup\u003eth\u003c/sup\u003e, 8\u003csup\u003eth\u003c/sup\u003e, 9\u003csup\u003eth\u003c/sup\u003e, and 10\u003csup\u003eth\u003c/sup\u003e grade students. All essays were sourced-based, requiring students to read and integrate source information into their responses. There were seven prompts in total. Of the ~25,000 essays, 12,871 essays were sourced from the PERSUADE 2.0 corpus (Crossley et al, in press) and 11,829 of the essays have never been released (see Table 1 for descriptives of essays by prompt and grade level). Essays were selected to maximize the amount of demographic information available for each writer including English Language Learning (ELL) status, economic background (disadvantaged or not), disability status, race/ethnicity, gender, and grade level. However, 4,005 essays from the PERSUADE 2.0 corpus did not include information about economic or disability status. An additional 41 essays in the PERSUADE 2.0 corpus did not include ELL status. Of the new essays, 309 did not include ELL status and five did not include race/ethnicity information.\u003c/p\u003e", "publication_date": "2025-01-31", "publisher": "Zenodo", "resource_type": {"id": "publication", "title": {"de": "Publikation", "en": "Publication"}}, "rights": [{"description": {"en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."}, "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title": {"en": "Creative Commons Attribution 4.0 International"}}], "title": "A large-scale corpus for assessing source-based writing quality: ASAP 2.0"}, "parent": {"access": {"owned_by": {"user": "496545"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "14781348", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14781348", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14781349", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:14781349", "provider": "oai"}}, "revision_id": 4, "stats": {"all_versions": {"data_volume": 119214504.0, "downloads": 648, "unique_downloads": 555, "unique_views": 789, "views": 845}, "this_version": {"data_volume": 119214504.0, "downloads": 648, "unique_downloads": 555, "unique_views": 789, "views": 845}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "created_date_l10n_long": "January 31, 2025", "creators": {"affiliations": [[1, "Georgia State University", "03qt6ba18"]], "creators": [{"affiliations": [[1, "Georgia State University"]], "person_or_org": {"family_name": "Crossley", "given_name": "Scott", "identifiers": [{"identifier": "0000-0002-5148-0273", "scheme": "orcid"}], "name": "Crossley, Scott", "type": "personal"}}]}, "custom_fields": {}, "description_stripped": "The goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the state level from 6th, 8th, 9th, and 10th grade students. All essays were sourced-based, requiring students to read and integrate source information into their responses. There were seven prompts in total. Of the ~25,000 essays, 12,871 essays were sourced from the PERSUADE 2.0 corpus (Crossley et al, in press) and 11,829 of the essays have never been released (see Table 1 for descriptives of essays by prompt and grade level). Essays were selected to maximize the amount of demographic information available for each writer including English Language Learning (ELL) status, economic background (disadvantaged or not), disability status, race/ethnicity, gender, and grade level. However, 4,005 essays from the PERSUADE 2.0 corpus did not include information about economic or disability status. An additional 41 essays in the PERSUADE 2.0 corpus did not include ELL status. Of the new essays, 309 did not include ELL status and five did not include race/ethnicity information.", "is_draft": false, "publication_date_l10n_long": "January 31, 2025", "publication_date_l10n_medium": "Jan 31, 2025", "resource_type": {"id": "publication", "title_l10n": "Publication"}, "rights": [{"description_l10n": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.", "icon": "cc-by-icon", "id": "cc-by-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by/4.0/legalcode"}, "title_l10n": "Creative Commons Attribution 4.0 International"}], "updated_date_l10n_long": "January 31, 2025", "version": "v1"}, "updated": "2025-01-31T16:02:57.728570+00:00", "versions": {"index": 1, "is_latest": true}}'
+  data-record-requests='{}'
+  class='sidebar-container'
+>
+
+  <h2 class="ui medium top attached header">Communities</h2>
+
+  <div class="ui segment bottom attached rdm-sidebar">
+    <div class="ui fluid placeholder">
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Details</h2>
+  <div id="record-details" class="ui segment bottom attached rdm-sidebar">
+
+    <dl class="details-list">
+      
+
+ 
+  <dt class="ui tiny header">DOI
+    
+  </dt>
+  <dd>
+    <span class="get-badge details-doi-section" data-toggle="tooltip" data-placement="bottom">
+      <img id='record-doi-badge' data-target="[data-modal='10.5281/zenodo.14781349']" title="Get the DOI badge!"
+        src="/badge/DOI/10.5281/zenodo.14781349.svg" alt="10.5281/zenodo.14781349" />
+      <div id="copy-button-record-doi-badge" class="copy-doi-button" data-value=https://doi.org/10.5281/zenodo.14781349 data-size="mini"></div>
+    </span>
+
+    <div id="doi-modal" class="ui modal fade badge-modal" data-modal="10.5281/zenodo.14781349">
+      <div class="header">DOI Badge</div>
+      <div class="content">
+        <h4>
+          <small>DOI</small>
+        </h4>
+        <h4>
+          <pre>10.5281/zenodo.14781349</pre>
+        </h4>
+        
+        
+
+    <h3 class="ui small header">
+      Markdown
+    </h3>
+    <div class="ui message code">
+      <pre>[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14781349.svg)](https://doi.org/10.5281/zenodo.14781349)</pre>
+    </div>
+
+    <h3 class="ui small header">
+      reStructuredText
+    </h3>
+      <div class="ui message code">
+        <pre>.. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.14781349.svg
+  :target: https://doi.org/10.5281/zenodo.14781349</pre>
+      </div>
+
+    <h3 class="ui small header">
+      HTML
+    </h3>
+    <div class="ui message code">
+      <pre>&lt;a href="https://doi.org/10.5281/zenodo.14781349"&gt;&lt;img src="https://zenodo.org/badge/DOI/10.5281/zenodo.14781349.svg" alt="DOI"&gt;&lt;/a&gt;</pre>
+    </div>
+
+    <h3 class="ui small header">
+      Image URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://zenodo.org/badge/DOI/10.5281/zenodo.14781349.svg</pre>
+    </div>
+
+    <h3 class="ui small header">
+    Target URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://doi.org/10.5281/zenodo.14781349</pre>
+    </div>
+      </div>
+    </div>
+  </dd>
+
+      
+      
+  <dt class="ui tiny header">Resource type</dt>
+  <dd>Publication</dd>
+      
+      
+  <dt class="ui tiny header">Publisher</dt>
+  <dd>Zenodo</dd>
+      
+      
+      
+      
+      
+      
+      
+    </dl>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Rights</h2>
+    <div id="licenses" class="ui segment bottom attached rdm-sidebar">
+      <dl class="details-list">
+      
+        <dt class="ui tiny header">License</dt><dd id="license-cc-by-4.0-1" class="has-popup">
+              <div id="title-cc-by-4.0-1"
+                   class="license clickable"
+                   tabindex="0"
+                   aria-haspopup="dialog"
+                   aria-expanded="false"
+                   role="button"
+                   aria-label="Creative Commons Attribution 4.0 International"
+              >
+                
+                  
+                  <span class="icon-wrap">
+                  <img class="icon" src="/static/icons/licenses/cc-by-icon.svg"
+                       alt="cc-by-4.0 icon"/>
+                </span>
+                
+                <span class="title-text">
+                Creative Commons Attribution 4.0 International
+              </span>
+              </div>
+              <div id="description-cc-by-4.0-1"
+                   class="licenses-description ui flowing popup transition hidden"
+                   role="dialog"
+                   aria-labelledby="title-cc-by-4.0-1"
+              >
+                <i role="button" tabindex="0" class="close icon text-muted"
+                   aria-label="Close"></i>
+                <div id="license-description-1" class="description">
+                <span class="text-muted">
+                  The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.
+                </span>
+                  
+  
+    <a class="license-link" href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank"
+       title="Opens in new tab">Read more</a>
+  
+
+                </div>
+              </div>
+            </dd>
+          
+      
+      
+      </dl>
+    </div>
+  </div>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Citation</h2>
+  <div id="citation" class="ui segment bottom attached rdm-sidebar"><div id="recordCitation"
+  data-record-links='{"access": "https://zenodo.org/api/records/14781349/access", "access_grants": "https://zenodo.org/api/records/14781349/access/grants", "access_links": "https://zenodo.org/api/records/14781349/access/links", "access_request": "https://zenodo.org/api/records/14781349/access/request", "access_users": "https://zenodo.org/api/records/14781349/access/users", "communities": "https://zenodo.org/api/records/14781349/communities", "communities-suggestions": "https://zenodo.org/api/records/14781349/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.14781349", "draft": "https://zenodo.org/api/records/14781349/draft", "file_modification": "https://zenodo.org/api/records/14781349/file-modification", "files": "https://zenodo.org/api/records/14781349/files", "latest": "https://zenodo.org/api/records/14781349/versions/latest", "latest_html": "https://zenodo.org/records/14781349/latest", "media_files": "https://zenodo.org/api/records/14781349/media-files", "parent": "https://zenodo.org/api/records/14781348", "parent_doi": "https://doi.org/10.5281/zenodo.14781348", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14781348", "parent_html": "https://zenodo.org/records/14781348", "preview_html": "https://zenodo.org/records/14781349?preview=1", "quota_increase": "https://zenodo.org/api/records/14781349/quota-increase", "request_deletion": "https://zenodo.org/api/records/14781349/request-deletion", "requests": "https://zenodo.org/api/records/14781349/requests", "reserve_doi": "https://zenodo.org/api/records/14781349/draft/pids/doi", "self": "https://zenodo.org/api/records/14781349", "self_doi": "https://doi.org/10.5281/zenodo.14781349", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14781349", "self_html": "https://zenodo.org/records/14781349", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14781349/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14781349/sequence/default", "thumbnails": {"10": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E10,/0/default.jpg", "100": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E100,/0/default.jpg", "1200": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E1200,/0/default.jpg", "250": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E250,/0/default.jpg", "50": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E50,/0/default.jpg", "750": "https://zenodo.org/api/iiif/record:14781349:asap_2_paper_preprint.pdf/full/%5E750,/0/default.jpg"}, "versions": "https://zenodo.org/api/records/14781349/versions"}'
+  data-record-citation='"Crossley, S. (2025). A large-scale corpus for assessing source-based writing quality: ASAP 2.0. Zenodo. https://doi.org/10.5281/zenodo.14781349"'
+  data-styles='[["apa", "APA"], ["harvard-cite-them-right", "Harvard"], ["modern-language-association", "MLA"], ["nlm-citation-sequence", "Vancouver"], ["chicago-notes-bibliography", "Chicago"], ["ieee", "IEEE"]]'
+  data-defaultstyle='"apa"'
+  data-include-deleted='false'>
+</div>
+  </div>
+</div>
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Export</h2>
+    <div id="export-record" class="ui segment bottom attached exports rdm-sidebar">
+
+      
+      
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        <div id="recordExportDownload" data-formats='[{"export_url": "/records/14781349/export/json", "name": "JSON"}, {"export_url": "/records/14781349/export/json-ld", "name": "JSON-LD"}, {"export_url": "/records/14781349/export/csl", "name": "CSL"}, {"export_url": "/records/14781349/export/datacite-json", "name": "DataCite JSON"}, {"export_url": "/records/14781349/export/datacite-xml", "name": "DataCite XML"}, {"export_url": "/records/14781349/export/dublincore", "name": "Dublin Core XML"}, {"export_url": "/records/14781349/export/marcxml", "name": "MARCXML"}, {"export_url": "/records/14781349/export/bibtex", "name": "BibTeX"}, {"export_url": "/records/14781349/export/geojson", "name": "GeoJSON"}, {"export_url": "/records/14781349/export/dcat-ap", "name": "DCAT"}, {"export_url": "/records/14781349/export/codemeta", "name": "Codemeta"}, {"export_url": "/records/14781349/export/cff", "name": "Citation File Format"}, {"export_url": "/records/14781349/export/datapackage", "name": "Data Package JSON"}]'></div>
+    </div>
+  </div>
+
+<section
+  id="upload-info"
+  role="note"
+  aria-label="Upload information"
+  class="sidebar-container ui segment rdm-sidebar text-muted"
+>
+  <h2 class="ui small header text-muted p-0 mb-5"><small>Technical metadata</small></h2>
+  <dl class="m-0">
+    <dt class="inline"><small>Created</small></dt>
+    <dd class="inline">
+      <small>January 31, 2025</small>
+    </dd>
+    <div>
+      <dt class="rel-mt-1 inline"><small>Modified</small></dt>
+      <dd class="inline">
+        <small>January 31, 2025</small>
+      </dd>
+    </div>
+  </dl>
+</section>
+          
+        </aside>
+      </div>
+    </div>
+
+    <div class="ui container">
+      <div class="ui relaxed grid">
+        <div class="two column row">
+          <div class="sixteen wide tablet eleven wide computer column">
+            <div class="ui grid">
+                <div class="centered row rel-mt-1">
+                  <button id="jump-btn" class="jump-to-top ui button labeled icon"
+                          aria-label="Jump to top of page">
+                    <i class="arrow alternate circle up outline icon"></i>
+                    Jump up
+                  </button>
+                </div>
+              </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </main>
+    <footer id="rdm-footer-element">
+        
+
+  <div class="footer-top">
+    <div class="ui container app-rdm-footer">
+<div class="ui equal width stackable grid zenodo-footer">
+  <div class="column">
+    <h2 class="ui inverted tiny header">About</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://about.zenodo.org">About</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/policies">Policies</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/infrastructure">Infrastructure</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/principles">Principles</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/projects/">Projects</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/roadmap/">Roadmap</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/contact">Contact</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Blog</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://blog.zenodo.org">Blog</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Support</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://help.zenodo.org/">Help</a>
+      </li>
+      <li class="item">
+        <a href="https://support.zenodo.org/help/">FAQ</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Developers</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://developers.zenodo.org">REST API</a>
+      </li>
+      <li class="item">
+        <a href="https://developers.zenodo.org#oai-pmh">OAI-PMH</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Contribute</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://github.com/zenodo/zenodo-rdm">
+          <i class="icon external" aria-hidden="true"></i>
+          GitHub
+        </a>
+      </li>
+      <li class="item">
+        <a href="/donate">
+          <i class="icon external" aria-hidden="true"></i>
+          Donate
+        </a>
+      </li>
+    </ul>
+  </div>
+      <div class="six wide column right aligned">
+  <h2 class="ui inverted tiny header">Funded by</h2>
+  <ul class="ui horizontal link list">
+    <li class="item">
+      <a href="https://home.cern" aria-label="CERN">
+        <img src="/static/images/cern.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://www.openaire.eu" aria-label="OpenAIRE">
+        <img src="/static/images/openaire.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://commission.europa.eu/index_en" aria-label="European Commission">
+        <img src="/static/images/eu.png" width="88" height="60" alt="" />
+      </a>
+    </li>
+  </ul>
+      </div>
+      </div>
+    </div>
+
+  </div>
+        
+<div class="footer-bottom">
+  <div class="ui inverted container">
+    <div class="ui grid">
+      <div class="eight wide column left middle aligned">
+        <p class="m-0">
+          Powered by
+          <a href="https://home.cern/science/computing/data-centre">CERN Data Centre</a> & <a href="https://inveniordm.docs.cern.ch/">InvenioRDM</a>
+        </p>
+      </div>
+      <div class="eight wide column right aligned">
+        <ul class="ui inverted horizontal link list">
+          <li class="item">
+            <a href="https://stats.uptimerobot.com/vlYOVuWgM/">Status</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/privacy-policy">Privacy policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/cookie-policy">Cookie policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/terms">Terms of Use</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+    </footer>
+  
+  
+    
+
+        
+          <script type="text/javascript">
+            window.MathJax = {
+              tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                processEscapes: true // Allows escaping $ signs if needed
+              }
+            };
+          </script>
+          <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        
+
+        
+<script src="/static/dist/js/manifest.567e7f6abe4b338e.js"></script>
+<script src="/static/dist/js/2210.fea8dceff8145a9a.js"></script>
+<script src="/static/dist/js/6874.c72e69d9ad93526c.js"></script>
+<script src="/static/dist/js/theme.e516eaffe8ea76ad.js"></script>
+<script src="/static/dist/js/6666.2b5af36b3d22080f.js"></script>
+<script src="/static/dist/js/5433.f578208e6f6cac15.js"></script>
+<script src="/static/dist/js/1514.668891010caa8778.js"></script>
+<script src="/static/dist/js/2766.b05738e7ef8cbe92.js"></script>
+<script src="/static/dist/js/6687.c70bcb5308ae6273.js"></script>
+<script src="/static/dist/js/6555.9cfe87edd7163954.js"></script>
+<script src="/static/dist/js/2028.7ad5099f5b34be9a.js"></script>
+<script src="/static/dist/js/8357.0bbfc5a4a14519cc.js"></script>
+<script src="/static/dist/js/240.e1579e3bbea081ac.js"></script>
+<script src="/static/dist/js/1242.30bfc9d42a3dee38.js"></script>
+<script src="/static/dist/js/1930.c11696782488c13a.js"></script>
+<script src="/static/dist/js/700.1964394c2b7ef072.js"></script>
+<script src="/static/dist/js/8532.3257d877783860a6.js"></script>
+<script src="/static/dist/js/1246.ee63b9a3671146dd.js"></script>
+<script src="/static/dist/js/2487.ca08fa0f466badab.js"></script>
+<script src="/static/dist/js/2620.6bb322c084fd9960.js"></script>
+<script src="/static/dist/js/7954.d3e85a7e02c1004e.js"></script>
+<script src="/static/dist/js/5631.4890675a8c9d6474.js"></script>
+<script src="/static/dist/js/base-theme-rdm.c5c6f65f46bc0c72.js"></script>
+<script src="/static/dist/js/i18n_app.b930578db8f015cf.js"></script>
+<script src="/static/dist/js/6035.8559d56924e8a951.js"></script>
+<script src="/static/dist/js/1947.32988134305121f9.js"></script>
+<script src="/static/dist/js/5250.3ff47322b6261304.js"></script>
+<script src="/static/dist/js/overridable-registry.49eb3d4e591643a8.js"></script>
+  
+    
+      <script type='application/ld+json'>{"@context": "http://schema.org", "@id": "https://doi.org/10.5281/zenodo.14781349", "@type": "https://schema.org/CreativeWork", "author": [{"@id": "https://orcid.org/0000-0002-5148-0273", "@type": "Person", "affiliation": [{"@id": "https://ror.org/03qt6ba18", "@type": "Organization", "name": "Georgia State University"}], "familyName": "Crossley", "givenName": "Scott", "name": "Crossley, Scott"}], "contentSize": "179.66 KB", "creator": [{"@id": "https://orcid.org/0000-0002-5148-0273", "@type": "Person", "affiliation": [{"@id": "https://ror.org/03qt6ba18", "@type": "Organization", "name": "Georgia State University"}], "familyName": "Crossley", "givenName": "Scott", "name": "Crossley, Scott"}], "dateCreated": "2025-01-31T16:02:57.369188+00:00", "dateModified": "2025-01-31T16:02:57.728570+00:00", "datePublished": "2025-01-31", "description": "\u003cp\u003eThe goal of this paper is to introduce the ASAP 2.0 corpus, which comprises 24,278 persuasive essays taken from standardized writing tests collected at the state level from 6\u003csup\u003eth\u003c/sup\u003e, 8\u003csup\u003eth\u003c/sup\u003e, 9\u003csup\u003eth\u003c/sup\u003e, and 10\u003csup\u003eth\u003c/sup\u003e grade students. All essays were sourced-based, requiring students to read and integrate source information into their responses. There were seven prompts in total. Of the ~25,000 essays, 12,871 essays were sourced from the PERSUADE 2.0 corpus (Crossley et al, in press) and 11,829 of the essays have never been released (see Table 1 for descriptives of essays by prompt and grade level). Essays were selected to maximize the amount of demographic information available for each writer including English Language Learning (ELL) status, economic background (disadvantaged or not), disability status, race/ethnicity, gender, and grade level. However, 4,005 essays from the PERSUADE 2.0 corpus did not include information about economic or disability status. An additional 41 essays in the PERSUADE 2.0 corpus did not include ELL status. Of the new essays, 309 did not include ELL status and five did not include race/ethnicity information.\u003c/p\u003e", "identifier": "https://doi.org/10.5281/zenodo.14781349", "license": "https://creativecommons.org/licenses/by/4.0/legalcode", "name": "A large-scale corpus for assessing source-based writing quality: ASAP 2.0", "publisher": {"@type": "Organization", "name": "Zenodo"}, "size": "179.66 KB", "url": "https://zenodo.org/records/14781349"}</script>
+
+  <script src="/static/dist/js/invenio-app-rdm-landing-page-theme.8b8ef91a2b3cefbb.js"></script>
+  <script src="/static/dist/js/4505.1fa430c57974ba8c.js"></script>
+<script src="/static/dist/js/5004.ec409fc123393cf1.js"></script>
+<script src="/static/dist/js/4272.7718382c14cad1b5.js"></script>
+<script src="/static/dist/js/8397.655789bc2d7dcae6.js"></script>
+<script src="/static/dist/js/3557.a5f4a6a51cea6dd5.js"></script>
+<script src="/static/dist/js/6437.34d6e121ba1337bf.js"></script>
+<script src="/static/dist/js/9530.fa8b14e9f6be7c4f.js"></script>
+<script src="/static/dist/js/3646.d9cec236bd11122d.js"></script>
+<script src="/static/dist/js/8193.851042be142ca22f.js"></script>
+<script src="/static/dist/js/5729.090fb14e5277b2a6.js"></script>
+<script src="/static/dist/js/9075.0d9a2a6c8a7b0113.js"></script>
+<script src="/static/dist/js/8646.1a33dd9df418c9b7.js"></script>
+<script src="/static/dist/js/9002.a2d945cbb0a135d7.js"></script>
+<script src="/static/dist/js/1030.a18c86a4b69d7e4a.js"></script>
+<script src="/static/dist/js/invenio-app-rdm-landing-page.3916940059c6fa49.js"></script>
+  <script src="/static/dist/js/previewer_theme.34bd3b854dce5f09.js"></script>
+  <script src="/static/dist/js/zenodo-rdm-citations.b4ab5ab1ccf9d854.js"></script>
+  
+
+        <div class="ui container info message cookie-banner hidden">
+  <i class="close icon"></i>
+  <div>
+    <i aria-hidden="true" class="info icon"></i>
+    <p class="inline">This site uses cookies. Find out more on <a href="https://about.zenodo.org/cookie-policy">how we use cookies</a></p>
+  </div>
+  <div class="buttons">
+    <button class="ui button small primary" id="cookies-all">Accept all cookies</button>
+    <button class="ui button small" id="cookies-essential">Accept only essential cookies</button>
+  </div>
+</div>
+
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['requireCookieConsent']);
+
+  (function() {
+    var u="https://webanalytics.web.cern.ch/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '366']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+
+  const cookieConsent = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("cookie_consent="))
+    ?.split("=")[1];
+
+  if (cookieConsent) {
+    if (cookieConsent === "all") {
+      matomo();
+    }
+  } else {
+    document.querySelector(".cookie-banner").classList.remove("hidden")
+    _paq.push(['forgetConsentGiven']);
+  }
+
+  $('.cookie-banner .close')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-essential')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-all')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","all");
+      _paq.push(['rememberCookieConsentGiven']);
+      matomo();
+    });
+
+  function matomo() {
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+  }
+
+  function setCookie(cname, cvalue) {
+    var d = new Date();
+    d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000)); // one year
+    var expires = "expires=" + d.toUTCString();
+    var cookie = cname + "=" + cvalue + ";" + expires + ";"
+    cookie += "Domain=zenodo.org;Path=/;SameSite=None; Secure";
+    document.cookie = cookie;
+  }
+</script>
+  </body>
+</html>

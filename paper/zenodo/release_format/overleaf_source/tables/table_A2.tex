@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\caption{Pooled strong-rewrite (v2b) effects at the development-calibrated FPR05 operating point. Human FP is out of 60. AI TP is out of 180 with Wilson 95\% intervals (\%). Δpp denotes v2b minus clean recall in percentage points with paired bootstrap 95\% intervals (4,000 draws, seed 0). Source: E13.}
+\label{tab:A2}
+\fontsize{9.3}{11.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l c Y Y Y@{}}
+\toprule
+\stackcell{Task $\cdot$\\Detector} & \stackcell{Human\\FP} & \stackcell{Clean TP\\{}[95\% CI]} & \stackcell{v2b TP\\{}[95\% CI]} & \stackcell{$\Delta$pp\\{}[95\% CI]} \\
+\midrule
+Cars · Fast & 5/60 & \stackcell{179/180\\{}[96.9, 99.9]} & \stackcell{165/180\\{}[86.7, 94.9]} & \stackcell{−7.8\\{}[−12.2, −3.9]} \\
+Cars · HC3 & 2/60 & \stackcell{114/180\\{}[56.1, 70.0]} & \stackcell{153/180\\{}[79.1, 89.5]} & \stackcell{+21.7\\{}[+14.4, +28.9]} \\
+Cars · RADAR & 1/60 & \stackcell{116/180\\{}[57.2, 71.1]} & \stackcell{45/180\\{}[19.2, 31.8]} & \stackcell{−39.4\\{}[−47.2, −31.7]} \\
+Cars · Desklib & 1/60 & \stackcell{180/180\\{}[97.9, 100.0]} & \stackcell{180/180\\{}[97.9, 100.0]} & \stackcell{+0.0\\{}[+0.0, +0.0]} \\
+\addlinespace[3pt]
+Venus · Fast & 2/60 & \stackcell{177/180\\{}[95.2, 99.4]} & \stackcell{175/180\\{}[93.7, 98.8]} & \stackcell{−1.1\\{}[−4.4, +2.2]} \\
+Venus · HC3 & 11/60 & \stackcell{100/180\\{}[48.3, 62.6]} & \stackcell{95/180\\{}[45.5, 59.9]} & \stackcell{−2.8\\{}[−12.2, +6.7]} \\
+Venus · RADAR & 10/60 & \stackcell{180/180\\{}[97.9, 100.0]} & \stackcell{169/180\\{}[89.4, 96.6]} & \stackcell{−6.1\\{}[−10.0, −2.8]} \\
+Venus · Desklib & 6/60 & \stackcell{180/180\\{}[97.9, 100.0]} & \stackcell{180/180\\{}[97.9, 100.0]} & \stackcell{+0.0\\{}[+0.0, +0.0]} \\
+\bottomrule
+\end{tabularx}
+\end{table}

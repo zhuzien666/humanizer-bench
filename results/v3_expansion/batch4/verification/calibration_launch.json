@@ -1,0 +1,47 @@
+{
+  "kind": "launch_fixed_four_detector_development_calibration",
+  "utc_timestamp": "2026-11-22T18:56:48.667044+00:00",
+  "git_commit": "c15176d3074835c3fa8bc53f18108fe2d6ff672f",
+  "dataset": "ASAP2 publisher train, fixed revision 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "split": "preflight; no new test scores",
+  "seed": 0,
+  "threshold": null,
+  "library_versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "datasets": "5.1.0",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "worker": {
+    "path": "results/v3_expansion/batch4/scripts/score_development_v5.py",
+    "sha256": "205a617355ebc18db4cefff03a28ed0c26e2b49183b0d21bb74f04bc85e6858b"
+  },
+  "detector_order": [
+    "fast",
+    "hc3",
+    "radar",
+    "desklib"
+  ],
+  "development_input": {
+    "path": "results/v3_expansion/batch4/dev_humans60.jsonl",
+    "sha256": "a0a8d040024057d59982379f7dd85af857b84c22f733b81ae40c2e06d57f7ca2"
+  },
+  "distinct_document_scores": 240,
+  "test_document_scores_authorized": 0,
+  "smoke_scores_reused": 6,
+  "registrations": [
+    {
+      "path": "results/v3_expansion/registrations/v3_batch4_development_registration.json",
+      "sha256": "24e6f5c4a51a62dbd259cc24318e102afc1876622aa8cf5b69ab148eaa351939"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch4_development_metadata_amendment.json",
+      "sha256": "018c367a6b9a1c35824e9798daf463cd017d85d843184fc423ccb133ca212765"
+    },
+    {
+      "path": "results/v3_expansion/registrations/v3_batch4_development_v5_api_amendment.json",
+      "sha256": "496ee1f6679e37e5144f61e9e21f35a52a838e6c59a72a41903e794765070c8b"
+    }
+  ]
+}

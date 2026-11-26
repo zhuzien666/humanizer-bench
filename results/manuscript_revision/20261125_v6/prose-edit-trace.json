@@ -1,0 +1,428 @@
+[
+  {
+    "file": "sections/00_frontmatter.tex",
+    "old": "archives full-document chunk spans and scores alongside an explicit operational abstention state (0.5), and supports",
+    "new": "archives full-document chunk spans and scores, and supports",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/00_frontmatter.tex",
+    "old": "(Llama-3.1-8B; median token dissimilarity 0.5900, zero empty rewrites)",
+    "new": "(Llama-3.1-8B, median token dissimilarity 0.5900, zero empty rewrites)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/00_frontmatter.tex",
+    "old": "70.0\\%---while Desklib",
+    "new": "70.0\\%. Desklib",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/10_introduction.tex",
+    "old": "Such findings underscore why error rates must be broken down by population and condition---and why no detector score should be treated as standalone proof of academic misconduct.",
+    "new": "These findings call for reporting error rates by population and condition. A detector score alone is insufficient evidence of academic misconduct.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/10_introduction.tex",
+    "old": "The central evaluation question is therefore not which detector tops a single leaderboard, but how a specific detector---at a fixed operating point---behaves on an identified text population under a well-defined intervention.",
+    "new": "We therefore evaluate how a detector behaves at a fixed operating point on a specified text population under a defined intervention.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/10_introduction.tex",
+    "old": "full-document chunk records, explicit operational abstentions, and hash-verified offline replay",
+    "new": "full-document chunk records and hash-verified offline replay",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/10_introduction.tex",
+    "old": "chunk-level score preservation, explicit abstention handling, and paired uncertainty estimation",
+    "new": "chunk-level score preservation and paired uncertainty estimation",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/10_introduction.tex",
+    "old": "distorts conclusions---down to single-token formatting sensitivity.",
+    "new": "distorts conclusions, including through sensitivity to a single formatting token.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/10_introduction.tex",
+    "old": "contents; the companion",
+    "new": "contents. The companion",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/20_related_software.tex",
+    "old": "its evaluator accepts detector instances, attack datasets, fixed thresholds, and bootstrap settings; computes conditional attack success; implements separate quality metrics; and exports per-item predictions with short text previews alongside external datasets.",
+    "new": "its evaluator accepts detector instances, attack datasets, fixed thresholds, and bootstrap settings. It computes conditional attack success and separate quality metrics, and exports per-item predictions with short text previews alongside external datasets.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/20_related_software.tex",
+    "old": "the six concrete auditability contracts",
+    "new": "the five concrete auditability contracts",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "Neutral chunks remain in the mean. If opposing non-neutral chunks average to exactly 0.5, the wrapper stores the raw mean and nudges the decision score by one representable floating-point step toward zero so genuine cancellation is never confused with absence of evidence.\n\nOur adapters implement explicit missing-signal handling: Fast returns 0.5 for insufficient input or an undefined discrepancy statistic; the classifier wrappers return it for blank input. This reserved value is our implementation convention, not a built-in uncertainty judgment shared by the released detectors. The companion study analysis uses\n\\begin{equation}\\label{eq:decision}\n\\widehat{y}(x)=\\mathbf{1}\\{S(x)\\ne 0.5\\}\\,\\mathbf{1}\\{S(x)>\\tau\\},\n\\end{equation}\nwhere \\(\\tau\\) selects the decision operating point. A valid score exactly equal to \\(\\tau\\) receives the negative tie-break, not an abstention label. The 0.5 comparison uses exact equality on unrounded stored scores, with no tolerance band. The minimal core API uses only \\(S(x)>\\tau\\), matching the companion rule at its default \\(\\tau=0.5\\).\n\nThe held-out archive contains 78 neutral scores among 7,547 chunk scores, all retained in the weighted means, but no neutral document scores among 4,800. Thus the sentinel exclusion changes no held-out document decision, and all FPR, recall, and accuracy denominators retain every document \\evidence{E13}.\n\n",
+    "new": "Document decisions use the frozen thresholds described below, with equality assigned to the negative side of the boundary. All chunk scores remain in the character-weighted mean. The archived adapters also specify fallback scores for fragments that could not be scored. Appendix~\\ref{app:historical-input} identifies the historical implementation and its relationship to the current input-validation interface.\n\n",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "The evaluation core decouples four minimal interfaces: a repeatable Dataset yielding text, binary label, and source ID; an Attack mapping a string to a transformed string; a Detector returning a finite machine-oriented score in [0, 1]; and metric functions summarizing labels, scores, and decisions. Under our laundering threat model, transformations apply exclusively to machine-labeled texts; human reference essays pass through untouched so the human denominator stays strictly invariant across attack conditions.",
+    "new": "The evaluation core defines four interfaces. A repeatable Dataset provides text, binary labels, and source IDs, while an Attack transforms a string. A Detector returns a finite machine-oriented score in [0, 1], and metric functions summarize labels, scores, and decisions. Transformations modify only machine-labeled texts under our laundering threat model. Human reference essays remain unchanged, keeping the human denominator fixed across attack conditions.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "Companion runners write append-only checkpoints so interrupted jobs remain visibly partial rather than being silently repaired or overwritten---operationalizing reproducibility and dataset-documentation standards directly in code \\citep{pineau2021reproducibility,gebru2021datasheets}.",
+    "new": "Companion runners write append-only checkpoints that preserve the partial state of interrupted jobs. These records implement reproducibility and dataset-documentation principles within the evaluation workflow \\citep{pineau2021reproducibility,gebru2021datasheets}.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "enter the Dataset interface; AI transformations",
+    "new": "enter the Dataset interface. AI transformations",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "underlying scores, and neutral-character fractions.",
+    "new": "underlying scores, and adapter diagnostic fields.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "development sample only; held-out",
+    "new": "development sample only. Held-out",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "Every binary rate---human FPR, AI recall, and abstention---is reported with its exact numerator, denominator,",
+    "new": "Human FPR and AI recall are reported with their exact numerators, denominators,",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "denominators, and Wilson 95\\% confidence interval",
+    "new": "denominators, and Wilson 95\\% confidence intervals",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "fixed; reported intervals",
+    "new": "fixed. Reported intervals",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "we track full 2 × 2 transition matrices---counting",
+    "new": "we track full 2 × 2 transition matrices and count",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "the Python standard library; optional model dependencies",
+    "new": "the Python standard library. Optional model dependencies",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/30_architecture.tex",
+    "old": "against archived references---failing loudly on any tamper or hash mismatch",
+    "new": "against archived references. Any tampering or hash mismatch causes an explicit verification failure",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "(task IN3, held-out test 2; source prose visually verified from scanned pages prior to freezing)",
+    "new": "(task IN3, held-out test 2, with source prose visually verified from scanned pages before freezing)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "model families---Qwen3-8B",
+    "new": "model families, Qwen3-8B",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "\\citep{gemmateam2024gemma2}---run locally",
+    "new": "\\citep{gemmateam2024gemma2}, run locally",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "output tokens; exact revisions and seed ranges in Appendix",
+    "new": "output tokens, with exact revisions and seed ranges in Appendix",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "(token 107); we froze",
+    "new": "(token 107). We froze",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "\\citep{hans2024binoculars}; because",
+    "new": "\\citep{hans2024binoculars}. Because",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "None was unchanged or format-only; median token dissimilarity",
+    "new": "None was unchanged or format-only. Median token dissimilarity",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "[0.8, 1.2]; all 76 remaining cases expanded slightly past 1.2 rather than failing to edit).",
+    "new": "[0.8, 1.2]). All 76 remaining cases expanded slightly past 1.2 rather than failing to edit.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "another---even within the same grade level and corpus.",
+    "new": "another, even within the same grade level and corpus.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "(Cars and Venus; n = 60 humans per split)",
+    "new": "(Cars and Venus, n = 60 humans per split)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "Whole-document abstention is 0/60 throughout; full counts appear",
+    "new": "Full counts appear",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "under Default and Strict; Figure",
+    "new": "under Default and Strict. Figure",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "\\textbf{RADAR's robustness collapses once human FPR is controlled.}",
+    "new": "\\textbf{RADAR recall falls at development-calibrated thresholds.}",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "(87.2\\% recall on Cars; 100.0\\% on Venus)",
+    "new": "(87.2\\% recall on Cars and 100.0\\% on Venus)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "after v2b rewriting---a paired drop of",
+    "new": "after v2b rewriting, a paired drop of",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "0.1936 on Venus; recall",
+    "new": "0.1936 on Venus, with recall",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "0.9521---while minor-drift pairs scored slightly higher (0.9688) than preserved ones (0.9665).",
+    "new": "0.9521. Minor-drift pairs scored slightly higher (0.9688) than preserved ones (0.9665).",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "absent from the source essay; Case 016",
+    "new": "absent from the source essay. Case 016",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "low-emission-zone policies; and Case 019",
+    "new": "low-emission-zone policies, and Case 019",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/40_empirical_study.tex",
+    "old": "semantic drift---including half of the RADAR evasions in this sample---reduced detection rates",
+    "new": "semantic drift, including half of the RADAR evasions in this sample, reduced detection rates",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/50_diagnostics.tex",
+    "old": "(0/30 human FPR, 0/60 abstention)",
+    "new": "(0/30 human FPR)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/50_diagnostics.tex",
+    "old": "Reporting AUROC alone implies flawless detection; reporting fixed-threshold recall alone implies complete failure.",
+    "new": "AUROC alone suggests flawless detection, whereas fixed-threshold recall suggests nearly complete failure.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/50_diagnostics.tex",
+    "old": "53.3\\%)---a +28.3 pp gap",
+    "new": "53.3\\%), a +28.3 pp gap",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/50_diagnostics.tex",
+    "old": "(0.11\\% dissimilarity; essay body untouched)",
+    "new": "(0.11\\% dissimilarity, with the essay body untouched)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/60_verification.tex",
+    "old": "The repository maintains 423 passing core tests alongside 34 expansion contract checks",
+    "new": "The archived study snapshot passed 423 core tests alongside 34 expansion contract checks",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/60_verification.tex",
+    "old": "decisions, abstentions, chunk boundaries, and neutral-character fractions",
+    "new": "decisions and chunk boundaries",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/70_limitations.tex",
+    "old": "quantization/chunking settings; they do not establish",
+    "new": "quantization/chunking settings. They do not establish",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/70_limitations.tex",
+    "old": "Our 20-case meaning and fluency audit was completed by one blinded author; while sufficient to demonstrate that high MiniLM cosine and fluency coexist with severe semantic drift, it does not provide inter-rater agreement or a population-level fidelity rate for v2b.",
+    "new": "One blinded author completed the 20-case meaning and fluency audit. The ratings show that high MiniLM cosine and fluency can coexist with severe semantic drift. Inter-rater agreement was not measured, and the sample does not estimate a population-level fidelity rate for v2b.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/70_limitations.tex",
+    "old": "The minimal core API provides the embeddable evaluation loop, while companion scripts enforce frozen generation, calibrated sentinel exclusion, and hash-linked quality joins. A numeric 0.5 sentinel is an implementation convention, not a validated uncertainty measure: a native classifier output exactly at 0.5 must be distinguished from missing-signal handling using adapter metadata. No such document-level tie occurred in the held-out archive.",
+    "new": "The minimal core API provides the embeddable evaluation loop. Companion scripts manage frozen generation, development-only calibration, and hash-linked quality joins. The paper reports results from those archived scripts.",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/80_conclusion.tex",
+    "old": "chunk-level evidence, explicit abstentions, and zero-inference replay",
+    "new": "chunk-level evidence and zero-inference replay",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/80_conclusion.tex",
+    "old": "every summary---and every counterexample---to be inspected",
+    "new": "every summary and counterexample to be inspected",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/80_conclusion.tex",
+    "old": "No AI system is listed as an author; human authors",
+    "new": "No AI system is listed as an author. Human authors",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/90_appendix.tex",
+    "old": "per generator); Strict",
+    "new": "per generator). Strict",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/90_appendix.tex",
+    "old": "both generator panels; HC3",
+    "new": "both generator panels. HC3",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/90_appendix.tex",
+    "old": "(top: 30 per class; bottom: 60 per class)",
+    "new": "(30 per class in the top row and 60 per class in the bottom row)",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/90_appendix.tex",
+    "old": "historical nested analyses; E6",
+    "new": "historical nested analyses. E6",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/90_appendix.tex",
+    "old": "recounts, and replay; E12",
+    "new": "recounts, and replay. E12",
+    "occurrences": 1
+  },
+  {
+    "file": "sections/90_appendix.tex",
+    "old": "and model configurations; and E18",
+    "new": "and model configurations. E18",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_1.tex",
+    "old": "E-labels refer to archived project evidence (Appendix~\\ref{app:A.5}); sources:",
+    "new": "E-labels refer to archived project evidence (Appendix~\\ref{app:A.5}). Sources:",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_1.tex",
+    "old": "Adapter-level abstention (0.5) in denominators & Inflating accuracy by dropping unscorable texts & Adapter sentinel + companion decision rule & Explicit sentinel counts in every denominator (E9, E13) \\\\",
+    "new": "",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_2.tex",
+    "old": "Human FP is out of 60; AI TP",
+    "new": "Human FP is out of 60. AI TP",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_2.tex",
+    "old": " Abstention is 0/240 in every row (E13).",
+    "new": " Source: E13.",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_A1.tex",
+    "old": "interval; Dev FP",
+    "new": "interval. Dev FP",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_A1.tex",
+    "old": " Human abstention is 0/60 throughout (E13).",
+    "new": " Source: E13.",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_A2.tex",
+    "old": "(n = 60 per generator; abstention 0/120)",
+    "new": "(n = 60 per generator)",
+    "occurrences": 1
+  },
+  {
+    "file": "tables/table_A3.tex",
+    "old": "(n = 60 per generator; abstention 0/120)",
+    "new": "(n = 60 per generator)",
+    "occurrences": 1
+  },
+  {
+    "file": "main.tex",
+    "old": "Preprint manuscript (v5)",
+    "new": "Preprint manuscript (v6)",
+    "occurrences": 1
+  },
+  {
+    "file": "main.tex",
+    "old": "Human--AI",
+    "new": "Human-AI",
+    "occurrences": 1
+  }
+]

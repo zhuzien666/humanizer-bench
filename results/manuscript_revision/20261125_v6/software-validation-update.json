@@ -1,0 +1,50 @@
+{
+  "kind": "input_validation_software_update_not_study_rerun",
+  "new_interface": [
+    "ValidatedDetector",
+    "score_checked",
+    "UnscorableInputError"
+  ],
+  "frozen_score_entry_points_retained": true,
+  "unit_tests_before": "19 failed",
+  "full_suite_after": "444 passed in 37.65s",
+  "new_model_study_inference": false,
+  "source_files": [
+    {
+      "path": "humanizer_bench/detectors/base.py",
+      "sha256": "62ea433d603a602cf62a6a2e880a8492ae9e749e1a2cec5f4363ee1c7b9dc1ca"
+    },
+    {
+      "path": "humanizer_bench/detectors/validated.py",
+      "sha256": "6a2e037c51ff3464884eb2a3519aba9b5e8d5b49ee9c17d219bbfbe67eb1b25a"
+    },
+    {
+      "path": "humanizer_bench/detectors/fulltext.py",
+      "sha256": "bbfd0ee681f35b141babaae680728284b651d72d89a1c59bb2a73ef62d7222c1"
+    },
+    {
+      "path": "humanizer_bench/detectors/heuristic.py",
+      "sha256": "08039c8267d4a30db69bcf74d222f547651fef7c934f8563ee5ed4e99a0cb537"
+    },
+    {
+      "path": "humanizer_bench/detectors/perplexity.py",
+      "sha256": "b1ac8f1e53dff9547d3e917532d0fc309bc593d595a321f732a3311a8c088b03"
+    },
+    {
+      "path": "humanizer_bench/detectors/__init__.py",
+      "sha256": "19573c5d9e3c0156de525c928c05f5fd4099872c7bdd5bfe8e957ca6ce4262e8"
+    },
+    {
+      "path": "humanizer_bench/runner.py",
+      "sha256": "1be8a1dfff2b2f82bccf1e937395691af6678f7e230f6bc15bbbd1d67495b415"
+    },
+    {
+      "path": "tests/test_input_validation.py",
+      "sha256": "3d7dcfe37655ee08810cbe19ee33c45a1a4935f811e7c48093ad2e7aa5456a77"
+    },
+    {
+      "path": "docs/input_validation.md",
+      "sha256": "affe9ed3fbdb921e64990350efee82f3693c37347cd1a3404564d2914e1b0606"
+    }
+  ]
+}

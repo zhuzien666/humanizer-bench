@@ -1,0 +1,17 @@
+{
+ "svg": "paper/figure_candidates/20261123_round1/fig1_C/fig.svg",
+ "spec": "paper/figure_candidates/20261123_round1/fig1_C/spec.json",
+ "width": 504.0,
+ "height": 376.0,
+ "errors": 0,
+ "warnings": 1,
+ "findings": [
+  {
+   "severity": "warn",
+   "code": "canvas.height",
+   "message": "height 376 pt exceeds the double-column p95 height 313 pt; consider a wider, flatter layout",
+   "elements": [],
+   "bbox": null
+  }
+ ]
+}

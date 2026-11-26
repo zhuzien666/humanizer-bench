@@ -1,0 +1,1221 @@
+{
+  "paragraphs": [
+    {
+      "index": 0,
+      "text": "humanizer-bench: Auditable Evaluation of Human–AI Text Detection"
+    },
+    {
+      "index": 1,
+      "text": "A Contract-Driven Evaluation Framework and Cross-Prompt Empirical Study"
+    },
+    {
+      "index": 2,
+      "text": "[Author Names Pending Confirmation] | November 2026 | Preprint Manuscript (v4) | DOI: Pending Zenodo Reservation"
+    },
+    {
+      "index": 3,
+      "text": "Abstract"
+    },
+    {
+      "index": 4,
+      "text": "Evaluating an AI-text detector requires more than comparing aggregate accuracy or AUROC. In practice, a detector's usefulness hinges on how often it falsely accuses human writers, whether its decision threshold holds up on new writing prompts, how it handles long documents, and whether apparent robustness to rewriting reflects genuine resilience or weak, meaning-distorting edits. We present humanizer-bench, a lightweight, standard-library Python evaluation library and companion archival workflow designed around explicit auditability contracts. The framework freezes generation outputs, shares byte-identical transformations across detectors, archives full-document chunk spans and scores alongside an explicit operational abstention state (0.5), and supports hash-verified offline reanalysis without repeating model inference."
+    },
+    {
+      "index": 5,
+      "text": "We apply this workflow to source-based 10th-grade English essays from ASAP 2.0, separating one development prompt (Electoral College, 60 human essays) for empirical threshold selection from two held-out test prompts (Car-Free Cities and Exploring Venus). Across three open-weight generator families (Qwen3-8B, Mistral-7B, Gemma-2-9B) and four full-document adapted detectors (a Fast-DetectGPT surrogate, HC3 RoBERTa, RADAR, and Desklib), the study yields 4,800 document scores over 1,200 unique text instances under clean text, structural sentence merging, and strong cross-family paragraph rewriting (Llama-3.1-8B; median token dissimilarity 0.5900, zero empty rewrites). Three findings highlight why auditable evaluation matters. First, thresholds calibrated to a 5% empirical false-positive rate (FPR) on development essays drift substantially across same-grade prompts, reaching 18.3% for HC3 and 16.7% for RADAR on Exploring Venus. Second, once human FPR is controlled at this operating point, strong paragraph rewriting cuts RADAR's recall on Car-Free Cities from 64.4% to 25.0% (−39.4 pp), whereas HC3's recall on Gemma outputs jumps in the opposite direction from 3.3% to 70.0%—while Desklib maintains 100% recall across all conditions (1.7% and 10.0% human FPR). Third, in a 20-case blinded author audit, only 7/20 rewrites preserved original meaning (8/20 minor drift, 5/20 major drift), yet major-drift passages still achieved a median MiniLM cosine similarity of 0.9521 and median fluency of 4/5. Finally, nested offline diagnostics demonstrate how relaxing operating-point, truncation, aggregation, or edit-intensity contracts produces misleading claims of robustness."
+    },
+    {
+      "index": 6,
+      "text": "Keywords: AI-text detection, auditable evaluation, research software, false-positive rate, threshold transport, rewriting robustness, reproducibility."
+    },
+    {
+      "index": 7,
+      "text": "1. Introduction"
+    },
+    {
+      "index": 8,
+      "text": "AI-text detection aims to determine whether a passage carries statistical evidence of machine generation. Early work visualized token-level generation artifacts to aid human inspection, and follow-up studies demonstrated that decoding strategies and excerpt length substantially shape what both humans and automated classifiers detect [1, 2]. Modern detectors span supervised classifiers trained on human–model comparison corpora, probability-based zero-shot estimators, and models adversarially trained to resist paraphrasing [3–7]. Because these methods rely on different training distributions, model-access assumptions, and textual signals, a detector score is meaningful only within a clearly specified experimental context."
+    },
+    {
+      "index": 9,
+      "text": "The practical stakes are asymmetric and consequential. Missing machine-generated text undermines screening integrity, whereas a false positive can wrongly accuse a human writer. Prior audits documented elevated false-positive rates on non-native English essays among historical commercial tools [8] and highlighted error asymmetries under translation and obfuscation in educational settings [9]. Such findings underscore why error rates must be broken down by population and condition—and why no detector score should be treated as standalone proof of academic misconduct."
+    },
+    {
+      "index": 10,
+      "text": "1.1 Five validity traps in aggregate detector benchmarks"
+    },
+    {
+      "index": 11,
+      "text": "Comprehensive benchmarks such as MGTBench, RAID, MAGE, and MULTITuDE have established that detection performance varies sharply across generators, domains, languages, and adversarial settings [10–13]. In particular, RAID and MAGE show that detectors degrade under shifted decoding settings or unseen text sources [11, 12]. The central evaluation question is therefore not which detector tops a single leaderboard, but how a specific detector—at a fixed operating point—behaves on an identified text population under a well-defined intervention."
+    },
+    {
+      "index": 12,
+      "text": "Rewriting makes this sensitivity especially acute. Paraphrasing systems such as DIPPER can evade multiple detectors even under low-FPR constraints, though retrieval-based defenses can recover signal [14], and recursive paraphrasing narrows the gap between human and machine distributions [15]. Crucially, editing is not a monolithic operation: Beemo demonstrates that expert human edits and LLM edits affect detectors in distinct ways [16]. Evaluating robustness therefore requires archiving the exact rewritten text, its editing procedure, and its quality, rather than treating a prompt like \"humanize this passage\" as a reproducible condition."
+    },
+    {
+      "index": 13,
+      "text": "Across existing studies, five recurring evaluation pitfalls motivate a stricter archival workflow:"
+    },
+    {
+      "index": 14,
+      "text": "Conflating ranking with thresholded decisions. AUROC summarizes score ordering across all cutoffs, whereas recall and human FPR measure concrete decisions at a frozen threshold [17]. A detector can rank every machine text above every human text yet miss almost all machine texts under a mismatched threshold. Moreover, distribution shift is well known to degrade predictive uncertainty in general classification [18], making empirical cross-prompt verification of transported thresholds essential."
+    },
+    {
+      "index": 15,
+      "text": "Silent input truncation and unstated chunk aggregation. Excerpt length strongly affects detection [2], yet long-document scores also depend on tokenizer budgets, truncation points, and how chunk scores are combined. Silently changing truncation or aggregation alters the detector being evaluated, just as regenerating stochastic model outputs across runs alters the test set itself."
+    },
+    {
+      "index": 16,
+      "text": "Masking bidirectional flips behind net changes. Reporting only the net change in accuracy or recall conceals cases where previously detected AI texts become misses while previously missed texts become detectable."
+    },
+    {
+      "index": 17,
+      "text": "Mistaking weak or format-only edits for detector robustness. Without auditing edit intensity, a rewrite that alters only whitespace or Markdown formatting can create the illusion that a detector resisted paraphrasing."
+    },
+    {
+      "index": 18,
+      "text": "Treating automatic similarity as proof of meaning preservation. Paraphrase-evaluation studies show that standard automatic metrics often diverge from human judgments [19], and summarization research similarly demonstrates that fluent outputs frequently violate factual consistency [20]. Editing intensity, embedding similarity, fluency, and factual preservation must therefore be tracked separately."
+    },
+    {
+      "index": 19,
+      "text": "1.2 Software contracts and empirical scope"
+    },
+    {
+      "index": 20,
+      "text": "We introduce humanizer-bench, a standard-library Python evaluation core paired with an archival workflow designed to make these experimental choices transparent and auditable. Building on established multi-method benchmarks [10, 11] and broader reproducibility and dataset-documentation principles [21, 22], the software enforces a direct link between frozen inputs, byte-identical shared transformations, full-document chunk records, explicit operational abstentions, and hash-verified offline replay."
+    },
+    {
+      "index": 21,
+      "text": "Throughout this paper, we separate software contracts from empirical findings. The software layer guarantees input identity, document coverage, decision conventions, failure retention, and replayability across four independently replaceable research objects: human corpus, text generator, detector, and transformation. The empirical layer measures how specific detectors behave under those contracts on real essays, without claiming that heterogeneous detector scores are calibrated probabilities or that matching prompts eliminates every stylistic confounder."
+    },
+    {
+      "index": 22,
+      "text": "1.3 Contributions"
+    },
+    {
+      "index": 23,
+      "text": "Our work makes three contributions:"
+    },
+    {
+      "index": 24,
+      "text": "A contract-driven, auditable evaluation core. We provide a zero-dependency Python library and companion archival pipeline that enforce frozen inputs, byte-identical shared transformations, chunk-level score preservation, explicit abstention handling, and paired uncertainty estimation."
+    },
+    {
+      "index": 25,
+      "text": "A cross-prompt empirical study with blinded quality auditing. Using source-based 10th-grade essays across three prompts, three generator families, and four detectors (4,800 full-text scores), we quantify cross-prompt FPR drift, expose how controlling human FPR alters strong-rewrite robustness across detector families, and pair automated quality proxies with a 20-case blinded author audit."
+    },
+    {
+      "index": 26,
+      "text": "Offline diagnostic counterexamples. Using nested archived records without running new model inference, we show concretely how relaxing operating-point, truncation, aggregation, or edit-intensity contracts distorts conclusions—down to single-token formatting sensitivity."
+    },
+    {
+      "index": 27,
+      "text": "The remainder of the paper presents related software (Section 2) and the humanizer-bench architecture (Section 3), reports our flagship cross-prompt study (Section 4), examines diagnostic counterexamples from nested archives (Section 5), and concludes with verification, limitations, and availability (Sections 6–8)."
+    },
+    {
+      "index": 28,
+      "text": "2. Related Software and Auditability Contracts"
+    },
+    {
+      "index": 29,
+      "text": "Several mature frameworks already support multi-detector evaluation. MGTBench offers a unified benchmark spanning statistical and learned detectors alongside perturbation attacks [10]. RAID provides a large shared corpus and standardized evaluation resources across generators, decoding strategies, and adversarial conditions [11], while MAGE and MULTITuDE broaden empirical coverage to open-domain and multilingual text [12, 13]. Modular interfaces, robustness suites, and prediction exports are well-established capabilities in this literature."
+    },
+    {
+      "index": 30,
+      "text": "Among open-source toolkits, MGT-Eval [23] is a particularly close point of comparison. Inspecting its fixed source revision (91cd8d4) confirms substantial functional overlap: its evaluator accepts detector instances, attack datasets, fixed thresholds, and bootstrap settings; computes conditional attack success; implements separate quality metrics; and exports per-item predictions with short text previews alongside external datasets. Running its inspected standard-library basic-metrics helper on shared synthetic fixtures matched our integer confusion counts, accuracy, and FPR exactly, differing by a single floating-point ULP (1.11 × 10−16) on clean F1 due to algebraically equivalent formulas [E7]."
+    },
+    {
+      "index": 31,
+      "text": "Because our inspection of MGTBench and RAID relied on published papers and fixed repository documentation rather than full source audits, we avoid feature-checklist rankings across platforms. Instead, Table 1 summarizes the six concrete auditability contracts implemented and verified end-to-end inside humanizer-bench, mapping each contract to the evaluation failure it prevents and the archived evidence that verifies it."
+    },
+    {
+      "index": 32,
+      "text": "Table 1. Core auditability contracts enforced in humanizer-bench and the evaluation failures they prevent. Sources: E3, E6–E10, E12–E15."
+    },
+    {
+      "index": 33,
+      "text": ""
+    },
+    {
+      "index": 34,
+      "text": "3. Software Architecture and Evidence Workflow"
+    },
+    {
+      "index": 35,
+      "text": "3.1 Four interfaces and frozen shared inputs"
+    },
+    {
+      "index": 36,
+      "text": "The evaluation core decouples four minimal interfaces: a repeatable Dataset yielding text, binary label, and source ID; an Attack mapping a string to a transformed string; a Detector returning a finite machine-oriented score in [0, 1]; and metric functions summarizing labels, scores, and decisions. Under our laundering threat model, transformations apply exclusively to machine-labeled texts; human reference essays pass through untouched so the human denominator stays strictly invariant across attack conditions."
+    },
+    {
+      "index": 37,
+      "text": "Figure 1 illustrates how frozen preparation feeds into the scoring core and downstream offline replay. Generation is deliberately separated from scoring: each task archive records the writing prompt, reading materials, provider request, decoding parameters, actual output, and SHA-256 digests. Changing a detector never regenerates the corpus. Within each matrix run, every transformation executes once per AI essay, and all detectors score the exact same transformed bytes. Companion runners write append-only checkpoints so interrupted jobs remain visibly partial rather than being silently repaired or overwritten—operationalizing reproducibility and dataset-documentation standards directly in code [21, 22]."
+    },
+    {
+      "index": 38,
+      "text": ""
+    },
+    {
+      "index": 39,
+      "text": "Figure 1. Architecture and evidence flow of humanizer-bench. Frozen task inputs and responses enter the Dataset interface; AI transformations execute once and are shared byte-for-byte across detectors while human and clean AI texts bypass editing. Full-document adapters preserve chunk spans and scores in hash-checked archives, enabling offline replay and separate joins with frozen thresholds and quality records (E3, E9, E12–E14, E18)."
+    },
+    {
+      "index": 40,
+      "text": "3.2 Full-document coverage and operational decisions"
+    },
+    {
+      "index": 41,
+      "text": "Many widely used detectors enforce a 512-token input ceiling. Rather than silently truncating multi-paragraph essays, our adapted detectors partition each document using its native tokenizer into contiguous, non-overlapping character spans fitting within the 512-token budget (special tokens included). Every character is covered, and the archive records exact chunk text, character offsets, token counts, underlying scores, and neutral-character fractions. For chunk lengths l*j* and scores s*j* across m chunks, the full-document score is the character-weighted arithmetic mean:"
+    },
+    {
+      "index": 42,
+      "text": "<i>S</i>(<i>x</i>) = (Σ<sub><i>j</i>=1..<i>m</i></sub> <i>l</i><sub><i>j</i></sub> <i>s</i><sub><i>j</i></sub>) / (Σ<sub><i>j</i>=1..<i>m</i></sub> <i>l</i><sub><i>j</i></sub>)"
+    },
+    {
+      "index": 43,
+      "text": "Neutral chunks remain in the mean. If opposing non-neutral chunks average to exactly 0.5, the wrapper stores the raw mean and nudges the decision score by one representable floating-point step toward zero so genuine cancellation is never confused with absence of evidence."
+    },
+    {
+      "index": 44,
+      "text": "By convention, 0.5 serves as an operational no-evidence sentinel rather than a calibrated probability. In our companion study analysis, a text is flagged as AI if and only if score != 0.5 and score > threshold. This guarantees that abstentions never trigger false accusations even when a calibrated threshold falls below 0.5, while remaining inside every FPR, recall, and accuracy denominator. (The minimal core API uses the strict score > threshold rule, which matches this tie behavior at its default 0.5 operating point.)"
+    },
+    {
+      "index": 45,
+      "text": "To separate threshold selection from testing, we fix two empirical operating points strictly on the 60 development human essays without interpolation or tie-jittering: cal_fpr_strict equals the maximum development human score (S(60), yielding 0/60 exceedances), and cal_fpr05 equals the 57th ascending score (S(57), allowing at most 3/60 = 5.0% exceedances). Full double-precision thresholds are applied unchanged to held-out tasks [E13]."
+    },
+    {
+      "index": 46,
+      "text": "3.3 Paired uncertainty and transition accounting"
+    },
+    {
+      "index": 47,
+      "text": "Every binary rate—human FPR, AI recall, and abstention—is reported with its exact numerator, denominator, and Wilson 95% confidence interval [24], avoiding degenerate zero-width intervals at 0/n or n/n boundaries. AUROC is computed with half credit for ties [17]."
+    },
+    {
+      "index": 48,
+      "text": "For paired clean-versus-rewritten comparisons, we run 4,000 class-stratified percentile bootstrap draws (seed=0), resampling human and AI documents independently within each class while keeping each clean AI essay paired with its transformed counterpart [25]. Shared human references are never double-counted as independent replications across generator views. In pooled summaries, AI rows are resampled across the combined generator pool with thresholds held fixed; reported intervals are pointwise and conditional on the frozen tasks and operating points."
+    },
+    {
+      "index": 49,
+      "text": "Because net shifts obscure opposite-direction flips, we track full 2 × 2 transition matrices—counting Lost (detected → missed) and Recovered (missed → detected) transitions separately:"
+    },
+    {
+      "index": 50,
+      "text": "ΔRecall = (Recovered − Lost) / <i>N</i>AI"
+    },
+    {
+      "index": 51,
+      "text": "Signed empirical changes throughout Section 4 follow after − before (positive values indicate higher recall after rewriting), whereas conditional attack success divides Lost by the number of initially detected AI passages."
+    },
+    {
+      "index": 52,
+      "text": "3.4 Minimal Python API and offline replay"
+    },
+    {
+      "index": 53,
+      "text": "The core library relies strictly on the Python standard library; optional model dependencies load lazily inside individual adapters. The ten-line snippet below illustrates the core entry point on a synthetic dataset without loading neural weights:"
+    },
+    {
+      "index": 54,
+      "text": "from humanizer_bench.runner import run_matrix\nfrom humanizer_bench.datasets.toy import ToyDataset\nfrom humanizer_bench.attacks.sentence_merge import SentenceMergeAttack\nfrom humanizer_bench.detectors.heuristic import HeuristicDetector\n\nresults = run_matrix(\n    detectors=[HeuristicDetector()], attacks=[SentenceMergeAttack()],\n    dataset=ToyDataset(), threshold=0.5, with_ci=True,\n    n_bootstrap=4000, ci_seed=0,\n)\nprint(results[0].as_dict())"
+    },
+    {
+      "index": 55,
+      "text": "Companion scripts layer frozen generation, multi-threshold analysis, and quality joins on top of this core. For inference-free verification, our portable demonstration packages a local wheel with immutable score archives and runs python3 -I -S trial.py, verifying SHA-256 text hashes, reconstructing full-document scores from raw chunks, and comparing all statistics against archived references—failing loudly on any tamper or hash mismatch [E6]."
+    },
+    {
+      "index": 56,
+      "text": "4. Cross-Prompt Empirical Study"
+    },
+    {
+      "index": 57,
+      "text": "4.1 Experimental protocol and corpus design"
+    },
+    {
+      "index": 58,
+      "text": "We evaluate source-based 10th-grade English essays from ASAP 2.0 [26], selecting three text-only tasks free of figure or chart dependencies so language models receive identical reading materials to student writers: Electoral College (task 23337, development), Car-Free Cities (task 23349, held-out test 1), and Exploring Venus (task IN3, held-out test 2; source prose visually verified from scanned pages prior to freezing). All protocols, seeds, model revisions, and thresholds were locked locally before running each corresponding stage [E12–E14]."
+    },
+    {
+      "index": 59,
+      "text": "The development split contains 60 human essays reserved solely for threshold selection. Each held-out prompt contains 60 human references and 60 independently generated essays from each of three open-weight model families—Qwen3-8B [27], Mistral-7B-Instruct-v0.3 [28], and Gemma-2-9B-it [29]—run locally via pinned 4-bit MLX checkpoints (temperature=0.7, top_p=0.9, max 8,192 input / 1,536 output tokens; exact revisions and seed ranges in Appendix A.3). Human selection retains the 30 historical Car-Free Cities essays and extends cohorts deterministically by hash order among eligible essays (nonblank, exact-text deduplicated, and free of publisher PROPER_NAME masks) without filtering on length, writing quality, or detector score. For Gemma-2, a pre-execution smoke check caught a trailing <end_of_turn> marker (token 107); we froze a native chat stop-token rule stripping the control token during final decoding while archiving raw streams, resulting in 300/300 naturally terminated new generations with zero leaked markers [E12]."
+    },
+    {
+      "index": 60,
+      "text": "Across both held-out prompts, the corpus comprises 120 human essays and 360 clean AI essays. Applying two shared transformations to every AI essay adds 720 transformed texts, yielding 1,200 unique frozen inputs and 4,800 full-document scores across four adapted detectors:"
+    },
+    {
+      "index": 61,
+      "text": "Fast: a lightweight one-model Fast-DetectGPT analytic surrogate using distilgpt2 [3] with its frozen criterion cutoff (an adapted test instrument rather than a reproduction of the original paper's larger scoring models)."
+    },
+    {
+      "index": 62,
+      "text": "HC3: the pretrained HC3 RoBERTa classifier [4]."
+    },
+    {
+      "index": 63,
+      "text": "RADAR: the adversarially trained RoBERTa-large paraphrase-robust detector (RADAR-Vicuna-7B) [6]."
+    },
+    {
+      "index": 64,
+      "text": "Desklib: a modern DeBERTa-v3-large mean-pooling classifier (ai-text-detector-v1.01) [30]."
+    },
+    {
+      "index": 65,
+      "text": "We also checked feasibility for dual-model zero-shot Binoculars [7]; because the original Falcon-7B pairing was unsupported in our installed MLX loader and exceeded our 16 GiB unified-memory budget in native bfloat16, we selected Desklib prior to held-out scoring rather than substituting an unverified architecture [E17]."
+    },
+    {
+      "index": 66,
+      "text": "Every clean AI essay underwent two shared transformations [E12]:"
+    },
+    {
+      "index": 67,
+      "text": "Structural control (sentence_merge): deterministically joins adjacent sentence pairs (rate=1.0), replacing terminal punctuation with a comma and lowercasing the following word (median whitespace-token dissimilarity 0.0408)."
+    },
+    {
+      "index": 68,
+      "text": "Strong cross-family rewriting (v2b): invokes a fourth independent model family, Llama-3.1-8B-Instruct [31] (temperature=0.7, top_p=0.9), paragraph-by-paragraph in fresh calls to prevent whole-essay copying. Raw paragraph outputs were concatenated without post-hoc cleanup and all 360 rewrites were retained. None was unchanged or format-only; median token dissimilarity reached 0.5900 (IQR 0.5432–0.6441), with 284/360 (78.9%) meeting the engineering effective-edit rule (dissimilarity ≥ 0.15 and word-count ratio in [0.8, 1.2]; all 76 remaining cases expanded slightly past 1.2 rather than failing to edit)."
+    },
+    {
+      "index": 69,
+      "text": "Automated quality auditing tracked semantic similarity via full-document chunked embeddings from all-MiniLM-L6-v2 [32–34] (median cosine 0.9656) and fluency shifts via full-text perplexity change (ΔPPL = rewritten − original) from an independent reference model, Pythia-160m-deduped [35] (median ΔPPL +3.74)."
+    },
+    {
+      "index": 70,
+      "text": "4.2 Cross-prompt transport of development operating points"
+    },
+    {
+      "index": 71,
+      "text": "Figure 2 and Table A1 demonstrate that empirical FPR control on one writing prompt does not guarantee stable error rates on another—even within the same grade level and corpus. At the default 0.5 cutoff, false-positive rates vary widely across detectors: RADAR flags 17/60 (28.3%) development humans and 18/60 (30.0%) Exploring Venus humans, while Desklib flags 6/60 (10.0%) and 9/60 (15.0%)."
+    },
+    {
+      "index": 72,
+      "text": "Calibrating thresholds strictly on the 60 development humans enforces 0/60 exceedances at Strict and 3/60 (5.0%) at FPR05, yet transporting those exact thresholds to Exploring Venus produces sharp, detector-specific drift. On Venus, HC3's human FPR climbs to 8/60 (13.3%) at Strict and 11/60 (18.3%) at FPR05, while RADAR rises to 7/60 (11.7%) and 10/60 (16.7%). By contrast, Fast (0/60 and 2/60) and Desklib (1/60 and 6/60) transport substantially more reliably across prompts. Because FPR05 reflects a shared development target rather than an equalized test FPR, detector recall at this operating point must always be read alongside its realized test-set human FPR."
+    },
+    {
+      "index": 73,
+      "text": ""
+    },
+    {
+      "index": 74,
+      "text": "Figure 2. Human false-positive rates across the development prompt (Dev, task 23337) and two held-out prompts (Cars and Venus; n = 60 humans per split) under Default (0.5), Strict (0/60 dev), and FPR05 (3/60 dev) thresholds, with Wilson 95% confidence intervals. Whole-document abstention is 0/60 throughout; full counts appear in Table A1 (E13, E18)."
+    },
+    {
+      "index": 75,
+      "text": "4.3 Strong rewriting under frozen operating points"
+    },
+    {
+      "index": 76,
+      "text": "Pairing strong paragraph rewriting (v2b) with controlled operating points exposes contrasting failure and recovery patterns across detector architectures (Table 2, Figures 3 and 4)."
+    },
+    {
+      "index": 77,
+      "text": "RADAR's robustness collapses once human FPR is controlled. At its default 0.5 threshold, RADAR appears strongly resistant to v2b rewriting (87.2% recall on Cars; 100.0% on Venus), but only at the cost of falsely accusing 16.7%–30.0% of human writers. Moving to FPR05 cuts RADAR's Car-Free Cities recall from 116/180 (64.4%) on clean text to 45/180 (25.0%) after v2b rewriting—a paired drop of −39.4 pp (95% CI [−47.2, −31.7], reflecting 76 lost detections against 5 recoveries). Under Strict, Cars v2b recall falls further to 8/180 (4.4%)."
+    },
+    {
+      "index": 78,
+      "text": "HC3 exhibits generator-specific reversal on Gemma. In sharp contrast, HC3's pooled Car-Free Cities recall at FPR05 rises under v2b rewriting from 114/180 (63.3%) to 153/180 (85.0%) (+21.7 pp, 95% CI [+14.4, +28.9]). Disaggregating by generator (Tables A2–A3) explains why: HC3 nearly misses clean Gemma-2 essays altogether (AUROC 0.2636 on Cars and 0.1936 on Venus; recall 2/60 [3.3%] and 0/60 [0.0%]), yet after Llama-3.1 v2b rewriting, Gemma recall surges to 42/60 (70.0%) on Cars and 27/60 (45.0%) on Venus. On Venus, this +45.0 pp gain on Gemma offsets sharp drops on Qwen (−28.3 pp) and Mistral (−25.0 pp), producing a deceptively flat pooled shift of −2.8 pp (40 losses vs. 35 recoveries). Cross-family rewriting can thus make previously missed outputs detectable, though isolating whether this stems from rewriter-family style, phrasing, or formatting requires dedicated ablation."
+    },
+    {
+      "index": 79,
+      "text": "Desklib provides a strong modern baseline. At FPR05, Desklib detects all 180/180 AI essays in both tasks across clean, merged, and v2b conditions (pooled AUROC 0.9998–1.0000), with human FPRs of 1/60 (1.7%) on Cars and 6/60 (10.0%) on Venus. Even at Strict, Desklib maintains 96.7%–100.0% recall with 0/60 and 1/60 human false positives. Fast-fulltext also retains strong v2b recall at FPR05 (91.7% on Cars, 97.2% on Venus) while showing greater sensitivity to structural sentence merging."
+    },
+    {
+      "index": 80,
+      "text": "Table 2. Pooled strong-rewrite (v2b) effects at the development-calibrated FPR05 operating point. Human FP is out of 60; AI TP is out of 180 with Wilson 95% intervals (%). Δpp denotes v2b minus clean recall in percentage points with paired bootstrap 95% intervals (4,000 draws, seed 0). Abstention is 0/240 in every row (E13)."
+    },
+    {
+      "index": 81,
+      "text": ""
+    },
+    {
+      "index": 82,
+      "text": ""
+    },
+    {
+      "index": 83,
+      "text": "Figure 3. AI recall after strong v2b rewriting (n = 180) plotted against held-out human FPR (n = 60) under Default (filled circles) and development-frozen Strict (open squares) thresholds, with marginal Wilson 95% intervals. FPR05 results appear in Table 2 and Table A1 (E13, E18)."
+    },
+    {
+      "index": 84,
+      "text": ""
+    },
+    {
+      "index": 85,
+      "text": "Figure 4. Threshold-independent pooled AUROC across Clean, sentence-merged (Merge), and paragraph-rewritten (v2b) AI essays (60 humans × 180 AI essays per prompt), with class-stratified bootstrap 95% intervals (4,000 draws, seed 0). The vertical axis begins at chance (0.50) (E13, E18)."
+    },
+    {
+      "index": 86,
+      "text": "4.4 Automated quality proxies versus blinded meaning audit"
+    },
+    {
+      "index": 87,
+      "text": "To test whether high embedding similarity and fluency guarantee meaning preservation [19, 20], one author independently rated 20 pre-specified v2b source–rewrite pairs while blinded to generator identity, request seeds, automated quality metrics, and detector scores. Each pair was classified as preserved, minor_drift, or major_drift, alongside a 1–5 fluency rating. Because this is a single-rater audit without inter-rater reliability estimates, we treat it as a descriptive check rather than a population fidelity benchmark [E15]."
+    },
+    {
+      "index": 88,
+      "text": "As Table 3 summarizes, only 7/20 (35.0%) rewrites preserved the original meaning, whereas 8/20 (40.0%) showed minor drift and 5/20 (25.0%) exhibited major drift. Yet median fluency remained 4/5 across every category, and major-drift rewrites still achieved a median MiniLM cosine similarity of 0.9521—while minor-drift pairs scored slightly higher (0.9688) than preserved ones (0.9665). Figure 5 plots absolute HC3 and RADAR score shifts against token dissimilarity and MiniLM cosine colored by meaning label, showing visually that major-drift passages sit squarely in the 0.94–0.96 cosine band and still drive substantial detector score swings."
+    },
+    {
+      "index": 89,
+      "text": "Table 3. Blinded single-rater meaning audit (n = 20 pre-specified v2b pairs) joined with automated quality proxies and detector flips at FPR05 (Lost 1→0 / Recovered 0→1). Source: E15."
+    },
+    {
+      "index": 90,
+      "text": ""
+    },
+    {
+      "index": 91,
+      "text": ""
+    },
+    {
+      "index": 92,
+      "text": "Figure 5. Absolute detector-score change (|score(v2b) − score(clean)|) versus whitespace-token dissimilarity (left) and MiniLM full-text cosine similarity (right) across the 20 audited v2b pairs, colored and shaped by blinded meaning rating (Preserved, Minor drift, Major drift). Rows show HC3 and RADAR on their respective vertical scales (E15, E18)."
+    },
+    {
+      "index": 93,
+      "text": "Case-level notes reveal the concrete distortions missed by vector similarity: Case 017 (cosine 0.9521, fluency 4) fabricated a Copenhagen case study absent from the source essay; Case 016 (cosine 0.9554, fluency 4) invented congestion-pricing and low-emission-zone policies; and Case 019 (cosine 0.9436, fluency 3) hallucinated a reference to the \"evening star\" as a high-altitude balloon flight. Conversely, Case 020 (cosine 0.9683) preserved core arguments but leaked a stray LLM meta-comment (\"There is currently no paragraph for me to rewrite.\") at the start of the passage. Because 13 of 20 audited rewrites showed semantic drift—including half of the RADAR evasions in this sample—reduced detection rates cannot be equated with fidelity-preserving evasion."
+    },
+    {
+      "index": 94,
+      "text": "5. Diagnostic Counterexamples: When Audit Contracts Are Relaxed"
+    },
+    {
+      "index": 95,
+      "text": "To illustrate concretely what goes wrong when standard benchmarks relax individual auditability contracts, we analyze a nested initial cohort on Car-Free Cities (30 human essays and 30 essays each from Qwen3-8B and Mistral-7B, yielding 720 archived scores under Fast and HC3) alongside a full-cohort truncation check from Section 4. Every diagnostic below runs offline on archived chunks and text digests with zero new model inference [E1–E5, E16]."
+    },
+    {
+      "index": 96,
+      "text": "5.1 Perfect ranking paired with threshold failure"
+    },
+    {
+      "index": 97,
+      "text": "On clean HC3–Qwen essays, AUROC reaches a perfect 1.0000: every human reference scores at or below 0.0064, whereas every Qwen essay scores at or above 0.0221. Yet at the fixed 0.5 threshold, HC3 flags only 1/30 (3.3%) AI essays (0/30 human FPR, 0/60 abstention). As Figure A1 shows on a symlog scale, the entire separation gap sits far to the left of 0.5. Reporting AUROC alone implies flawless detection; reporting fixed-threshold recall alone implies complete failure. Only archiving full score distributions alongside frozen thresholds exposes the actual operating-point mismatch [17; E4]."
+    },
+    {
+      "index": 98,
+      "text": "5.2 Truncation loss and aggregation reversals"
+    },
+    {
+      "index": 99,
+      "text": "In the nested cohort, 21/30 human essays (70%), 30/30 Qwen essays (100%), and 21/30 Mistral essays (70%) exceed a 512-token window [E11], meaning first-chunk evaluation routinely discards substantial prose. On the expanded Car-Free Cities Mistral cohort (Figure A2), restricting RADAR to the first 512-token chunk drops v2b recall from 49/60 (81.7%) under character-weighted full-document scoring to 32/60 (53.3%)—a +28.3 pp gap (paired bootstrap 95% CI [16.7, 40.0] pp). While this represents the largest single recall discrepancy across all 72 expanded cells rather than an average effect, it demonstrates how drastically silent truncation can skew reported robustness [E13, E18]."
+    },
+    {
+      "index": 100,
+      "text": "Chunk aggregation rules exert equally dramatic leverage. Reanalyzing the exact same archived HC3–Qwen clean chunk scores at threshold 0.5, switching from character-weighted mean to max_chunk jumps AI recall from 1/30 (3.3%) to 27/30 (90.0%) while holding human FPR at 0/30. Yet applying the identical max_chunk rule to Fast-DetectGPT doubles human false accusations from 4/30 (13.3%) to 8/30 (26.7%) [E16]. Without declaring and archiving chunk-level coverage and aggregation rules, two studies evaluating the same model weights can reach opposite conclusions."
+    },
+    {
+      "index": 101,
+      "text": "5.3 Weak-edit illusions, single-token fragility, and counter-intuitive false positives"
+    },
+    {
+      "index": 102,
+      "text": "Unlike the cross-family v2b rewriter in Section 4, the nested archive evaluated a naive whole-passage greedy rewrite using Qwen3-8B itself. Under that setup, 20/30 Qwen rewrites differed only by stripping literal Markdown ** emphasis or whitespace, leaving Fast's detection unchanged at 30/30 (0.00 pp drop). Without an edit-intensity audit, such null changes are easily misread as strong resistance to paraphrasing [E5, E16]."
+    },
+    {
+      "index": 103,
+      "text": "Item-level word diffs also expose striking surface fragility. In Mistral row 54, deleting the single leading token Title: (0.11% dissimilarity; essay body untouched) collapsed HC3's document score from 0.9917 to 0.1106. Conversely, in row 31, removing the title line alone raised HC3's score from 0.0694 to 0.9952. Retaining exact text spans and chunk boundaries makes such sensitivities immediately inspectable rather than burying them inside aggregate accuracy drops [E16]."
+    },
+    {
+      "index": 104,
+      "text": "Finally, matching prompts narrows genre differences without eliminating surface confounders: median lengths in the nested cohort remain 499 words (human), 547.5 (Qwen), and 459 (Mistral), with sentence-length coefficients of variation of 0.4593, 0.2931, and 0.3626. Yet false accusations do not stem solely from polished, AI-like student prose: human essay ASAP2:5420707 is filled with informal exclamations and conspicuous misspellings (\"black colored Handa... BOOM!! ... out fo style truckand ruine\"), yet Fast flags it at 0.5576 while HC3 scores it 0.0003 [E11, E16]."
+    },
+    {
+      "index": 105,
+      "text": "6. Software Verification and Reproducibility"
+    },
+    {
+      "index": 106,
+      "text": "The repository maintains 423 passing core tests alongside 34 expansion contract checks (17 corpus/rewrite, 9 preflight, and 8 execution checks) [E9, E14]. Before scoring new held-out essays in Section 4, an automated historical parity gate rescored all 150 unique inputs overlapping the nested 30-essay archive under Fast and HC3 (300 unique scores aligned to 480 historical view rows), achieving a maximum absolute score difference of 0.0 with exact agreement on decisions, abstentions, chunk boundaries, and neutral-character fractions [E14]. Figure A3 further confirms directional stability between the nested 30-essay and expanded 60-essay Qwen/Mistral views."
+    },
+    {
+      "index": 107,
+      "text": "An independent offline recount verified all 4,800 flagship document scores, 7,547 chunk records, 504 statistical cells, 672 paired effects, and all 20 blinded rating joins with 0.0 reconstruction discrepancy [E9, E18]. Across the four detector runs, total recorded CPU inference time was 2,316.3 s (including parity-gate checks) [E17]."
+    },
+    {
+      "index": 108,
+      "text": "For portable no-inference replay, an isolated macOS relocation test installs the wheel outside the source tree, blocks model imports and sockets (python3 -I -S), reproduces all 630 historical summary values with 0.0 maximum difference, and rejects tampered inputs [E6]. A separately returned Codex-assisted Linux replay matched 615/630 values bit-for-bit and the remaining 15 Wilson endpoints within 1.11 × 10−16 (tolerance 10−12) [E10]. A multi-platform GitHub Actions workflow is prepared locally but has not yet been executed remotely."
+    },
+    {
+      "index": 109,
+      "text": "7. Limitations and Intended Use"
+    },
+    {
+      "index": 110,
+      "text": "Several boundaries govern how our findings should be interpreted:"
+    },
+    {
+      "index": 111,
+      "text": "Task and population scope. Our empirical study covers three 10th-grade English essay prompts from ASAP 2.0, three 4-bit quantized open-weight generators, and four adapted detectors. Results are conditional on these prompts, populations, and quantization/chunking settings; they do not establish universal detector rankings, cross-language generalization [13], or general non-native writer effects [8]. Because prompt identity changes both the topic and the student subsample, cross-task differences cannot be isolated to prompt wording alone."
+    },
+    {
+      "index": 112,
+      "text": "Statistical and coverage assumptions. Reported Wilson and bootstrap intervals are pointwise, conditional on frozen thresholds and prompts, and unadjusted for multiple comparisons. Full-document chunking guarantees character coverage but does not restore cross-chunk attention context. Potential overlap between ASAP 2.0 passages and model pretraining or detector training data was not exhaustively audited."
+    },
+    {
+      "index": 113,
+      "text": "Single-rater blind audit. Our 20-case meaning and fluency audit was completed by one blinded author; while sufficient to demonstrate that high MiniLM cosine and fluency coexist with severe semantic drift, it does not provide inter-rater agreement or a population-level fidelity rate for v2b."
+    },
+    {
+      "index": 114,
+      "text": "Core vs. companion boundaries. The minimal core API provides the embeddable evaluation loop, while companion scripts enforce frozen generation, calibrated sentinel exclusion, and hash-linked quality joins."
+    },
+    {
+      "index": 115,
+      "text": "Intended use and licensing. humanizer-bench is built for researchers conducting transparent, auditable evaluations of text detectors. Consistent with educational-integrity findings [9], no detector output should serve as standalone evidence to accuse a student of academic misconduct. Third-party assets retain their original terms: the software core is MIT-licensed, ASAP 2.0 declares CC BY 4.0 [26] (with underlying reading passages requiring separate redistribution checks), Desklib declares MIT [30], and RADAR carries a non-commercial restriction inherited from Vicuna [6]."
+    },
+    {
+      "index": 116,
+      "text": "8. Conclusion and Availability"
+    },
+    {
+      "index": 117,
+      "text": "humanizer-bench turns auditable detector evaluation into an executable contract connecting frozen text identities, shared transformations, chunk-level evidence, explicit abstentions, and zero-inference replay. Applied across two held-out essay prompts, three generator families, and four detectors, the framework shows that development-calibrated thresholds can drift substantially across prompts, controlling human FPR exposes steep strong-rewrite degradation in RADAR alongside rewrite-associated recovery on Gemma in HC3, and high embedding similarity readily masks major semantic drift. Preserving complete, hash-linked evidence allows every summary—and every counterexample—to be inspected and reanalyzed without repeating costly model inference."
+    },
+    {
+      "index": 118,
+      "text": "Availability. Companion packages contain the library source, immutable manifests, verification scripts, and portable replay bundle, while excluding third-party model weights and restricted source materials. Final author metadata, manuscript licensing, and a reserved Zenodo DOI will be added upon public deposit."
+    },
+    {
+      "index": 119,
+      "text": "AI assistance and human responsibility. OpenAI Codex and Gemini assisted with software engineering, test automation, literature verification, and manuscript editing under author supervision. Earlier AI-assisted pilot inspections remain clearly distinguished from human judgments. The 20-case blinded meaning and fluency audit in Section 4.4 was completed independently by one human author without access to model identities, automated quality metrics, or detector scores. No AI system is listed as an author; human authors assume full responsibility for all claims and released artifacts."
+    },
+    {
+      "index": 120,
+      "text": "References"
+    },
+    {
+      "index": 121,
+      "text": "[1] Sebastian Gehrmann, Hendrik Strobelt, and Alexander M. Rush. 2019. GLTR: Statistical Detection and Visualization of Generated Text. Proceedings of ACL: System Demonstrations, 111–116. https://doi.org/10.18653/v1/P19-3019"
+    },
+    {
+      "index": 122,
+      "text": "[2] Daphne Ippolito, Daniel Duckworth, Chris Callison-Burch, and Douglas Eck. 2020. Automatic Detection of Generated Text is Easiest when Humans are Fooled. Proceedings of ACL, 1808–1822. https://doi.org/10.18653/v1/2020.acl-main.164"
+    },
+    {
+      "index": 123,
+      "text": "[3] Guangsheng Bao, Yanbin Zhao, Zhiyang Teng, Linyi Yang, and Yue Zhang. 2024. Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature. International Conference on Learning Representations. https://proceedings.iclr.cc/paper_files/paper/2024/hash/6b8c6f846c3575e1d1ad496abea28826-Abstract-Conference.html"
+    },
+    {
+      "index": 124,
+      "text": "[4] Biyang Guo, Xin Zhang, Ziyuan Wang, Minqi Jiang, Jinran Nie, Yuxuan Ding, Jianwei Yue, and Yupeng Wu. 2023. How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection. arXiv preprint arXiv:2301.07597v1. https://arxiv.org/abs/2301.07597v1"
+    },
+    {
+      "index": 125,
+      "text": "[5] Eric Mitchell, Yoonho Lee, Alexander Khazatsky, Christopher D. Manning, and Chelsea Finn. 2023. DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature. Proceedings of ICML, PMLR 202, 24950–24962. https://proceedings.mlr.press/v202/mitchell23a.html"
+    },
+    {
+      "index": 126,
+      "text": "[6] Xiaomeng Hu, Pin-Yu Chen, and Tsung-Yi Ho. 2023. RADAR: Robust AI-Text Detection via Adversarial Learning. Advances in Neural Information Processing Systems 36, 15077–15095. https://doi.org/10.52202/075280-0662"
+    },
+    {
+      "index": 127,
+      "text": "[7] Abhimanyu Hans, Avi Schwarzschild, Valeriia Cherepanova, Hamid Kazemi, Aniruddha Saha, Micah Goldblum, Jonas Geiping, and Tom Goldstein. 2024. Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text. Proceedings of ICML, PMLR 235, 17519–17537. https://proceedings.mlr.press/v235/hans24a.html"
+    },
+    {
+      "index": 128,
+      "text": "[8] Weixin Liang, Mert Yuksekgonul, Yining Mao, Eric Wu, and James Zou. 2023. GPT detectors are biased against non-native English writers. Patterns 4(7), 100779. https://doi.org/10.1016/j.patter.2023.100779"
+    },
+    {
+      "index": 129,
+      "text": "[9] Debora Weber-Wulff, Alla Anohina-Naumeca, Sonja Bjelobaba, Tomáš Foltýnek, Jean Guerrero-Dib, Olumide Popoola, Petr Šigut, and Lorna Waddington. 2023. Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19, 26. https://doi.org/10.1007/s40979-023-00146-z"
+    },
+    {
+      "index": 130,
+      "text": "[10] Xinlei He, Xinyue Shen, Zeyuan Chen, Michael Backes, and Yang Zhang. 2024. MGTBench: Benchmarking Machine-Generated Text Detection. Proceedings of the ACM SIGSAC Conference on Computer and Communications Security, 2251–2265. https://arxiv.org/abs/2303.14822v3"
+    },
+    {
+      "index": 131,
+      "text": "[11] Liam Dugan, Alyssa Hwang, Filip Trhlík, Andrew Zhu, Josh Magnus Ludan, Hainiu Xu, Daphne Ippolito, and Chris Callison-Burch. 2024. RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. Proceedings of ACL, 12463–12492. https://doi.org/10.18653/v1/2024.acl-long.674"
+    },
+    {
+      "index": 132,
+      "text": "[12] Yafu Li, Qintong Li, Leyang Cui, Wei Bi, Zhilin Wang, Longyue Wang, et al. 2024. MAGE: Machine-generated Text Detection in the Wild. Proceedings of ACL, 36–53. https://doi.org/10.18653/v1/2024.acl-long.3"
+    },
+    {
+      "index": 133,
+      "text": "[13] Dominik Macko, Robert Moro, Adaku Uchendu, Jason Lucas, Michiharu Yamashita, Matúš Pikuliak, et al. 2023. MULTITuDE: Large-Scale Multilingual Machine-Generated Text Detection Benchmark. Proceedings of EMNLP, 9960–9987. https://doi.org/10.18653/v1/2023.emnlp-main.616"
+    },
+    {
+      "index": 134,
+      "text": "[14] Kalpesh Krishna, Yixiao Song, Marzena Karpinska, John Wieting, and Mohit Iyyer. 2023. Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense. Advances in Neural Information Processing Systems 36, 27469–27500. https://doi.org/10.52202/075280-1195"
+    },
+    {
+      "index": 135,
+      "text": "[15] Vinu Sankar Sadasivan, Aounon Kumar, Sriram Balasubramanian, Wenxiao Wang, and Soheil Feizi. 2025. Can AI-Generated Text be Reliably Detected? Stress Testing AI Text Detectors Under Various Attacks. Transactions on Machine Learning Research. https://openreview.net/forum?id=00gsAZdF0t"
+    },
+    {
+      "index": 136,
+      "text": "[16] Ekaterina Artemova, Jason S. Lucas, Saranya Venkatraman, Jooyoung Lee, Sergei Tilga, Adaku Uchendu, and Vladislav Mikhailov. 2025. Beemo: Benchmark of Expert-edited Machine-generated Outputs. Proceedings of NAACL-HLT, 6992–7018. https://doi.org/10.18653/v1/2025.naacl-long.357"
+    },
+    {
+      "index": 137,
+      "text": "[17] Tom Fawcett. 2006. An introduction to ROC analysis. Pattern Recognition Letters 27(8), 861–874. https://doi.org/10.1016/j.patrec.2005.10.010"
+    },
+    {
+      "index": 138,
+      "text": "[18] Yaniv Ovadia, Emily Fertig, Jie Ren, Zachary Nado, D. Sculley, Sebastian Nowozin, et al. 2019. Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift. Advances in Neural Information Processing Systems 32. https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html"
+    },
+    {
+      "index": 139,
+      "text": "[19] Lingfeng Shen, Lemao Liu, Haiyun Jiang, and Shuming Shi. 2022. On the Evaluation Metrics for Paraphrase Generation. Proceedings of EMNLP, 3178–3190. https://doi.org/10.18653/v1/2022.emnlp-main.208"
+    },
+    {
+      "index": 140,
+      "text": "[20] Wojciech Kryscinski, Bryan McCann, Caiming Xiong, and Richard Socher. 2020. Evaluating the Factual Consistency of Abstractive Text Summarization. Proceedings of EMNLP, 9332–9346. https://doi.org/10.18653/v1/2020.emnlp-main.750"
+    },
+    {
+      "index": 141,
+      "text": "[21] Joelle Pineau, Philippe Vincent-Lamarre, Koustuv Sinha, Vincent Larivière, Alina Beygelzimer, Florence d'Alché-Buc, Emily Fox, and Hugo Larochelle. 2021. Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program). Journal of Machine Learning Research 22(164), 1–20. https://www.jmlr.org/papers/v22/20-303.html"
+    },
+    {
+      "index": 142,
+      "text": "[22] Timnit Gebru, Jamie Morgenstern, Briana Vecchione, Jennifer Wortman Vaughan, Hanna Wallach, Hal Daumé III, and Kate Crawford. 2021. Datasheets for Datasets. Communications of the ACM 64(12), 86–92. https://doi.org/10.1145/3458723"
+    },
+    {
+      "index": 143,
+      "text": "[23] MGT-Eval contributors. n.d. MGT-Eval. Software repository, revision 91cd8d492b7243a5855cccec37e461bfdc1e9d7e. Accessed 22 November 2026. https://github.com/Liyuuuu111/MGT-Eval/tree/91cd8d492b7243a5855cccec37e461bfdc1e9d7e"
+    },
+    {
+      "index": 144,
+      "text": "[24] Edwin B. Wilson. 1927. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158), 209–212. https://doi.org/10.1080/01621459.1927.10502953"
+    },
+    {
+      "index": 145,
+      "text": "[25] Rotem Dror, Gili Baumer, Segev Shlomov, and Roi Reichart. 2018. The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing. Proceedings of ACL, 1383–1392. https://doi.org/10.18653/v1/P18-1128"
+    },
+    {
+      "index": 146,
+      "text": "[26] Scott A. Crossley, Perpetual Baffour, L. Burleigh, and Jules King. 2025. A large-scale corpus for assessing source-based writing quality: ASAP 2.0. Assessing Writing 65, 100954. https://doi.org/10.1016/j.asw.2025.100954"
+    },
+    {
+      "index": 147,
+      "text": "[27] An Yang, Anfeng Li, Baosong Yang, et al. 2025. Qwen3 Technical Report. arXiv preprint arXiv:2505.09388. https://doi.org/10.48550/arXiv.2505.09388"
+    },
+    {
+      "index": 148,
+      "text": "[28] Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, et al. 2023. Mistral 7B. arXiv preprint arXiv:2310.06825. https://doi.org/10.48550/arXiv.2310.06825"
+    },
+    {
+      "index": 149,
+      "text": "[29] Gemma Team, Morgane Riviere, Shreya Pathak, et al. 2024. Gemma 2: Improving Open Language Models at a Practical Size. arXiv preprint arXiv:2408.00118. https://doi.org/10.48550/arXiv.2408.00118"
+    },
+    {
+      "index": 150,
+      "text": "[30] Desklib. n.d. ai-text-detector-v1.01. Hugging Face model card and checkpoint, rev. 5fdea974cd4287c61674951ec78803aa274e2fb7. Accessed 22 November 2026. https://huggingface.co/desklib/ai-text-detector-v1.01/blob/5fdea974cd4287c61674951ec78803aa274e2fb7/README.md"
+    },
+    {
+      "index": 151,
+      "text": "[31] Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, et al. 2024. The Llama 3 Herd of Models. arXiv preprint arXiv:2407.21783v2. https://arxiv.org/abs/2407.21783v2"
+    },
+    {
+      "index": 152,
+      "text": "[32] Wenhui Wang, Furu Wei, Li Dong, Hangbo Bao, Nan Yang, and Ming Zhou. 2020. MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers. Advances in Neural Information Processing Systems 33, 5776–5788. https://proceedings.neurips.cc/paper_files/paper/2020/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"
+    },
+    {
+      "index": 153,
+      "text": "[33] Nils Reimers and Iryna Gurevych. 2019. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. Proceedings of EMNLP-IJCNLP, 3982–3992. https://doi.org/10.18653/v1/D19-1410"
+    },
+    {
+      "index": 154,
+      "text": "[34] Sentence Transformers contributors. n.d. all-MiniLM-L6-v2. Hugging Face model card and checkpoint, rev. 1110a243fdf4706b3f48f1d95db1a4f5529b4d41. Accessed 22 November 2026. https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md"
+    },
+    {
+      "index": 155,
+      "text": "[35] Stella Biderman, Hailey Schoelkopf, Quentin Gregory Anthony, Herbie Bradley, Kyle O'Brien, Eric Hallahan, et al. 2023. Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling. Proceedings of ICML, PMLR 202, 2397–2430. https://proceedings.mlr.press/v202/biderman23a.html"
+    },
+    {
+      "index": 156,
+      "text": ""
+    },
+    {
+      "index": 157,
+      "text": "Appendix A. Additional Results and Reproducibility Details"
+    },
+    {
+      "index": 158,
+      "text": "A.1 Frozen thresholds and transported human false positives"
+    },
+    {
+      "index": 159,
+      "text": "Table A1. Frozen operating points and transported human false-positive rates. Test entries show FP/60, percentage, and Wilson 95% interval; Dev FP reflects fitted development exceedances. Human abstention is 0/60 throughout (E13)."
+    },
+    {
+      "index": 160,
+      "text": ""
+    },
+    {
+      "index": 161,
+      "text": "A.2 Generator-specific rewrite outcomes"
+    },
+    {
+      "index": 162,
+      "text": "*Table A2. Generator-specific Car-Free Cities AI recall at FPR05 (n = 60 per generator; abstention 0/120).* Source: E13."
+    },
+    {
+      "index": 163,
+      "text": ""
+    },
+    {
+      "index": 164,
+      "text": "*Table A3. Generator-specific Exploring Venus AI recall at FPR05 (n = 60 per generator; abstention 0/120).* Source: E13."
+    },
+    {
+      "index": 165,
+      "text": ""
+    },
+    {
+      "index": 166,
+      "text": "A.3 Immutable configurations and generation seeds"
+    },
+    {
+      "index": 167,
+      "text": "Table A4. Pinned model identifiers and immutable repository revisions. Sources: E12–E13."
+    },
+    {
+      "index": 168,
+      "text": ""
+    },
+    {
+      "index": 169,
+      "text": "Table A5. Test-generation seed ranges. Cars Qwen and Mistral retain historical seeds 100–129 and append 130–159 (E12)."
+    },
+    {
+      "index": 170,
+      "text": ""
+    },
+    {
+      "index": 171,
+      "text": "All human cohorts, task/material hashes, exact source IDs, and text hashes are archived in frozen manifests. The shared ASAP 2.0 corpus revision is 060ab225ca0984c0bf43ff222bf6bb2bc6195b6f, and the recorded inference stack uses torch 2.14.1, transformers 5.20.2, datasets 5.1.0, mlx 0.32.4, and mlx-lm 0.32.2. Bootstrap draws use seed=0 and 4,000 replicates [E12–E14]."
+    },
+    {
+      "index": 172,
+      "text": "A.4 Supplementary diagnostic figures"
+    },
+    {
+      "index": 173,
+      "text": ""
+    },
+    {
+      "index": 174,
+      "text": "Figure A1. Historical clean scores (n = 30 human, n = 30 AI per generator on Car-Free Cities) with Default (0.5), Strict, and FPR05 thresholds overlaid as post-hoc references. HC3 uses a symlog horizontal axis to expose the clean separation gap (0.0064–0.0221) underlying AUROC 1.0000 despite 1/30 recall at 0.5 (E4, E13, E16, E18)."
+    },
+    {
+      "index": 175,
+      "text": "![Figure A2. First-chunk truncation (open circles) versus character-weighted full-document scoring (filled squares) on expanded Car-Free Cities Mistral essays (n = 60 per class, threshold 0.5, Wilson 95% intervals). The shaded RADAR-v2b row marks the largest observed recall gap across 72 expanded cells (+28.3 pp, paired bootstrap 95% CI [16.7, 40.0]) (E13, E18).](v3_figs/figure_A2.png){width=6.0}"
+    },
+    {
+      "index": 176,
+      "text": ""
+    },
+    {
+      "index": 177,
+      "text": "Figure A3. Nested Car-Free Cities cohorts with matched Qwen/Mistral composition (top: 30 per class; bottom: 60 per class). Open circles show recall at FPR05 (Wilson 95% CI) and filled squares show AUROC (class-stratified bootstrap 95% CI, 4,000 draws). Cohorts overlap and illustrate sample-size stability (E13, E14, E18)."
+    },
+    {
+      "index": 178,
+      "text": "A.5 Evidence identifiers"
+    },
+    {
+      "index": 179,
+      "text": "Evidence identifiers E1–E18 are distinct from scholarly references [1–35]: E1–E5, E11, and E16 cover historical nested analyses; E6–E7 and E9–E10 cover software tests, component checks, recounts, and replay; E12–E15 and E17 cover expanded protocols, scoring, ratings, and model configurations; and E18 tracks final figure integration. The companion evidence-index.json resolves each identifier to its repository-relative path and SHA-256 digest."
+    }
+  ],
+  "tables": [
+    [
+      [
+        "Audit Contract",
+        "Evaluation Failure Prevented",
+        "Implementation Layer",
+        "Verifiable Evidence"
+      ],
+      [
+        "Frozen inputs & byte-identical shared rewrites",
+        "Stochastic regeneration drift across detectors",
+        "Core matrix runner + frozen companion inputs",
+        "Shared rewrite logs & SHA-256 digests (E3, E13)"
+      ],
+      [
+        "Full-document chunk spans & scores",
+        "Silent 512-token truncation and hidden aggregation",
+        "Full-document detector adapters",
+        "Character offsets, token counts & exact recounts (E9, E13)"
+      ],
+      [
+        "Operational abstention (0.5) in denominators",
+        "Inflating accuracy by dropping unscorable texts",
+        "Adapter sentinel + companion decision rule",
+        "Explicit sentinel counts in every denominator (E9, E13)"
+      ],
+      [
+        "Incremental partial-failure retention",
+        "Silent retries or erasure of interrupted runs",
+        "Companion checkpointing runner",
+        "Retained interrupted vs. accepted archives (E3)"
+      ],
+      [
+        "Zero-dependency offline hash-verified replay",
+        "Irreproducible statistics requiring GPU re-inference",
+        "Portable wheel + trial.py analyzer",
+        "Isolated relocation, tamper check & Linux replay (E6, E9, E10)"
+      ],
+      [
+        "Hash-linked editing, quality & rating records",
+        "Equating weak or meaning-drifting edits with evasion",
+        "Companion quality & rating join scripts",
+        "Exact text-hash joins across all 3 axes (E12, E15)"
+      ]
+    ],
+    [
+      [
+        "Task · Detector",
+        "Human FP",
+        "Clean TP [95% CI]",
+        "v2b TP [95% CI]",
+        "Δpp [95% CI]"
+      ],
+      [
+        "Cars · Fast",
+        "5/60",
+        "179/180 [96.9, 99.9]",
+        "165/180 [86.7, 94.9]",
+        "−7.8 [−12.2, −3.9]"
+      ],
+      [
+        "Cars · HC3",
+        "2/60",
+        "114/180 [56.1, 70.0]",
+        "153/180 [79.1, 89.5]",
+        "+21.7 [+14.4, +28.9]"
+      ],
+      [
+        "Cars · RADAR",
+        "1/60",
+        "116/180 [57.2, 71.1]",
+        "45/180 [19.2, 31.8]",
+        "−39.4 [−47.2, −31.7]"
+      ],
+      [
+        "Cars · Desklib",
+        "1/60",
+        "180/180 [97.9, 100.0]",
+        "180/180 [97.9, 100.0]",
+        "+0.0 [+0.0, +0.0]"
+      ],
+      [
+        "Venus · Fast",
+        "2/60",
+        "177/180 [95.2, 99.4]",
+        "175/180 [93.7, 98.8]",
+        "−1.1 [−4.4, +2.2]"
+      ],
+      [
+        "Venus · HC3",
+        "11/60",
+        "100/180 [48.3, 62.6]",
+        "95/180 [45.5, 59.9]",
+        "−2.8 [−12.2, +6.7]"
+      ],
+      [
+        "Venus · RADAR",
+        "10/60",
+        "180/180 [97.9, 100.0]",
+        "169/180 [89.4, 96.6]",
+        "−6.1 [−10.0, −2.8]"
+      ],
+      [
+        "Venus · Desklib",
+        "6/60",
+        "180/180 [97.9, 100.0]",
+        "180/180 [97.9, 100.0]",
+        "+0.0 [+0.0, +0.0]"
+      ]
+    ],
+    [
+      [
+        "Meaning Rating",
+        "Count (%)",
+        "Median Fluency",
+        "Median MiniLM Cosine",
+        "RADAR Flips (1→0 / 0→1)"
+      ],
+      [
+        "Preserved",
+        "7/20 (35.0%)",
+        "4.0 / 5",
+        "0.9665",
+        "3 / 0"
+      ],
+      [
+        "Minor drift",
+        "8/20 (40.0%)",
+        "4.0 / 5",
+        "0.9688",
+        "2 / 0"
+      ],
+      [
+        "Major drift",
+        "5/20 (25.0%)",
+        "4.0 / 5",
+        "0.9521",
+        "1 / 0"
+      ]
+    ],
+    [
+      [
+        "Detector (Point)",
+        "Threshold",
+        "Dev FP",
+        "Cars FPR [95% CI]",
+        "Venus FPR [95% CI]"
+      ],
+      [
+        "Fast (Default)",
+        "0.500000",
+        "4/60",
+        "5/60 (8.3%) [3.6, 18.1]",
+        "3/60 (5.0%) [1.7, 13.7]"
+      ],
+      [
+        "Fast (Strict)",
+        "0.717780",
+        "0/60",
+        "2/60 (3.3%) [0.9, 11.4]",
+        "0/60 (0.0%) [0.0, 6.0]"
+      ],
+      [
+        "Fast (FPR05)",
+        "0.553274",
+        "3/60",
+        "5/60 (8.3%) [3.6, 18.1]",
+        "2/60 (3.3%) [0.9, 11.4]"
+      ],
+      [
+        "HC3 (Default)",
+        "0.500000",
+        "0/60",
+        "0/60 (0.0%) [0.0, 6.0]",
+        "3/60 (5.0%) [1.7, 13.7]"
+      ],
+      [
+        "HC3 (Strict)",
+        "0.083445",
+        "0/60",
+        "2/60 (3.3%) [0.9, 11.4]",
+        "8/60 (13.3%) [6.9, 24.2]"
+      ],
+      [
+        "HC3 (FPR05)",
+        "0.026041",
+        "3/60",
+        "2/60 (3.3%) [0.9, 11.4]",
+        "11/60 (18.3%) [10.6, 29.9]"
+      ],
+      [
+        "RADAR (Default)",
+        "0.500000",
+        "17/60",
+        "10/60 (16.7%) [9.3, 28.0]",
+        "18/60 (30.0%) [19.9, 42.5]"
+      ],
+      [
+        "RADAR (Strict)",
+        "0.931907",
+        "0/60",
+        "0/60 (0.0%) [0.0, 6.0]",
+        "7/60 (11.7%) [5.8, 22.2]"
+      ],
+      [
+        "RADAR (FPR05)",
+        "0.796496",
+        "3/60",
+        "1/60 (1.7%) [0.3, 8.9]",
+        "10/60 (16.7%) [9.3, 28.0]"
+      ],
+      [
+        "Desklib (Default)",
+        "0.500000",
+        "6/60",
+        "3/60 (5.0%) [1.7, 13.7]",
+        "9/60 (15.0%) [8.1, 26.1]"
+      ],
+      [
+        "Desklib (Strict)",
+        "0.956073",
+        "0/60",
+        "0/60 (0.0%) [0.0, 6.0]",
+        "1/60 (1.7%) [0.3, 8.9]"
+      ],
+      [
+        "Desklib (FPR05)",
+        "0.603148",
+        "3/60",
+        "1/60 (1.7%) [0.3, 8.9]",
+        "6/60 (10.0%) [4.7, 20.1]"
+      ]
+    ],
+    [
+      [
+        "Detector",
+        "Generator",
+        "Clean",
+        "v2b",
+        "Δpp"
+      ],
+      [
+        "Fast",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Fast",
+        "Mistral",
+        "60/60",
+        "51/60",
+        "−15.0"
+      ],
+      [
+        "Fast",
+        "Gemma",
+        "59/60",
+        "54/60",
+        "−8.3"
+      ],
+      [
+        "HC3",
+        "Qwen",
+        "59/60",
+        "56/60",
+        "−5.0"
+      ],
+      [
+        "HC3",
+        "Mistral",
+        "53/60",
+        "55/60",
+        "+3.3"
+      ],
+      [
+        "HC3",
+        "Gemma",
+        "2/60",
+        "42/60",
+        "+66.7"
+      ],
+      [
+        "RADAR",
+        "Qwen",
+        "33/60",
+        "9/60",
+        "−40.0"
+      ],
+      [
+        "RADAR",
+        "Mistral",
+        "30/60",
+        "8/60",
+        "−36.7"
+      ],
+      [
+        "RADAR",
+        "Gemma",
+        "53/60",
+        "28/60",
+        "−41.7"
+      ],
+      [
+        "Desklib",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Desklib",
+        "Mistral",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Desklib",
+        "Gemma",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ]
+    ],
+    [
+      [
+        "Detector",
+        "Generator",
+        "Clean",
+        "v2b",
+        "Δpp"
+      ],
+      [
+        "Fast",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Fast",
+        "Mistral",
+        "60/60",
+        "57/60",
+        "−5.0"
+      ],
+      [
+        "Fast",
+        "Gemma",
+        "57/60",
+        "58/60",
+        "+1.7"
+      ],
+      [
+        "HC3",
+        "Qwen",
+        "43/60",
+        "26/60",
+        "−28.3"
+      ],
+      [
+        "HC3",
+        "Mistral",
+        "57/60",
+        "42/60",
+        "−25.0"
+      ],
+      [
+        "HC3",
+        "Gemma",
+        "0/60",
+        "27/60",
+        "+45.0"
+      ],
+      [
+        "RADAR",
+        "Qwen",
+        "60/60",
+        "55/60",
+        "−8.3"
+      ],
+      [
+        "RADAR",
+        "Mistral",
+        "60/60",
+        "54/60",
+        "−10.0"
+      ],
+      [
+        "RADAR",
+        "Gemma",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Desklib",
+        "Qwen",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Desklib",
+        "Mistral",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ],
+      [
+        "Desklib",
+        "Gemma",
+        "60/60",
+        "60/60",
+        "+0.0"
+      ]
+    ],
+    [
+      [
+        "Role",
+        "Checkpoint Identifier",
+        "Immutable Revision"
+      ],
+      [
+        "Generator (Qwen)",
+        "mlx-community/Qwen3-8B-4bit",
+        "545dc4251c05440727734bcd94334791f6ab0192"
+      ],
+      [
+        "Generator (Mistral)",
+        "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+        "a4b8f870474b0eb527f466a03fbc187830d271f5"
+      ],
+      [
+        "Generator (Gemma)",
+        "mlx-community/gemma-2-9b-it-4bit",
+        "ff12eb39da2cd9b3b0f4b4f9ffb274603f05bb29"
+      ],
+      [
+        "Rewriter (v2b)",
+        "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+        "241a666dad6cb93c8ff213d39a7f34a36bf26db4"
+      ],
+      [
+        "Detector (Fast)",
+        "distilbert/distilgpt2",
+        "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+      ],
+      [
+        "Detector (HC3)",
+        "Hello-SimpleAI/chatgpt-detector-roberta",
+        "d2b342c61775d5dd0221808a79983ed3b86ffd86"
+      ],
+      [
+        "Detector (RADAR)",
+        "TrustSafeAI/RADAR-Vicuna-7B",
+        "4ff1f23a69a36aa1df47b0933be6279f1b896c9b"
+      ],
+      [
+        "Detector (Desklib)",
+        "desklib/ai-text-detector-v1.01",
+        "5fdea974cd4287c61674951ec78803aa274e2fb7"
+      ],
+      [
+        "Quality (Semantic)",
+        "sentence-transformers/all-MiniLM-L6-v2",
+        "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      ],
+      [
+        "Quality (Fluency)",
+        "EleutherAI/pythia-160m-deduped",
+        "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e"
+      ]
+    ],
+    [
+      [
+        "Task",
+        "Qwen Seeds",
+        "Mistral Seeds",
+        "Gemma Seeds"
+      ],
+      [
+        "Car-Free Cities",
+        "100–129; 130–159",
+        "100–129; 130–159",
+        "1100–1159"
+      ],
+      [
+        "Exploring Venus",
+        "5000–5059",
+        "6000–6059",
+        "7000–7059"
+      ]
+    ]
+  ]
+}

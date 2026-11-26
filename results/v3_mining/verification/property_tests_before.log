@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_mining (unittest.loader._FailedTest.test_mining)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mining
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/zienzhu/Developer/humanizer-bench/results/v3_mining/scripts/test_mining.py", line 7, in <module>
+    from mining_common import aggregate, rate, paired_metrics, spearman, percentile_rank, edit_profile
+ModuleNotFoundError: No module named 'mining_common'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
