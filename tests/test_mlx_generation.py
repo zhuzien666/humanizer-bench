@@ -17,7 +17,10 @@ def test_request_contains_full_material_and_generation_is_lazy():
 
 
 @pytest.mark.parametrize("finish,token,should_pass", [("stop", 1, True), ("length", 8, False), ("stop", 8, False)])
-def test_terminal_validation_preserves_raw_stream(finish, token, should_pass):
+def test_terminal_validation_preserves_raw_stream(finish, token, should_pass, monkeypatch):
+    # This test supplies an entirely fake MLX runtime, including its version lookup.
+    # Do not require Apple-only distributions for a platform-independent stream test.
+    monkeypatch.setattr("humanizer_bench.mlx_generation.version", lambda name: "test-double")
     settings = {"model_id": "fixture", "revision": "fixed", "temperature": 0.7,
                 "top_p": 0.9, "max_input_tokens": 8192, "max_new_tokens": 5}
     generator = MlxTaskGenerator(settings)
@@ -33,6 +36,8 @@ def test_terminal_validation_preserves_raw_stream(finish, token, should_pass):
     if should_pass:
         assert generator(request)["text"] == "Raw output"
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="naturally" if finish == "length" else "EOS"):
             generator(request)
     assert generator.last_details["raw_text"] == "Raw output"
+    assert generator.last_details["generated_token_ids"] == [token]
+    assert generator.last_details["status"] == ("completed" if should_pass else "failed")
