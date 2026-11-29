@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 import sys
 from typing import List, Optional
 
 from . import __version__
+from .datasets.saved import SavedCorpusDataset
 from .registry import ATTACKS, DATASETS, DETECTORS, get_attack, get_dataset, get_detector
 from .runner import format_matrix, format_result, run_matrix
 
@@ -38,10 +40,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--dataset",
-        default="toy",
+        default=None,
         metavar="NAME",
-        help="dataset to evaluate on (default: toy)",
+        help="registered dataset (or supply --input and --input-sha256)",
     )
+    parser.add_argument("--input", type=Path, help="hash-verified user corpus in JSONL format")
+    parser.add_argument("--input-sha256", help="expected SHA256 of the complete input file")
     parser.add_argument(
         "--threshold",
         type=float,
@@ -90,7 +94,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         detectors = [get_detector(name) for name in detector_names]
         attacks = [get_attack(name) for name in attack_names]
-        dataset = get_dataset(args.dataset)
+        if args.input is not None:
+            if args.dataset is not None or args.input_sha256 is None:
+                raise ValueError("--input requires --input-sha256 and cannot be combined with --dataset")
+            dataset = SavedCorpusDataset(str(args.input), args.input_sha256)
+        elif args.dataset is not None and args.input_sha256 is None:
+            dataset = get_dataset(args.dataset)
+        else:
+            raise ValueError("Supply --input with --input-sha256, or an explicit --dataset")
         results = run_matrix(
             detectors,
             attacks,
@@ -98,7 +109,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             threshold=args.threshold,
             with_ci=args.ci,
         )
-    except ValueError as err:  # unknown component name
+    except (ValueError, OSError) as err:  # unknown component name
         print(f"error: {err}", file=sys.stderr)
         return 2
     except NotImplementedError as err:  # a not-yet-implemented component
@@ -112,7 +123,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(
             json.dumps(
                 {
-                    "dataset": args.dataset,
+                    "dataset": str(args.input) if args.input else args.dataset,
                     "threshold": args.threshold,
                     "results": [r.as_dict() for r in results],
                 },

@@ -11,7 +11,7 @@ is the negative class (human-written text). All label-based metrics treat
 from __future__ import annotations
 
 import random
-from typing import Callable, Sequence, Tuple
+from typing import Callable, Hashable, Sequence, Tuple
 
 
 def accuracy(y_true: Sequence[int], y_pred: Sequence[int]) -> float:
@@ -54,6 +54,21 @@ def abstention_rate(y_scores: Sequence[float], neutral: float = 0.5) -> float:
     if not y_scores:
         return 0.0
     return sum(1 for s in y_scores if s == neutral) / len(y_scores)
+
+
+def attack_success_rate(y_true: Sequence[int], clean_pred: Sequence[int], attacked_pred: Sequence[int]) -> float | None:
+    """Fraction of clean-detected AI texts no longer detected after an attack.
+
+    Inputs are hard labels under the caller's frozen decision rule. Human rows
+    and AI already missed before the attack do not enter the denominator. Return
+    None when no AI was initially detected. Report the eligible count and split
+    abstentions from other misses separately when score archives are available.
+    """
+    if not len(y_true) == len(clean_pred) == len(attacked_pred):
+        raise ValueError("Attack-success vectors must have equal lengths")
+    eligible = [(clean, attacked) for label, clean, attacked in zip(y_true, clean_pred, attacked_pred)
+                if label == 1 and clean == 1]
+    return sum(attacked == 0 for _, attacked in eligible) / len(eligible) if eligible else None
 
 
 def _confusion_counts(
@@ -141,6 +156,20 @@ def roc_auc(y_true: Sequence[int], y_scores: Sequence[float]) -> float:
     return (rank_sum - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
 
 
+def _stratum_indices(strata: Sequence[Hashable] | None, n: int):
+    if strata is None:
+        return None
+    if len(strata) != n:
+        raise ValueError("strata and y_true must have the same length.")
+    groups = {}
+    try:
+        for index, label in enumerate(strata):
+            groups.setdefault(label, []).append(index)
+    except TypeError as error:
+        raise ValueError("strata labels must be hashable.") from error
+    return list(groups.values())
+
+
 def bootstrap_ci_diff(
     metric: Callable[[Sequence[int], Sequence[float]], float],
     y_true: Sequence[int],
@@ -150,6 +179,7 @@ def bootstrap_ci_diff(
     n_bootstrap: int = 1000,
     ci: float = 0.95,
     seed: int = 0,
+    strata: Sequence[Hashable] | None = None,
 ) -> Tuple[float, float]:
     """Percentile bootstrap CI for ``metric(a) - metric(b)`` on paired rows.
 
@@ -162,11 +192,15 @@ def bootstrap_ci_diff(
     would be read as "possibly no effect".
 
     One index set per iteration drives both prediction vectors, which is what
-    makes the difference paired.
+    makes the difference paired. If ``strata`` is supplied, it labels the
+    resampling units: draw each stratum's original size independently with
+    replacement, retaining the same indices for both conditions. Strata are
+    visited in first-appearance order. The default IID draws are unchanged.
     """
     n = len(y_true)
     if not (len(y_pred_a) == len(y_pred_b) == n):
         raise ValueError("y_true, y_pred_a and y_pred_b must have the same length.")
+    groups = _stratum_indices(strata, n)
     if n == 0:
         return (0.0, 0.0)
     if n_bootstrap <= 0:
@@ -176,7 +210,8 @@ def bootstrap_ci_diff(
     rng = random.Random(seed)
     stats = []
     for _ in range(n_bootstrap):
-        idx = [rng.randrange(n) for _ in range(n)]
+        idx = ([rng.randrange(n) for _ in range(n)] if groups is None else
+               [group[rng.randrange(len(group))] for group in groups for _ in group])
         truth = [y_true[i] for i in idx]
         stats.append(
             metric(truth, [y_pred_a[i] for i in idx])
@@ -197,6 +232,7 @@ def bootstrap_ci(
     n_bootstrap: int = 1000,
     ci: float = 0.95,
     seed: int = 0,
+    strata: Sequence[Hashable] | None = None,
 ) -> Tuple[float, float]:
     """Percentile bootstrap confidence interval for any paired metric.
 
@@ -205,11 +241,15 @@ def bootstrap_ci(
     :func:`roc_auc` works too with scores passed in place of hard labels).
     Resamples ``n`` examples with replacement ``n_bootstrap`` times and
     returns the ``(lower, upper)`` percentiles of the resampled metric
-    values. Deterministic for a fixed ``seed``.
+    values. Deterministic for a fixed ``seed``. Optional ``strata`` labels the
+    resampling units; each stratum is sampled independently at its original
+    size, in first-appearance order. With ``None`` the original IID random
+    sequence is retained.
     """
     n = len(y_true)
     if len(y_true) != len(y_pred_or_scores):
         raise ValueError("y_true and y_pred_or_scores must have the same length.")
+    groups = _stratum_indices(strata, n)
     if n == 0:
         return (0.0, 0.0)
     if n_bootstrap <= 0:
@@ -219,7 +259,8 @@ def bootstrap_ci(
     rng = random.Random(seed)
     stats = []
     for _ in range(n_bootstrap):
-        idx = [rng.randrange(n) for _ in range(n)]
+        idx = ([rng.randrange(n) for _ in range(n)] if groups is None else
+               [group[rng.randrange(len(group))] for group in groups for _ in group])
         stats.append(
             metric([y_true[i] for i in idx], [y_pred_or_scores[i] for i in idx])
         )

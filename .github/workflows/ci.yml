@@ -1,12 +1,15 @@
-name: CI
+name: Public release verification
 
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -14,36 +17,38 @@ jobs:
         python-version: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install
+      - name: Build and install public distributions
         run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
-      # The floor is deliberately well below the current figure. CI installs only
-      # [dev], so every model-backed component is skipped here and reports near-zero
-      # coverage -- PerplexityDetector alone accounts for 26 of the uncovered lines.
-      # Each further model-backed component drags the total down by a few points for
-      # a legitimate reason, so a tight floor would reject correct work. This is a
-      # regression guard, not a target: raise it only if it stops catching anything.
-      - name: Run tests with coverage
-        run: pytest -q --cov=humanizer_bench --cov-report=term-missing --cov-fail-under=75
+          python -m pip install build
+          python -m build --outdir "$RUNNER_TEMP/distributions"
+          python -m pip install "$RUNNER_TEMP"/distributions/*.whl -r experiments/flagship/requirements-analysis.txt -r experiments/flagship/requirements-figures.txt
+      - name: Check installed software outside checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          humanizer-bench --version
+          humanizer-bench --list
+          python -c "from humanizer_bench.runner import run_matrix; from humanizer_bench.detectors import ValidatedDetector"
+      - name: Verify frozen numerical results and final figure generation
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MPLCONFIGDIR: ${{ runner.temp }}/matplotlib
+          XDG_CACHE_HOME: ${{ runner.temp }}/cache
+        run: |
+          python -m experiments.flagship.analyze --verify --out "$RUNNER_TEMP/reanalysis.json"
+          python scripts/plot_final_figures.py --out "$RUNNER_TEMP/final-figures"
 
-  # Branch protection requires THIS job and nothing else. Matrix jobs are named
-  # "test (<version>)", so every change to the matrix silently renames the
-  # required contexts -- which is how dropping 3.9 left protection waiting on a
-  # check that could never run again. This aggregate has a fixed name, so the
-  # matrix can change freely without touching repository settings.
+  # Keep the existing branch-protection context. The verification above checks
+  # package installation and saved-result replay, not the private regression suite.
   all-tests:
     name: all tests
     if: always()
-    needs: test
+    needs: verify
     runs-on: ubuntu-latest
     steps:
-      - name: Fail if any matrix job did not succeed
-        if: needs.test.result != 'success'
-        run: |
-          echo "matrix result: ${{ needs.test.result }}"
-          exit 1
+      - name: Require all public verification jobs
+        if: needs.verify.result != 'success'
+        run: exit 1

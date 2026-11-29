@@ -2,7 +2,7 @@
 
 Adapts real corpora from the HuggingFace Hub to the :class:`BaseDataset`
 interface: one AI-generated corpus plus one human control corpus, so metrics
-stop being toy-only. (The non-native-English corpus for false-positive-bias
+support model-backed evaluations. (The non-native-English corpus for false-positive-bias
 measurement is a separate Phase-2 issue -- :class:`NonNativeDataset` below.)
 
 Requires the ``models`` extra (``pip install -e '.[models]'``) for the

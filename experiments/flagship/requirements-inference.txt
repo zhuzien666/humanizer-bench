@@ -1,0 +1,9 @@
+# Archived model-library versions; generation additionally requires Apple Silicon/Metal.
+torch==2.14.1
+transformers==5.20.2
+datasets==5.1.0
+# NumPy was not recorded in the inference archive. This pin is from the local
+# packaging host, not a claim about the original model-run environment.
+numpy==2.5.4
+mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'
+mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'

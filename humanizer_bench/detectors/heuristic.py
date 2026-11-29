@@ -19,7 +19,7 @@ import math
 import re
 from statistics import pstdev
 
-from .base import BaseDetector
+from .base import BaseDetector, UnscorableInputError
 
 _WORD = re.compile(r"[A-Za-z']+")
 _SENT = re.compile(r"[.!?]+")
@@ -34,6 +34,12 @@ class HeuristicDetector(BaseDetector):
     """Score text from sentence-length burstiness (a placeholder baseline)."""
 
     name = "heuristic"
+
+    def validate_input(self, text):
+        super().validate_input(text)
+        sentences = [s for s in _SENT.split(text) if _WORD.search(s)]
+        if len(sentences) < 2:
+            raise UnscorableInputError("too_few_sentences", "requires at least two sentences")
 
     def score(self, text: str) -> float:
         sentence_lengths = [
