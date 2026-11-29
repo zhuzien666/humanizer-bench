@@ -36,11 +36,13 @@ class PerplexityDetector(BaseDetector):
 
     name = "perplexity"
 
-    def __init__(self, model_name: str = "distilbert/distilgpt2") -> None:
+    def __init__(self, model_name: str = "distilbert/distilgpt2", revision: str | None = None) -> None:
         self.model_name = model_name
+        self.revision = revision
         self._tokenizer = None
         self._model = None
         self._torch = None
+        self.last_details = None
 
     def _load(self) -> None:
         """Import torch/transformers and load the model, once, on first use."""
@@ -51,14 +53,17 @@ class PerplexityDetector(BaseDetector):
         transformers = require("transformers")
 
         self._torch = torch
-        self._tokenizer = transformers.AutoTokenizer.from_pretrained(self.model_name)
-        self._model = transformers.AutoModelForCausalLM.from_pretrained(self.model_name)
+        options = {"revision": self.revision} if self.revision is not None else {}
+        self._tokenizer = transformers.AutoTokenizer.from_pretrained(self.model_name, **options)
+        self._model = transformers.AutoModelForCausalLM.from_pretrained(self.model_name, **options)
         self._model.eval()
 
     def score(self, text: str) -> float:
+        self.last_details = {"abstention_reason": None}
         # Mirror HeuristicDetector: too little signal to say anything, so
         # stay neutral rather than guess.
         if len(_WORD.findall(text)) < 5:
+            self.last_details["abstention_reason"] = "too_few_words"
             return 0.5
 
         self._load()
@@ -68,6 +73,7 @@ class PerplexityDetector(BaseDetector):
         input_ids = encodings["input_ids"]
 
         if input_ids.shape[1] < 2:
+            self.last_details["abstention_reason"] = "too_few_tokens"
             return 0.5
 
         with torch.no_grad():

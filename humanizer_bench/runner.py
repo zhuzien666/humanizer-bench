@@ -14,7 +14,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from .attacks.base import BaseAttack
 from .attacks.sentence_merge import SentenceMergeAttack
 from .datasets.base import BaseDataset
-from .datasets.toy import ToyDataset
 from .detectors.base import BaseDetector
 from .detectors.heuristic import HeuristicDetector
 from .metrics.core import (
@@ -92,13 +91,14 @@ def run_matrix(
     Each attack rewrites the corpus exactly once and the rewritten texts are
     shared across detectors — so every detector is judged on identical inputs,
     and expensive attacks (e.g. back-translation) don't rerun per detector.
-    Defaults to the fully offline :class:`ToyDataset`.
+    An explicit dataset is required.
 
     When ``with_ci`` is true, each result also carries 95% bootstrap
     confidence intervals (``n_bootstrap`` resamples, deterministic ``ci_seed``)
     for ``acc_clean``, ``acc_attacked`` and ``fpr_clean``.
     """
-    dataset = dataset if dataset is not None else ToyDataset()
+    if dataset is None:
+        raise ValueError("Supply an explicit dataset; no demonstration corpus is bundled")
     examples = list(dataset)
     y_true = [ex.label for ex in examples]
 
@@ -118,7 +118,8 @@ def run_matrix(
         acc_clean = accuracy(y_true, clean_pred)
         fpr_clean = false_positive_rate(y_true, clean_pred)
         auc_clean = roc_auc(y_true, clean_scores)
-        abstention_clean = abstention_rate(clean_scores)
+        abstention_clean = (0.0 if getattr(detector, "raises_on_unscorable_input", False)
+                            else abstention_rate(clean_scores))
         for attack, texts in zip(attacks, attacked_texts):
             attacked_pred = [int(detector.score(t) > threshold) for t in texts]
             acc_attacked = accuracy(y_true, attacked_pred)
@@ -168,8 +169,8 @@ def run(
 ) -> RunResult:
     """Evaluate one detector on one dataset before and after one attack.
 
-    A thin wrapper over :func:`run_matrix` for the 1×1 case. Defaults wire up
-    the fully offline toy pipeline.
+    A thin wrapper over :func:`run_matrix` for the 1×1 case. Supply an explicit
+    dataset; the lightweight default attack and detector require no model downloads.
     """
     attack = attack if attack is not None else SentenceMergeAttack()
     detector = detector if detector is not None else HeuristicDetector()
